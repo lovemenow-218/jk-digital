@@ -253,7 +253,7 @@ h1 {
 
 @media (max-width:1180px) { .rc-brief { display:none; } }
 /* 窄屏：按钮单独一行居中，第二行 日期 / 标题 / 时钟 */
-@media (max-width:1110px) {
+@media (max-width:1170px) {
   header { height:auto; min-height:0; flex:0 0 auto; display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); grid-template-areas:"nav nav nav" "date title clock"; align-items:center; row-gap:6px; column-gap:6px; padding:8px 10px 9px; }
   header .side { position:static; top:auto; transform:none; }
   .header-nav { position:static; top:auto; transform:none; grid-area:nav; justify-self:center; gap:clamp(4px,.6vw,8px); }
