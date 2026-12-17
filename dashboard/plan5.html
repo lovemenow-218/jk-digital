@@ -14,7 +14,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#020817;overflow:
 .halo.a{width:46vw;height:46vw;left:-15vw;top:10vh;background:rgba(0,140,255,.12);}
 .halo.b{width:56vw;height:56vw;right:-17vw;bottom:-20vh;background:rgba(0,229,255,.08);}
 
-.header{height:auto;min-height:clamp(58px,8vh,92px);flex:none;position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(8px,.8vw,16px);padding:clamp(2px,.5vh,6px) clamp(12px,1.6vw,30px);}
+.header{height:auto;min-height:clamp(46px,6.4vh,74px);flex:none;position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(8px,.8vw,16px);padding:clamp(1px,.3vh,4px) clamp(12px,1.6vw,30px) clamp(2px,.5vh,6px);}
 .header-left{display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,.8vw,16px);min-width:0;}
 .date{font-size:clamp(10px,.8vw,13px);color:#9fc3e8;white-space:nowrap;}
 .title-actions{display:flex;align-items:center;flex-wrap:nowrap;justify-content:flex-end;flex:none;gap:clamp(4px,.45vw,8px);}
@@ -22,8 +22,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#020817;overflow:
 .title-btn:hover{color:#ffffff;border-color:#00e5ff;box-shadow:0 0 16px rgba(0,229,255,.55),inset 0 0 14px rgba(0,229,255,.18);text-shadow:0 0 8px rgba(0,229,255,.7);}
 .title-wrap{text-align:center;}
 .title{margin:0;font-size:clamp(20px,2vw,34px);font-weight:700;letter-spacing:clamp(3px,.5vw,9px);color:#f2fcff;text-shadow:0 0 16px rgba(0,229,255,.85),0 0 40px rgba(43,140,255,.55);white-space:nowrap;}
-.title-en{margin-top:1px;font-size:clamp(9px,.7vw,11px);letter-spacing:clamp(3px,.5vw,7px);color:#5fa8d8;}
-.title-kpis{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:clamp(8px,1.1vw,20px);margin-top:clamp(2px,.45vh,6px);white-space:nowrap;}
+.title-kpis{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:clamp(8px,1.1vw,20px);margin-top:clamp(1px,.3vh,4px);white-space:nowrap;}
 .tk{display:inline-flex;align-items:baseline;gap:clamp(4px,.4vw,7px);}
 .tk i{font-style:normal;font-size:clamp(9px,.74vw,12px);color:#8fb6dd;letter-spacing:.5px;}
 .tk b{font-size:clamp(12px,.98vw,17px);color:#dff3ff;text-shadow:0 0 10px rgba(43,140,255,.5);}
@@ -81,6 +80,8 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#020817;overflow:
 .map-svg .prov3d:hover .depth{filter:drop-shadow(0 8px 6px rgba(0,120,255,.55));}
 .map-svg .dots{animation:provIn .6s ease .32s both;}
 .map-svg .store-dot{cursor:pointer;pointer-events:auto;}
+.map-svg .store-dot .hit{fill:none;stroke:none;pointer-events:all;}
+.map-svg .store-dot .halo,.map-svg .store-dot .ring,.map-svg .store-dot .core{pointer-events:none;}
 .map-svg .store-dot .dot-inner{transform-box:fill-box;transform-origin:center;transition:transform .26s cubic-bezier(.2,.9,.3,1.35);}
 .map-svg .store-dot .halo{fill:url(#dotHalo);opacity:.8;transform-box:fill-box;transform-origin:center;}
 .map-svg .store-dot .ring{fill:rgba(0,240,255,.24);stroke:#00e5ff;stroke-width:.55;}
@@ -94,14 +95,15 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#020817;overflow:
 .map-svg .store-dot.hot .ring{stroke:#ffffff;stroke-width:.85;fill:rgba(0,240,255,.38);}
 .map-svg .store-dot.hot .halo{opacity:1;animation:dotPulse .62s ease-in-out infinite alternate;}
 @keyframes dotPulse{from{transform:scale(1);opacity:.95;}to{transform:scale(1.5);opacity:1;}}
-.south-inset{position:absolute;right:clamp(10px,.9vw,16px);bottom:clamp(10px,.9vh,14px);height:min(47%,178px);aspect-ratio:.537;z-index:4;background:linear-gradient(160deg,rgba(8,30,70,.9),rgba(4,16,42,.92));border:1px solid rgba(0,229,255,.55);border-radius:6px;box-shadow:0 0 14px rgba(0,229,255,.2),inset 0 0 16px rgba(0,150,255,.14);overflow:hidden;pointer-events:none;}
+.map-frame{--inset-h:min(47%,178px);--inset-b:clamp(10px,.9vh,14px);--inset-r:clamp(10px,.9vw,16px);}
+.south-inset{position:absolute;right:var(--inset-r);bottom:var(--inset-b);height:var(--inset-h);aspect-ratio:.537;z-index:4;background:linear-gradient(160deg,rgba(8,30,70,.9),rgba(4,16,42,.92));border:1px solid rgba(0,229,255,.55);border-radius:6px;box-shadow:0 0 14px rgba(0,229,255,.2),inset 0 0 16px rgba(0,150,255,.14);overflow:hidden;pointer-events:none;}
 .south-inset svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;}
 .south-inset polyline{fill:none;stroke:#35e6ff;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;}
 .south-inset polygon{fill:#7fe9ff;}
 .south-inset circle{fill:#b9f8ff;}
 .si-label{position:absolute;right:6px;bottom:2px;font-size:clamp(9px,.72vw,11px);line-height:1.3;color:#9fe9ff;letter-spacing:1px;text-shadow:0 0 8px rgba(0,229,255,.55);}
 .map-caption{position:absolute;left:clamp(12px,1.2vw,20px);top:clamp(10px,1.2vh,16px);font-size:clamp(12px,1vw,16px);letter-spacing:2px;color:#bfe6ff;text-shadow:0 0 10px rgba(0,229,255,.4);pointer-events:none;z-index:5;}
-.map-legend{position:absolute;left:clamp(12px,1.2vw,20px);bottom:clamp(10px,1.2vh,16px);display:flex;align-items:center;gap:8px;font-size:clamp(10px,.8vw,13px);color:#9fc3e8;pointer-events:none;z-index:5;}
+.map-legend{position:absolute;right:var(--inset-r);bottom:calc(var(--inset-b) + var(--inset-h) + 8px);display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:clamp(10px,.8vw,13px);line-height:1.3;color:#9fc3e8;white-space:nowrap;pointer-events:none;z-index:5;}
 .lg-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle,#ffffff 0%,#00f0ff 38%,rgba(0,240,255,.25) 70%,transparent 72%);box-shadow:0 0 8px rgba(0,240,255,.8);}
 .map-label{position:absolute;left:50%;top:clamp(8px,1vh,14px);transform:translateX(-50%);padding:5px 16px;background:rgba(4,18,44,.88);border:1px solid rgba(0,229,255,.45);border-radius:6px;font-size:clamp(11px,.9vw,14px);color:#00e5ff;opacity:0;transition:opacity .18s;pointer-events:none;white-space:nowrap;z-index:6;box-shadow:0 0 14px rgba(0,229,255,.2);}
 .map-label.show{opacity:1;}
@@ -124,8 +126,22 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#020817;overflow:
 .sale-card.show{opacity:1;transform:translateY(0);}
 .sale-brand{font-size:clamp(12px,1vw,15px);color:#eafaff;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .sale-store{font-size:clamp(10px,.8vw,13px);color:#9fc3e8;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.sale-label{font-size:clamp(10px,.8vw,12px);color:#8fb6dd;}
+.sale-time{font-size:clamp(10px,.8vw,12px);line-height:1.35;color:#8fd8f4;margin-top:2px;letter-spacing:.2px;white-space:nowrap;overflow:hidden;}
+.sale-label{font-size:clamp(10px,.8vw,12px);color:#8fb6dd;margin-top:3px;}
 .sale-amount{font-size:clamp(16px,1.3vw,21px);color:#00e5ff;margin-top:3px;text-shadow:0 0 12px rgba(0,229,255,.5);}
+.order-card{position:absolute;left:clamp(12px,1.2vw,20px);bottom:clamp(10px,1.2vh,16px);width:clamp(230px,19vw,320px);padding:clamp(7px,.9vh,11px) clamp(9px,.9vw,14px);background:linear-gradient(160deg,rgba(8,30,64,.9),rgba(4,16,40,.9));border:1px solid rgba(0,229,255,.55);border-radius:8px;box-shadow:0 0 18px rgba(0,170,255,.26),inset 0 0 18px rgba(0,150,255,.1);pointer-events:none;z-index:12;}
+.order-card .corner{width:10px;height:10px;border-color:rgba(0,229,255,.9);}
+.oc-head{display:flex;align-items:center;gap:clamp(6px,.5vw,8px);padding-bottom:clamp(4px,.6vh,7px);margin-bottom:clamp(2px,.35vh,4px);border-bottom:1px solid rgba(0,229,255,.22);}
+.oc-head::before{content:"";flex:none;width:3px;height:clamp(11px,.95vw,15px);border-radius:1px;background:linear-gradient(180deg,#00e5ff,#2b8cff);box-shadow:0 0 8px rgba(0,229,255,.8);}
+.oc-title{font-size:clamp(12px,.98vw,15px);font-weight:600;letter-spacing:1.5px;line-height:1.3;color:#bfe6ff;text-shadow:0 0 10px rgba(0,229,255,.45);white-space:nowrap;}
+.oc-item{margin:0 calc(-1 * clamp(9px,.9vw,14px));padding:clamp(3px,.55vh,6px) clamp(9px,.9vw,14px);border-bottom:1px dashed rgba(0,229,255,.13);min-width:0;}
+.oc-item:last-child{border-bottom:none;}
+.oc-item.new{animation:ocNew 1s ease both;}
+@keyframes ocNew{0%{background:rgba(0,229,255,.3);transform:translateX(-5px);}100%{background:rgba(0,229,255,0);transform:translateX(0);}}
+.oc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;line-height:1.4;}
+.oc-time{font-size:clamp(10px,.82vw,13px);color:#8fb6dd;white-space:nowrap;letter-spacing:.2px;}
+.oc-amt{font-size:clamp(11px,.9vw,14px);font-weight:600;color:#dffaff;text-shadow:0 0 8px rgba(0,229,255,.35);text-align:right;white-space:nowrap;letter-spacing:.2px;}
+.oc-store{margin-top:1px;font-size:clamp(9px,.72vw,11.5px);line-height:1.4;color:#a9cdea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 
 .matrix-block{display:flex;flex-direction:column;min-height:0;transition:border-color .2s,box-shadow .2s;}
 .matrix-block:hover,.matrix-block.hl{border-color:rgba(0,229,255,.8);box-shadow:0 0 24px rgba(0,229,255,.25),inset 0 0 26px rgba(43,140,255,.1);}
@@ -190,7 +206,6 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#020817;overflow:
   .date{position:absolute;left:12px;top:9px;font-size:9px;}
   .datetime{position:absolute;right:12px;top:8px;}
   .title{font-size:18px;letter-spacing:2px;}
-  .title-en{font-size:8px;letter-spacing:2px;}
   .clock{font-size:13px;}
   .regions-gap{display:none;}
   .overview .region-card{padding:10px 12px;gap:7px;min-height:96px;}
@@ -221,7 +236,18 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#020817;overflow:
   .sale-card{width:158px;padding:6px 8px;}
   .sale-brand{font-size:11px;}
   .sale-store{font-size:9px;}
+  .sale-time{font-size:10px;letter-spacing:0;margin-top:1px;}
   .sale-amount{font-size:15px;}
+  .map-frame{--inset-h:min(43%,156px);}
+  .map-legend{gap:6px;}
+  .order-card{width:clamp(166px,40vw,208px);padding:6px 8px;}
+  .oc-head{padding-bottom:4px;margin-bottom:1px;gap:5px;}
+  .oc-title{font-size:11px;letter-spacing:1px;}
+  .oc-item{margin:0 -8px;padding:3px 8px;}
+  .oc-item:nth-child(n+4){display:none;}
+  .oc-time{font-size:9px;letter-spacing:0;}
+  .oc-amt{font-size:10.5px;letter-spacing:0;}
+  .oc-store{font-size:9px;margin-top:0;}
   .pop-field{padding:4px 5px;}
 }
 @media (max-width:860px){
@@ -255,7 +281,6 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#020817;overflow:
     </div>
     <div class="title-wrap">
       <h1 class="title">集团财务数据大屏</h1>
-      <div class="title-en">FINANCE OVERVIEW</div>
       <div class="title-kpis">
         <span class="tk"><i>集团总营业额</i><b class="cyan num" id="kpiRevenue"></b></span>
         <span class="tk"><i>门店总数</i><b class="num" id="kpiStores"></b></span>
@@ -282,6 +307,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#020817;overflow:
         <div class="sale-card" id="saleCard">
           <div class="sale-brand"></div>
           <div class="sale-store"></div>
+          <div class="sale-time num"></div>
           <div class="sale-label">本次销售额</div>
           <div class="sale-amount num"></div>
           <i class="sale-arrow"></i>
@@ -290,6 +316,11 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#020817;overflow:
           <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
           <div class="mc-head"><span class="mc-title" id="mcTitle"></span><span class="mc-sub" id="mcSub"></span></div>
           <div class="mc-rows" id="mcRows"></div>
+        </div>
+        <div class="order-card" id="orderCard">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <div class="oc-head"><span class="oc-title">实时订单数据</span></div>
+          <div class="oc-list" id="orderList"></div>
         </div>
         <div class="map-zoom">
           <button type="button" class="zoom-btn" id="zoomIn" aria-label="放大">＋</button>
@@ -399,7 +430,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       void list.offsetHeight;
       var contentH = track.scrollHeight;
       var viewH = list.clientHeight;
-      if(contentH > viewH + 2 && contentH > 0){
+      if(contentH > viewH + 1 && contentH > 0){
         var orig = track.children.length;
         for(var i=0;i<orig;i++){
           var c = track.children[i].cloneNode(true);
@@ -409,6 +440,8 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         }
         var dur = Math.max(4, contentH/26);
         track.style.setProperty('--dur', dur.toFixed(2)+'s');
+        track.style.removeProperty('animation');
+        void track.offsetWidth;
         list.classList.add('scrolling');
       }
     });
@@ -723,24 +756,84 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       }
     }
 
-    var groups = {};
+    var groups = {}, groupOf = {};
     allStores.forEach(function(o,i){
       storePts.push({ x:px(o.s.lng), y:py(o.s.lat) });
       var key = o.s.lng.toFixed(2)+','+o.s.lat.toFixed(2);
       (groups[key] = groups[key] || []).push(i);
+      groupOf[i] = key;
     });
+    // 同城门店错落散点：按营业额降序，半径 r = 1.7 + 1.3*sqrt(i)；黄金角发散 + 基于门店名的确定性抖动（不用随机数，重绘位置固定），纵向压扁 0.94
+    function hash01(str){
+      var h = 2166136261;
+      for(var k=0;k<str.length;k++){ h ^= str.charCodeAt(k); h = Math.imul(h, 16777619); }
+      h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); h ^= h >>> 15;
+      return (h >>> 0)/4294967296;
+    }
+    var GOLD = 2.39996, SQZ = 0.94;
     Object.keys(groups).forEach(function(key){
       var arr = groups[key];
       if(arr.length <= 1) return;
-      var R = 3.4 + Math.min(arr.length,9)*0.42;
-      arr.forEach(function(idx,m){
-        var a = -Math.PI/2 + m*2*Math.PI/arr.length;
-        storePts[idx].x += Math.cos(a)*R;
-        storePts[idx].y += Math.sin(a)*R*0.86;
+      var order = arr.slice().sort(function(a,b){ return (allStores[b].s.revenue - allStores[a].s.revenue) || (a - b); });
+      var cx = px(allStores[arr[0]].s.lng), cy = py(allStores[arr[0]].s.lat);
+      order.forEach(function(idx,m){
+        var h1 = hash01(allStores[idx].s.name+'~a'), h2 = hash01(allStores[idx].s.name+'|y');
+        var a = m*GOLD + (h1 - 0.5)*0.36;
+        var jr = 1 + (h2 - 0.5)*0.12;
+        if(m === 0 && jr < 1) jr = 1;
+        var rad = (1.7 + 1.3*Math.sqrt(m))*jr;
+        storePts[idx].x = cx + Math.cos(a)*rad;
+        storePts[idx].y = cy + Math.sin(a)*rad*SQZ;
       });
     });
+    // 邻近城市簇（佛山与广州、泉州与厦门、珠海与深圳等）确定性分离：仅在不同坐标分组之间推开，位移封顶 4，同城簇内布局不受影响
+    (function(){
+      var MIN_SEP = 2.6, CAP = 4, base = storePts.map(function(p){ return { x:p.x, y:p.y }; });
+      for(var it=0; it<80; it++){
+        var maxV = 0;
+        for(var i=0;i<storePts.length;i++){
+          for(var j=i+1;j<storePts.length;j++){
+            if(groupOf[i] === groupOf[j]) continue;
+            var dx = storePts[j].x - storePts[i].x, dy = storePts[j].y - storePts[i].y;
+            var d = Math.sqrt(dx*dx + dy*dy) || 1e-4;
+            if(d < MIN_SEP){
+              if(MIN_SEP - d > maxV) maxV = MIN_SEP - d;
+              var push = (MIN_SEP - d)*0.5, ux = dx/d, uy = dy/d;
+              storePts[i].x -= ux*push; storePts[i].y -= uy*push;
+              storePts[j].x += ux*push; storePts[j].y += uy*push;
+            }
+          }
+        }
+        for(var p=0;p<storePts.length;p++){
+          var ex = storePts[p].x - base[p].x, ey = storePts[p].y - base[p].y, el = Math.sqrt(ex*ex + ey*ey);
+          if(el > CAP){ storePts[p].x = base[p].x + ex/el*CAP; storePts[p].y = base[p].y + ey/el*CAP; }
+        }
+        if(maxV < 0.02) break;
+      }
+    })();
+    // 每个点的命中区 = 以该点为中心的 Voronoi 单元（截断到半径 4.6），命中区互不重叠，密集簇里每个点都能单独 hover
+    function hitCell(i){
+      var R = 4.6, poly = [], pi = storePts[i];
+      for(var k=0;k<10;k++){ var a = k*Math.PI/5 + Math.PI/10; poly.push([Math.cos(a)*R, Math.sin(a)*R]); }
+      for(var j=0;j<storePts.length && poly.length;j++){
+        if(j === i) continue;
+        var pj = storePts[j], nx = pj.x - pi.x, ny = pj.y - pi.y;
+        var mx = (pi.x + pj.x)*0.5, my = (pi.y + pj.y)*0.5, out = [];
+        for(var k2=0;k2<poly.length;k2++){
+          var A = poly[k2], B = poly[(k2+1)%poly.length];
+          var da = (pi.x + A[0] - mx)*nx + (pi.y + A[1] - my)*ny;
+          var db = (pi.x + B[0] - mx)*nx + (pi.y + B[1] - my)*ny;
+          if(da <= 0) out.push(A);
+          if((da < 0 && db > 0) || (da > 0 && db < 0)){ var t = da/(da - db); out.push([A[0] + (B[0] - A[0])*t, A[1] + (B[1] - A[1])*t]); }
+        }
+        poly = out;
+      }
+      return poly;
+    }
     allStores.forEach(function(o,i){
-      dotsHtml += '<g class="store-dot" data-i="'+i+'" transform="translate('+storePts[i].x.toFixed(1)+' '+storePts[i].y.toFixed(1)+')"><g class="dot-inner"><circle class="halo" r="6"/><circle class="ring" r="2.1"/><circle class="core" r="1.35"/></g></g>';
+      var cell = hitCell(i), hitPts = cell.map(function(pt){ return pt[0].toFixed(2)+','+pt[1].toFixed(2); }).join(' ');
+      var mini = groups[groupOf[i]] && groups[groupOf[i]].length > 1;
+      dotsHtml += '<g class="store-dot'+(mini ? ' mini' : '')+'" data-i="'+i+'" transform="translate('+storePts[i].x.toFixed(1)+' '+storePts[i].y.toFixed(1)+')">'+(hitPts ? '<polygon class="hit" points="'+hitPts+'"/>' : '')+'<g class="dot-inner"><circle class="halo" r="'+(mini ? 4.4 : 6)+'"/><circle class="ring" r="'+(mini ? 1.5 : 2.1)+'"/><circle class="core" r="'+(mini ? 0.95 : 1.35)+'"/></g></g>';
     });
 
     mapLayer.innerHTML = '<svg viewBox="'+VIEW.x.toFixed(2)+' '+VIEW.y.toFixed(2)+' '+VIEW.w.toFixed(2)+' '+VIEW.h.toFixed(2)+'" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
@@ -825,6 +918,28 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     if(metric) renderMetric();
   });
 
+  var orderList = $('#orderList'), ORDER_MAX = 5;
+  function pushOrder(brandName, storeName, amount, shortTime){
+    var item = document.createElement('div');
+    item.className = 'oc-item new';
+    var top = document.createElement('div');
+    top.className = 'oc-top';
+    var tm = document.createElement('span');
+    tm.className = 'oc-time num';
+    tm.textContent = shortTime;
+    var amt = document.createElement('b');
+    amt.className = 'oc-amt num';
+    amt.textContent = money(amount);
+    top.appendChild(tm); top.appendChild(amt);
+    var st = document.createElement('div');
+    st.className = 'oc-store';
+    st.textContent = brandName+' '+storeName;
+    item.appendChild(top); item.appendChild(st);
+    orderList.insertBefore(item, orderList.firstChild);
+    while(orderList.children.length > ORDER_MAX) orderList.removeChild(orderList.lastChild);
+    setTimeout(function(){ item.classList.remove('new'); }, 1050);
+  }
+
   function triggerSale(){
     var ri = Math.floor(Math.random()*regions.length), r = regions[ri];
     var bi = Math.floor(Math.random()*r.brands.length), b = r.brands[bi];
@@ -839,6 +954,10 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
 
     var raw = b.revenue*(0.0015+Math.random()*0.004);
     var amount = Math.round(raw*100)/100;
+    var now = new Date();
+    var stampDate = now.getFullYear()+'-'+pad2(now.getMonth()+1)+'-'+pad2(now.getDate());
+    var stampTime = pad2(now.getHours())+':'+pad2(now.getMinutes())+':'+pad2(now.getSeconds());
+    pushOrder(b.name, s.name, amount, stampDate.slice(5)+' '+stampTime);
 
     s.revenue = round2(s.revenue + amount);
     b.revenue = round2(b.revenue + amount);
@@ -869,13 +988,14 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var card = $('#saleCard');
     card.querySelector('.sale-brand').textContent = b.name;
     card.querySelector('.sale-store').textContent = s.name;
+    card.querySelector('.sale-time').textContent = stampDate+' '+stampTime;
     card.querySelector('.sale-amount').textContent = money(amount);
     salePoint = {idx:idx};
     card.classList.add('show');
     positionSaleCard();
     clearTimeout(card._t); card._t = setTimeout(function(){ card.classList.remove('show'); if(metric) positionMetricCard(metric.cx, metric.cy); },3000);
   }
-  setTimeout(triggerSale,2600);
+  setTimeout(triggerSale,300);
   setInterval(triggerSale,4000);
 })();
 </script>

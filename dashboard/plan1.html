@@ -146,14 +146,16 @@ h1 {
   font-size:clamp(11px,.85vw,13px); white-space:nowrap; box-shadow:0 0 14px rgba(0,229,255,.4);
 }
 .sale-feed {
-  position:absolute; left:clamp(8px,.8vw,14px); bottom:clamp(8px,.8vw,14px); width:clamp(190px,18vw,268px);
+  position:absolute; left:clamp(8px,.8vw,14px); bottom:clamp(8px,.8vw,14px); width:clamp(190px,19vw,300px);
   z-index:5; pointer-events:none; background:rgba(4,18,44,.8); border:1px solid rgba(0,229,255,.3);
   border-radius:8px; padding:clamp(6px,.6vw,10px); box-shadow:0 0 16px rgba(0,140,255,.15);
 }
 .feed-title { color:#00e5ff; font-size:clamp(12px,.95vw,15px); letter-spacing:1px; border-bottom:1px solid rgba(0,229,255,.22); padding-bottom:5px; margin-bottom:5px; }
 .feed-list div { display:flex; align-items:baseline; gap:6px; font-size:clamp(11px,.85vw,13px); color:#a9d2ec; line-height:1.7; white-space:nowrap; }
-.feed-list .ft { flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; }
-.feed-list .amt { flex:0 0 auto; color:#7dffef; font-variant-numeric:tabular-nums; }
+.feed-list .ft { flex:1 1 auto; min-width:0; display:flex; align-items:baseline; gap:4px; overflow:hidden; }
+.feed-list .ftime { flex:0 0 auto; white-space:nowrap; color:#8fb8d6; font-variant-numeric:tabular-nums; font-feature-settings:"tnum"; letter-spacing:.2px; }
+.feed-list .fname { flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.feed-list .amt { flex:0 0 auto; color:#7dffef; font-variant-numeric:tabular-nums; font-feature-settings:"tnum"; white-space:nowrap; text-align:right; }
 .sale-popup {
   position:absolute; z-index:6; pointer-events:none; --arrow-x:50%;
   display:none; min-width:clamp(160px,13vw,200px); max-width:calc(100% - 16px); padding:clamp(8px,.8vw,12px);
@@ -171,6 +173,7 @@ h1 {
 }
 .sp-amt { color:#eaffff; font-size:clamp(17px,1.5vw,24px); font-weight:700; font-variant-numeric:tabular-nums; text-shadow:0 0 10px rgba(0,229,255,.8); line-height:1.35; }
 .sp-row { color:#bcdff5; font-size:clamp(11px,.85vw,13px); margin-top:2px; }
+.sp-time { color:#8fb8d6; font-size:clamp(10.5px,.8vw,12.5px); line-height:1.4; margin-top:clamp(4px,.45vw,7px); padding-top:clamp(3px,.35vw,5px); border-top:1px dashed rgba(0,229,255,.22); white-space:nowrap; letter-spacing:.4px; font-variant-numeric:tabular-nums; font-feature-settings:"tnum"; }
 .map-corner-label { position:absolute; right:clamp(8px,.8vw,14px); top:clamp(8px,.8vw,12px); z-index:5; font-size:clamp(11px,.85vw,13px); color:#7fb0d4; letter-spacing:1px; pointer-events:none; }
 
 /* 右栏 图表 */
@@ -272,7 +275,9 @@ h1 {
   .donut-wrap { flex-direction:column; gap:4px; }
   .donut-wrap svg { width:104px; }
   .lg-row { font-size:10px; margin:4px 0; }
-  .sale-feed { width:170px; }
+  .sale-feed { width:206px; }
+  .feed-list div { font-size:10.5px; gap:4px; }
+  .feed-list .ft { gap:3px; }
   .rc-name { font-size:13px; }
   .rc-rev .val { font-size:13px; letter-spacing:-.2px; }
   .rc-stats { font-size:9px; gap:0 6px; }
@@ -848,15 +853,19 @@ window._TMapSecurityConfig = { serviceHost: 'http://127.0.0.1:__WB_HTTP_PORT__/_
 
     applySaleUpdate(it, amt);
 
+    var d = new Date();
+    var dateStr = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    var timeStr = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+    var fullTs = dateStr + ' ' + timeStr;
+    var mdTs = pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + timeStr;
+
     var pop = document.getElementById('salePopup');
-    pop.innerHTML = '<div class="sp-amt">' + amtStr + '</div><div class="sp-row">品牌 ' + it.brand.name + '</div><div class="sp-row">门店 ' + it.store.name + '</div>';
+    pop.innerHTML = '<div class="sp-amt">' + amtStr + '</div><div class="sp-row">品牌 ' + it.brand.name + '</div><div class="sp-row">门店 ' + it.store.name + '</div><div class="sp-time">' + fullTs + '</div>';
     positionPopup(pop, idx);
 
-    var d = new Date();
-    var t = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
     var fl = document.getElementById('feedList');
     var row = document.createElement('div');
-    row.innerHTML = '<span class="ft">' + t + ' ' + it.store.name + '</span><span class="amt">' + amtStr + '</span>';
+    row.innerHTML = '<span class="ft"><span class="ftime">' + mdTs + '</span><span class="fname">' + it.store.name + '</span></span><span class="amt">' + amtStr + '</span>';
     fl.insertBefore(row, fl.firstChild);
     while (fl.children.length > 5) fl.removeChild(fl.lastChild);
 

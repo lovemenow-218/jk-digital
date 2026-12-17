@@ -177,6 +177,7 @@ h1 { margin:0; font-size:clamp(20px,2vw,34px); font-weight:700; letter-spacing:c
 .sale-popup.below .sp-arrow { bottom:auto; top:-7px; border-right:none; border-bottom:none; border-left:1px solid #00e5ff; border-top:1px solid #00e5ff; box-shadow:-3px -3px 10px rgba(0,229,255,0.28); }
 .sp-amt { color:#eaffff; font-size:clamp(17px,1.5vw,25px); font-weight:700; text-shadow:0 0 10px rgba(0,229,255,0.8); line-height:1.3; font-variant-numeric:tabular-nums; font-family:"DIN Alternate","Bahnschrift",Consolas,monospace; white-space:nowrap; }
 .sp-row { color:#bcdff5; font-size:clamp(11px,.8vw,13px); margin-top:3px; white-space:nowrap; }
+.sp-time { color:#9fc7e2; font-size:clamp(10px,.72vw,12px); margin-top:4px; white-space:nowrap; font-variant-numeric:tabular-nums; letter-spacing:.3px; font-family:"DIN Alternate","Bahnschrift",Consolas,monospace; }
 
 /* 横屏大屏：卡片撑满整列，品牌逐行铺开 */
 @media (orientation: landscape) and (min-width: 981px) {
@@ -763,6 +764,11 @@ window._TMapSecurityConfig = { serviceHost: 'http://127.0.0.1:__WB_HTTP_PORT__/_
     renderBar();
   }
 
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function saleStamp(d) {
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+  }
+
   function triggerSale() {
     if (!STORE_ITEMS.length) return;
     var i = Math.floor(Math.random() * STORE_ITEMS.length);
@@ -775,7 +781,8 @@ window._TMapSecurityConfig = { serviceHost: 'http://127.0.0.1:__WB_HTTP_PORT__/_
     pulseIdx = i;
     popIdx = i;
     refreshStyles();
-    pop.innerHTML = '<i class="sp-arrow"></i><div class="sp-amt">' + formatMoney(amt) + '</div><div class="sp-row">品牌 ' + it.brand + '</div><div class="sp-row">门店 ' + it.name + '</div>';
+    var saleAt = new Date();
+    pop.innerHTML = '<i class="sp-arrow"></i><div class="sp-amt">' + formatMoney(amt) + '</div><div class="sp-row">品牌 ' + it.brand + '</div><div class="sp-row">门店 ' + it.name + '</div><div class="sp-time">' + saleStamp(saleAt) + '</div>';
     pop.style.display = 'block';
     pop.classList.remove('rise');
     void pop.offsetWidth;
