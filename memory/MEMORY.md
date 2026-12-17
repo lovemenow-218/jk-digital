@@ -1,10 +1,14 @@
 # 项目工作记忆 财务系统数字大屏原型
 
+## 协作约定
+- 用户每发一次指令，先把最新对话记录、指令清单和记忆推送到 GitHub 仓库 lovemenow-218/jk-digital（读本项目会话 jsonl 导出 conversations/对话记录.md，更新 memory/指令清单.md、memory/MEMORY.md、memory/日期.md，提交推送）
+- 任务中断后续做：先读 memory/指令清单.md 和 conversations/对话记录.md，逐条核对用户指令哪些已完成、哪些未完成，没完成的接着做；本机会话 jsonl 在 ~/.workbuddy/projects/Users-jk-WorkBuddy-spaces-2026_12_16_15-28-43/ 下
+
 ## 交付物
 - dashboard/plan1.html 方案一 经典三栏式：左 5 张区域卡（点击弹二级面板看品牌与门店）/ 中地图（左下新增销售列表）/ 右 3 张统计图（占比环形、近 12 个月走势、平均营业额排名条形）
 - dashboard/plan2.html 方案二 整页地图环抱式：地图铺满整页，底部一排 5 张区域卡，左列 2 图（占比、走势），右列 2 图（平均营业额排名、门店分布统计）；竖屏地图占顶部、整页滚动
-- dashboard/plan5.html 方案五 总览矩阵组合式：顶部 5 张区域总览卡（竖屏 3+2），中部地图，底部 5 列品牌矩阵（超出循环滚动，点品牌弹明细弹窗含门店营业额）
-- dashboard/data.json 三套共用模拟数据；文档归档在 GitHub lovemenow-218/jk-digital
+- dashboard/plan5.html 方案五 总览矩阵组合式：顶部 5 张区域总览卡（竖屏 3+2），中部自绘立体省份地图（hover 省上浮高亮、南海诸岛附图），底部 5 列品牌矩阵（超出循环滚动，点品牌弹明细弹窗含门店营业额）
+- dashboard/data.json 三套共用模拟数据；文档归档在 GitHub lovemenow-218/jk-digital（Pages 预览见 README）
 
 ## 数据口径
 - 5 大业务区：酒吧、live house、民谣、餐酒、超市；区域按总营业额降序给排名，品牌按营业额降序给排名
@@ -13,7 +17,7 @@
 - 超市区无真实品牌，用 3 个假品牌（邻里优选、鲜选便利、优品集市）
 
 ## 交互约定
-- 地图新增销售：随机门店点亮 + 小卡片从该城市点位弹出（projectToContainer 定位），同时累加门店、品牌、区域、集团营业额并刷新卡片、KPI、图表（排名条形重排）
-- 地图用腾讯地图 GL JS 默认场景代理模式，__WB_HTTP_PORT__ / __WB_TMAP_SECRET__ 原样保留，SDK 不带 key；点位用 TMap.MultiMarker 原生标记，不用手工投影
-- 标题左侧固定 5 个业务类型按钮（酒吧、live house、民谣、餐酒、超市），只展示不跳转
+- 地图新增销售：随机门店点亮 + 小卡片从该城市点位弹出，同时累加门店、品牌、区域、集团营业额并刷新卡片、KPI、图表（排名条形重排）
+- 方案一、二地图用腾讯地图 GL JS 默认场景代理模式，__WB_HTTP_PORT__ / __WB_TMAP_SECRET__ 原样保留，SDK 不加 key，点位用 TMap.MultiMarker 原生标记；方案五不用第三方地图，省界数据内联（源 geo.datav.aliyun.com 100000_full.json，RDP 抽稀）
+- 标题左侧固定 5 个业务类型按钮（酒吧、live house、民谣、餐酒、超市），日期最左、按钮紧挨居中标题左侧，只展示不跳转
 - 三套原型禁忌：不出现「·」、不出现 AI 风格说明小字和「销售播报」「新增销售」小标题、无 emoji、不显示口径解释
