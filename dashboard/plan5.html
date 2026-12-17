@@ -105,6 +105,12 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#020817;overflow:
 .lg-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle,#ffffff 0%,#00f0ff 38%,rgba(0,240,255,.25) 70%,transparent 72%);box-shadow:0 0 8px rgba(0,240,255,.8);}
 .map-label{position:absolute;left:50%;top:clamp(8px,1vh,14px);transform:translateX(-50%);padding:5px 16px;background:rgba(4,18,44,.88);border:1px solid rgba(0,229,255,.45);border-radius:6px;font-size:clamp(11px,.9vw,14px);color:#00e5ff;opacity:0;transition:opacity .18s;pointer-events:none;white-space:nowrap;z-index:6;box-shadow:0 0 14px rgba(0,229,255,.2);}
 .map-label.show{opacity:1;}
+.map-zoom{position:absolute;right:clamp(10px,.9vw,16px);top:clamp(10px,1.2vh,16px);z-index:14;display:flex;flex-direction:column;gap:clamp(5px,.55vh,7px);}
+.zoom-btn{appearance:none;-webkit-appearance:none;width:clamp(28px,2.2vw,34px);height:clamp(28px,2.2vw,34px);padding:0;margin:0;display:flex;align-items:center;justify-content:center;font-family:inherit;font-size:clamp(15px,1.25vw,19px);font-weight:700;line-height:1;color:#c9efff;background:rgba(8,30,70,.8);border:1px solid rgba(0,229,255,.55);border-radius:7px;cursor:pointer;box-shadow:0 0 10px rgba(0,140,255,.22),inset 0 0 10px rgba(0,140,255,.12);transition:border-color .16s,box-shadow .16s,color .16s,background .16s,transform .1s,opacity .16s;-webkit-user-select:none;user-select:none;}
+.zoom-btn:hover:not(:disabled){border-color:#00e5ff;color:#ffffff;background:rgba(0,120,200,.32);box-shadow:0 0 16px rgba(0,229,255,.7),inset 0 0 12px rgba(0,229,255,.22);}
+.zoom-btn:active:not(:disabled){transform:scale(.92);background:rgba(0,150,230,.42);}
+.zoom-btn:disabled{opacity:.34;cursor:default;box-shadow:none;border-color:rgba(0,229,255,.26);}
+.zoom-btn.reset{font-size:clamp(10px,.76vw,12px);letter-spacing:0;}
 .metric-card{position:absolute;left:0;top:0;width:clamp(186px,15.5vw,240px);padding:clamp(8px,1vh,12px) clamp(10px,.9vw,15px);background:linear-gradient(160deg,rgba(8,30,64,.95),rgba(4,16,40,.95));border:1px solid rgba(0,229,255,.65);border-radius:8px;box-shadow:0 0 22px rgba(0,229,255,.32),inset 0 0 18px rgba(43,140,255,.1);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .16s;z-index:18;}
 .metric-card.show{opacity:1;visibility:visible;}
 .metric-card .corner{width:10px;height:10px;border-color:rgba(0,229,255,.9);}
@@ -284,6 +290,11 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#020817;overflow:
           <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
           <div class="mc-head"><span class="mc-title" id="mcTitle"></span><span class="mc-sub" id="mcSub"></span></div>
           <div class="mc-rows" id="mcRows"></div>
+        </div>
+        <div class="map-zoom">
+          <button type="button" class="zoom-btn" id="zoomIn" aria-label="放大">＋</button>
+          <button type="button" class="zoom-btn" id="zoomOut" aria-label="缩小">－</button>
+          <button type="button" class="zoom-btn reset" id="zoomReset" aria-label="复位">复位</button>
         </div>
         <div class="map-legend"><i class="lg-dot"></i>门店点位</div>
       </div>
@@ -470,8 +481,23 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   var storeDots = [], storePts = [], provStores = {}, saleIdx = -1, saleStyleTimer = null, salePoint = null, metric = null;
 
   var MAPV = { lng0:73.5, lng1:135.1, latT:53.56, latB:18.14, cos:Math.cos(35*Math.PI/180), k:300/(53.56-18.14), pad:8, depthN:7, depthStep:1.2 };
-  var VBW = (MAPV.lng1-MAPV.lng0)*MAPV.cos*MAPV.k + MAPV.pad*2;
-  var VBH = (MAPV.latT-MAPV.latB)*MAPV.k + MAPV.pad + MAPV.depthN*MAPV.depthStep + 3;
+
+  // 默认视口：由 DATA 全部门店经纬度投影后的包围盒动态计算，四周留余量（经度约 ±1.2°、纬度约 ±1.0°，且不小于光晕半径），底部再加立体省块厚度
+  var VIEW = (function(){
+    var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    allStores.forEach(function(o){
+      var x = px(o.s.lng), y = py(o.s.lat);
+      if(x < minX) minX = x; if(x > maxX) maxX = x;
+      if(y < minY) minY = y; if(y > maxY) maxY = y;
+    });
+    if(!isFinite(minX)){ minX = 120; maxX = 360; minY = 110; maxY = 300; }
+    var padX = Math.max(1.2*MAPV.cos*MAPV.k, 13), padT = Math.max(1.0*MAPV.k, 13), padB = Math.max(1.0*MAPV.k, 13) + MAPV.depthN*MAPV.depthStep;
+    var x0 = minX - padX, y0 = minY - padT, w0 = (maxX - minX) + padX*2, h0 = (maxY - minY) + padT + padB;
+    return { x:x0, y:y0, w:w0, h:h0, cx:x0 + w0/2, cy:y0 + h0/2 };
+  })();
+  // 缩放状态：以默认视口中心为锚点，cur 为当前显示倍率，target 为动画目标倍率
+  var ZOOM = { min:0.75, max:3, step:1.25, cur:1, target:1, dur:260, from:1, t0:0, raf:0, timer:0, svg:null };
+  var zoomInBtn = $('#zoomIn'), zoomOutBtn = $('#zoomOut'), zoomResetBtn = $('#zoomReset');
 
   // 区域毛利率 / 费用率：酒吧、live house、民谣、餐酒、超市
   var REG_FIN = { '酒吧':[0.72,0.52], 'live house':[0.66,0.48], '民谣':[0.70,0.50], '餐酒':[0.64,0.46], '超市':[0.24,0.17] };
@@ -620,6 +646,62 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   }
   function hideMetric(){ metric = null; metricCard.classList.remove('show'); }
 
+  // 缩放：改写 svg viewBox，0.26s 缓动；视图变化时按 getScreenCTM 反算并同步已显示的销售卡与指标卡
+  function syncOverlays(){
+    if(salePoint && $('#saleCard').classList.contains('show')) positionSaleCard();
+    else if(metric) positionMetricCard(metric.cx, metric.cy);
+  }
+  function applyView(z){
+    ZOOM.cur = z;
+    if(!ZOOM.svg) return;
+    var w = VIEW.w/z, h = VIEW.h/z;
+    ZOOM.svg.setAttribute('viewBox', (VIEW.cx - w/2).toFixed(2)+' '+(VIEW.cy - h/2).toFixed(2)+' '+w.toFixed(2)+' '+h.toFixed(2));
+    syncOverlays();
+  }
+  function updateZoomButtons(){
+    if(zoomInBtn) zoomInBtn.disabled = ZOOM.target >= ZOOM.max - 0.001;
+    if(zoomOutBtn) zoomOutBtn.disabled = ZOOM.target <= ZOOM.min + 0.001;
+    if(zoomResetBtn) zoomResetBtn.disabled = Math.abs(ZOOM.target - 1) < 0.001;
+  }
+  function stopZoomAnim(){
+    if(ZOOM.raf){ cancelAnimationFrame(ZOOM.raf); ZOOM.raf = 0; }
+    if(ZOOM.timer){ clearTimeout(ZOOM.timer); ZOOM.timer = 0; }
+  }
+  function zoomTo(next, instant){
+    next = Math.max(ZOOM.min, Math.min(ZOOM.max, next));
+    ZOOM.target = next;
+    updateZoomButtons();
+    stopZoomAnim();
+    if(instant || Math.abs(next - ZOOM.cur) < 0.0005){ applyView(next); return; }
+    var from = ZOOM.from = ZOOM.cur, dur = ZOOM.dur;
+    var now = function(){ return (window.performance && performance.now) ? performance.now() : Date.now(); };
+    ZOOM.t0 = now();
+    var step = function(){
+      var t = Math.min(1, (now() - ZOOM.t0)/dur);
+      var e = 1 - Math.pow(1 - t, 3);
+      applyView(from + (next - from)*e);
+      if(t < 1){ ZOOM.raf = requestAnimationFrame(step); }
+      else { ZOOM.raf = 0; ZOOM.cur = next; applyView(next); }
+    };
+    ZOOM.raf = requestAnimationFrame(step);
+    ZOOM.timer = setTimeout(function(){
+      ZOOM.timer = 0;
+      if(Math.abs(ZOOM.target - next) < 0.0005 && Math.abs(ZOOM.cur - next) > 0.0005){ stopZoomAnim(); applyView(next); }
+    }, dur + 90);
+  }
+  function zoomBy(dir){
+    zoomTo(ZOOM.target * (dir > 0 ? ZOOM.step : 1/ZOOM.step));
+  }
+  function initZoom(){
+    ZOOM.svg = mapLayer.querySelector('svg');
+    applyView(1);
+    ZOOM.target = 1;
+    updateZoomButtons();
+    if(zoomInBtn) zoomInBtn.addEventListener('click', function(){ zoomBy(1); });
+    if(zoomOutBtn) zoomOutBtn.addEventListener('click', function(){ zoomBy(-1); });
+    if(zoomResetBtn) zoomResetBtn.addEventListener('click', function(){ zoomTo(1); });
+  }
+
   function buildMap(){
     var provs = CHINA_MAP.provinces, flatHtml = '', provHtml = '', dotsHtml = '';
     allStores.forEach(function(o,i){
@@ -661,7 +743,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       dotsHtml += '<g class="store-dot" data-i="'+i+'" transform="translate('+storePts[i].x.toFixed(1)+' '+storePts[i].y.toFixed(1)+')"><g class="dot-inner"><circle class="halo" r="6"/><circle class="ring" r="2.1"/><circle class="core" r="1.35"/></g></g>';
     });
 
-    mapLayer.innerHTML = '<svg viewBox="0 0 '+VBW.toFixed(1)+' '+VBH.toFixed(1)+'" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
+    mapLayer.innerHTML = '<svg viewBox="'+VIEW.x.toFixed(2)+' '+VIEW.y.toFixed(2)+' '+VIEW.w.toFixed(2)+' '+VIEW.h.toFixed(2)+'" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
       '<defs>'+
       '<linearGradient id="mFlat" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#0d2c5e"/><stop offset="1" stop-color="#081c42"/></linearGradient>'+
       '<linearGradient id="mFlatHover" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#17488a"/><stop offset="1" stop-color="#103468"/></linearGradient>'+
@@ -737,6 +819,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
 
   buildMap();
   buildInset();
+  initZoom();
   window.addEventListener('resize', function(){
     if($('#saleCard').classList.contains('show')) positionSaleCard();
     if(metric) renderMetric();
