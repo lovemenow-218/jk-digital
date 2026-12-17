@@ -25,10 +25,13 @@ header { position:relative; height:8%; min-height:56px; flex:0 0 8%; display:fle
 header .side { position:absolute; top:50%; transform:translateY(-50%); font-size:clamp(11px,.85vw,13px); letter-spacing:1px; color:#8fb8d6; white-space:nowrap; }
 header .date { left:clamp(12px,2vw,36px); }
 header .clock { right:clamp(12px,2vw,36px); font-size:clamp(13px,1.05vw,17px); color:#d7efff; font-weight:600; letter-spacing:2px; font-variant-numeric:tabular-nums; }
-/* 业务区域按钮：绝对定位在居中标题左侧，与标题同一行垂直居中，仅展示不跳转不联动 */
+/* 业务区域按钮：绝对定位在居中标题左侧，与标题同一行垂直居中，点击打开整页详情 */
 .header-nav { position:absolute; top:50%; transform:translateY(-50%); z-index:5; display:flex; align-items:center; gap:clamp(4px,.45vw,8px); flex-wrap:nowrap; right:calc(50% + clamp(80px,8vw,136px) + clamp(16px,2vw,40px) + clamp(30px,5vw,80px) + 14px); }
 .nav-btn { font-family:inherit; font-size:clamp(10px,.8vw,13px); line-height:1.2; color:#bfe9ff; background:rgba(8,30,70,.65); border:1px solid rgba(0,229,255,.55); border-radius:6px; padding:clamp(3px,.45vh,5px) clamp(6px,.65vw,12px); cursor:pointer; white-space:nowrap; box-shadow:0 0 8px rgba(0,140,255,.14); transition:border-color .2s, box-shadow .2s, color .2s, background .2s; }
-.nav-btn:hover { border-color:#00e5ff; color:#f2fcff; background:rgba(0,90,180,.35); box-shadow:0 0 16px rgba(0,229,255,.55); }
+.nav-btn:hover, .nav-btn:focus-visible { border-color:#00e5ff; color:#f2fcff; background:rgba(0,90,180,.35); box-shadow:0 0 16px rgba(0,229,255,.55); outline:none; }
+.nav-btn.active { border-color:#7dffef; color:#ffffff; background:rgba(0,120,200,.42); box-shadow:0 0 16px rgba(0,229,255,.6), inset 0 0 12px rgba(0,229,255,.18); }
+.header-corp { position:absolute; top:50%; transform:translateY(-50%); z-index:5; display:flex; align-items:center; gap:clamp(4px,.45vw,8px); flex-wrap:nowrap; left:calc(50% + clamp(80px,8vw,136px) + clamp(16px,2vw,40px) + clamp(30px,5vw,80px) + 14px); }
+.nbadge { display:inline-block; margin-left:5px; padding:1px 5px; border-radius:8px; background:#e23b4e; color:#fff; font-size:clamp(9px,.7vw,11px); font-weight:700; line-height:1.3; }
 .title-wrap { position:relative; padding:0 clamp(30px,5vw,80px); text-align:center; }
 h1 {
   font-size:clamp(20px,2vw,34px); font-weight:700; letter-spacing:clamp(3px,.5vw,10px); color:#f2fcff; line-height:1.15;
@@ -201,6 +204,60 @@ h1 {
 .rb-row.rank-top .rb-fill { background:linear-gradient(90deg,#0a6fd6 0%,#00c8ff 50%,#7dffef 100%); }
 @keyframes rbGrow { from { transform:scaleX(.12); opacity:.35; } to { transform:scaleX(1); opacity:1; } }
 
+/* 整页详情：9 个标题按钮切换，覆盖内容区，顶栏保留 */
+.content { position:relative; }
+.page-view { position:absolute; inset:0; z-index:30; display:none; overflow:hidden; padding:clamp(10px,1vw,18px); border:1px solid rgba(0,229,255,.5); border-radius:12px; background:linear-gradient(160deg,#0b2a5c 0%,#061a3c 46%,#03102b 100%); box-shadow:0 0 30px rgba(0,140,255,.32), inset 0 0 50px rgba(0,140,255,.12); }
+.page-view.open { display:block; }
+.pv-scroll { height:100%; overflow-y:auto; overflow-x:hidden; padding-right:clamp(2px,.4vw,6px); scrollbar-width:thin; scrollbar-color:rgba(0,229,255,.45) transparent; }
+.pv-scroll::-webkit-scrollbar { width:6px; }
+.pv-scroll::-webkit-scrollbar-track { background:rgba(0,140,255,.08); border-radius:3px; }
+.pv-scroll::-webkit-scrollbar-thumb { background:rgba(0,229,255,.4); border-radius:3px; }
+.pv-top { display:flex; align-items:center; flex-wrap:wrap; gap:clamp(6px,.8vw,14px); margin-bottom:clamp(8px,1.2vh,14px); }
+.pv-back { font-family:inherit; font-size:clamp(11px,.85vw,13.5px); color:#bfeaff; background:rgba(8,30,70,.78); border:1px solid rgba(0,229,255,.55); border-radius:6px; padding:clamp(5px,.7vh,9px) clamp(8px,.9vw,14px); cursor:pointer; white-space:nowrap; box-shadow:0 0 10px rgba(0,140,255,.2); transition:border-color .2s, box-shadow .2s, color .2s; }
+.pv-back:hover, .pv-back:focus-visible { outline:none; border-color:#00e5ff; color:#ffffff; box-shadow:0 0 16px rgba(0,229,255,.6); }
+.pv-titles { min-width:0; flex:1 1 260px; }
+.pv-title { font-size:clamp(17px,1.55vw,26px); font-weight:700; color:#f2fcff; line-height:1.25; letter-spacing:.5px; text-shadow:0 0 12px rgba(0,229,255,.55); }
+.pv-sub { font-size:clamp(10.5px,.82vw,13px); color:#8fb8d6; margin-top:3px; white-space:nowrap; }
+.pv-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(6px,.8vw,14px); margin-bottom:clamp(8px,1.2vh,14px); }
+.pv-stat { min-width:0; background:rgba(12,38,82,.72); border:1px solid rgba(0,229,255,.35); border-radius:8px; padding:clamp(6px,.9vh,12px) clamp(8px,.9vw,14px); box-shadow:inset 0 0 16px rgba(0,140,255,.08); }
+.pv-stat span { display:block; font-size:clamp(10px,.8vw,12.5px); color:#7fb0d4; line-height:1.3; white-space:nowrap; }
+.pv-stat b { display:block; font-size:clamp(12.5px,1.15vw,19px); color:#7dffef; margin-top:4px; line-height:1.3; font-variant-numeric:tabular-nums; font-feature-settings:"tnum"; overflow-wrap:anywhere; }
+.pv-block { background:rgba(10,30,70,.6); border:1px solid rgba(0,229,255,.22); border-radius:8px; padding:clamp(8px,1vh,14px); margin-bottom:clamp(8px,1.2vh,14px); min-width:0; }
+.pv-block-title { font-size:clamp(12px,.95vw,15px); font-weight:600; color:#d7efff; margin-bottom:clamp(6px,.8vh,10px); letter-spacing:.5px; }
+.pv-tabs { display:flex; flex-wrap:wrap; gap:clamp(4px,.5vw,8px); }
+.pv-tab { font-family:inherit; font-size:clamp(10.5px,.8vw,13px); color:#bfeaff; background:rgba(8,30,70,.65); border:1px solid rgba(0,229,255,.45); border-radius:6px; padding:clamp(3px,.5vh,6px) clamp(6px,.7vw,12px); cursor:pointer; white-space:nowrap; transition:border-color .2s, box-shadow .2s, color .2s, background .2s; }
+.pv-tab:hover, .pv-tab:focus-visible, .pv-tab.on { outline:none; border-color:#00e5ff; color:#f2fcff; background:rgba(0,90,180,.42); box-shadow:0 0 12px rgba(0,229,255,.5); }
+.pv-desc { min-height:clamp(40px,7vh,68px); margin-top:clamp(6px,.9vh,10px); color:#bcdff5; font-size:clamp(11px,.88vw,14px); line-height:1.75; }
+.pv-note { color:#7fb0d4; font-size:clamp(10px,.78vw,12px); line-height:1.6; margin:6px 0 0; }
+.pv-table-wrap { max-height:clamp(170px,28vh,330px); overflow:auto; border:1px solid rgba(0,229,255,.16); border-radius:6px; }
+.pv-table { width:100%; border-collapse:collapse; font-size:clamp(10.5px,.82vw,13px); }
+.pv-table th { position:sticky; top:0; z-index:1; background:#0d2c60; color:#d7efff; font-weight:600; text-align:left; padding:clamp(4px,.6vh,8px) clamp(6px,.6vw,10px); white-space:nowrap; }
+.pv-table td { padding:clamp(4px,.6vh,8px) clamp(6px,.6vw,10px); color:#bcdff5; border-top:1px solid rgba(0,229,255,.12); white-space:nowrap; }
+.pv-table tbody tr:nth-child(even) { background:rgba(0,140,255,.06); }
+.pv-table .num { text-align:right; font-variant-numeric:tabular-nums; color:#7dffef; }
+.pv-two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(8px,1vw,16px); }
+.rank-row { display:grid; grid-template-columns:clamp(24px,2.4vw,34px) minmax(0,1fr) auto; align-items:center; gap:clamp(6px,.6vw,10px); padding:clamp(4px,.7vh,8px) 4px; border-bottom:1px solid rgba(0,229,255,.12); font-size:clamp(11px,.85vw,13.5px); color:#d6efff; }
+.rank-row b { color:#7dffef; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.rank-i { width:clamp(22px,2.2vw,30px); height:clamp(22px,2.2vw,30px); line-height:clamp(22px,2.2vw,30px); text-align:center; border-radius:5px; color:#00e5ff; font-weight:700; background:rgba(0,229,255,.1); border:1px solid rgba(0,229,255,.3); }
+.rank-row.top .rank-i { background:linear-gradient(135deg,#00e5ff,#0a6fd6); color:#02142c; border-color:transparent; }
+.pv-cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(6px,.8vw,14px); }
+.pv-card { min-height:clamp(68px,11vh,112px); background:rgba(12,38,82,.7); border:1px solid rgba(0,229,255,.32); border-radius:8px; padding:clamp(8px,1vh,14px); display:flex; flex-direction:column; justify-content:center; gap:6px; box-shadow:inset 0 0 16px rgba(0,140,255,.08); }
+.pv-card b { color:#e4f6ff; font-size:clamp(12px,.95vw,15px); line-height:1.4; }
+.pv-card span { color:#7fb0d4; font-size:clamp(10px,.78vw,12px); }
+.pv-card::before { content:''; display:block; width:clamp(16px,1.6vw,24px); height:2px; background:#00e5ff; box-shadow:0 0 8px #00e5ff; }
+.pv-input-row { display:flex; gap:8px; flex-wrap:wrap; }
+.pv-input { flex:1 1 320px; min-width:0; font-family:inherit; font-size:clamp(11px,.9vw,14px); color:#dff4ff; background:rgba(4,20,48,.85); border:1px solid rgba(0,229,255,.45); border-radius:6px; padding:clamp(6px,.8vh,10px) clamp(8px,.8vw,14px); outline:none; }
+.pv-input::placeholder { color:#7fb0d4; }
+.pv-ask { font-family:inherit; font-size:clamp(11px,.85vw,13px); color:#eaffff; background:rgba(0,90,180,.5); border:1px solid rgba(0,229,255,.55); border-radius:6px; padding:clamp(6px,.8vh,10px) clamp(10px,1vw,18px); cursor:pointer; white-space:nowrap; }
+.pv-ask:hover { border-color:#00e5ff; box-shadow:0 0 12px rgba(0,229,255,.5); }
+.pv-list { display:grid; gap:clamp(6px,.9vh,12px); }
+.alert-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; align-items:center; padding:clamp(6px,.9vh,12px) clamp(8px,.9vw,14px); background:rgba(12,38,82,.55); border:1px solid rgba(0,229,255,.22); border-radius:8px; font-size:clamp(11px,.88vw,14px); color:#d7efff; }
+.alert-count { color:#ff8b9b; font-size:clamp(12px,.9vw,14px); font-weight:700; margin-left:8px; }
+.risk { font-size:clamp(10px,.78vw,12px); font-weight:700; border-radius:10px; padding:2px 9px; white-space:nowrap; }
+.risk.high { color:#ffd6dc; background:rgba(226,59,78,.34); border:1px solid rgba(255,90,110,.7); }
+.risk.mid { color:#ffe3bd; background:rgba(230,150,40,.28); border:1px solid rgba(255,180,90,.6); }
+.risk.low { color:#bfeaff; background:rgba(0,140,255,.24); border:1px solid rgba(0,229,255,.5); }
+
 /* 二级面板 */
 .modal-overlay { position:fixed; inset:0; z-index:60; display:none; align-items:center; justify-content:center; padding:clamp(12px,3.2vh,36px) clamp(12px,3vw,40px); }
 .modal-overlay.open { display:flex; }
@@ -255,11 +312,12 @@ h1 {
 .m-srev { font-size:clamp(11px,.9vw,13.5px); font-weight:600; color:#7dffef; }
 
 @media (max-width:1180px) { .rc-brief { display:none; } }
-/* 窄屏：按钮单独一行居中，第二行 日期 / 标题 / 时钟 */
+/* 窄屏：业务按钮、集团按钮各占一行居中，第三行 日期 / 标题 / 时钟 */
 @media (max-width:1170px) {
-  header { height:auto; min-height:0; flex:0 0 auto; display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); grid-template-areas:"nav nav nav" "date title clock"; align-items:center; row-gap:6px; column-gap:6px; padding:8px 10px 9px; }
+  header { height:auto; min-height:0; flex:0 0 auto; display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); grid-template-areas:"nav nav nav" "corp corp corp" "date title clock"; align-items:center; row-gap:5px; column-gap:6px; padding:7px 10px 8px; }
   header .side { position:static; top:auto; transform:none; }
   .header-nav { position:static; top:auto; transform:none; grid-area:nav; justify-self:center; gap:clamp(4px,.6vw,8px); }
+  .header-corp { position:static; top:auto; transform:none; grid-area:corp; justify-self:center; gap:clamp(4px,.6vw,8px); }
   header .date { grid-area:date; justify-self:start; }
   header .clock { grid-area:clock; justify-self:end; }
   .title-wrap { grid-area:title; padding:0; }
@@ -267,7 +325,12 @@ h1 {
 }
 @media (max-width:760px) {
   .header-nav { gap:6px; }
+  .header-corp { gap:6px; }
   .nav-btn { font-size:11px; padding:4px 11px; }
+  .pv-stats, .pv-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .pv-two { grid-template-columns:1fr; }
+  .pv-sub { white-space:normal; }
+  .pv-table-wrap { max-height:34vh; }
   .content { gap:8px; padding:8px; }
   .col { gap:8px; }
   header .side { font-size:10px; }
@@ -307,6 +370,12 @@ h1 {
     <div class="side date" id="date"></div>
     <div class="header-nav" id="headerNav"></div>
     <div class="title-wrap"><h1>集团财务数据大屏</h1></div>
+    <nav class="header-corp" aria-label="集团管理入口">
+      <button type="button" class="nav-btn" data-page="rank">经营排行</button>
+      <button type="button" class="nav-btn" data-page="finance">财务中心</button>
+      <button type="button" class="nav-btn" data-page="ai">AI 助手</button>
+      <button type="button" class="nav-btn" data-page="alert">预警中心<i class="nbadge">08</i></button>
+    </nav>
     <div class="side clock" id="clock"></div>
     <div class="top-line"></div>
   </header>
@@ -348,6 +417,7 @@ h1 {
         <div class="chart-body" id="barChart"></div>
       </div>
     </div>
+    <div class="page-view" id="pageView" aria-hidden="true"></div>
   </div>
   <div class="modal-overlay" id="regionModal" aria-hidden="true">
     <div class="modal-backdrop" id="modalBackdrop"></div>
@@ -557,14 +627,192 @@ function renderBar() {
   document.getElementById('barChart').innerHTML = s;
 }
 
+var PV_KEYS = ['bar', 'live', 'folk', 'dine', 'mart'];
+var PV_MODULES = ['营业收入','成本费用','营销分析','会员卡','会员经营','库存分析','利润分析','现金流','门店排名'];
+var PV_BUSINESS = [
+  { key:'bar', name:'酒吧', income:'酒水与场次收入', cost:'酒水成本', market:'会员储值拉动与夜间营销', card:'会员卡储值', stock:'酒水库存', loss:'酒水损耗' },
+  { key:'live', name:'live house', income:'票务收入', cost:'演出成本', market:'上座率与票务推广', card:'演出会员与票务权益', stock:'演出物料库存', loss:'票务与物料损耗' },
+  { key:'folk', name:'民谣', income:'演出与场地收入', cost:'场地与演出成本', market:'上座率与场次推广', card:'剧场会员与复购', stock:'演出物料库存', loss:'物料损耗' },
+  { key:'dine', name:'餐酒', income:'餐饮与酒水收入', cost:'食材成本', market:'到店转化与套餐营销', card:'餐饮会员卡', stock:'食材库存', loss:'食材损耗' },
+  { key:'mart', name:'超市', income:'商品销售收入', cost:'商品采购成本', market:'商品毛利与到店促销', card:'便民储值卡', stock:'商品库存周转', loss:'商品损耗' }
+];
+var PV_FINANCE = ['每日财务报表','月度财务报表','收入和成本分析','费用及预算管理','现金流分析','应收应付管理','会员储值资金监控','财务对账和月结情况'];
+var PV_ALERTS = [
+  { name:'营业额异常下降', level:'high', label:'高' },
+  { name:'利润率异常', level:'mid', label:'中' },
+  { name:'成本超预算', level:'high', label:'高' },
+  { name:'会员卡异常退款', level:'mid', label:'中' },
+  { name:'库存损耗异常', level:'mid', label:'中' },
+  { name:'收款与订单对账不一致', level:'high', label:'高' },
+  { name:'门店数据同步失败', level:'low', label:'低' }
+];
+var pvContext = { cfg:null, module:0, rank:'revenue' };
+
+function pvMoney(n) { return formatMoney(Math.round(n * 100) / 100); }
+function pvPct(n) { return (Math.round(n * 100) / 100).toFixed(2) + '%'; }
+
+function pvInfo(key) {
+  var cfg = null;
+  PV_BUSINESS.forEach(function(x) { if (x.key === key) cfg = x; });
+  var region = null;
+  if (cfg) DATA.regions.forEach(function(r) { if (r.name === cfg.name) region = r; });
+  return { cfg: cfg, region: region };
+}
+
+function pvAllStores() {
+  var arr = [];
+  DATA.regions.forEach(function(r) {
+    r.brands.forEach(function(b) {
+      b.stores.forEach(function(s) { arr.push({ name:s.name, city:s.city, revenue:parseMoney(s.revenue) }); });
+    });
+  });
+  arr.sort(function(a, b) { return b.revenue - a.revenue; });
+  return arr;
+}
+
+function pvShell(title, sub, body) {
+  return '<div class="pv-scroll"><div class="pv-top"><button type="button" class="pv-back" data-pv-back>← 返回</button><div class="pv-titles"><div class="pv-title">' + title + '</div><div class="pv-sub">' + sub + '</div></div></div>' + body + '</div>';
+}
+
+function pvModuleText(cfg, i) {
+  var m = PV_MODULES[i];
+  if (m === '营业收入') return cfg.name + '业务营业收入来自' + cfg.income + '，按现有门店营业额汇总。';
+  if (m === '成本费用') return '重点核算' + cfg.cost + '，成本按营业额的 56% 口径测算，用于业务间经营对比。';
+  if (m === '营销分析') return '重点评估' + cfg.market + '，营销费用按营业额的 7.5% 口径测算。';
+  if (m === '会员卡') return '重点管理' + cfg.card + '。储值不等于营业收入，未消费余额按预收或合同负债管理。';
+  if (m === '会员经营') return '围绕' + cfg.card + '开展会员复购与分层运营，关注活跃会员与消费转化。';
+  if (m === '库存分析') return '关注' + cfg.stock + '的周转与' + cfg.loss + '，降低缺货和积压风险。';
+  if (m === '利润分析') return '经营利润按营业额的 22% 口径测算，重点跟踪' + cfg.cost + '变化。';
+  if (m === '现金流') return '跟踪营业收入回款、营销费用支出与会员储值资金流向，储值余额单列管理。';
+  return '按门店营业额从高到低查看' + cfg.name + '业务门店，结合城市分布评估经营质量。';
+}
+
+function pvBusinessPage(key) {
+  var info = pvInfo(key);
+  var cfg = info.cfg, r = info.region;
+  if (!cfg || !r) return '';
+  var rev = parseMoney(r.revenue);
+  var s = '<div class="pv-stats">';
+  s += '<div class="pv-stat"><span>总营业额</span><b>' + pvMoney(rev) + '</b></div>';
+  s += '<div class="pv-stat"><span>经营成本</span><b>' + pvMoney(rev * 0.56) + '</b></div>';
+  s += '<div class="pv-stat"><span>营销费用</span><b>' + pvMoney(rev * 0.075) + '</b></div>';
+  s += '<div class="pv-stat"><span>经营利润</span><b>' + pvMoney(rev * 0.22) + '</b></div>';
+  s += '</div>';
+  s += '<div class="pv-block"><div class="pv-block-title">经营模块</div><div class="pv-tabs">';
+  PV_MODULES.forEach(function(m, i) { s += '<button type="button" class="pv-tab' + (i === 0 ? ' on' : '') + '" data-module="' + i + '">' + m + '</button>'; });
+  s += '</div><div class="pv-desc" id="pvDesc">' + pvModuleText(cfg, 0) + '</div><p class="pv-note">成本、营销费用与利润按上述比例计算。</p></div>';
+  var st = pvAllStores().filter(function(x) {
+    var hit = false;
+    r.brands.forEach(function(b) { b.stores.forEach(function(y) { if (y.name === x.name && y.city === x.city) hit = true; }); });
+    return hit;
+  });
+  st.sort(function(a, b) { return b.revenue - a.revenue; });
+  s += '<div class="pv-block"><div class="pv-block-title">所属门店</div><div class="pv-table-wrap"><table class="pv-table"><thead><tr><th>门店名</th><th>城市</th><th class="num">营业额</th><th class="num">利润</th></tr></thead><tbody>';
+  st.forEach(function(x) { s += '<tr><td>' + x.name + '</td><td>' + x.city + '</td><td class="num">' + pvMoney(x.revenue) + '</td><td class="num">' + pvMoney(x.revenue * 0.22) + '</td></tr>'; });
+  s += '</tbody></table></div></div>';
+  return pvShell(cfg.name + '业务经营分析', '集团总部 / ' + cfg.name + ' / 全部门店', s);
+}
+
+function pvRankRows(mode) {
+  var items = DATA.regions.map(function(r) {
+    var rev = parseMoney(r.revenue);
+    return { name:r.name, revenue:rev, profit:rev * 0.22, margin:22 };
+  });
+  items.sort(function(a, b) { return b[mode] - a[mode]; });
+  var s = '';
+  items.forEach(function(x, i) {
+    var v = mode === 'revenue' ? pvMoney(x.revenue) : (mode === 'profit' ? pvMoney(x.profit) : pvPct(x.margin));
+    s += '<div class="rank-row' + (i === 0 ? ' top' : '') + '"><span class="m-rank">' + (i + 1) + '</span><span>' + x.name + '</span><b>' + v + '</b></div>';
+  });
+  return s;
+}
+
+function pvRankPage() {
+  var s = '<div class="pv-block"><div class="pv-block-title">五大业务排名</div><div class="pv-tabs">';
+  [['revenue','营收'],['profit','利润'],['margin','利润率']].forEach(function(x) {
+    s += '<button type="button" class="pv-tab pv-rank-tab' + (x[0] === pvContext.rank ? ' on' : '') + '" data-rank="' + x[0] + '">' + x[1] + '</button>';
+  });
+  s += '</div><div id="pvRankList">' + pvRankRows(pvContext.rank) + '</div><p class="pv-note">利润与利润率按营业收入 × 22% 口径测算。</p></div>';
+  s += '<div class="pv-block"><div class="pv-block-title">门店营业额 TOP10</div><div class="pv-table-wrap"><table class="pv-table"><thead><tr><th>排名</th><th>门店名</th><th>城市</th><th class="num">营业额</th></tr></thead><tbody>';
+  pvAllStores().slice(0, 10).forEach(function(x, i) { s += '<tr><td>' + (i + 1) + '</td><td>' + x.name + '</td><td>' + x.city + '</td><td class="num">' + pvMoney(x.revenue) + '</td></tr>'; });
+  s += '</tbody></table></div><p class="pv-note">门店营业额取自现有数据。</p></div>';
+  return pvShell('经营排行', '集团总部 / 五大业务与门店排名', s);
+}
+
+function pvFinancePage() {
+  var s = '<div class="pv-cards">';
+  PV_FINANCE.forEach(function(x) { s += '<div class="pv-card"><b>' + x + '</b><span>管理入口</span></div>'; });
+  s += '</div>';
+  return pvShell('财务中心', '集团总部 / 财务共享 / 全部功能', s);
+}
+
+function pvAIPage() {
+  var total = parseMoney(DATA.meta.totalRevenue);
+  var top = DATA.regions.slice().sort(function(a, b) { return parseMoney(b.revenue) - parseMoney(a.revenue); })[0];
+  var d = new Date();
+  var ts = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  var s = '<div class="pv-block"><div class="pv-block-title">经营摘要</div><div class="pv-desc">集团当前营业额 ' + pvMoney(total) + '，覆盖 ' + DATA.meta.totalBrands + ' 个品牌、' + DATA.meta.totalStores + ' 家门店。五大业务中' + top.name + '营业额最高，为 ' + pvMoney(parseMoney(top.revenue)) + '。各业务与门店明细可用于进一步对比。</div></div>';
+  s += '<div class="pv-block"><div class="pv-block-title">数据依据与分析时间</div><div class="pv-desc">数据依据：内联业务汇总、品牌与门店营业额。分析时间：' + ts + '。</div></div>';
+  s += '<div class="pv-block"><div class="pv-block-title">自然语言提问</div><div class="pv-input-row"><input class="pv-input" id="pvQuestion" type="text" placeholder="为什么这个月酒吧业务利润下降了？"><button type="button" class="pv-ask" id="pvAsk">提交问题</button></div><p class="pv-note">基于现有数据生成，无相关数据时不断言原因。</p></div>';
+  return pvShell('AI 助手', '集团总部 / 经营分析辅助', s);
+}
+
+function pvAlertPage() {
+  var s = '<div class="pv-list">';
+  PV_ALERTS.forEach(function(x) { s += '<div class="alert-row"><span>' + x.name + '</span><span class="risk ' + x.level + '">' + x.label + '风险</span></div>'; });
+  s += '</div>';
+  return pvShell('预警中心<span class="alert-count">08 未处理</span>', '集团总部 / 经营风险监控', s);
+}
+
+function openPage(key) {
+  if (!key) return;
+  if (typeof closeRegionModal === 'function') closeRegionModal();
+  var pv = document.getElementById('pageView');
+  if (!pv) return;
+  var html = '';
+  if (key === 'rank') { html = pvRankPage(); pvContext.rank = 'revenue'; }
+  else if (key === 'finance') html = pvFinancePage();
+  else if (key === 'ai') html = pvAIPage();
+  else if (key === 'alert') html = pvAlertPage();
+  else { pvContext.cfg = pvInfo(key).cfg; html = pvBusinessPage(key); }
+  if (!html) return;
+  pv.innerHTML = html;
+  pv.classList.add('open');
+  pv.setAttribute('aria-hidden', 'false');
+  var sc = pv.querySelector('.pv-scroll');
+  if (sc) sc.scrollTop = 0;
+  document.querySelectorAll('.header-nav .nav-btn, .header-corp .nav-btn').forEach(function(b) {
+    var on = b.getAttribute('data-page') === key;
+    b.classList.toggle('active', on);
+    if (on) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
+  });
+}
+
+function closePage() {
+  var pv = document.getElementById('pageView');
+  if (!pv || !pv.classList.contains('open')) return;
+  pv.classList.remove('open');
+  pv.setAttribute('aria-hidden', 'true');
+  pv.innerHTML = '';
+  document.querySelectorAll('.header-nav .nav-btn, .header-corp .nav-btn').forEach(function(b) {
+    b.classList.remove('active');
+    b.removeAttribute('aria-current');
+  });
+}
+
+function initPageSwitch() {
+}
+
 function renderNav() {
   var nav = document.getElementById('headerNav');
   if (!nav) return;
-  DATA.regions.forEach(function(r) {
+  DATA.regions.forEach(function(r, i) {
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'nav-btn';
     btn.textContent = r.name;
+    btn.setAttribute('data-page', PV_KEYS[i]);
     nav.appendChild(btn);
   });
 }
@@ -603,6 +851,7 @@ renderLine();
 renderBar();
 addCorners();
 initRegionModal();
+initPageSwitch();
 tick();
 setInterval(tick, 1000);
 window._TMapSecurityConfig = { serviceHost: 'http://127.0.0.1:__WB_HTTP_PORT__/_TMapService/_wbt/__WB_TMAP_SECRET__' };
