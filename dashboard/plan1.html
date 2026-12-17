@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>集团财务数据大屏</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:100%; height:100%; overflow:hidden; background:#02060f; font-family:"Microsoft YaHei","PingFang SC","Helvetica Neue",Arial,sans-serif; }
+#stage {
+  width:100vw; height:100vh; position:relative; overflow:hidden; display:flex; flex-direction:column;
+  background:radial-gradient(ellipse at 50% -10%, #123a6b 0%, #0a1d42 42%, #050d24 100%);
+}
+.bg-grid {
+  position:absolute; inset:0; pointer-events:none;
+  background-image:linear-gradient(rgba(0,170,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,170,255,0.05) 1px, transparent 1px);
+  background-size:clamp(36px,4vw,64px) clamp(36px,4vw,64px);
+}
+.bg-glow {
+  position:absolute; left:50%; top:-12vh; width:60vw; height:32vh; transform:translateX(-50%); pointer-events:none;
+  background:radial-gradient(ellipse, rgba(0,180,255,0.16), transparent 70%);
+}
+
+header { position:relative; height:8%; min-height:56px; flex:0 0 8%; display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; column-gap:clamp(8px,1vw,16px); padding:0 clamp(12px,2vw,36px); z-index:2; }
+.header-left { justify-self:start; display:flex; flex-direction:column; align-items:flex-start; gap:clamp(2px,.4vh,4px); min-width:0; }
+.header-right { justify-self:end; display:flex; align-items:center; }
+header .side { position:static; font-size:clamp(11px,.85vw,13px); letter-spacing:1px; color:#8fb8d6; white-space:nowrap; }
+header .clock { font-size:clamp(13px,1.05vw,17px); color:#d7efff; font-weight:600; letter-spacing:2px; font-variant-numeric:tabular-nums; }
+.header-nav { display:flex; align-items:center; gap:clamp(4px,.45vw,8px); flex-wrap:nowrap; }
+.nav-btn { font-family:inherit; font-size:clamp(10px,.8vw,13px); line-height:1.2; color:#bfe9ff; background:rgba(8,30,70,.65); border:1px solid rgba(0,229,255,.55); border-radius:6px; padding:clamp(3px,.45vh,5px) clamp(6px,.65vw,12px); cursor:pointer; white-space:nowrap; box-shadow:0 0 8px rgba(0,140,255,.14); transition:border-color .2s, box-shadow .2s, color .2s, background .2s; }
+.nav-btn:hover { border-color:#00e5ff; color:#f2fcff; background:rgba(0,90,180,.35); box-shadow:0 0 16px rgba(0,229,255,.55); }
+.title-wrap { position:relative; padding:0 clamp(30px,5vw,80px); text-align:center; }
+h1 {
+  font-size:clamp(20px,2vw,34px); font-weight:700; letter-spacing:clamp(3px,.5vw,10px); color:#f2fcff; line-height:1.15;
+  white-space:nowrap;
+  text-shadow:0 0 10px rgba(0,229,255,0.85), 0 0 28px rgba(43,140,255,0.65), 0 0 60px rgba(0,140,255,0.35);
+}
+.title-wrap::before, .title-wrap::after {
+  content:''; position:absolute; top:50%; width:clamp(20px,3vw,46px); height:10px;
+  border-top:2px solid rgba(0,229,255,0.75); border-bottom:1px solid rgba(0,229,255,0.35);
+}
+.title-wrap::before { left:0; transform:translateY(-50%) skewX(-35deg); }
+.title-wrap::after { right:0; transform:translateY(-50%) skewX(35deg); }
+.top-line {
+  position:absolute; bottom:0; left:2%; right:2%; height:2px;
+  background:linear-gradient(90deg, transparent, rgba(0,229,255,0.25) 12%, #00e5ff 50%, rgba(0,229,255,0.25) 88%, transparent);
+  box-shadow:0 0 16px rgba(0,229,255,0.75);
+}
+
+.content { flex:1; min-height:0; display:flex; gap:clamp(10px,1vw,18px); padding:clamp(10px,1.1vw,20px); z-index:1; }
+.col { display:flex; flex-direction:column; gap:clamp(10px,1vw,16px); min-height:0; min-width:0; }
+.col.left { flex:26 1 0; }
+.col.mid  { flex:48 1 0; }
+.col.right{ flex:26 1 0; }
+
+.panel {
+  position:relative; min-height:0; min-width:0; display:flex; flex-direction:column;
+  background:rgba(10,30,70,.65);
+  border:1px solid rgba(0,229,255,.35);
+  border-radius:10px;
+  box-shadow:0 0 20px rgba(0,140,255,.16), inset 0 0 28px rgba(0,140,255,.06);
+  overflow:hidden;
+}
+.panel > .corner { position:absolute; width:clamp(10px,1vw,15px); height:clamp(10px,1vw,15px); pointer-events:none; z-index:8; }
+.corner.tl{top:0;left:0;border-top:2px solid #00e5ff;border-left:2px solid #00e5ff;border-top-left-radius:10px}
+.corner.tr{top:0;right:0;border-top:2px solid #00e5ff;border-right:2px solid #00e5ff;border-top-right-radius:10px}
+.corner.bl{bottom:0;left:0;border-bottom:2px solid #00e5ff;border-left:2px solid #00e5ff;border-bottom-left-radius:10px}
+.corner.br{bottom:0;right:0;border-bottom:2px solid #00e5ff;border-right:2px solid #00e5ff;border-bottom-right-radius:10px}
+.panel-title {
+  position:relative; flex:0 0 auto; height:clamp(34px,3.4vh,44px); line-height:clamp(34px,3.4vh,44px);
+  padding-left:clamp(12px,1.2vw,20px);
+  font-size:clamp(14px,1.1vw,18px); letter-spacing:1px; color:#e4f6ff; font-weight:600;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.panel-title::before {
+  content:''; position:absolute; left:0; top:22%; bottom:22%; width:3px;
+  background:#00e5ff; box-shadow:0 0 12px #00e5ff;
+}
+.panel-title::after {
+  content:''; position:absolute; left:0; right:12px; bottom:0; height:1px;
+  background:linear-gradient(90deg, rgba(0,229,255,0.45), transparent);
+}
+
+/* 左栏 */
+.left-panel { flex:1; }
+.region-list { flex:1; min-height:0; overflow:hidden; padding:clamp(6px,.7vh,12px) clamp(8px,.9vw,14px); display:flex; flex-direction:column; gap:clamp(6px,.8vh,12px); }
+.region-card {
+  border:1px solid rgba(0,229,255,.28); background:rgba(10,32,72,.55); border-radius:10px;
+  padding:clamp(6px,.9vh,12px) clamp(8px,.9vw,14px); flex:1 1 0; min-height:0;
+  display:flex; flex-direction:column; overflow:hidden;
+  cursor:pointer; transition:border-color .2s, box-shadow .2s, background .2s;
+}
+.region-card:hover { border-color:#00e5ff; box-shadow:0 0 18px rgba(0,229,255,.25); background:rgba(12,38,82,.7); }
+.region-card.flash { animation:cardFlash 2.4s ease; }
+@keyframes cardFlash {
+  0%,100% { border-color:rgba(0,229,255,.28); box-shadow:none; }
+  15%,55% { border-color:#8dfff0; box-shadow:0 0 30px rgba(0,229,255,.75), inset 0 0 22px rgba(0,229,255,.18); }
+}
+.rc-head { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:clamp(4px,.5vh,10px); }
+.rc-rank {
+  width:clamp(22px,2.9vh,34px); height:clamp(22px,2.9vh,34px); line-height:clamp(22px,2.9vh,34px);
+  text-align:center; border-radius:8px; flex:0 0 auto;
+  background:linear-gradient(135deg,#00e5ff,#0a6fd6); color:#02142c; font-weight:800; font-size:clamp(11px,.95vw,16px);
+  box-shadow:0 0 12px rgba(0,229,255,.45);
+}
+.rc-name { min-width:0; font-size:clamp(13px,1.75vh,20px); font-weight:600; color:#ecfaff; line-height:1.2; overflow-wrap:anywhere; }
+.rc-rev { grid-column:1 / -1; display:block; text-align:left; margin-top:clamp(2px,.35vh,6px); }
+.rc-rev .lbl { display:block; font-size:clamp(9.5px,1.35vh,13px); color:#7fb0d4; line-height:1.2; white-space:nowrap; }
+.rc-rev .val {
+  display:block; font-size:clamp(12.5px,1.95vh,18px); font-weight:700; color:#7dffef;
+  font-variant-numeric:tabular-nums; font-feature-settings:"tnum";
+  text-shadow:0 0 9px rgba(0,229,255,.45); line-height:1.28;
+}
+.rc-stats { display:flex; flex-wrap:wrap; gap:0 clamp(8px,.9vw,18px); padding-top:clamp(2px,.5vh,8px); font-size:clamp(9.5px,1.35vh,13px); color:#7fb0d4; line-height:1.3; }
+.rc-stats span { white-space:nowrap; }
+.rc-stats b { display:inline-block; color:#d7efff; font-weight:600; margin-left:3px; font-variant-numeric:tabular-nums; transition:color .2s; }
+.value-flash { animation:valueFlash 1.2s ease-out; }
+@keyframes valueFlash {
+  0% { color:#7dffef; text-shadow:0 0 8px rgba(0,229,255,.45); transform:scale(1); }
+  22% { color:#ffffff; text-shadow:0 0 18px #00e5ff, 0 0 34px #00e5ff; transform:scale(1.14); }
+  55% { color:#c8ffff; text-shadow:0 0 14px rgba(0,229,255,.9); transform:scale(1.06); }
+  100% { color:#7dffef; text-shadow:0 0 8px rgba(0,229,255,.45); transform:scale(1); }
+}
+.rc-brief { display:flex; align-items:center; align-self:flex-start; max-width:100%; gap:clamp(3px,.35vw,6px); margin-top:clamp(2px,.4vh,6px); overflow:hidden; flex-wrap:nowrap; min-height:0; }
+.rc-chip { flex:0 0 auto; font-size:clamp(9px,.72vw,11px); line-height:1.45; color:#9ccbe8; background:rgba(0,120,210,.14); border:1px solid rgba(0,229,255,.2); border-radius:4px; padding:0 clamp(4px,.4vw,6px); white-space:nowrap; }
+
+/* 中栏 地图 */
+.map-panel { flex:1; }
+.map-wrap {
+  position:relative; flex:1; min-height:0; margin:0 clamp(8px,.9vw,14px) clamp(8px,.9vw,14px);
+  overflow:hidden; background-color:#061630;
+  border:1px solid rgba(0,229,255,.45); border-radius:10px;
+  box-shadow:0 0 24px rgba(0,229,255,.22), inset 0 0 30px rgba(0,140,255,.12);
+}
+.map-wrap::before, .map-wrap::after {
+  content:''; position:absolute; z-index:6; pointer-events:none; width:clamp(12px,1.2vw,20px); height:clamp(12px,1.2vw,20px);
+}
+.map-wrap::before { top:0; left:0; border-top:2px solid #00e5ff; border-left:2px solid #00e5ff; border-top-left-radius:10px; }
+.map-wrap::after { bottom:0; right:0; border-bottom:2px solid #00e5ff; border-right:2px solid #00e5ff; border-bottom-right-radius:10px; }
+#map { position:absolute; inset:0; filter:brightness(.42) contrast(1.15) saturate(.7); }
+.map-tint { position:absolute; inset:0; background:#0066cc; mix-blend-mode:multiply; opacity:.8; pointer-events:none; z-index:2; }
+.map-mask { position:absolute; inset:0; background:rgba(5,13,36,.08); pointer-events:none; z-index:3; }
+.map-tooltip {
+  position:absolute; z-index:7; pointer-events:none; display:none; padding:5px 9px;
+  background:rgba(4,20,48,.96); border:1px solid #00e5ff; color:#dff4ff;
+  font-size:clamp(11px,.85vw,13px); white-space:nowrap; box-shadow:0 0 14px rgba(0,229,255,.4);
+}
+.sale-feed {
+  position:absolute; left:clamp(8px,.8vw,14px); bottom:clamp(8px,.8vw,14px); width:clamp(190px,18vw,268px);
+  z-index:5; pointer-events:none; background:rgba(4,18,44,.8); border:1px solid rgba(0,229,255,.3);
+  border-radius:8px; padding:clamp(6px,.6vw,10px); box-shadow:0 0 16px rgba(0,140,255,.15);
+}
+.feed-title { color:#00e5ff; font-size:clamp(12px,.95vw,15px); letter-spacing:1px; border-bottom:1px solid rgba(0,229,255,.22); padding-bottom:5px; margin-bottom:5px; }
+.feed-list div { display:flex; align-items:baseline; gap:6px; font-size:clamp(11px,.85vw,13px); color:#a9d2ec; line-height:1.7; white-space:nowrap; }
+.feed-list .ft { flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; }
+.feed-list .amt { flex:0 0 auto; color:#7dffef; font-variant-numeric:tabular-nums; }
+.sale-popup {
+  position:absolute; z-index:6; pointer-events:none; --arrow-x:50%;
+  display:none; min-width:clamp(160px,13vw,200px); max-width:calc(100% - 16px); padding:clamp(8px,.8vw,12px);
+  background:linear-gradient(160deg, rgba(8,42,84,.97), rgba(4,20,48,.97));
+  border:1px solid #00e5ff; border-radius:8px; box-shadow:0 0 22px rgba(0,229,255,.45);
+}
+.sale-popup::after {
+  content:''; position:absolute; left:var(--arrow-x); bottom:-7px; width:12px; height:12px; margin-left:-6px;
+  background:rgba(5,22,50,.97); border-right:1px solid #00e5ff; border-bottom:1px solid #00e5ff;
+  transform:rotate(45deg);
+}
+.sale-popup.arrow-top::after {
+  bottom:auto; top:-7px; background:rgba(8,42,84,.97);
+  border-right:none; border-bottom:none; border-left:1px solid #00e5ff; border-top:1px solid #00e5ff;
+}
+.sp-amt { color:#eaffff; font-size:clamp(17px,1.5vw,24px); font-weight:700; font-variant-numeric:tabular-nums; text-shadow:0 0 10px rgba(0,229,255,.8); line-height:1.35; }
+.sp-row { color:#bcdff5; font-size:clamp(11px,.85vw,13px); margin-top:2px; }
+.map-corner-label { position:absolute; right:clamp(8px,.8vw,14px); top:clamp(8px,.8vw,12px); z-index:5; font-size:clamp(11px,.85vw,13px); color:#7fb0d4; letter-spacing:1px; pointer-events:none; }
+
+/* 右栏 图表 */
+.chart-panel { flex:1; }
+.donut-wrap { display:flex; align-items:center; justify-content:center; gap:clamp(6px,.6vw,12px); flex:1; min-height:0; padding:clamp(4px,.5vw,10px) clamp(8px,.9vw,14px) clamp(8px,.9vw,14px); }
+.donut-wrap svg { width:clamp(120px,10vw,200px); height:auto; flex:0 0 auto; }
+.legend { flex:1; min-width:0; }
+.lg-row { display:flex; align-items:center; gap:clamp(5px,.5vw,9px); font-size:clamp(11px,.85vw,13px); color:#bcdff5; margin:clamp(6px,.7vw,11px) 0; }
+.lg-sw { width:clamp(8px,.75vw,11px); height:clamp(8px,.75vw,11px); border-radius:2px; flex:0 0 auto; box-shadow:0 0 8px currentColor; }
+.lg-name { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.lg-pct { color:#7dffef; font-weight:700; font-variant-numeric:tabular-nums; }
+.chart-body { flex:1; min-height:0; padding:0 clamp(6px,.7vw,12px) clamp(8px,.9vw,14px); }
+.chart-body svg { display:block; width:100%; height:100%; }
+
+/* 平均营业额排名条形 */
+.rank-bars { height:100%; display:flex; flex-direction:column; justify-content:space-between; gap:clamp(2px,.45vh,5px); }
+.rb-row { flex:1 1 0; min-height:0; display:flex; flex-direction:column; justify-content:center; gap:clamp(2px,.4vh,5px); }
+.rb-top { display:flex; align-items:center; gap:clamp(4px,.5vw,8px); font-size:clamp(10.5px,.87vw,13.5px); line-height:1.15; white-space:nowrap; min-width:0; }
+.rb-rank { flex:0 0 auto; width:clamp(16px,1.4vw,21px); height:clamp(16px,1.4vw,21px); line-height:clamp(15px,1.4vw,20px); text-align:center; border-radius:4px; font-size:clamp(9.5px,.76vw,12px); font-weight:700; color:#7ddff5; background:rgba(0,229,255,.1); border:1px solid rgba(0,229,255,.35); font-variant-numeric:tabular-nums; }
+.rb-row.rank-top .rb-rank { background:linear-gradient(135deg,#00e5ff,#0a6fd6); color:#02142c; border-color:transparent; box-shadow:0 0 10px rgba(0,229,255,.55); }
+.rb-name { flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; color:#d6efff; font-weight:600; }
+.rb-amt { flex:0 0 auto; color:#7dffef; font-weight:700; font-variant-numeric:tabular-nums; font-feature-settings:"tnum"; text-shadow:0 0 8px rgba(0,229,255,.4); }
+.rb-track { position:relative; width:100%; height:clamp(6px,.95vh,10px); border-radius:5px; background:rgba(0,140,255,.16); overflow:hidden; }
+.rb-fill { height:100%; border-radius:5px; background:linear-gradient(90deg,#0a4f9e 0%,#00a8e8 60%,#00e5ff 100%); box-shadow:0 0 10px rgba(0,229,255,.45); animation:rbGrow .55s ease-out both; transform-origin:left center; }
+.rb-row.rank-top .rb-fill { background:linear-gradient(90deg,#0a6fd6 0%,#00c8ff 50%,#7dffef 100%); }
+@keyframes rbGrow { from { transform:scaleX(.12); opacity:.35; } to { transform:scaleX(1); opacity:1; } }
+
+/* 二级面板 */
+.modal-overlay { position:fixed; inset:0; z-index:60; display:none; align-items:center; justify-content:center; padding:clamp(12px,3.2vh,36px) clamp(12px,3vw,40px); }
+.modal-overlay.open { display:flex; }
+.modal-backdrop { position:absolute; inset:0; background:rgba(2,8,22,.74); }
+.modal-panel {
+  position:relative; z-index:1; display:flex; flex-direction:column; width:min(880px,100%); max-height:100%; min-height:0;
+  background:linear-gradient(160deg, rgba(11,42,92,.98) 0%, rgba(6,22,54,.985) 100%);
+  border:1px solid rgba(0,229,255,.65); border-radius:12px; overflow:hidden; outline:none;
+  box-shadow:0 0 0 1px rgba(0,229,255,.18), 0 0 36px rgba(0,229,255,.38), 0 0 90px rgba(0,120,255,.28), inset 0 0 46px rgba(0,140,255,.08);
+  animation:modalIn .22s ease-out;
+}
+@keyframes modalIn { from { opacity:0; transform:translateY(12px) scale(.98); } to { opacity:1; transform:none; } }
+.modal-panel::before { content:''; position:absolute; left:0; right:0; top:0; height:2px; background:linear-gradient(90deg, transparent, #00e5ff 30%, #7dffef 50%, #00e5ff 70%, transparent); box-shadow:0 0 14px rgba(0,229,255,.8); pointer-events:none; z-index:2; }
+.modal-head { position:relative; flex:0 0 auto; display:flex; flex-wrap:wrap; align-items:center; gap:clamp(8px,.9vh,12px) clamp(12px,1.6vw,24px); padding:clamp(14px,2.1vh,22px) clamp(48px,4vw,60px) clamp(12px,1.7vh,18px) clamp(16px,1.8vw,28px); border-bottom:1px solid rgba(0,229,255,.22); background:linear-gradient(90deg, rgba(0,229,255,.12), rgba(0,229,255,0) 68%); }
+.mh-title { display:flex; align-items:center; gap:clamp(8px,.8vw,12px); min-width:0; }
+.mh-title .rc-rank { width:clamp(26px,3.4vh,38px); height:clamp(26px,3.4vh,38px); line-height:clamp(26px,3.4vh,38px); font-size:clamp(13px,1.5vh,18px); }
+.mh-name { font-size:clamp(18px,2.4vh,28px); font-weight:700; color:#f2fcff; letter-spacing:1px; line-height:1.2; white-space:nowrap; text-shadow:0 0 12px rgba(0,229,255,.55); }
+.mh-stats { display:flex; flex-wrap:wrap; align-items:flex-end; gap:clamp(6px,.7vh,10px) clamp(14px,1.8vw,30px); margin-left:auto; }
+.mh-stat { display:flex; flex-direction:column; gap:clamp(1px,.25vh,3px); min-width:0; }
+.mh-stat span { font-size:clamp(10px,.8vw,12.5px); color:#7fb0d4; line-height:1.2; white-space:nowrap; }
+.mh-stat b { display:inline-block; align-self:flex-start; font-size:clamp(13.5px,1.45vw,20px); font-weight:700; color:#7dffef; line-height:1.25; white-space:nowrap; font-variant-numeric:tabular-nums; text-shadow:0 0 9px rgba(0,229,255,.45); }
+.mh-stat b.mh-plain { color:#e4f6ff; text-shadow:none; }
+.modal-close { position:absolute; top:clamp(10px,1.5vh,18px); right:clamp(10px,1.2vw,18px); z-index:3; width:clamp(28px,3.4vh,34px); height:clamp(28px,3.4vh,34px); display:flex; align-items:center; justify-content:center; padding:0; color:#bfe9ff; background:rgba(8,30,70,.7); border:1px solid rgba(0,229,255,.55); border-radius:8px; cursor:pointer; transition:border-color .2s, box-shadow .2s, color .2s, background .2s; }
+.modal-close:hover, .modal-close:focus-visible { outline:none; border-color:#00e5ff; color:#ffffff; background:rgba(0,90,180,.4); box-shadow:0 0 16px rgba(0,229,255,.6); }
+.modal-close svg { width:52%; height:52%; display:block; }
+.modal-body { flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:clamp(6px,.8vh,10px) clamp(10px,.9vw,16px) clamp(12px,1.6vh,18px); scrollbar-width:thin; scrollbar-color:rgba(0,229,255,.45) transparent; }
+.modal-body::-webkit-scrollbar { width:6px; }
+.modal-body::-webkit-scrollbar-track { background:rgba(0,140,255,.06); border-radius:3px; }
+.modal-body::-webkit-scrollbar-thumb { background:rgba(0,229,255,.4); border-radius:3px; }
+.m-head-row, .m-brand-row { display:grid; grid-template-columns:clamp(22px,2.1vw,34px) minmax(0,1fr) clamp(86px,9.4vw,132px) clamp(78px,8.4vw,120px) clamp(44px,3.8vw,58px); align-items:center; column-gap:clamp(4px,.6vw,12px); }
+.m-head-row { position:sticky; top:-1px; z-index:2; background:linear-gradient(180deg,#0a2856 0%,#082048 100%); box-shadow:0 6px 10px rgba(4,16,40,.55); padding:clamp(4px,.6vh,7px) clamp(6px,.6vw,10px); font-size:clamp(10px,.8vw,12.5px); color:#6fa3c8; letter-spacing:1px; border-bottom:1px solid rgba(0,229,255,.16); }
+.m-head-row span:nth-child(3), .m-head-row span:nth-child(4), .m-head-row span:nth-child(5) { text-align:right; }
+.m-head-row .m-hname { padding-left:clamp(14px,1.4vw,22px); }
+.m-brand { border-bottom:1px dashed rgba(0,229,255,.1); }
+.m-brand-row { padding:clamp(6px,.85vh,10px) clamp(6px,.6vw,10px); border-radius:6px; cursor:pointer; transition:background .18s; }
+.m-brand-row:hover { background:rgba(0,229,255,.08); }
+.m-brand-row:focus-visible { outline:1px solid rgba(0,229,255,.7); outline-offset:-1px; }
+.m-rank { width:clamp(20px,1.8vw,28px); height:clamp(20px,1.8vw,28px); line-height:clamp(20px,1.8vw,28px); text-align:center; border-radius:6px; font-size:clamp(10px,.82vw,13px); font-weight:700; color:#a9e9ff; background:rgba(0,229,255,.1); border:1px solid rgba(0,229,255,.3); font-variant-numeric:tabular-nums; }
+.m-brand.open .m-rank { background:linear-gradient(135deg,#00e5ff,#0a6fd6); color:#02142c; border-color:transparent; box-shadow:0 0 10px rgba(0,229,255,.45); }
+.m-bname { display:flex; align-items:center; gap:clamp(5px,.5vw,8px); min-width:0; font-size:clamp(12px,1.05vw,15.5px); font-weight:600; color:#ecfaff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.m-caret { flex:0 0 auto; width:0; height:0; border-top:4px solid transparent; border-bottom:4px solid transparent; border-left:6px solid #00e5ff; transition:transform .2s; margin-left:1px; }
+.m-brand.open .m-caret { transform:rotate(90deg); }
+.m-rev, .m-avg, .m-cnt, .m-srev { font-variant-numeric:tabular-nums; white-space:nowrap; text-align:right; }
+.m-rev { font-size:clamp(12px,1vw,15px); font-weight:700; color:#e8f9ff; }
+.m-avg { font-size:clamp(11px,.9vw,13.5px); color:#a9d2ec; }
+.m-cnt { font-size:clamp(11px,.85vw,13px); color:#8fb8d6; }
+.m-stores { display:none; padding:0 0 clamp(6px,.8vh,10px) 0; }
+.m-brand.open .m-stores { display:block; }
+.m-store { display:grid; grid-template-columns:minmax(0,1fr) clamp(44px,4vw,64px) clamp(86px,9.4vw,132px); align-items:center; column-gap:clamp(4px,.6vw,12px); padding:clamp(3px,.5vh,6px) clamp(6px,.6vw,10px) clamp(3px,.5vh,6px) clamp(28px,2.6vw,42px); margin-left:clamp(6px,.6vw,10px); border-left:1px solid rgba(0,229,255,.18); background:linear-gradient(90deg, rgba(0,140,255,.08), rgba(0,140,255,0) 85%); border-radius:0 6px 6px 0; }
+.m-sname { min-width:0; font-size:clamp(11px,.9vw,13.5px); color:#c9e6f8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.m-scity { font-size:clamp(10.5px,.82vw,12.5px); color:#7fb0d4; text-align:left; white-space:nowrap; }
+.m-srev { font-size:clamp(11px,.9vw,13.5px); font-weight:600; color:#7dffef; }
+
+@media (max-width:1180px) { .rc-brief { display:none; } }
+@media (max-width:760px) {
+  header { height:auto; min-height:0; flex:0 0 auto; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); grid-template-areas:"nav nav nav" "date title clock"; row-gap:6px; column-gap:6px; padding:8px 10px 9px; }
+  .header-left { display:contents; }
+  .header-nav { grid-area:nav; justify-self:center; gap:6px; }
+  .nav-btn { font-size:11px; padding:4px 11px; }
+  .header-left .date { grid-area:date; justify-self:start; }
+  .title-wrap { grid-area:title; padding:0; }
+  .title-wrap::before, .title-wrap::after { display:none; }
+  .header-right { grid-area:clock; justify-self:end; }
+  .content { gap:8px; padding:8px; }
+  .col { gap:8px; }
+  header .side { font-size:10px; }
+  .panel-title { font-size:11.5px; letter-spacing:.3px; white-space:nowrap; text-overflow:ellipsis; height:auto; min-height:clamp(30px,3.2vh,40px); line-height:1.25; padding:5px 8px 5px clamp(10px,1.2vw,20px); }
+  .donut-wrap { flex-direction:column; gap:4px; }
+  .donut-wrap svg { width:104px; }
+  .lg-row { font-size:10px; margin:4px 0; }
+  .sale-feed { width:170px; }
+  .rc-name { font-size:13px; }
+  .rc-rev .val { font-size:13px; letter-spacing:-.2px; }
+  .rc-stats { font-size:9px; gap:0 6px; }
+  .rc-stats b { margin-left:2px; }
+  .rank-bars { gap:2px; }
+  .rb-row { gap:2px; }
+  .rb-top { font-size:9px; gap:3px; }
+  .rb-rank { width:13px; height:13px; line-height:12px; font-size:8px; border-radius:3px; }
+  .rb-track { height:5px; border-radius:3px; }
+  .rb-fill { border-radius:3px; }
+  .chart-body { padding:0 5px 8px; }
+  .modal-overlay { padding:12px 10px; }
+  .modal-head { padding:14px 46px 12px 14px; gap:8px 10px; }
+  .modal-body { padding:6px 8px 12px; }
+  .m-rank { width:19px; height:19px; line-height:19px; font-size:10px; }
+  .m-store { padding-left:22px; margin-left:4px; }
+}
+#map a { display:none !important; }
+@media (max-width:420px) { header .side { display:none; } }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+  <header>
+    <div class="header-left">
+      <div class="header-nav" id="headerNav"></div>
+      <div class="side date" id="date"></div>
+    </div>
+    <div class="title-wrap"><h1>集团财务数据大屏</h1></div>
+    <div class="header-right"><div class="side clock" id="clock"></div></div>
+    <div class="top-line"></div>
+  </header>
+  <div class="content">
+    <div class="col left">
+      <div class="panel left-panel">
+        <div class="panel-title">业务区域</div>
+        <div class="region-list" id="regionList"></div>
+      </div>
+    </div>
+    <div class="col mid">
+      <div class="panel map-panel">
+        <div class="panel-title">全国门店分布</div>
+        <div class="map-wrap">
+          <div id="map"></div>
+          <div class="map-tint"></div>
+          <div class="map-mask"></div>
+          <div class="map-tooltip" id="mapTooltip"></div>
+          <div class="map-corner-label">全部门店实时分布</div>
+          <div class="sale-feed">
+            <div class="feed-title">新增销售</div>
+            <div class="feed-list" id="feedList"></div>
+          </div>
+          <div class="sale-popup" id="salePopup"></div>
+        </div>
+      </div>
+    </div>
+    <div class="col right">
+      <div class="panel chart-panel">
+        <div class="panel-title">各区域营业额占比</div>
+        <div class="donut-wrap" id="donutChart"></div>
+      </div>
+      <div class="panel chart-panel">
+        <div class="panel-title">近12个月营业额走势</div>
+        <div class="chart-body" id="lineChart"></div>
+      </div>
+      <div class="panel chart-panel">
+        <div class="panel-title">平均营业额对比</div>
+        <div class="chart-body" id="barChart"></div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="regionModal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-panel" id="modalPanel" role="dialog" aria-modal="true" aria-labelledby="mhName" tabindex="-1">
+      <button type="button" class="modal-close" id="modalClose" aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 5 L19 19 M19 5 L5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="modal-head" id="modalHead">
+        <div class="mh-title"><span class="rc-rank" id="mhRank">1</span><span class="mh-name" id="mhName"></span></div>
+        <div class="mh-stats">
+          <div class="mh-stat"><span>总营业额</span><b id="mhRev"></b></div>
+          <div class="mh-stat"><span>平均营业额</span><b id="mhAvg"></b></div>
+          <div class="mh-stat"><span>品牌数</span><b class="mh-plain" id="mhBrands"></b></div>
+        </div>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+var DATA = {"meta":{"totalRevenue":"34,102,300.00","totalStores":57,"totalBrands":15,"avgRule":"平均营业额 = 总营业额 ÷ 门店数，保留两位小数","currency":"元","storeRevenueRule":"门店营业额为品牌营业额的拆分，旗下门店营业额之和等于品牌营业额；品牌平均营业额 = 品牌营业额 ÷ 门店数，保留两位小数"},"regions":[{"name":"酒吧","brands":[{"name":"癸卯兔","fake":false,"revenue":"8,642,300.00","avg":"617,307.14","storeCount":14,"stores":[{"name":"群众青年（泉州店）","city":"泉州","lng":118.68,"lat":24.87,"revenue":"850,171.75"},{"name":"群众青年（福州店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"831,355.21"},{"name":"群众青年（宁波店）","city":"宁波","lng":121.55,"lat":29.87,"revenue":"796,477.24"},{"name":"群众青年（郑州店）","city":"郑州","lng":113.63,"lat":34.75,"revenue":"793,063.93"},{"name":"三横一竖（福州店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"771,620.67"},{"name":"群众青年（南京店）","city":"南京","lng":118.8,"lat":32.06,"revenue":"767,639.91"},{"name":"福州第谷","city":"福州","lng":119.3,"lat":26.07,"revenue":"635,697.32"},{"name":"赤红（福州店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"600,041.72"},{"name":"群众青年（南昌店）","city":"南昌","lng":115.86,"lat":28.68,"revenue":"530,227.30"},{"name":"群众青年（海口店）","city":"海口","lng":110.32,"lat":20.04,"revenue":"463,477.51"},{"name":"第三极（福州店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"438,335.63"},{"name":"群众青年（太原店）","city":"太原","lng":112.55,"lat":37.87,"revenue":"398,271.01"},{"name":"群众青年（济南店）","city":"济南","lng":117.12,"lat":36.65,"revenue":"383,160.46"},{"name":"第三极（龙山店）","city":"龙山","lng":109.43,"lat":29.44,"revenue":"382,760.34"}],"rank":1},{"name":"uday","fake":false,"revenue":"5,120,000.00","avg":"640,000.00","storeCount":8,"stores":[{"name":"UDCD2（成都）","city":"成都","lng":104.07,"lat":30.57,"revenue":"842,655.54"},{"name":"UDNJ（南京）","city":"南京","lng":118.8,"lat":32.06,"revenue":"752,895.99"},{"name":"UDCQ（重庆）","city":"重庆","lng":106.55,"lat":29.56,"revenue":"705,884.15"},{"name":"UDWH（武汉）","city":"武汉","lng":114.31,"lat":30.6,"revenue":"695,344.01"},{"name":"UDTJ（天津）","city":"天津","lng":117.2,"lat":39.08,"revenue":"642,430.59"},{"name":"UDHF（合肥）","city":"合肥","lng":117.23,"lat":31.86,"revenue":"584,062.91"},{"name":"UDCS（长沙）","city":"长沙","lng":112.94,"lat":28.23,"revenue":"468,941.84"},{"name":"UDGWD（西安）","city":"西安","lng":108.94,"lat":34.34,"revenue":"427,784.97"}],"rank":2},{"name":"辰色","fake":false,"revenue":"2,860,000.00","avg":"572,000.00","storeCount":5,"stores":[{"name":"青春九厂（合肥店）","city":"合肥","lng":117.23,"lat":31.86,"revenue":"764,918.86"},{"name":"青春九厂（泉州店）","city":"泉州","lng":118.68,"lat":24.87,"revenue":"760,813.01"},{"name":"辰色酒馆（西安钟楼店）","city":"西安","lng":108.94,"lat":34.34,"revenue":"487,998.00"},{"name":"辰色酒馆（成都339店）","city":"成都","lng":104.07,"lat":30.57,"revenue":"478,179.52"},{"name":"青春九厂（厦门店）","city":"厦门","lng":118.09,"lat":24.48,"revenue":"368,090.61"}],"rank":3},{"name":"其他","fake":false,"revenue":"1,480,000.00","avg":"370,000.00","storeCount":4,"stores":[{"name":"彼岸码头","city":"福州","lng":119.3,"lat":26.07,"revenue":"501,460.93"},{"name":"南京乔威尔","city":"南京","lng":118.8,"lat":32.06,"revenue":"423,115.37"},{"name":"啦蹦（建瓯店）","city":"建瓯","lng":118.36,"lat":27.05,"revenue":"314,263.82"},{"name":"G（福州店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"241,159.88"}],"rank":4},{"name":"梦星南","fake":false,"revenue":"780,000.00","avg":"780,000.00","storeCount":1,"stores":[{"name":"洲（贵阳二店）","city":"贵阳","lng":106.63,"lat":26.65,"revenue":"780,000.00"}],"rank":5},{"name":"佩齐","fake":false,"revenue":"520,000.00","avg":"520,000.00","storeCount":1,"stores":[{"name":"佩齐（贵阳店）","city":"贵阳","lng":106.63,"lat":26.65,"revenue":"520,000.00"}],"rank":6}],"revenue":"19,402,300.00","avg":"587,948.48","brandCount":6,"storeCount":33,"rank":1},{"name":"live house","brands":[{"name":"梦田","fake":false,"revenue":"3,680,000.00","avg":"920,000.00","storeCount":4,"stores":[{"name":"梦田（成都店）","city":"成都","lng":104.07,"lat":30.57,"revenue":"1,154,495.30"},{"name":"梦田（贵阳二店）","city":"贵阳","lng":106.63,"lat":26.65,"revenue":"1,014,921.51"},{"name":"梦田（成都二店）","city":"成都","lng":104.07,"lat":30.57,"revenue":"960,225.89"},{"name":"梦田（佛山店）","city":"佛山","lng":113.12,"lat":23.02,"revenue":"550,357.30"}],"rank":1},{"name":"叁两声","fake":false,"revenue":"760,000.00","avg":"760,000.00","storeCount":1,"stores":[{"name":"叁两声（厦门店）","city":"厦门","lng":118.09,"lat":24.48,"revenue":"760,000.00"}],"rank":2}],"revenue":"4,440,000.00","avg":"888,000.00","brandCount":2,"storeCount":5,"rank":2},{"name":"民谣","brands":[{"name":"民谣","fake":false,"revenue":"4,280,000.00","avg":"713,333.33","storeCount":6,"stores":[{"name":"拾叁唐 liveshow（太古仓店）","city":"广州","lng":113.32,"lat":23.13,"revenue":"947,399.97"},{"name":"民谣流域（珠海店）","city":"珠海","lng":113.58,"lat":22.27,"revenue":"895,689.61"},{"name":"拾叁唐 Livehouse（深圳南山店）","city":"深圳","lng":114.06,"lat":22.54,"revenue":"833,891.94"},{"name":"民谣流域城烧烤酒店（长安店）","city":"西安","lng":108.94,"lat":34.34,"revenue":"712,145.15"},{"name":"拾叁唐 Livehouse（深圳南山店）美食","city":"深圳","lng":114.06,"lat":22.54,"revenue":"451,568.41"},{"name":"拾叁唐 Live Show（花城汇店）","city":"广州","lng":113.32,"lat":23.13,"revenue":"439,304.92"}],"rank":1}],"revenue":"4,280,000.00","avg":"713,333.33","brandCount":1,"storeCount":6,"rank":3},{"name":"餐酒","brands":[{"name":"民谣集","fake":false,"revenue":"1,920,000.00","avg":"960,000.00","storeCount":2,"stores":[{"name":"民谣集（佛山店）","city":"佛山","lng":113.12,"lat":23.02,"revenue":"1,291,157.90"},{"name":"民谣集（江苏盐城店）","city":"盐城","lng":120.16,"lat":33.35,"revenue":"628,842.10"}],"rank":1},{"name":"破歌","fake":false,"revenue":"680,000.00","avg":"680,000.00","storeCount":1,"stores":[{"name":"破歌餐饮","city":"福州","lng":119.3,"lat":26.07,"revenue":"680,000.00"}],"rank":2},{"name":"崔小六","fake":false,"revenue":"450,000.00","avg":"450,000.00","storeCount":1,"stores":[{"name":"幺哥泸州菜","city":"泸州","lng":105.44,"lat":28.87,"revenue":"450,000.00"}],"rank":3}],"revenue":"3,050,000.00","avg":"762,500.00","brandCount":3,"storeCount":4,"rank":4},{"name":"超市","brands":[{"name":"邻里优选","fake":true,"revenue":"1,460,000.00","avg":"365,000.00","storeCount":4,"stores":[{"name":"邻里优选（泉州鲤城店）","city":"泉州","lng":118.68,"lat":24.87,"revenue":"451,401.25"},{"name":"邻里优选（福州鼓楼店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"430,127.45"},{"name":"邻里优选（福州仓山店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"362,039.11"},{"name":"邻里优选（厦门思明店）","city":"厦门","lng":118.09,"lat":24.48,"revenue":"216,432.19"}],"rank":1},{"name":"鲜选便利","fake":true,"revenue":"880,000.00","avg":"293,333.33","storeCount":3,"stores":[{"name":"鲜选便利（佛山禅城店）","city":"佛山","lng":113.12,"lat":23.02,"revenue":"355,944.63"},{"name":"鲜选便利（成都武侯店）","city":"成都","lng":104.07,"lat":30.57,"revenue":"351,281.49"},{"name":"鲜选便利（成都高新店）","city":"成都","lng":104.07,"lat":30.57,"revenue":"172,773.88"}],"rank":2},{"name":"优品集市","fake":true,"revenue":"590,000.00","avg":"295,000.00","storeCount":2,"stores":[{"name":"优品集市（广州天河店）","city":"广州","lng":113.32,"lat":23.13,"revenue":"399,714.68"},{"name":"优品集市（深圳南山店）","city":"深圳","lng":114.06,"lat":22.54,"revenue":"190,285.32"}],"rank":3}],"revenue":"2,930,000.00","avg":"325,555.56","brandCount":3,"storeCount":9,"rank":5}]};
+
+var PALETTE = ['#00e5ff', '#2b8cff', '#7dffef', '#4f7cff', '#00b3c8'];
+
+function parseMoney(s) { return parseFloat(String(s).replace(/,/g, '')); }
+function formatMoney(n) { return n.toLocaleString('en-US', { minimumFractionDigits:2, maximumFractionDigits:2 }); }
+function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+function renderRegions() {
+  var list = document.getElementById('regionList');
+  DATA.regions.forEach(function(r, ri) {
+    var card = document.createElement('div');
+    card.className = 'region-card';
+    card.id = 'rc-' + ri;
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-haspopup', 'dialog');
+    var h = '<div class="rc-head"><div class="rc-rank">' + r.rank + '</div><div class="rc-name">' + r.name + '</div><div class="rc-rev"><span class="lbl">总营业额</span><span class="val">' + r.revenue + '</span></div></div>';
+    h += '<div class="rc-stats"><span>平均营业额 <b>' + r.avg + '</b></span><span>品牌 <b>' + r.brandCount + '</b></span></div>';
+    h += '<div class="rc-brief">';
+    r.brands.forEach(function(b) { h += '<span class="rc-chip">' + b.name + '</span>'; });
+    h += '</div>';
+    card.innerHTML = h;
+    card.addEventListener('click', function() { openRegionModal(ri); });
+    card.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.keyCode === 13 || e.keyCode === 32) { e.preventDefault(); openRegionModal(ri); }
+    });
+    list.appendChild(card);
+  });
+}
+
+var modalRegion = -1;
+
+function flashText(el, text) {
+  if (!el) return;
+  el.textContent = text;
+  el.classList.remove('value-flash');
+  void el.offsetWidth;
+  el.classList.add('value-flash');
+}
+
+function sortedBrands(r) {
+  return r.brands.map(function(b, bi) { return { b: b, bi: bi }; }).sort(function(x, y) {
+    return parseMoney(y.b.revenue) - parseMoney(x.b.revenue);
+  });
+}
+
+function buildModal(ri) {
+  var r = DATA.regions[ri];
+  document.getElementById('mhRank').textContent = r.rank;
+  document.getElementById('mhName').textContent = r.name;
+  document.getElementById('mhRev').textContent = r.revenue;
+  document.getElementById('mhAvg').textContent = r.avg;
+  document.getElementById('mhBrands').textContent = r.brandCount;
+  var h = '<div class="m-head-row"><span class="m-hrank">排名</span><span class="m-hname">品牌</span><span class="m-hrev">营业额</span><span class="m-havg">平均营业额</span><span class="m-hcnt">门店数</span></div>';
+  sortedBrands(r).forEach(function(item, idx) {
+    var b = item.b;
+    h += '<div class="m-brand" data-bi="' + item.bi + '">';
+    h += '<div class="m-brand-row" role="button" tabindex="0" aria-expanded="false"><span class="m-rank">' + (idx + 1) + '</span><span class="m-bname"><i class="m-caret"></i>' + b.name + '</span><span class="m-rev">' + b.revenue + '</span><span class="m-avg">' + b.avg + '</span><span class="m-cnt">' + b.storeCount + ' 店</span></div>';
+    h += '<div class="m-stores">';
+    b.stores.forEach(function(s, si) {
+      h += '<div class="m-store" data-si="' + si + '"><span class="m-sname">' + s.name + '</span><span class="m-scity">' + s.city + '</span><span class="m-srev">' + formatMoney(parseMoney(s.revenue)) + '</span></div>';
+    });
+    h += '</div></div>';
+  });
+  var body = document.getElementById('modalBody');
+  body.innerHTML = h;
+  body.scrollTop = 0;
+  body.querySelectorAll('.m-brand-row').forEach(function(row) {
+    var toggle = function() {
+      var wrap = row.parentElement;
+      var open = wrap.classList.toggle('open');
+      row.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    row.addEventListener('click', toggle);
+    row.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.keyCode === 13 || e.keyCode === 32) { e.preventDefault(); toggle(); }
+    });
+  });
+}
+
+function openRegionModal(ri) {
+  modalRegion = ri;
+  buildModal(ri);
+  var ov = document.getElementById('regionModal');
+  ov.classList.add('open');
+  ov.setAttribute('aria-hidden', 'false');
+  var panel = document.getElementById('modalPanel');
+  if (panel) panel.focus({ preventScroll: true });
+}
+
+function closeRegionModal() {
+  if (modalRegion < 0) return;
+  modalRegion = -1;
+  var ov = document.getElementById('regionModal');
+  ov.classList.remove('open');
+  ov.setAttribute('aria-hidden', 'true');
+}
+
+function updateModalLive(it) {
+  if (modalRegion < 0 || modalRegion !== it.regionIndex) return;
+  var r = it.region;
+  var b = it.brand;
+  var st = it.store;
+  flashText(document.getElementById('mhRev'), r.revenue);
+  flashText(document.getElementById('mhAvg'), r.avg);
+  var body = document.getElementById('modalBody');
+  var bi = r.brands.indexOf(b);
+  var wrap = body.querySelector('.m-brand[data-bi="' + bi + '"]');
+  if (!wrap) return;
+  flashText(wrap.querySelector('.m-rev'), b.revenue);
+  flashText(wrap.querySelector('.m-avg'), b.avg);
+  var si = b.stores.indexOf(st);
+  var srev = wrap.querySelector('.m-store[data-si="' + si + '"] .m-srev');
+  if (srev) flashText(srev, formatMoney(parseMoney(st.revenue)));
+}
+
+function renderDonut() {
+  var total = parseMoney(DATA.meta.totalRevenue);
+  var C = 2 * Math.PI * 84;
+  var cum = 0;
+  var s = '<svg viewBox="0 0 220 220">';
+  s += '<circle cx="110" cy="110" r="84" fill="none" stroke="rgba(0,229,255,0.10)" stroke-width="18"/>';
+  DATA.regions.forEach(function(r, i) {
+    var len = parseMoney(r.revenue) / total * C;
+    s += '<circle cx="110" cy="110" r="84" fill="none" stroke="' + PALETTE[i] + '" stroke-width="18" stroke-dasharray="' + Math.max(0, len - 3).toFixed(2) + ' ' + (C - len + 3).toFixed(2) + '" stroke-dashoffset="' + (-cum).toFixed(2) + '" transform="rotate(-90 110 110)" style="filter:drop-shadow(0 0 4px ' + PALETTE[i] + ')"/>';
+    cum += len;
+  });
+  s += '<text x="110" y="103" fill="#7fb0d4" font-size="12" text-anchor="middle">总营业额</text>';
+  s += '<text x="110" y="125" fill="#eaffff" font-size="15" font-weight="700" text-anchor="middle">' + DATA.meta.totalRevenue + '</text>';
+  s += '</svg>';
+  var lg = '<div class="legend">';
+  DATA.regions.forEach(function(r, i) {
+    var pct = (parseMoney(r.revenue) / total * 100).toFixed(1);
+    lg += '<div class="lg-row"><span class="lg-sw" style="background:' + PALETTE[i] + ';color:' + PALETTE[i] + '"></span><span class="lg-name">' + r.name + '</span><span class="lg-pct">' + pct + '%</span></div>';
+  });
+  lg += '</div>';
+  document.getElementById('donutChart').innerHTML = s + lg;
+}
+
+function renderLine() {
+  var total = parseMoney(DATA.meta.totalRevenue);
+  var base = total / 12;
+  var vals = [];
+  for (var i = 0; i < 12; i++) {
+    vals.push(base * (0.70 + i * 0.045 + (i % 3 === 0 ? 0.05 : 0)));
+  }
+  var max = Math.max.apply(null, vals) * 1.08;
+  var L = 42, R = 452, T = 20, B = 150;
+  var pts = vals.map(function(v, i) {
+    return [L + (R - L) * i / 11, B - (v / max) * (B - T)];
+  });
+  var lineD = 'M' + pts.map(function(p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L');
+  var areaD = lineD + ' L' + R + ' ' + B + ' L' + L + ' ' + B + ' Z';
+  var s = '<svg viewBox="0 0 470 195" style="width:100%;height:100%">';
+  s += '<defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00e5ff" stop-opacity="0.45"/><stop offset="1" stop-color="#00e5ff" stop-opacity="0"/></linearGradient></defs>';
+  for (var g = 0; g < 4; g++) {
+    var gy = T + (B - T) * g / 3;
+    s += '<line x1="' + L + '" y1="' + gy + '" x2="' + R + '" y2="' + gy + '" stroke="rgba(0,229,255,0.10)" stroke-width="1"/>';
+  }
+  s += '<path d="' + areaD + '" fill="url(#areaGrad)"/>';
+  s += '<path d="' + lineD + '" fill="none" stroke="#00e5ff" stroke-width="2.5" style="filter:drop-shadow(0 0 5px rgba(0,229,255,0.8))"/>';
+  pts.forEach(function(p, i) {
+    s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.5" fill="#eaffff" stroke="#00e5ff" stroke-width="1.5"><title>' + (i + 1) + '月 ' + formatMoney(vals[i]) + '</title></circle>';
+    s += '<text x="' + p[0].toFixed(1) + '" y="178" fill="#7fb0d4" font-size="11" text-anchor="middle">' + (i + 1) + '月</text>';
+  });
+  var lp = pts[11];
+  s += '<text x="' + (lp[0] - 5).toFixed(1) + '" y="' + (lp[1] - 11).toFixed(1) + '" fill="#7dffef" font-size="11" text-anchor="end">' + formatMoney(vals[11]) + '</text>';
+  s += '</svg>';
+  document.getElementById('lineChart').innerHTML = s;
+}
+
+function renderBar() {
+  var regs = DATA.regions.slice().sort(function(a, b) { return parseMoney(b.avg) - parseMoney(a.avg); });
+  var max = parseMoney(regs[0].avg) || 1;
+  var s = '<div class="rank-bars">';
+  regs.forEach(function(r, i) {
+    var v = parseMoney(r.avg);
+    var pct = Math.max(4, Math.min(100, v / max * 100));
+    s += '<div class="rb-row' + (i === 0 ? ' rank-top' : '') + '">';
+    s += '<div class="rb-top"><span class="rb-rank">' + (i + 1) + '</span><span class="rb-name">' + r.name + '</span><span class="rb-amt">' + r.avg + '</span></div>';
+    s += '<div class="rb-track"><div class="rb-fill" style="width:' + pct.toFixed(2) + '%"></div></div>';
+    s += '</div>';
+  });
+  s += '</div>';
+  document.getElementById('barChart').innerHTML = s;
+}
+
+function renderNav() {
+  var nav = document.getElementById('headerNav');
+  if (!nav) return;
+  DATA.regions.forEach(function(r) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'nav-btn';
+    btn.textContent = r.name;
+    nav.appendChild(btn);
+  });
+}
+
+function initRegionModal() {
+  var ov = document.getElementById('regionModal');
+  if (!ov) return;
+  document.getElementById('modalBackdrop').addEventListener('click', closeRegionModal);
+  document.getElementById('modalClose').addEventListener('click', function(e) { e.stopPropagation(); closeRegionModal(); });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' || e.key === 'Esc' || e.keyCode === 27) closeRegionModal();
+  });
+}
+
+function addCorners() {
+  document.querySelectorAll('.panel').forEach(function(p) {
+    ['tl','tr','bl','br'].forEach(function(c) {
+      var e = document.createElement('i');
+      e.className = 'corner ' + c;
+      p.appendChild(e);
+    });
+  });
+}
+
+function tick() {
+  var d = new Date();
+  var wk = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][d.getDay()];
+  document.getElementById('date').textContent = d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + wk;
+  document.getElementById('clock').textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+}
+
+renderNav();
+renderRegions();
+renderDonut();
+renderLine();
+renderBar();
+addCorners();
+initRegionModal();
+tick();
+setInterval(tick, 1000);
+window._TMapSecurityConfig = { serviceHost: 'http://127.0.0.1:__WB_HTTP_PORT__/_TMapService/_wbt/__WB_TMAP_SECRET__' };
+</script>
+<script src="https://map.qq.com/api/gljs?v=1.exp"></script>
+<script>
+(function() {
+  var map = null;
+  var markers = null;
+  var stores = [];
+  var activeIndex = -1;
+  var mapEl = document.getElementById('map');
+  var tooltip = document.getElementById('mapTooltip');
+  var lastPointer = null;
+  mapEl.addEventListener('mousemove', function(e) {
+    lastPointer = { x: e.clientX, y: e.clientY };
+  });
+
+  DATA.regions.forEach(function(r, ri) {
+    r.brands.forEach(function(b) {
+      b.stores.forEach(function(st) {
+        stores.push({ store: st, brand: b, region: r, regionIndex: ri });
+      });
+    });
+  });
+
+  function iconDataUri(size) {
+    var c = size / 2;
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '">' +
+      '<defs><radialGradient id="g"><stop offset="0" stop-color="#ffffff"/><stop offset="0.3" stop-color="#00f0ff"/><stop offset="0.68" stop-color="#00f0ff" stop-opacity="0.65"/><stop offset="1" stop-color="#00f0ff" stop-opacity="0"/></radialGradient></defs>' +
+      '<circle cx="' + c + '" cy="' + c + '" r="' + c + '" fill="url(#g)"/>' +
+      '<circle cx="' + c + '" cy="' + c + '" r="' + (size > 40 ? 6 : 4.5) + '" fill="#ffffff"/>' +
+      '</svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  function makeStyle(size) {
+    return new TMap.MarkerStyle({
+      width: size,
+      height: size,
+      anchor: { x: size / 2, y: size / 2 },
+      src: iconDataUri(size)
+    });
+  }
+
+  function positionOf(it) {
+    return new TMap.LatLng(it.store.lat, it.store.lng);
+  }
+
+  function eventClientPoint(evt) {
+    var candidates = [evt.originalEvent, evt.event, evt.domEvent, evt.mouseEvent, evt];
+    for (var i = 0; i < candidates.length; i++) {
+      var e = candidates[i];
+      if (e && typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+        return { x: e.clientX, y: e.clientY };
+      }
+    }
+    if (evt.point) {
+      var pt = evt.point;
+      if (typeof pt.screenX === 'number' && typeof pt.screenY === 'number') {
+        return { x: pt.screenX, y: pt.screenY };
+      }
+      if (typeof pt.x === 'number' && typeof pt.y === 'number') {
+        var rect = mapEl.getBoundingClientRect();
+        var sx = mapEl.offsetWidth ? rect.width / mapEl.offsetWidth : 1;
+        var sy = mapEl.offsetHeight ? rect.height / mapEl.offsetHeight : 1;
+        return { x: rect.left + pt.x * (sx || 1), y: rect.top + pt.y * (sy || 1) };
+      }
+    }
+    return lastPointer;
+  }
+
+  function showTooltip(evt, it) {
+    var p = eventClientPoint(evt);
+    if (!p) { tooltip.style.display = 'none'; return; }
+    var wrap = mapEl.parentElement;
+    var rect = wrap.getBoundingClientRect();
+    var sx = wrap.offsetWidth ? rect.width / wrap.offsetWidth : 1;
+    var sy = wrap.offsetHeight ? rect.height / wrap.offsetHeight : 1;
+    var x = (p.x - rect.left) / (sx || 1) + 12;
+    var y = (p.y - rect.top) / (sy || 1) + 12;
+    if (x + 220 > wrap.offsetWidth) x = wrap.offsetWidth - 220;
+    if (y + 34 > wrap.offsetHeight) y = wrap.offsetHeight - 34;
+    if (x < 4) x = 4;
+    if (y < 4) y = 4;
+    tooltip.textContent = it.store.name + ' ' + it.store.city;
+    tooltip.style.left = x + 'px';
+    tooltip.style.top = y + 'px';
+    tooltip.style.display = 'block';
+  }
+
+  function setActive(idx, on) {
+    if (!markers || idx < 0 || idx >= stores.length) return;
+    markers.updateGeometries([{ id: String(idx), styleId: on ? 'active' : 'normal', position: positionOf(stores[idx]) }]);
+  }
+
+  function syncMapSize() {
+    mapEl.style.height = Math.max(320, mapEl.parentElement.clientHeight) + 'px';
+    if (map && typeof map.resize === 'function') map.resize();
+  }
+  syncMapSize();
+  window.addEventListener('resize', syncMapSize);
+  try {
+    map = new TMap.Map('map', {
+      zoom: 4,
+      center: new TMap.LatLng(36, 104),
+      viewMode: '2D',
+      showControl: false,
+      draggable: false,
+      scrollable: false,
+      doubleClickZoom: false
+    });
+    markers = new TMap.MultiMarker({
+      map: map,
+      styles: {
+        normal: makeStyle(36),
+        active: makeStyle(72)
+      },
+      geometries: stores.map(function(it, idx) {
+        return { id: String(idx), styleId: 'normal', position: positionOf(it) };
+      })
+    });
+    function handleHover(evt) {
+      if (!evt || !evt.geometry || evt.geometry.id === undefined) {
+        tooltip.style.display = 'none';
+        return;
+      }
+      var it = stores[parseInt(evt.geometry.id, 10)];
+      if (it) showTooltip(evt, it);
+      else tooltip.style.display = 'none';
+    }
+    markers.on('hover', handleHover);
+    markers.on('mouseover', handleHover);
+    markers.on('mousemove', handleHover);
+    markers.on('click', handleHover);
+    syncMapSize();
+  } catch (e) {
+    map = null;
+    markers = null;
+  }
+
+  function flashRegion(ri) {
+    var card = document.getElementById('rc-' + ri);
+    if (!card) return;
+    card.classList.remove('flash');
+    void card.offsetWidth;
+    card.classList.add('flash');
+    setTimeout(function() { card.classList.remove('flash'); }, 2500);
+  }
+
+  function projectStorePoint(it) {
+    if (!map) return null;
+    try {
+      var ll = positionOf(it);
+      var pt = null;
+      if (typeof map.projectToContainer === 'function') pt = map.projectToContainer(ll);
+      if ((!pt || !isFinite(pt.x) || !isFinite(pt.y)) && typeof map.project === 'function') pt = map.project(ll);
+      if (pt && isFinite(pt.x) && isFinite(pt.y)) return { x: pt.x, y: pt.y };
+    } catch (e) {}
+    return null;
+  }
+
+  function positionPopup(pop, idx) {
+    var wrap = mapEl.parentElement;
+    pop.classList.remove('arrow-top');
+    pop.style.display = 'block';
+    pop.style.left = '0px';
+    pop.style.top = '0px';
+    var pw = pop.offsetWidth, ph = pop.offsetHeight;
+    var ww = wrap.clientWidth, wh = wrap.clientHeight;
+    var p = projectStorePoint(stores[idx]);
+    var left, top, below = false;
+    if (p) {
+      left = p.x - pw / 2;
+      top = p.y - ph - 14;
+      if (top < 8) { top = p.y + 18; below = true; }
+      if (left < 8) left = 8;
+      if (left + pw > ww - 8) left = ww - pw - 8;
+      if (top + ph > wh - 8) top = wh - ph - 8;
+      if (top < 8) top = 8;
+    } else {
+      left = ww - pw - 12;
+      top = wh - ph - 12;
+    }
+    if (left < 8) left = 8;
+    if (top < 8) top = 8;
+    pop.style.left = left + 'px';
+    pop.style.top = top + 'px';
+    if (below) pop.classList.add('arrow-top');
+    if (p) {
+      var ax = Math.max(14, Math.min(pw - 14, p.x - left));
+      pop.style.setProperty('--arrow-x', ax + 'px');
+    } else {
+      pop.style.setProperty('--arrow-x', '50%');
+    }
+  }
+
+  function round2(n) { return Math.round(n * 100) / 100; }
+
+  function flashValue(el) {
+    if (!el) return;
+    el.classList.remove('value-flash');
+    void el.offsetWidth;
+    el.classList.add('value-flash');
+  }
+
+  function applySaleUpdate(it, amt) {
+    var b = it.brand;
+    var r = it.region;
+    var st = it.store;
+
+    b.revenue = formatMoney(round2(parseMoney(b.revenue) + amt));
+    b.avg = formatMoney(round2(parseMoney(b.revenue) / b.storeCount));
+    st.revenue = formatMoney(round2(parseMoney(st.revenue) + amt));
+
+    var regionSum = 0;
+    r.brands.forEach(function(x) { regionSum += parseMoney(x.revenue); });
+    r.revenue = formatMoney(round2(regionSum));
+    r.avg = formatMoney(round2(parseMoney(r.revenue) / r.storeCount));
+
+    DATA.meta.totalRevenue = formatMoney(round2(parseMoney(DATA.meta.totalRevenue) + amt));
+
+    var card = document.getElementById('rc-' + it.regionIndex);
+    if (card) {
+      var valEl = card.querySelector('.rc-rev .val');
+      var avgEl = card.querySelector('.rc-stats b');
+      if (valEl) { valEl.textContent = r.revenue; flashValue(valEl); }
+      if (avgEl) { avgEl.textContent = r.avg; flashValue(avgEl); }
+    }
+
+    if (typeof updateModalLive === 'function') updateModalLive(it);
+
+    renderDonut();
+    renderBar();
+  }
+
+  function triggerSale() {
+    if (!markers || !stores.length) return;
+    var idx = Math.floor(Math.random() * stores.length);
+    var it = stores[idx];
+    var br = parseMoney(it.brand.revenue);
+    var amt = round2(br * (0.0015 + Math.random() * 0.004));
+    var amtStr = formatMoney(amt);
+
+    if (activeIndex >= 0) setActive(activeIndex, false);
+    activeIndex = idx;
+    setActive(idx, true);
+
+    applySaleUpdate(it, amt);
+
+    var pop = document.getElementById('salePopup');
+    pop.innerHTML = '<div class="sp-amt">' + amtStr + '</div><div class="sp-row">品牌 ' + it.brand.name + '</div><div class="sp-row">门店 ' + it.store.name + '</div>';
+    positionPopup(pop, idx);
+
+    var d = new Date();
+    var t = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+    var fl = document.getElementById('feedList');
+    var row = document.createElement('div');
+    row.innerHTML = '<span class="ft">' + t + ' ' + it.store.name + '</span><span class="amt">' + amtStr + '</span>';
+    fl.insertBefore(row, fl.firstChild);
+    while (fl.children.length > 5) fl.removeChild(fl.lastChild);
+
+    flashRegion(it.regionIndex);
+
+    setTimeout(function() {
+      pop.style.display = 'none';
+      if (activeIndex === idx) {
+        setActive(idx, false);
+        activeIndex = -1;
+      }
+    }, 3300);
+  }
+
+  setInterval(triggerSale, 4000);
+  setTimeout(triggerSale, 2600);
+})();
+</script>
+</body>
+</html>

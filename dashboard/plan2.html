@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>集团财务数据大屏</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:100%; height:100%; overflow:hidden; background:#030a1c; font-family:"Microsoft YaHei","PingFang SC","Helvetica Neue",Arial,sans-serif; }
+#app { position:relative; width:100vw; height:100vh; overflow:hidden; display:flex; flex-direction:column;
+  background:radial-gradient(ellipse at 50% -12%, #164273 0%, #0c2249 36%, #071734 66%, #040c22 100%); }
+.bg-grid { position:absolute; inset:0; pointer-events:none; background-image:linear-gradient(rgba(0,160,255,0.045) 1px,transparent 1px),linear-gradient(90deg,rgba(0,160,255,0.045) 1px,transparent 1px); background-size:clamp(42px,4vw,64px) clamp(42px,4vw,64px); }
+.bg-glow { position:absolute; left:50%; top:-12vh; width:70vw; height:34vh; transform:translateX(-50%); pointer-events:none; background:radial-gradient(ellipse,rgba(0,180,255,0.16),transparent 70%); }
+
+/* 地图底层：平铺整个页面 */
+.map-panel { position:absolute; inset:0; z-index:0; overflow:hidden; background-color:#05122c;
+  background-image:linear-gradient(rgba(0,150,255,0.08) 1px,transparent 1px),linear-gradient(90deg,rgba(0,150,255,0.08) 1px,transparent 1px); background-size:clamp(32px,3vw,44px) clamp(32px,3vw,44px); }
+#map { position:absolute; inset:0; }
+#map canvas { filter:url(#mapTint) brightness(.5) saturate(1.1); }
+
+/* 顶部标题条 ~8% */
+header { position:relative; z-index:4; flex:0 0 8vh; min-height:52px; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(180deg, rgba(4,12,34,.96) 0%, rgba(5,17,44,.86) 62%, rgba(5,17,44,.40) 100%); }
+header .side { position:absolute; top:50%; transform:translateY(-50%); font-size:clamp(11px,.85vw,14px); letter-spacing:1px; color:#8fb8d6; white-space:nowrap; }
+header .date { left:clamp(14px,1.5vw,30px); }
+header .clock { right:clamp(14px,1.5vw,30px); font-size:clamp(14px,1.1vw,19px); color:#d7efff; font-weight:600; letter-spacing:2px; font-variant-numeric:tabular-nums; }
+.title-wrap { position:relative; padding:0 clamp(40px,5vw,110px); text-align:center; }
+/* 标题左侧的业务区域按钮：仅展示，不跳转、不联动 */
+.head-tabs { position:absolute; top:50%; transform:translateY(-50%); display:flex; align-items:center; gap:clamp(4px,.4vw,8px); z-index:5;
+  right:calc(50% + clamp(80px,8vw,136px) + clamp(16px,2vw,40px) + clamp(40px,5vw,110px) + 14px); }
+.htab { appearance:none; -webkit-appearance:none; cursor:pointer; white-space:nowrap; font-family:inherit; font-weight:600; letter-spacing:1px; line-height:1;
+  font-size:clamp(11px,.8vw,14px); padding:clamp(5px,.55vw,8px) clamp(6px,.55vw,10px); color:#bfeaff;
+  background:rgba(8,30,70,.72); border:1px solid rgba(0,229,255,.55); border-radius:6px;
+  box-shadow:0 0 10px rgba(0,140,255,.22),inset 0 0 10px rgba(0,140,255,.12); transition:border-color .2s,box-shadow .2s,color .2s,background .2s; }
+.htab:hover, .htab:focus-visible { border-color:#00e5ff; color:#f2fcff; background:rgba(0,120,200,.25); box-shadow:0 0 16px rgba(0,229,255,.75),inset 0 0 12px rgba(0,229,255,.22); outline:none; }
+h1 { margin:0; font-size:clamp(20px,2vw,34px); font-weight:700; letter-spacing:clamp(4px,.5vw,10px); color:#f2fcff; line-height:1.15;
+  text-shadow:0 0 10px rgba(0,229,255,0.85),0 0 28px rgba(43,140,255,0.65),0 0 60px rgba(0,140,255,0.35); }
+.title-wrap::before, .title-wrap::after { content:''; position:absolute; top:50%; width:clamp(24px,3vw,48px); height:8px; border-top:2px solid rgba(0,229,255,0.75); border-bottom:1px solid rgba(0,229,255,0.35); }
+.title-wrap::before { left:0; transform:translateY(-50%) skewX(-35deg); }
+.title-wrap::after { right:0; transform:translateY(-50%) skewX(35deg); }
+.top-line { position:absolute; bottom:0; left:clamp(14px,1.6vw,32px); right:clamp(14px,1.6vw,32px); height:2px; background:linear-gradient(90deg,transparent,rgba(0,229,255,0.25) 12%,#00e5ff 50%,rgba(0,229,255,0.25) 88%,transparent); box-shadow:0 0 16px rgba(0,229,255,0.75); }
+
+/* 主区：横屏栅格。底部一排五张区域卡；左列两张、右列两张统计图；其余留给地图 */
+.board { position:relative; z-index:2; flex:1; min-height:0; width:100%;
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr));
+  grid-template-rows:minmax(0,1fr) minmax(0,1fr) clamp(204px,28.5vh,272px);
+  column-gap:clamp(8px,.8vw,14px); row-gap:clamp(8px,1vh,14px);
+  padding:0 clamp(8px,1.2vw,20px) clamp(8px,1.4vh,16px); }
+#ring, #charts { display:contents; }
+.map-window { display:none; }
+
+/* 通用面板 */
+.panel { position:relative; border-radius:10px; background:rgba(8,25,60,.94); border:1px solid rgba(0,229,255,.35);
+  box-shadow:0 0 20px rgba(0,140,255,.2),inset 0 0 26px rgba(0,140,255,.08); overflow:hidden; }
+.corner { position:absolute; width:13px; height:13px; pointer-events:none; z-index:9; }
+.corner.tl{top:-1px;left:-1px;border-top:2px solid #00e5ff;border-left:2px solid #00e5ff;border-top-left-radius:10px}
+.corner.tr{top:-1px;right:-1px;border-top:2px solid #00e5ff;border-right:2px solid #00e5ff;border-top-right-radius:10px}
+.corner.bl{bottom:-1px;left:-1px;border-bottom:2px solid #00e5ff;border-left:2px solid #00e5ff;border-bottom-left-radius:10px}
+.corner.br{bottom:-1px;right:-1px;border-bottom:2px solid #00e5ff;border-right:2px solid #00e5ff;border-bottom-right-radius:10px}
+.panel-title { position:relative; height:clamp(24px,2.4vh,34px); line-height:clamp(24px,2.4vh,34px); padding-left:clamp(10px,1vw,16px);
+  font-size:clamp(12px,.9vw,15px); letter-spacing:1px; color:#e4f6ff; font-weight:600; white-space:nowrap; }
+.panel-title::before { content:''; position:absolute; left:0; top:22%; bottom:22%; width:3px; background:#00e5ff; box-shadow:0 0 12px #00e5ff; }
+.panel-title::after { content:''; position:absolute; left:0; right:10px; bottom:0; height:1px; background:linear-gradient(90deg,rgba(0,229,255,0.45),transparent); }
+
+/* 区域卡片（浮在地图上的半透明深蓝卡片） */
+.r-card { position:relative; z-index:10; cursor:pointer; min-width:0; border-radius:10px; padding:clamp(8px,.8vh,14px) clamp(10px,1vw,16px);
+  background:rgba(8,25,60,.92); border:1px solid rgba(0,229,255,.35);
+  box-shadow:0 0 20px rgba(0,140,255,.18),inset 0 0 20px rgba(0,140,255,.08); display:flex; flex-direction:column;
+  transition:border-color .2s,box-shadow .2s,background .2s; }
+.r-card:hover, .r-card.focus { border-color:#00e5ff; background:rgba(12,38,84,.94); box-shadow:0 0 28px rgba(0,229,255,.5),inset 0 0 20px rgba(0,229,255,.12); }
+.r-card.expanded, .r-card.flash, .r-card:hover { z-index:45; }
+.r-card.flash { animation:cardFlash 2.6s ease; }
+@keyframes cardFlash { 0%,100%{ border-color:rgba(0,229,255,.35); box-shadow:0 0 20px rgba(0,140,255,.18);} 18%,60%{ border-color:#8dfff0; box-shadow:0 0 36px rgba(0,229,255,.85),inset 0 0 24px rgba(0,229,255,.22);} }
+/* 营业额变化时数字闪亮并轻微放大，可重复触发 */
+.num-bump { animation:numBump 1.2s ease-out; }
+@keyframes numBump {
+  0% { color:#ffffff; text-shadow:0 0 18px rgba(0,229,255,1),0 0 34px rgba(125,255,239,0.9); transform:scale(1.22); }
+  40% { color:#c8fffa; text-shadow:0 0 14px rgba(0,229,255,0.95),0 0 26px rgba(125,255,239,0.65); transform:scale(1.1); }
+  100% { transform:scale(1); }
+}
+.rc-corner { position:absolute; width:11px; height:11px; pointer-events:none; }
+.rc-corner.tl{top:-1px;left:-1px;border-top:2px solid #00e5ff;border-left:2px solid #00e5ff;border-top-left-radius:10px}
+.rc-corner.br{bottom:-1px;right:-1px;border-bottom:2px solid #00e5ff;border-right:2px solid #00e5ff;border-bottom-right-radius:10px}
+
+/* 横屏落位：底部一排五张区域卡，左列两张统计图，右列两张统计图 */
+#rc-0 { grid-column:1; grid-row:3; }
+#rc-1 { grid-column:2; grid-row:3; }
+#rc-2 { grid-column:3; grid-row:3; }
+#rc-3 { grid-column:4; grid-row:3; }
+#rc-4 { grid-column:5; grid-row:3; }
+#chartDonut { grid-column:1; grid-row:1; }
+#chartLine { grid-column:1; grid-row:2; }
+#chartBar { grid-column:5; grid-row:1; }
+#chartStore { grid-column:5; grid-row:2; }
+#rc-3 .rc-detail, #rc-4 .rc-detail { left:auto; right:0; }
+
+.rc-head { display:flex; align-items:center; gap:clamp(6px,.7vw,10px); flex:0 0 auto; }
+.rc-rank { width:clamp(24px,2vw,32px); height:clamp(24px,2vw,32px); line-height:clamp(24px,2vw,32px); text-align:center; border-radius:6px; flex:0 0 auto;
+  background:linear-gradient(135deg,#00e5ff,#0a6fd6); color:#02142c; font-weight:800; font-size:clamp(13px,1vw,16px); box-shadow:0 0 12px rgba(0,229,255,0.45); }
+.rc-name { flex:1; min-width:0; font-size:clamp(15px,1.3vw,20px); font-weight:700; color:#ecfaff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.rc-revline { flex:0 0 auto; text-align:right; }
+.rc-revline span { display:block; font-size:clamp(10px,.8vw,12px); color:#7fb0d4; line-height:1.1; }
+.rc-rev { display:block; margin-top:2px; font-size:clamp(14px,1.15vw,18px); font-weight:700; color:#7dffef; text-shadow:0 0 9px rgba(0,229,255,0.45);
+  font-variant-numeric:tabular-nums; font-family:"DIN Alternate","Bahnschrift",Consolas,monospace; white-space:nowrap; transform-origin:right center; }
+.rc-meta { display:flex; gap:clamp(10px,1.2vw,20px); padding:clamp(4px,.5vh,7px) 0; font-size:clamp(11px,.85vw,13px); color:#7fb0d4; flex:0 0 auto; }
+.rc-meta b { color:#d7efff; font-weight:600; margin-left:3px; font-variant-numeric:tabular-nums; display:inline-block; transform-origin:left center; }
+.rc-brands { display:flex; flex-wrap:wrap; align-items:flex-start; align-content:flex-start; gap:clamp(3px,.45vh,5px) 5px; overflow-y:auto; padding-bottom:2px; flex:1; min-height:0; scrollbar-width:none; }
+.rc-brands::-webkit-scrollbar { display:none; }
+.btag { display:flex; align-items:center; gap:5px; flex:0 0 auto; width:100%; font-size:clamp(10px,.78vw,12px); color:#c9e8fa; background:rgba(0,229,255,0.07); border:1px solid rgba(0,229,255,0.16); padding:clamp(2px,.3vh,4px) clamp(5px,.5vw,8px); border-radius:4px; white-space:nowrap; }
+.btag i { color:#00e5ff; font-style:normal; font-weight:700; margin-right:2px; }
+.btag em { color:#e8f9ff; font-style:normal; margin-left:auto; font-variant-numeric:tabular-nums; transform-origin:right center; }
+.btag u { color:#8fb8d6; text-decoration:none; margin-left:4px; }
+.rc-detail { display:none; position:absolute; left:0; width:max(100%,clamp(280px,25vw,390px)); max-height:clamp(200px,40vh,360px); overflow-y:auto; top:100%; margin-top:8px;
+  padding:clamp(7px,.7vw,11px) clamp(8px,.8vw,12px); background:rgba(6,22,52,.98); border:1px solid rgba(0,229,255,.45); border-radius:10px;
+  box-shadow:0 0 30px rgba(0,140,255,.35); z-index:30; }
+.r-card.detail-up .rc-detail { top:auto; bottom:100%; margin-top:0; margin-bottom:8px; }
+.rc-detail::-webkit-scrollbar { width:5px; }
+.rc-detail::-webkit-scrollbar-thumb { background:rgba(0,229,255,0.35); border-radius:3px; }
+.r-card.expanded .rc-detail { display:block; }
+.dt-brow { display:flex; align-items:center; gap:7px; padding:clamp(4px,.5vh,6px) 4px; font-size:clamp(11px,.85vw,13px); color:#c9e8fa; border-bottom:1px dashed rgba(0,229,255,0.14); cursor:pointer; border-radius:4px; }
+.dt-brow:hover { background:rgba(0,229,255,0.1); }
+.dt-rank { width:16px; flex:0 0 16px; color:#00e5ff; font-weight:700; }
+.dt-name { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dt-rev { color:#e8f9ff; flex:0 0 auto; font-variant-numeric:tabular-nums; transform-origin:right center; }
+.dt-cnt { color:#8fb8d6; flex:0 0 auto; min-width:32px; text-align:right; }
+.dt-stores { display:none; padding:3px 0 6px 20px; }
+.dt-stores.show { display:block; }
+.dt-store { display:flex; align-items:center; gap:6px; font-size:clamp(10px,.8vw,12px); color:#8fb8d6; padding:2px 0; white-space:nowrap; }
+.ds-name { flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.dt-store em { color:#00e5ff; font-style:normal; flex:0 0 auto; }
+.ds-rev { flex:0 0 auto; margin-left:auto; color:#7dffef; font-weight:600; font-variant-numeric:tabular-nums; font-family:"DIN Alternate","Bahnschrift",Consolas,monospace; transform-origin:right center; }
+
+/* 统计图面板 */
+.chart { position:relative; z-index:5; display:flex; flex-direction:column; min-width:0; min-height:0; }
+.chart .cbody { position:relative; flex:1; min-height:0; }
+
+.donut-wrap { display:flex; align-items:center; justify-content:center; gap:clamp(6px,.7vw,14px); height:100%; padding:0 clamp(8px,.7vw,14px); }
+.donut-wrap svg { width:clamp(78px,min(8.3vw,24vh),190px); height:auto; aspect-ratio:1 / 1; flex:0 0 auto; }
+.donut-legend { flex:1; min-width:0; height:100%; display:flex; flex-direction:column; justify-content:space-evenly; }
+.dl-row { display:flex; align-items:center; gap:5px; font-size:clamp(11px,.82vw,14px); color:#bcdff5; margin:0; }
+.dl-row i { width:8px; height:8px; border-radius:2px; flex:0 0 8px; box-shadow:0 0 6px currentColor; }
+.dl-row span { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dl-row b { color:#7dffef; font-weight:700; font-variant-numeric:tabular-nums; }
+.chart-body { height:100%; padding:0 clamp(4px,.5vw,10px) clamp(4px,.6vh,8px); }
+.chart-body svg { display:block; width:100%; height:100%; }
+#storeChart { display:flex; flex-direction:column; }
+.sd-sum { display:flex; justify-content:space-around; align-items:flex-end; padding:clamp(8px,1.4vh,16px) 4px clamp(4px,.8vh,10px); }
+.sd-sum div { text-align:center; }
+.sd-sum b { display:block; font-size:clamp(20px,1.75vw,30px); color:#7dffef; font-weight:700; text-shadow:0 0 8px rgba(0,229,255,0.4); font-variant-numeric:tabular-nums; font-family:"DIN Alternate","Bahnschrift",Consolas,monospace; }
+.sd-sum span { display:block; font-size:clamp(11px,.82vw,13px); color:#7fb0d4; margin-top:3px; }
+.sd-bars { flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-evenly; padding:0 clamp(10px,.9vw,18px) clamp(6px,.8vh,12px); }
+.sd-row { display:flex; align-items:center; gap:clamp(6px,.6vw,10px); margin:0; font-size:clamp(11px,.85vw,13px); color:#9fc7e2; }
+.sd-name { width:clamp(34px,2.8vw,48px); flex:0 0 auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sd-track { flex:1; height:clamp(8px,.9vh,12px); background:rgba(0,229,255,0.1); position:relative; border-radius:6px; overflow:hidden; }
+.sd-fill { position:absolute; left:0; top:0; bottom:0; background:linear-gradient(90deg,#0a3a6e,#00e5ff); box-shadow:0 0 8px rgba(0,229,255,0.5); border-radius:6px; }
+.sd-val { width:clamp(18px,1.4vw,24px); flex:0 0 clamp(18px,1.4vw,24px); text-align:right; color:#e8f9ff; font-variant-numeric:tabular-nums; }
+
+/* 地图图例 / 悬浮提示 / 销售弹窗：浮在整页最上层，坐标与整页一致 */
+.map-legend { position:absolute; left:50%; transform:translateX(-50%); top:calc(max(8vh, 52px) + clamp(6px,1vh,12px)); z-index:3000; pointer-events:none;
+  padding:clamp(3px,.4vh,5px) clamp(10px,.9vw,14px); border-radius:14px; font-size:clamp(11px,.82vw,13px); color:#c4e6fa; letter-spacing:1px;
+  background:rgba(4,18,44,.66); border:1px solid rgba(0,229,255,.3); box-shadow:0 0 14px rgba(0,140,255,.22); white-space:nowrap; }
+.map-legend i { display:inline-block; width:9px; height:9px; border-radius:50%; background:#00f0ff; box-shadow:0 0 8px #00f0ff; margin-right:6px; vertical-align:middle; }
+.map-legend .ml-title { color:#bfe6ff; letter-spacing:2px; padding-right:12px; margin-right:6px; border-right:1px solid rgba(0,229,255,.32); }
+.map-tooltip { position:absolute; left:0; top:0; z-index:3500; pointer-events:none; display:none; padding:clamp(4px,.4vw,7px) clamp(7px,.7vw,12px); font-size:clamp(11px,.85vw,13px);
+  background:rgba(4,20,48,0.96); border:1px solid #00e5ff; color:#dff4ff; white-space:nowrap; box-shadow:0 0 14px rgba(0,229,255,0.4); border-radius:4px; }
+.map-tooltip b { color:#7dffef; font-weight:600; margin-right:8px; }
+.map-tooltip span { color:#9fc7e2; }
+
+.sale-popup { position:absolute; left:0; top:0; z-index:4000; pointer-events:none; display:none; min-width:clamp(168px,12.5vw,236px);
+  padding:clamp(7px,.7vw,11px) clamp(10px,.9vw,14px) clamp(8px,.8vw,12px);
+  background:linear-gradient(160deg,rgba(8,42,84,0.97),rgba(4,20,48,0.97));
+  border:1px solid #00e5ff; border-radius:8px; box-shadow:0 0 26px rgba(0,229,255,0.5),0 6px 22px rgba(0,10,30,0.55); }
+.sale-popup.rise { animation:popRise .28s ease-out; }
+@keyframes popRise { from { opacity:0; transform:translateY(8px) scale(.96); } to { opacity:1; transform:none; } }
+.sp-arrow { position:absolute; left:var(--ax,50%); bottom:-7px; width:12px; height:12px; margin-left:-6px; background:#061c3e; pointer-events:none;
+  border-right:1px solid #00e5ff; border-bottom:1px solid #00e5ff; transform:rotate(45deg); box-shadow:3px 3px 10px rgba(0,229,255,0.28); }
+.sale-popup.below .sp-arrow { bottom:auto; top:-7px; border-right:none; border-bottom:none; border-left:1px solid #00e5ff; border-top:1px solid #00e5ff; box-shadow:-3px -3px 10px rgba(0,229,255,0.28); }
+.sp-amt { color:#eaffff; font-size:clamp(17px,1.5vw,25px); font-weight:700; text-shadow:0 0 10px rgba(0,229,255,0.8); line-height:1.3; font-variant-numeric:tabular-nums; font-family:"DIN Alternate","Bahnschrift",Consolas,monospace; white-space:nowrap; }
+.sp-row { color:#bcdff5; font-size:clamp(11px,.8vw,13px); margin-top:3px; white-space:nowrap; }
+
+/* 横屏大屏：卡片撑满整列，品牌逐行铺开 */
+@media (orientation: landscape) and (min-width: 981px) {
+  #rc-0, #rc-1, #rc-2, #rc-3, #rc-4 { align-self:stretch; }
+}
+
+/* 竖屏：顶栏 -> 地图可见区 -> 区域卡两列 -> 统计图两列 */
+@media (orientation: portrait) {
+  html, body { overflow-y:auto; }
+  #app { height:auto; min-height:100vh; overflow:visible; }
+  .board { display:flex; flex-direction:column; gap:clamp(6px,1vh,10px); padding:clamp(6px,1vh,10px) clamp(8px,2vw,12px) clamp(8px,1.4vh,14px); }
+  .map-window { display:block; flex:0 0 30vh; height:30vh; min-height:200px; }
+  .map-panel { top:calc(max(8vh,52px) + clamp(6px,1vh,10px)); bottom:auto; left:clamp(8px,2vw,12px); right:clamp(8px,2vw,12px); height:30vh; min-height:200px; border-radius:12px; border:1px solid rgba(0,229,255,.35); box-shadow:0 0 20px rgba(0,140,255,.2); }
+  #ring { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(6px,1.2vw,10px); flex:0 0 auto; }
+  #charts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(6px,1.2vw,10px); flex:0 0 auto; }
+  #rc-0, #rc-1, #rc-2, #rc-3, #rc-4 { grid-column:auto; grid-row:auto; align-self:auto; }
+  #rc-4 { grid-column:1 / -1; }
+  .chart, #chartDonut, #chartLine, #chartBar, #chartStore { grid-column:auto; grid-row:auto; }
+  .chart { height:clamp(108px,15vh,138px); }
+  #chartStore { height:clamp(118px,15.6vh,144px); }
+  header { flex:0 0 auto; min-height:0; flex-direction:column; justify-content:center; row-gap:5px; padding:8px 0 7px; }
+  header .side { top:6px; transform:none; height:26px; line-height:26px; }
+  .title-wrap { order:1; padding:0 clamp(34px,8vw,60px); }
+  .head-tabs { position:static; transform:none; order:2; justify-content:center; gap:6px; }
+  .htab { font-size:12px; padding:5px 9px; }
+  .r-card { padding:6px 10px; }
+  .rc-meta { padding:2px 0; }
+  .btag { padding:1px 5px; }
+  .donut-wrap { gap:5px; padding:0 6px; }
+  .donut-wrap svg { width:clamp(70px,17vw,96px); height:auto; }
+  .dl-row { margin:0; font-size:10px; gap:4px; }
+  .dl-row i { width:7px; height:7px; flex:0 0 7px; }
+  .sd-sum { padding:3px 4px 1px; }
+  .sd-sum b { font-size:14px; }
+  .sd-sum span { font-size:9.5px; margin-top:0; }
+  .sd-bars { padding:0 8px 2px; }
+  .sd-row { margin:0; font-size:9.5px; gap:4px; }
+  .sd-name { width:26px; }
+  .sd-track { height:5px; }
+  .sd-val { width:12px; flex:0 0 12px; }
+  .rc-detail { width:max(100%,clamp(240px,74vw,430px)); max-height:clamp(180px,38vh,330px); }
+  #rc-1 .rc-detail, #rc-3 .rc-detail { left:auto; right:0; }
+  #rc-0 .rc-detail, #rc-2 .rc-detail, #rc-4 .rc-detail { left:0; right:auto; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute;left:-9999px" aria-hidden="true">
+<defs>
+<filter id="mapTint" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+<feColorMatrix type="matrix" values="0.163 0 0 0 0   -1.5 0.94 0.94 0 0.03   -1.33 1 1 0 0.02   0 0 0 1 0"/>
+</filter>
+</defs>
+</svg>
+
+<div id="app">
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <div class="map-panel" id="mapPanel">
+    <div id="map"></div>
+  </div>
+
+  <header>
+    <div class="side date" id="date"></div>
+    <nav class="head-tabs">
+      <button type="button" class="htab">酒吧</button>
+      <button type="button" class="htab">live house</button>
+      <button type="button" class="htab">民谣</button>
+      <button type="button" class="htab">餐酒</button>
+      <button type="button" class="htab">超市</button>
+    </nav>
+    <div class="title-wrap"><h1>集团财务数据大屏</h1></div>
+    <div class="side clock" id="clock"></div>
+    <div class="top-line"></div>
+  </header>
+
+  <div class="board" id="board">
+    <div class="map-window"></div>
+    <div id="ring"></div>
+    <div id="charts">
+      <div class="chart panel" id="chartDonut"><div class="panel-title">营业额占比</div><div class="cbody"><div class="donut-wrap" id="donutChart"></div></div></div>
+      <div class="chart panel" id="chartLine"><div class="panel-title">集团营业额走势</div><div class="cbody"><div class="chart-body" id="lineChart"></div></div></div>
+      <div class="chart panel" id="chartBar"><div class="panel-title">区域平均营业额对比</div><div class="cbody"><div class="chart-body" id="barChart"></div></div></div>
+      <div class="chart panel" id="chartStore"><div class="panel-title">门店分布统计</div><div class="cbody" id="storeChart"></div></div>
+    </div>
+  </div>
+
+  <div class="map-legend"><span class="ml-title">全国门店分布</span><i></i>门店点位</div>
+  <div class="map-tooltip" id="mapTooltip"></div>
+  <div class="sale-popup" id="salePopup"></div>
+</div>
+
+
+<script>
+var DATA = {"meta":{"totalRevenue":"34,102,300.00","totalStores":57,"totalBrands":15,"avgRule":"平均营业额 = 总营业额 ÷ 门店数，保留两位小数","currency":"元","storeRevenueRule":"门店营业额为品牌营业额的拆分，旗下门店营业额之和等于品牌营业额；品牌平均营业额 = 品牌营业额 ÷ 门店数，保留两位小数"},"regions":[{"name":"酒吧","brands":[{"name":"癸卯兔","fake":false,"revenue":"8,642,300.00","avg":"617,307.14","storeCount":14,"stores":[{"name":"群众青年（泉州店）","city":"泉州","lng":118.68,"lat":24.87,"revenue":"850,171.75"},{"name":"群众青年（福州店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"831,355.21"},{"name":"群众青年（宁波店）","city":"宁波","lng":121.55,"lat":29.87,"revenue":"796,477.24"},{"name":"群众青年（郑州店）","city":"郑州","lng":113.63,"lat":34.75,"revenue":"793,063.93"},{"name":"三横一竖（福州店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"771,620.67"},{"name":"群众青年（南京店）","city":"南京","lng":118.8,"lat":32.06,"revenue":"767,639.91"},{"name":"福州第谷","city":"福州","lng":119.3,"lat":26.07,"revenue":"635,697.32"},{"name":"赤红（福州店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"600,041.72"},{"name":"群众青年（南昌店）","city":"南昌","lng":115.86,"lat":28.68,"revenue":"530,227.30"},{"name":"群众青年（海口店）","city":"海口","lng":110.32,"lat":20.04,"revenue":"463,477.51"},{"name":"第三极（福州店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"438,335.63"},{"name":"群众青年（太原店）","city":"太原","lng":112.55,"lat":37.87,"revenue":"398,271.01"},{"name":"群众青年（济南店）","city":"济南","lng":117.12,"lat":36.65,"revenue":"383,160.46"},{"name":"第三极（龙山店）","city":"龙山","lng":109.43,"lat":29.44,"revenue":"382,760.34"}],"rank":1},{"name":"uday","fake":false,"revenue":"5,120,000.00","avg":"640,000.00","storeCount":8,"stores":[{"name":"UDCD2（成都）","city":"成都","lng":104.07,"lat":30.57,"revenue":"842,655.54"},{"name":"UDNJ（南京）","city":"南京","lng":118.8,"lat":32.06,"revenue":"752,895.99"},{"name":"UDCQ（重庆）","city":"重庆","lng":106.55,"lat":29.56,"revenue":"705,884.15"},{"name":"UDWH（武汉）","city":"武汉","lng":114.31,"lat":30.6,"revenue":"695,344.01"},{"name":"UDTJ（天津）","city":"天津","lng":117.2,"lat":39.08,"revenue":"642,430.59"},{"name":"UDHF（合肥）","city":"合肥","lng":117.23,"lat":31.86,"revenue":"584,062.91"},{"name":"UDCS（长沙）","city":"长沙","lng":112.94,"lat":28.23,"revenue":"468,941.84"},{"name":"UDGWD（西安）","city":"西安","lng":108.94,"lat":34.34,"revenue":"427,784.97"}],"rank":2},{"name":"辰色","fake":false,"revenue":"2,860,000.00","avg":"572,000.00","storeCount":5,"stores":[{"name":"青春九厂（合肥店）","city":"合肥","lng":117.23,"lat":31.86,"revenue":"764,918.86"},{"name":"青春九厂（泉州店）","city":"泉州","lng":118.68,"lat":24.87,"revenue":"760,813.01"},{"name":"辰色酒馆（西安钟楼店）","city":"西安","lng":108.94,"lat":34.34,"revenue":"487,998.00"},{"name":"辰色酒馆（成都339店）","city":"成都","lng":104.07,"lat":30.57,"revenue":"478,179.52"},{"name":"青春九厂（厦门店）","city":"厦门","lng":118.09,"lat":24.48,"revenue":"368,090.61"}],"rank":3},{"name":"其他","fake":false,"revenue":"1,480,000.00","avg":"370,000.00","storeCount":4,"stores":[{"name":"彼岸码头","city":"福州","lng":119.3,"lat":26.07,"revenue":"501,460.93"},{"name":"南京乔威尔","city":"南京","lng":118.8,"lat":32.06,"revenue":"423,115.37"},{"name":"啦蹦（建瓯店）","city":"建瓯","lng":118.36,"lat":27.05,"revenue":"314,263.82"},{"name":"G（福州店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"241,159.88"}],"rank":4},{"name":"梦星南","fake":false,"revenue":"780,000.00","avg":"780,000.00","storeCount":1,"stores":[{"name":"洲（贵阳二店）","city":"贵阳","lng":106.63,"lat":26.65,"revenue":"780,000.00"}],"rank":5},{"name":"佩齐","fake":false,"revenue":"520,000.00","avg":"520,000.00","storeCount":1,"stores":[{"name":"佩齐（贵阳店）","city":"贵阳","lng":106.63,"lat":26.65,"revenue":"520,000.00"}],"rank":6}],"revenue":"19,402,300.00","avg":"587,948.48","brandCount":6,"storeCount":33,"rank":1},{"name":"live house","brands":[{"name":"梦田","fake":false,"revenue":"3,680,000.00","avg":"920,000.00","storeCount":4,"stores":[{"name":"梦田（成都店）","city":"成都","lng":104.07,"lat":30.57,"revenue":"1,154,495.30"},{"name":"梦田（贵阳二店）","city":"贵阳","lng":106.63,"lat":26.65,"revenue":"1,014,921.51"},{"name":"梦田（成都二店）","city":"成都","lng":104.07,"lat":30.57,"revenue":"960,225.89"},{"name":"梦田（佛山店）","city":"佛山","lng":113.12,"lat":23.02,"revenue":"550,357.30"}],"rank":1},{"name":"叁两声","fake":false,"revenue":"760,000.00","avg":"760,000.00","storeCount":1,"stores":[{"name":"叁两声（厦门店）","city":"厦门","lng":118.09,"lat":24.48,"revenue":"760,000.00"}],"rank":2}],"revenue":"4,440,000.00","avg":"888,000.00","brandCount":2,"storeCount":5,"rank":2},{"name":"民谣","brands":[{"name":"民谣","fake":false,"revenue":"4,280,000.00","avg":"713,333.33","storeCount":6,"stores":[{"name":"拾叁唐 liveshow（太古仓店）","city":"广州","lng":113.32,"lat":23.13,"revenue":"947,399.97"},{"name":"民谣流域（珠海店）","city":"珠海","lng":113.58,"lat":22.27,"revenue":"895,689.61"},{"name":"拾叁唐 Livehouse（深圳南山店）","city":"深圳","lng":114.06,"lat":22.54,"revenue":"833,891.94"},{"name":"民谣流域城烧烤酒店（长安店）","city":"西安","lng":108.94,"lat":34.34,"revenue":"712,145.15"},{"name":"拾叁唐 Livehouse（深圳南山店）美食","city":"深圳","lng":114.06,"lat":22.54,"revenue":"451,568.41"},{"name":"拾叁唐 Live Show（花城汇店）","city":"广州","lng":113.32,"lat":23.13,"revenue":"439,304.92"}],"rank":1}],"revenue":"4,280,000.00","avg":"713,333.33","brandCount":1,"storeCount":6,"rank":3},{"name":"餐酒","brands":[{"name":"民谣集","fake":false,"revenue":"1,920,000.00","avg":"960,000.00","storeCount":2,"stores":[{"name":"民谣集（佛山店）","city":"佛山","lng":113.12,"lat":23.02,"revenue":"1,291,157.90"},{"name":"民谣集（江苏盐城店）","city":"盐城","lng":120.16,"lat":33.35,"revenue":"628,842.10"}],"rank":1},{"name":"破歌","fake":false,"revenue":"680,000.00","avg":"680,000.00","storeCount":1,"stores":[{"name":"破歌餐饮","city":"福州","lng":119.3,"lat":26.07,"revenue":"680,000.00"}],"rank":2},{"name":"崔小六","fake":false,"revenue":"450,000.00","avg":"450,000.00","storeCount":1,"stores":[{"name":"幺哥泸州菜","city":"泸州","lng":105.44,"lat":28.87,"revenue":"450,000.00"}],"rank":3}],"revenue":"3,050,000.00","avg":"762,500.00","brandCount":3,"storeCount":4,"rank":4},{"name":"超市","brands":[{"name":"邻里优选","fake":true,"revenue":"1,460,000.00","avg":"365,000.00","storeCount":4,"stores":[{"name":"邻里优选（泉州鲤城店）","city":"泉州","lng":118.68,"lat":24.87,"revenue":"451,401.25"},{"name":"邻里优选（福州鼓楼店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"430,127.45"},{"name":"邻里优选（福州仓山店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"362,039.11"},{"name":"邻里优选（厦门思明店）","city":"厦门","lng":118.09,"lat":24.48,"revenue":"216,432.19"}],"rank":1},{"name":"鲜选便利","fake":true,"revenue":"880,000.00","avg":"293,333.33","storeCount":3,"stores":[{"name":"鲜选便利（佛山禅城店）","city":"佛山","lng":113.12,"lat":23.02,"revenue":"355,944.63"},{"name":"鲜选便利（成都武侯店）","city":"成都","lng":104.07,"lat":30.57,"revenue":"351,281.49"},{"name":"鲜选便利（成都高新店）","city":"成都","lng":104.07,"lat":30.57,"revenue":"172,773.88"}],"rank":2},{"name":"优品集市","fake":true,"revenue":"590,000.00","avg":"295,000.00","storeCount":2,"stores":[{"name":"优品集市（广州天河店）","city":"广州","lng":113.32,"lat":23.13,"revenue":"399,714.68"},{"name":"优品集市（深圳南山店）","city":"深圳","lng":114.06,"lat":22.54,"revenue":"190,285.32"}],"rank":3}],"revenue":"2,930,000.00","avg":"325,555.56","brandCount":3,"storeCount":9,"rank":5}]};
+var PALETTE = ['#00e5ff', '#2b8cff', '#7dffef', '#4f7cff', '#00b3c8'];
+function parseMoney(s) { return parseFloat(String(s).replace(/,/g, '')); }
+function formatMoney(n) { return n.toLocaleString('en-US', { minimumFractionDigits:2, maximumFractionDigits:2 }); }
+function round2(n) { return Math.round((n + 1e-9) * 100) / 100; }
+function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+function addCorners() {
+  document.querySelectorAll('.panel').forEach(function(p) {
+    ['tl','tr','bl','br'].forEach(function(c) {
+      var e = document.createElement('i');
+      e.className = 'corner ' + c;
+      p.appendChild(e);
+    });
+  });
+}
+
+var UP = { 0: true, 1: true, 2: true, 3: true, 4: true };
+function renderRing() {
+  var ring = document.getElementById('ring');
+  DATA.regions.forEach(function(r, ri) {
+    var card = document.createElement('div');
+    card.className = 'r-card' + (UP[ri] ? ' detail-up' : '');
+    card.id = 'rc-' + ri;
+    var h = '<i class="rc-corner tl"></i><i class="rc-corner br"></i>';
+    h += '<div class="rc-head"><div class="rc-rank">' + r.rank + '</div><div class="rc-name">' + r.name + '</div>';
+    h += '<div class="rc-revline"><span>总营业额</span><b class="rc-rev">' + r.revenue + '</b></div></div>';
+    h += '<div class="rc-meta"><span>平均营业额 <b>' + r.avg + '</b></span><span>品牌 <b>' + r.brandCount + '</b></span></div>';
+    h += '<div class="rc-brands">';
+    r.brands.forEach(function(b) {
+      h += '<span class="btag"><i>' + b.rank + '</i>' + b.name + '<em>' + b.revenue + '</em><u>' + b.storeCount + ' 店</u></span>';
+    });
+    h += '</div>';
+    h += '<div class="rc-detail">';
+    r.brands.forEach(function(b, bi) {
+      h += '<div class="dt-brow" data-bi="' + bi + '"><span class="dt-rank">' + b.rank + '</span><span class="dt-name">' + b.name + '</span><span class="dt-rev">' + b.revenue + '</span><span class="dt-cnt">' + b.storeCount + ' 店</span></div>';
+      h += '<div class="dt-stores">';
+      b.stores.forEach(function(s) { h += '<div class="dt-store"><span class="ds-name">' + s.name + '</span><em>' + s.city + '</em><b class="ds-rev">' + s.revenue + '</b></div>'; });
+      h += '</div>';
+    });
+    h += '</div>';
+    card.innerHTML = h;
+    card.addEventListener('click', function() { card.classList.toggle('expanded'); });
+    card.querySelectorAll('.dt-brow').forEach(function(row) {
+      row.addEventListener('click', function(e) {
+        e.stopPropagation();
+        row.nextElementSibling.classList.toggle('show');
+      });
+    });
+    ring.appendChild(card);
+  });
+}
+
+function renderDonut() {
+  var total = parseMoney(DATA.meta.totalRevenue);
+  var C = 2 * Math.PI * 52, cum = 0;
+  var s = '<svg viewBox="0 0 130 130">';
+  s += '<circle cx="65" cy="65" r="52" fill="none" stroke="rgba(0,229,255,0.10)" stroke-width="11"/>';
+  DATA.regions.forEach(function(r, i) {
+    var len = parseMoney(r.revenue) / total * C;
+    s += '<circle cx="65" cy="65" r="52" fill="none" stroke="' + PALETTE[i] + '" stroke-width="11" stroke-dasharray="' + Math.max(0,len-2).toFixed(2) + ' ' + (C-len+2).toFixed(2) + '" stroke-dashoffset="' + (-cum).toFixed(2) + '" transform="rotate(-90 65 65)"/>';
+    cum += len;
+  });
+  s += '<text x="65" y="61" fill="#7fb0d4" font-size="9" text-anchor="middle">总营业额</text>';
+  s += '<text x="65" y="77" fill="#eaffff" font-size="10" font-weight="700" text-anchor="middle">' + DATA.meta.totalRevenue + '</text>';
+  s += '</svg>';
+  var lg = '<div class="donut-legend">';
+  DATA.regions.forEach(function(r, i) {
+    var pct = (parseMoney(r.revenue) / total * 100).toFixed(1);
+    lg += '<div class="dl-row"><i style="background:' + PALETTE[i] + ';color:' + PALETTE[i] + '"></i><span>' + r.name + '</span><b>' + pct + '%</b></div>';
+  });
+  lg += '</div>';
+  document.getElementById('donutChart').innerHTML = s + lg;
+}
+
+function isPortraitView() { return (window.matchMedia && window.matchMedia('(orientation: portrait)').matches) || window.innerWidth < window.innerHeight; }
+
+function renderLine() {
+  var total = parseMoney(DATA.meta.totalRevenue);
+  var base = total / 12, vals = [];
+  for (var i = 0; i < 12; i++) vals.push(base * (0.70 + i * 0.045 + (i % 3 === 0 ? 0.05 : 0)));
+  var max = Math.max.apply(null, vals) * 1.08;
+  var pv = isPortraitView();
+  var VW = pv ? 235 : 300, VH = pv ? 120 : 224;
+  var L = pv ? 44 : 46, R = pv ? 224 : 290, T = pv ? 16 : 18, B = pv ? 104 : 188;
+  var pts = vals.map(function(v, i) { return [L + (R - L) * i / 11, B - (v / max) * (B - T)]; });
+  var lineD = 'M' + pts.map(function(p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L');
+  var areaD = lineD + ' L' + R + ' ' + B + ' L' + L + ' ' + B + ' Z';
+  var s = '<svg viewBox="0 0 ' + VW + ' ' + VH + '" preserveAspectRatio="none">';
+  s += '<defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00e5ff" stop-opacity="0.45"/><stop offset="1" stop-color="#00e5ff" stop-opacity="0"/></linearGradient></defs>';
+  for (var g = 0; g < 3; g++) { var gy = T + (B - T) * g / 2; s += '<line x1="' + L + '" y1="' + gy + '" x2="' + R + '" y2="' + gy + '" stroke="rgba(0,229,255,0.10)" stroke-width="1"/>'; }
+  s += '<path d="' + areaD + '" fill="url(#areaGrad)"/>';
+  s += '<path d="' + lineD + '" fill="none" stroke="#00e5ff" stroke-width="' + (pv ? 2 : 2.6) + '" stroke-linejoin="round" stroke-linecap="round" style="filter:drop-shadow(0 0 4px rgba(0,229,255,0.8))"/>';
+  pts.forEach(function(p, i) {
+    s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (pv ? 2.6 : 3.4) + '" fill="#eaffff" stroke="#00e5ff" stroke-width="1.2"><title>' + (i + 1) + '月 ' + formatMoney(vals[i]) + '</title></circle>';
+    if (i % 2 === 0) s += '<text x="' + p[0].toFixed(1) + '" y="' + (pv ? 118 : 212) + '" fill="#7fb0d4" font-size="' + (pv ? 9 : 12) + '" text-anchor="middle">' + (i + 1) + '月</text>';
+  });
+  document.getElementById('lineChart').innerHTML = s;
+}
+
+// 区域平均营业额对比：按平均营业额从高到低排名，第一名在最上面
+function renderBar() {
+  var regs = DATA.regions.slice().sort(function(a, b) {
+    var d = parseMoney(b.avg) - parseMoney(a.avg);
+    return d !== 0 ? d : (a.rank - b.rank);
+  });
+  var max = Math.max.apply(null, regs.map(function(r) { return parseMoney(r.avg); })) || 1;
+  var pv = isPortraitView();
+  var s;
+  if (pv) {
+    s = '<svg viewBox="0 0 250 118" preserveAspectRatio="xMidYMid meet">';
+    s += '<defs><linearGradient id="barGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a3a6e"/><stop offset="1" stop-color="#00e5ff"/></linearGradient></defs>';
+    var rowHp = 21.5, topP = 5;
+    regs.forEach(function(r, i) {
+      var y = topP + i * rowHp;
+      var w = Math.max(3, parseMoney(r.avg) / max * 62);
+      s += '<text x="2" y="' + (y + 13) + '" fill="#00e5ff" font-size="10" font-weight="700">' + (i + 1) + '</text>';
+      s += '<text x="16" y="' + (y + 13) + '" fill="#cfe9fb" font-size="10">' + r.name + '</text>';
+      s += '<rect x="76" y="' + (y + 4) + '" width="62" height="9" rx="4.5" fill="rgba(0,229,255,0.10)"/>';
+      s += '<rect x="76" y="' + (y + 4) + '" width="' + w.toFixed(1) + '" height="9" rx="4.5" fill="url(#barGrad)" stroke="#00e5ff" stroke-width="0.5" style="filter:drop-shadow(0 0 3px rgba(0,229,255,0.35))"/>';
+      s += '<text x="248" y="' + (y + 13) + '" fill="#7dffef" font-size="10" text-anchor="end" style="font-variant-numeric:tabular-nums">' + r.avg + '</text>';
+    });
+    s += '</svg>';
+  } else {
+    s = '<svg viewBox="0 0 300 224" preserveAspectRatio="none">';
+    s += '<defs><linearGradient id="barGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a3a6e"/><stop offset="1" stop-color="#00e5ff"/></linearGradient></defs>';
+    var rowH = 43, top = 8;
+    regs.forEach(function(r, i) {
+      var y = top + i * rowH;
+      var w = Math.max(4, parseMoney(r.avg) / max * 100);
+      s += '<text x="8" y="' + (y + 27) + '" fill="#00e5ff" font-size="15" font-weight="700">' + (i + 1) + '</text>';
+      s += '<text x="30" y="' + (y + 27) + '" fill="#cfe9fb" font-size="14">' + r.name + '</text>';
+      s += '<rect x="104" y="' + (y + 14) + '" width="100" height="14" rx="7" fill="rgba(0,229,255,0.10)"/>';
+      s += '<rect x="104" y="' + (y + 14) + '" width="' + w.toFixed(1) + '" height="14" rx="7" fill="url(#barGrad)" stroke="#00e5ff" stroke-width="0.6" style="filter:drop-shadow(0 0 4px rgba(0,229,255,0.35))"/>';
+      s += '<text x="294" y="' + (y + 27) + '" fill="#7dffef" font-size="13.5" text-anchor="end" style="font-variant-numeric:tabular-nums">' + r.avg + '</text>';
+    });
+    s += '</svg>';
+  }
+  document.getElementById('barChart').innerHTML = s;
+}
+
+function renderStoreDist(storeItems) {
+  var counts = {};
+  storeItems.forEach(function(it) { counts[it.city] = (counts[it.city] || 0) + 1; });
+  var arr = Object.keys(counts).map(function(k) { return { k:k, v:counts[k] }; }).sort(function(a,b) { return b.v - a.v; });
+  var top = arr.slice(0, 4), max = top[0].v;
+  var h = '<div class="sd-sum"><div><b>' + DATA.meta.totalStores + '</b><span>门店总数</span></div><div><b>' + arr.length + '</b><span>覆盖城市</span></div><div><b>' + DATA.meta.totalBrands + '</b><span>品牌总数</span></div></div>';
+  h += '<div class="sd-bars">';
+  top.forEach(function(o) {
+    h += '<div class="sd-row"><span class="sd-name">' + o.k + '</span><div class="sd-track"><div class="sd-fill" style="width:' + (o.v / max * 100).toFixed(1) + '%"></div></div><span class="sd-val">' + o.v + '</span></div>';
+  });
+  h += '</div>';
+  document.getElementById('storeChart').innerHTML = h;
+}
+
+function tick() {
+  var d = new Date();
+  var wk = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][d.getDay()];
+  document.getElementById('date').textContent = d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + wk;
+  document.getElementById('clock').textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+}
+
+renderRing();
+renderDonut();
+renderLine();
+renderBar();
+addCorners();
+tick();
+setInterval(tick, 1000);
+
+// 门店数据扁平化，供地图与统计共用
+var STORE_ITEMS = [];
+DATA.regions.forEach(function(r, ri) {
+  r.brands.forEach(function(b, bi) {
+    b.stores.forEach(function(st, si) {
+      STORE_ITEMS.push({ ri:ri, bi:bi, si:si, name:st.name, city:st.city, lat:st.lat, lng:st.lng, brand:b.name, brandRev:b.revenue });
+    });
+  });
+});
+renderStoreDist(STORE_ITEMS);
+</script>
+
+<script>
+window._TMapSecurityConfig = { serviceHost: 'http://127.0.0.1:__WB_HTTP_PORT__/_TMapService/_wbt/__WB_TMAP_SECRET__' };
+</script>
+<script src="https://map.qq.com/api/gljs?v=1.exp"></script>
+<script>
+(function() {
+  var mapEl = document.getElementById('map');
+  var tip = document.getElementById('mapTooltip');
+  var pop = document.getElementById('salePopup');
+  var map = null, markers = null;
+  var geos = [];
+  var highlight = null;
+  var pulseIdx = -1;
+  var popIdx = -1;
+  var popTimer = null;
+  var mini = (window.innerWidth < window.innerHeight) || window.innerWidth < 640;
+
+  function dotSvg(mode) {
+    var cfg = {
+      normal: { ring:12, core:4.4, glow:1 },
+      active: { ring:15, core:5.6, glow:1 },
+      hot:    { ring:18, core:6.6, glow:1 }
+    }[mode];
+    var ring = cfg.ring, core = cfg.core, S = ring * 2 + 6, c = S / 2;
+    var extra = '';
+    if (mode === 'hot') extra = '<circle cx="' + c + '" cy="' + c + '" r="' + (ring - 1) + '" fill="none" stroke="#bafff6" stroke-width="1.8" opacity="0.95"/>';
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + S + '" height="' + S + '" viewBox="0 0 ' + S + ' ' + S + '">'
+      + '<defs><radialGradient id="g"><stop offset="0" stop-color="#ffffff"/><stop offset="0.24" stop-color="#eaffff"/><stop offset="0.5" stop-color="#00f0ff"/><stop offset="1" stop-color="#00f0ff" stop-opacity="0"/></radialGradient></defs>'
+      + '<circle cx="' + c + '" cy="' + c + '" r="' + ring + '" fill="url(#g)" opacity="' + cfg.glow + '"/>'
+      + extra
+      + '<circle cx="' + c + '" cy="' + c + '" r="' + core + '" fill="#ffffff"/>'
+      + '</svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  function makeStyle(mode, size) {
+    return new TMap.MarkerStyle({ width:size, height:size, anchor:{ x:size/2, y:size/2 }, src:dotSvg(mode) });
+  }
+
+  function isHighlighted(it) {
+    if (!highlight) return false;
+    if (highlight.type === 'region') return it.ri === highlight.ri;
+    if (highlight.type === 'brand') return it.ri === highlight.ri && it.bi === highlight.bi;
+    return false;
+  }
+
+  function refreshStyles() {
+    if (!markers) return;
+    var arr = geos.map(function(g, i) {
+      var sid = 'normal';
+      if (isHighlighted(STORE_ITEMS[i])) sid = 'active';
+      if (pulseIdx === i) sid = 'hot';
+      return { id:g.id, styleId:sid, position:g.position };
+    });
+    markers.updateGeometries(arr);
+  }
+
+  function screenPos(evt) {
+    var oe = evt.originalEvent || evt;
+    var rect = mapEl.getBoundingClientRect();
+    var sc = rect.width / (mapEl.offsetWidth || rect.width || 1);
+    if (typeof oe.clientX === 'number' && typeof oe.clientY === 'number') {
+      return { x:(oe.clientX - rect.left) / sc + 14, y:(oe.clientY - rect.top) / sc - 12 };
+    }
+    if (typeof oe.offsetX === 'number' && typeof oe.offsetY === 'number') return { x:oe.offsetX + 14, y:oe.offsetY - 12 };
+    return { x:14, y:12 };
+  }
+
+  // 全部门店的经纬度范围
+  function storeBounds() {
+    var b = { minLat:90, maxLat:-90, minLng:180, maxLng:-180 };
+    STORE_ITEMS.forEach(function(it) {
+      if (it.lat < b.minLat) b.minLat = it.lat;
+      if (it.lat > b.maxLat) b.maxLat = it.lat;
+      if (it.lng < b.minLng) b.minLng = it.lng;
+      if (it.lng > b.maxLng) b.maxLng = it.lng;
+    });
+    return b;
+  }
+
+  // 按当前排版量出四边留白，让门店落在卡片之间的地图可视区（数值相对地图容器）
+  function mapPadding() {
+    var W = window.innerWidth, H = window.innerHeight;
+    var mr = mapEl.getBoundingClientRect();
+    if (W < H) {
+      var win = document.querySelector('.map-window');
+      var wr = win ? win.getBoundingClientRect() : null;
+      if (wr && wr.height > 20 && mr.height > 20) {
+        return { top:Math.round(Math.max(8, wr.top - mr.top + 8)), bottom:Math.round(Math.max(8, mr.bottom - wr.bottom + 8)), left:12, right:12 };
+      }
+      return { top:24, bottom:Math.round((mr.height || H) * 0.4), left:12, right:12 };
+    }
+    var hdr = document.querySelector('header');
+    var c0 = document.getElementById('rc-0');
+    var c4 = document.getElementById('rc-4');
+    var c2 = document.getElementById('rc-2');
+    var p = {
+      top: hdr ? Math.round(hdr.getBoundingClientRect().bottom - mr.top + 22) : 40,
+      bottom: c2 ? Math.round(mr.bottom - c2.getBoundingClientRect().top + 14) : Math.round(H * 0.28),
+      left: c0 ? Math.round(c0.getBoundingClientRect().right - mr.left + 14) : Math.round(W * 0.25),
+      right: c4 ? Math.round(mr.right - c4.getBoundingClientRect().left + 14) : Math.round(W * 0.25)
+    };
+    if (p.left + p.right > (mr.width || W) - 160) { p.left = Math.round(W * 0.2); p.right = Math.round(W * 0.2); }
+    if (p.top + p.bottom > (mr.height || H) - 140) { p.top = Math.round((mr.height || H) * 0.08); p.bottom = Math.round((mr.height || H) * 0.24); }
+    return p;
+  }
+
+  function fitMap() {
+    if (!map || !window.TMap) return;
+    var b = storeBounds();
+    if (b.minLat > b.maxLat) return;
+    try {
+      var bd = new TMap.LatLngBounds(new TMap.LatLng(b.minLat, b.minLng), new TMap.LatLng(b.maxLat, b.maxLng));
+      map.fitBounds(bd, { padding: mapPadding() });
+    } catch (e) {}
+  }
+
+  // 门店坐标投影为页面像素坐标（与地图容器一致）
+  function storePixel(it) {
+    if (!map || !window.TMap || !it) return null;
+    var ll = new TMap.LatLng(it.lat, it.lng);
+    var p = null;
+    try {
+      if (typeof map.projectToContainer === 'function') p = map.projectToContainer(ll);
+    } catch (e) { p = null; }
+    if (!p || typeof p.x !== 'number' || typeof p.y !== 'number' || !isFinite(p.x) || !isFinite(p.y)) {
+      p = null;
+      try { var pj = map['project']; if (typeof pj === 'function') p = pj.call(map, ll); } catch (e2) { p = null; }
+    }
+    if (!p || typeof p.x !== 'number' || typeof p.y !== 'number' || !isFinite(p.x) || !isFinite(p.y)) return null;
+    var rect = mapEl.getBoundingClientRect();
+    return { x:p.x + rect.left + (window.scrollX || 0), y:p.y + rect.top + (window.scrollY || 0) };
+  }
+
+  function placePopup(x, y) {
+    if (!pop) return;
+    var W = document.documentElement.clientWidth || window.innerWidth;
+    var H = Math.max(document.documentElement.scrollHeight || 0, document.documentElement.clientHeight || window.innerHeight);
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var gap = 15, margin = 8;
+    var left = x - w / 2;
+    var top = y - gap - h;
+    var below = false;
+    if (top < margin) { below = true; top = y + gap; }
+    if (top + h > H - margin) top = Math.max(margin, H - margin - h);
+    if (left < margin) left = margin;
+    if (left + w > W - margin) left = W - margin - w;
+    if (left < margin) left = margin;
+    pop.classList.toggle('below', below);
+    pop.style.left = Math.round(left) + 'px';
+    pop.style.top = Math.round(top) + 'px';
+    var ax = x - left;
+    if (ax < 18) ax = 18;
+    if (ax > w - 18) ax = w - 18;
+    pop.style.setProperty('--ax', ax.toFixed(1) + 'px');
+  }
+
+  function movePopup(i) {
+    var it = STORE_ITEMS[i];
+    if (!it) return false;
+    var p = storePixel(it);
+    if (!p) {
+      placePopup(Math.round(window.innerWidth / 2), Math.round(window.innerHeight * 0.42));
+      return false;
+    }
+    placePopup(p.x, p.y);
+    return true;
+  }
+
+  function initMap() {
+    try {
+      map = new TMap.Map('map', {
+        zoom: 4,
+        center: new TMap.LatLng(36, 104),
+        draggable: false,
+        scrollable: false,
+        doubleClickZoom: false,
+        showControl: false
+      });
+    } catch (e) { map = null; }
+
+    if (map) {
+      geos = STORE_ITEMS.map(function(it, i) {
+        return { id:'st' + i, styleId:'normal', position:new TMap.LatLng(it.lat, it.lng) };
+      });
+      var sizes = mini ? { normal:22, active:30, hot:40 } : { normal:30, active:40, hot:52 };
+      markers = new TMap.MultiMarker({
+        map: map,
+        styles: {
+          normal: makeStyle('normal', sizes.normal),
+          active: makeStyle('active', sizes.active),
+          hot: makeStyle('hot', sizes.hot)
+        },
+        geometries: geos
+      });
+
+      // 视野自适应到全部门店，并按当前布局留出卡片占用的边距
+      fitMap();
+
+      if (typeof map.on === 'function') {
+        try {
+          map.on('bounds_changed', function() {
+            if (popIdx >= 0 && pop && pop.style.display === 'block') movePopup(popIdx);
+          });
+        } catch (e) {}
+      }
+
+      markers.on('mouseover', function(evt) {
+        var g = evt.geometry;
+        if (!g) return;
+        var i = parseInt(String(g.id).slice(2), 10);
+        var it = STORE_ITEMS[i];
+        if (!it) return;
+        tip.innerHTML = '<b>' + it.name + '</b><span>' + it.city + '</span>';
+        var p = screenPos(evt);
+        tip.style.left = p.x + 'px';
+        tip.style.top = p.y + 'px';
+        tip.style.display = 'block';
+      });
+      markers.on('mouseout', function() { tip.style.display = 'none'; });
+
+    }
+
+    DATA.regions.forEach(function(r, ri) {
+      var card = document.getElementById('rc-' + ri);
+      if (!card) return;
+      card.addEventListener('mouseenter', function() { highlight = { type:'region', ri:ri }; card.classList.add('focus'); refreshStyles(); });
+      card.addEventListener('mouseleave', function() { highlight = null; card.classList.remove('focus'); refreshStyles(); });
+      card.querySelectorAll('.dt-brow').forEach(function(row) {
+        var bi = parseInt(row.getAttribute('data-bi'), 10);
+        row.addEventListener('mouseenter', function(e) { e.stopPropagation(); highlight = { type:'brand', ri:ri, bi:bi }; refreshStyles(); });
+        row.addEventListener('mouseleave', function() { highlight = null; refreshStyles(); });
+      });
+    });
+
+    var rz = null;
+    window.addEventListener('resize', function() {
+      if (map && map.resize) map.resize();
+      clearTimeout(rz);
+      rz = setTimeout(function() {
+        fitMap();
+        if (popIdx >= 0 && pop && pop.style.display === 'block') movePopup(popIdx);
+      }, 140);
+    });
+
+    setInterval(triggerSale, 4000);
+    setTimeout(triggerSale, 2600);
+  }
+
+  function flashCard(ri) {
+    var card = document.getElementById('rc-' + ri);
+    if (!card) return;
+    card.classList.remove('flash');
+    void card.offsetWidth;
+    card.classList.add('flash');
+    setTimeout(function() { card.classList.remove('flash'); }, 2700);
+  }
+
+  function bumpText(el) {
+    if (!el) return;
+    el.classList.remove('num-bump');
+    void el.offsetWidth;
+    el.classList.add('num-bump');
+    clearTimeout(el._bumpT);
+    el._bumpT = setTimeout(function() { el.classList.remove('num-bump'); }, 1250);
+  }
+
+  // 新增销售入账：门店、品牌、区域、集团逐级同步，再更新卡片数字与统计图
+  function applySale(it, amt) {
+    var r = DATA.regions[it.ri];
+    var b = r ? r.brands[it.bi] : null;
+    var st = b ? b.stores[it.si] : null;
+    if (!r || !b || !st) return;
+    st.revenue = formatMoney(round2(parseMoney(st.revenue) + amt));
+    var bSum = 0;
+    b.stores.forEach(function(x) { bSum += parseMoney(x.revenue); });
+    b.revenue = formatMoney(round2(bSum));
+    b.avg = formatMoney(round2(parseMoney(b.revenue) / b.storeCount));
+    var rSum = 0;
+    r.brands.forEach(function(x) { rSum += parseMoney(x.revenue); });
+    r.revenue = formatMoney(round2(rSum));
+    r.avg = formatMoney(round2(parseMoney(r.revenue) / r.storeCount));
+    DATA.meta.totalRevenue = formatMoney(round2(parseMoney(DATA.meta.totalRevenue) + amt));
+    it.brandRev = b.revenue;
+
+    var card = document.getElementById('rc-' + it.ri);
+    if (card) {
+      var revEl = card.querySelector('.rc-rev');
+      var avgEl = card.querySelector('.rc-meta b');
+      var tagEl = card.querySelectorAll('.rc-brands .btag')[it.bi];
+      var tagEm = tagEl ? tagEl.querySelector('em') : null;
+      var dtRev = card.querySelector('.rc-detail .dt-brow[data-bi="' + it.bi + '"] .dt-rev');
+      if (revEl) { revEl.textContent = r.revenue; bumpText(revEl); }
+      if (avgEl) { avgEl.textContent = r.avg; bumpText(avgEl); }
+      if (tagEm) { tagEm.textContent = b.revenue; bumpText(tagEm); }
+      if (dtRev) { dtRev.textContent = b.revenue; bumpText(dtRev); }
+      var storeBox = card.querySelectorAll('.rc-detail .dt-stores')[it.bi];
+      var storeRow = storeBox ? storeBox.querySelectorAll('.dt-store')[it.si] : null;
+      var storeRev = storeRow ? storeRow.querySelector('.ds-rev') : null;
+      if (storeRev) {
+        storeRev.textContent = st.revenue;
+        if (storeBox.classList.contains('show')) bumpText(storeRev);
+      }
+    }
+    renderDonut();
+    renderBar();
+  }
+
+  function triggerSale() {
+    if (!STORE_ITEMS.length) return;
+    var i = Math.floor(Math.random() * STORE_ITEMS.length);
+    var it = STORE_ITEMS[i];
+    var r = DATA.regions[it.ri];
+    var b = r ? r.brands[it.bi] : null;
+    if (!b) return;
+    var amt = round2(parseMoney(b.revenue) * (0.0015 + Math.random() * 0.004));
+    applySale(it, amt);
+    pulseIdx = i;
+    popIdx = i;
+    refreshStyles();
+    pop.innerHTML = '<i class="sp-arrow"></i><div class="sp-amt">' + formatMoney(amt) + '</div><div class="sp-row">品牌 ' + it.brand + '</div><div class="sp-row">门店 ' + it.name + '</div>';
+    pop.style.display = 'block';
+    pop.classList.remove('rise');
+    void pop.offsetWidth;
+    pop.classList.add('rise');
+    movePopup(i);
+    flashCard(it.ri);
+    clearTimeout(popTimer);
+    popTimer = setTimeout(function() {
+      pulseIdx = -1;
+      popIdx = -1;
+      refreshStyles();
+      pop.style.display = 'none';
+      pop.classList.remove('rise');
+    }, 3200);
+  }
+
+  if (window.TMap) initMap();
+  else window.addEventListener('load', function() { if (window.TMap) initMap(); });
+})();
+</script>
+</body>
+</html>

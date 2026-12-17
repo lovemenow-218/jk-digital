@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>集团财务数据大屏</title>
+<style>
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;width:100%;height:100%;background:#020817;overflow:hidden;font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;}
+.num{font-family:"DIN Alternate","Bahnschrift","Arial Narrow","Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.3px;}
+.stage{position:relative;width:100vw;height:100vh;overflow:hidden;display:flex;flex-direction:column;color:#eaf6ff;background:radial-gradient(ellipse 82% 56% at 50% -10%,#123661 0%,rgba(8,24,56,0) 62%),linear-gradient(160deg,#040c22 0%,#0a1b3d 52%,#040c22 100%);}
+.gridbg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(0,229,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.035) 1px,transparent 1px);background-size:clamp(36px,4vw,64px) clamp(36px,4vw,64px);-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),rgba(0,0,0,.1));mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),rgba(0,0,0,.1));}
+.halo{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;}
+.halo.a{width:46vw;height:46vw;left:-15vw;top:10vh;background:rgba(0,140,255,.12);}
+.halo.b{width:56vw;height:56vw;right:-17vw;bottom:-20vh;background:rgba(0,229,255,.08);}
+
+.header{height:auto;min-height:clamp(58px,8vh,92px);flex:none;position:relative;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:clamp(2px,.5vh,6px) clamp(12px,1.6vw,30px);}
+.header-left{display:flex;align-items:center;min-width:0;}
+.title-actions{display:flex;align-items:center;flex-wrap:wrap;gap:clamp(5px,.5vw,9px);}
+.title-btn{appearance:none;-webkit-appearance:none;font-family:inherit;font-size:clamp(10px,.82vw,13px);line-height:1.4;color:#bfe6ff;background:rgba(10,30,70,.68);border:1px solid rgba(0,229,255,.4);border-radius:8px;padding:clamp(3px,.45vh,6px) clamp(7px,.65vw,11px);cursor:pointer;letter-spacing:.5px;white-space:nowrap;box-shadow:0 0 10px rgba(0,150,255,.18),inset 0 0 12px rgba(43,140,255,.1);transition:color .18s,border-color .18s,box-shadow .18s;}
+.title-btn:hover{color:#ffffff;border-color:#00e5ff;box-shadow:0 0 16px rgba(0,229,255,.55),inset 0 0 14px rgba(0,229,255,.18);text-shadow:0 0 8px rgba(0,229,255,.7);}
+.title-wrap{text-align:center;}
+.title{margin:0;font-size:clamp(20px,2vw,34px);font-weight:700;letter-spacing:clamp(3px,.5vw,9px);color:#f2fcff;text-shadow:0 0 16px rgba(0,229,255,.85),0 0 40px rgba(43,140,255,.55);white-space:nowrap;}
+.title-en{margin-top:1px;font-size:clamp(9px,.7vw,11px);letter-spacing:clamp(3px,.5vw,7px);color:#5fa8d8;}
+.title-kpis{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:clamp(8px,1.1vw,20px);margin-top:clamp(2px,.45vh,6px);white-space:nowrap;}
+.tk{display:inline-flex;align-items:baseline;gap:clamp(4px,.4vw,7px);}
+.tk i{font-style:normal;font-size:clamp(9px,.74vw,12px);color:#8fb6dd;letter-spacing:.5px;}
+.tk b{font-size:clamp(12px,.98vw,17px);color:#dff3ff;text-shadow:0 0 10px rgba(43,140,255,.5);}
+.tk b.cyan{color:#00e5ff;text-shadow:0 0 12px rgba(0,229,255,.55);}
+.datetime{text-align:right;white-space:nowrap;}
+.date{font-size:clamp(10px,.8vw,13px);color:#9fc3e8;}
+.clock{font-size:clamp(16px,1.5vw,26px);color:#00e5ff;text-shadow:0 0 12px rgba(0,229,255,.5);}
+.header-line{position:absolute;bottom:0;left:clamp(12px,1.6vw,30px);right:clamp(12px,1.6vw,30px);height:2px;background:linear-gradient(90deg,rgba(0,229,255,0),rgba(0,229,255,.9),rgba(43,140,255,.65),rgba(0,229,255,0));box-shadow:0 0 14px rgba(0,229,255,.75);}
+
+.bands{flex:1;min-height:0;display:grid;grid-template-rows:minmax(152px,2.3fr) 5fr 3fr;gap:clamp(12px,1.4vh,18px);padding:clamp(8px,1.2vh,14px) clamp(12px,1.6vw,30px) clamp(10px,1.4vh,18px);position:relative;z-index:2;}
+.overview,.matrix{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1vw,18px);min-height:0;}
+.map-band{min-height:0;}
+
+.panel{position:relative;border-radius:10px;background:rgba(10,30,70,.65);border:1px solid rgba(0,229,255,.35);box-shadow:0 0 18px rgba(0,150,255,.18),inset 0 0 26px rgba(43,140,255,.08);overflow:hidden;backdrop-filter:blur(5px);}
+.panel::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,rgba(0,229,255,.65),transparent);z-index:1;}
+.corner{position:absolute;width:clamp(10px,.9vw,16px);height:clamp(10px,.9vw,16px);border-color:rgba(0,229,255,.8);border-style:solid;pointer-events:none;z-index:3;}
+.corner.tl{top:0;left:0;border-width:2px 0 0 2px;}
+.corner.tr{top:0;right:0;border-width:2px 2px 0 0;}
+.corner.bl{bottom:0;left:0;border-width:0 0 2px 2px;}
+.corner.br{bottom:0;right:0;border-width:0 2px 2px 0;}
+
+.region-card{display:flex;flex-direction:column;gap:clamp(5px,.9vh,11px);padding:clamp(10px,1.5vh,18px) clamp(12px,1.1vw,20px);cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;}
+.region-card:hover,.region-card.hl{border-color:rgba(0,229,255,.85);box-shadow:0 0 26px rgba(0,229,255,.3),inset 0 0 30px rgba(0,229,255,.1);transform:translateY(-2px);}
+.rc-head{display:flex;align-items:center;gap:clamp(6px,.6vw,10px);min-width:0;}
+.rc-rank{font-size:clamp(10px,.8vw,13px);color:#041a33;background:linear-gradient(135deg,#00e5ff,#2b8cff);padding:2px 7px;border-radius:6px;font-weight:700;box-shadow:0 0 12px rgba(0,229,255,.4);white-space:nowrap;}
+.rc-name{font-size:clamp(15px,1.3vw,20px);font-weight:600;color:#eafaff;letter-spacing:.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.rc-main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(2px,.45vh,6px);min-width:0;}
+.rc-label{font-size:clamp(11px,.85vw,13px);color:#8fb6dd;letter-spacing:1px;white-space:nowrap;}
+.rc-revenue{font-size:clamp(13px,1.15vw,18px);color:#00e5ff;text-shadow:0 0 12px rgba(0,229,255,.35);line-height:1.35;white-space:nowrap;letter-spacing:-.2px;}
+.rc-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;line-height:1.5;font-size:clamp(11px,.85vw,13px);color:#9fc3e8;}
+.rc-row>span{white-space:nowrap;}
+.rc-row b{font-size:clamp(12px,.95vw,15px);color:#dff3ff;font-weight:500;white-space:nowrap;letter-spacing:-.2px;}
+.rc-foot{display:flex;gap:clamp(6px,.6vw,10px);padding-top:clamp(5px,1vh,12px);border-top:1px solid rgba(0,229,255,.14);}
+.rc-mini{flex:1;display:flex;justify-content:space-between;align-items:center;gap:6px;background:rgba(0,229,255,.06);border-radius:6px;padding:clamp(5px,.8vh,10px) clamp(8px,.8vw,12px);font-size:clamp(11px,.85vw,13px);color:#8fb6dd;}
+.rc-mini b{font-size:clamp(13px,1vw,16px);color:#eafaff;}
+.rc-bar{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,#00e5ff,#2b8cff);box-shadow:0 0 10px rgba(0,229,255,.6);}
+.flash .rc-revenue{animation:numFlash 1.15s ease;}
+@keyframes numFlash{0%,100%{color:#00e5ff;text-shadow:0 0 12px rgba(0,229,255,.35);transform:scale(1);}30%{color:#ffffff;text-shadow:0 0 22px #00e5ff,0 0 42px #2b8cff;transform:scale(1.06);}}
+
+.map-frame{width:100%;height:100%;border-radius:10px;}
+.map-canvas{position:absolute;inset:0;filter:brightness(.42) contrast(1.15) saturate(.7);}
+.map-deep{position:absolute;inset:0;pointer-events:none;background:#0066cc;mix-blend-mode:multiply;opacity:.8;border-radius:10px;z-index:2;}
+.tmap-scale-control{display:none!important;}
+.map-tint{position:absolute;inset:0;pointer-events:none;background:rgba(5,13,36,.18);border-radius:10px;z-index:2;}
+.map-caption{position:absolute;left:clamp(12px,1.2vw,20px);top:clamp(10px,1.2vh,16px);font-size:clamp(12px,1vw,16px);letter-spacing:2px;color:#bfe6ff;text-shadow:0 0 10px rgba(0,229,255,.4);pointer-events:none;}
+.map-legend{position:absolute;right:clamp(12px,1.2vw,20px);bottom:clamp(10px,1.2vh,16px);display:flex;align-items:center;gap:8px;font-size:clamp(10px,.8vw,13px);color:#9fc3e8;pointer-events:none;}
+.lg-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle,#ffffff 0%,#00f0ff 38%,rgba(0,240,255,.25) 70%,transparent 72%);box-shadow:0 0 8px rgba(0,240,255,.8);}
+.map-label{position:absolute;left:50%;top:clamp(8px,1vh,14px);transform:translateX(-50%);padding:5px 16px;background:rgba(4,18,44,.88);border:1px solid rgba(0,229,255,.45);border-radius:6px;font-size:clamp(11px,.9vw,14px);color:#00e5ff;opacity:0;transition:opacity .18s;pointer-events:none;white-space:nowrap;z-index:6;box-shadow:0 0 14px rgba(0,229,255,.2);}
+.map-label.show{opacity:1;}
+.point-tip{position:absolute;pointer-events:none;background:rgba(4,18,44,.95);border:1px solid rgba(0,229,255,.5);border-radius:6px;padding:5px 9px;font-size:clamp(10px,.8vw,13px);color:#eafaff;white-space:nowrap;opacity:0;transition:opacity .12s;z-index:30;box-shadow:0 0 14px rgba(0,229,255,.25);}
+.point-tip.show{opacity:1;}
+.sale-card{position:absolute;width:clamp(170px,14vw,220px);background:linear-gradient(160deg,rgba(8,30,64,.97),rgba(4,16,40,.97));border:1px solid rgba(0,229,255,.7);border-radius:8px;box-shadow:0 0 22px rgba(0,229,255,.35);padding:clamp(8px,.9vh,12px) clamp(9px,.9vw,14px);pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;z-index:20;}
+.sale-card.show{opacity:1;transform:translateY(0);}
+.sale-brand{font-size:clamp(12px,1vw,15px);color:#eafaff;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sale-store{font-size:clamp(10px,.8vw,13px);color:#9fc3e8;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sale-label{font-size:clamp(10px,.8vw,12px);color:#8fb6dd;}
+.sale-amount{font-size:clamp(16px,1.3vw,21px);color:#00e5ff;margin-top:3px;text-shadow:0 0 12px rgba(0,229,255,.5);}
+
+.matrix-block{display:flex;flex-direction:column;min-height:0;transition:border-color .2s,box-shadow .2s;}
+.matrix-block:hover,.matrix-block.hl{border-color:rgba(0,229,255,.8);box-shadow:0 0 24px rgba(0,229,255,.25),inset 0 0 26px rgba(43,140,255,.1);}
+.mb-head{flex:none;display:flex;align-items:center;gap:clamp(6px,.6vw,10px);padding:clamp(8px,.9vh,14px) clamp(10px,1vw,16px);background:linear-gradient(90deg,rgba(0,229,255,.14),transparent);border-bottom:1px solid rgba(0,229,255,.18);cursor:pointer;min-width:0;}
+.mb-rank{font-size:clamp(10px,.8vw,13px);color:#041a33;background:#00e5ff;padding:1px 6px;border-radius:5px;font-weight:700;white-space:nowrap;}
+.mb-name{font-size:clamp(15px,1.3vw,20px);color:#eafaff;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mb-meta{margin-left:auto;font-size:clamp(10px,.8vw,13px);color:#8fb6dd;white-space:nowrap;}
+.mb-arrow{display:none;}
+.mb-list{flex:1;min-height:0;overflow:hidden;padding:clamp(2px,.4vh,6px) 0;}
+.mb-track{display:flex;flex-direction:column;will-change:transform;}
+.mb-list.scrolling .mb-track{animation:marqueeUp var(--dur,12s) linear infinite;}
+.mb-list.scrolling:hover .mb-track{animation-play-state:paused;}
+@keyframes marqueeUp{from{transform:translateY(0);}to{transform:translateY(-50%);}}
+.brand-row.clone{pointer-events:none;}
+.brand-row{display:flex;align-items:center;gap:clamp(6px,.6vw,10px);padding:clamp(4px,.6vh,9px) clamp(10px,1vw,16px) clamp(4px,.6vh,9px) clamp(16px,1.6vw,26px);font-size:clamp(11px,.9vw,14px);cursor:pointer;border-left:2px solid transparent;transition:background .15s,border-color .15s;}
+.brand-row:hover{background:rgba(0,229,255,.08);border-left-color:#00e5ff;}
+.brand-row.sale-hl{background:linear-gradient(90deg,rgba(0,229,255,.26),rgba(0,229,255,.04));border-left-color:#00e5ff;box-shadow:inset 0 0 18px rgba(0,229,255,.12);}
+.brand-row.sale-hl .br-rev{animation:revFlash 1.2s ease;}
+@keyframes revFlash{0%,100%{color:#bfe6ff;text-shadow:none;transform:scale(1);}30%{color:#ffffff;text-shadow:0 0 10px #00e5ff,0 0 22px #2b8cff;transform:scale(1.08);}}
+.br-rank{color:#00e5ff;font-size:clamp(10px,.8vw,12px);min-width:18px;}
+.br-name{color:#dff3ff;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.br-rev{color:#bfe6ff;font-size:clamp(11px,.9vw,14px);white-space:nowrap;}
+.br-cnt{color:#7fa9cf;font-size:clamp(10px,.8vw,12px);min-width:30px;text-align:right;white-space:nowrap;}
+
+.popup{position:absolute;left:50%;top:50%;transform:translate(-50%,-48%) scale(.97);width:min(700px,93vw);max-height:82vh;background:linear-gradient(160deg,rgba(10,30,66,.985),rgba(4,16,40,.985));border:1px solid rgba(0,229,255,.6);border-radius:12px;box-shadow:0 0 46px rgba(0,229,255,.3),inset 0 0 40px rgba(43,140,255,.1);padding:clamp(14px,1.4vw,20px);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:60;overflow:auto;}
+.popup.show{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1);}
+.pop-head{display:flex;align-items:center;border-bottom:1px solid rgba(0,229,255,.22);padding-bottom:10px;}
+.pop-name{font-size:clamp(16px,1.4vw,21px);color:#eafaff;font-weight:600;}
+.pop-close{margin-left:auto;font-size:clamp(11px,.9vw,14px);color:#8fb6dd;cursor:pointer;border:1px solid rgba(0,229,255,.3);border-radius:6px;padding:3px 10px;}
+.pop-close:hover{color:#00e5ff;border-color:#00e5ff;}
+.pop-fields{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;}
+.pop-field{flex:1 1 110px;min-width:0;background:rgba(0,229,255,.05);border:1px solid rgba(0,229,255,.12);border-radius:6px;padding:7px 9px;}
+.pop-field span{display:block;font-size:clamp(10px,.8vw,12px);color:#8fb6dd;}
+.pop-field b{display:block;font-size:clamp(12px,1vw,15px);color:#dff3ff;margin-top:3px;font-weight:500;}
+.pop-sub{font-size:clamp(11px,.9vw,13px);color:#00e5ff;letter-spacing:2px;margin:10px 0 6px;}
+.store-line{display:flex;align-items:center;gap:clamp(8px,.8vw,14px);padding:6px 8px;border-bottom:1px dashed rgba(0,229,255,.12);font-size:clamp(11px,.9vw,14px);color:#cfe6fa;}
+.store-line .store-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.store-line .city{flex:none;color:#7fa9cf;white-space:nowrap;}
+.store-line .store-rev{flex:none;min-width:clamp(84px,7.2vw,104px);text-align:right;white-space:nowrap;color:#00e5ff;font-size:clamp(11px,.88vw,14px);text-shadow:0 0 8px rgba(0,229,255,.3);}
+
+
+.avg-short{display:none;}
+.brand-short{display:none;}
+.sale-arrow{position:absolute;width:10px;height:10px;background:rgba(5,20,50,.97);border-right:1px solid rgba(0,229,255,.7);border-bottom:1px solid rgba(0,229,255,.7);transform:translateX(-50%) rotate(45deg);bottom:-6px;left:50%;z-index:2;}
+.sale-card.below .sale-arrow{bottom:auto;top:-6px;border-right:none;border-bottom:none;border-left:1px solid rgba(0,229,255,.7);border-top:1px solid rgba(0,229,255,.7);}
+@media (max-width:700px){
+  .header{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 12px 6px;min-height:0;}
+  .header-left{order:2;width:100%;justify-content:center;}
+  .title-wrap{order:1;}
+  .title-actions{gap:5px;justify-content:center;}
+  .title-btn{font-size:10px;padding:3px 8px;border-radius:7px;}
+  .title-kpis{gap:8px;margin-top:2px;}
+  .tk i{font-size:9px;}
+  .tk b{font-size:12px;}
+  .datetime{position:absolute;right:12px;top:8px;}
+  .title{font-size:18px;letter-spacing:2px;}
+  .title-en{font-size:8px;letter-spacing:2px;}
+  .date{font-size:9px;}
+  .clock{font-size:13px;}
+  .regions-gap{display:none;}
+  .overview .region-card{padding:10px 12px;gap:7px;min-height:96px;}
+  .overview .rc-head{gap:6px;}
+  .overview .rc-rank{font-size:10px;padding:1px 6px;border-radius:5px;}
+  .overview .rc-name{font-size:15px;letter-spacing:.3px;}
+  .overview .rc-main{gap:3px;}
+  .overview .rc-label{font-size:11px;letter-spacing:.5px;}
+  .overview .rc-revenue{font-size:14px;letter-spacing:-.3px;}
+  .overview .rc-row{font-size:11px;letter-spacing:0;gap:4px;line-height:1.55;}
+  .overview .rc-row b{font-size:12px;letter-spacing:-.3px;}
+  .overview .rc-foot{padding-top:7px;gap:6px;}
+  .overview .rc-mini{font-size:11px;padding:5px 8px;gap:4px;}
+  .overview .rc-mini b{font-size:13px;}
+  .mb-head{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:4px;row-gap:0;padding:4px 6px;}
+  .mb-rank{grid-column:1;grid-row:1/3;font-size:8px;padding:1px 4px;}
+  .mb-name{grid-column:2;grid-row:1;font-size:11px;}
+  .mb-meta{grid-column:2/4;grid-row:2;margin-left:0;font-size:8px;}
+  .mb-arrow{grid-column:3;grid-row:1;}
+  .mb-list{flex:0 0 112px;height:112px;max-height:112px;}
+  .brand-row{display:grid;grid-template-columns:auto 1fr auto;column-gap:3px;row-gap:0;padding:7px 6px;font-size:9px;}
+  .br-rank{grid-column:1;grid-row:1;font-size:8px;min-width:12px;}
+  .br-name{grid-column:2;grid-row:1;font-size:9px;letter-spacing:0;}
+  .br-cnt{grid-column:3;grid-row:1;font-size:8px;min-width:20px;}
+  .br-rev{grid-column:1/4;grid-row:2;font-size:9px;letter-spacing:-.6px;transform:scaleX(.95);transform-origin:left center;white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .map-caption{font-size:11px;}
+  .map-legend{font-size:9px;}
+  .sale-card{width:158px;padding:6px 8px;}
+  .sale-brand{font-size:11px;}
+  .sale-store{font-size:9px;}
+  .sale-amount{font-size:15px;}
+  .pop-field{padding:4px 5px;}
+}
+@media (max-width:860px){
+  .bands{grid-template-rows:auto 5fr 3fr;}
+  .overview{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:8px;}
+  .overview .region-card{min-height:86px;}
+  .overview .region-card:nth-child(5){grid-column:span 2;}
+}
+@media (max-width:480px){
+  .overview{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .overview .region-card:nth-child(5){grid-column:span 2;}
+}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="gridbg"></div>
+  <div class="halo a"></div>
+  <div class="halo b"></div>
+
+  <header class="header">
+    <div class="header-left">
+      <div class="title-actions">
+        <button type="button" class="title-btn">酒吧</button>
+        <button type="button" class="title-btn">live house</button>
+        <button type="button" class="title-btn">民谣</button>
+        <button type="button" class="title-btn">餐酒</button>
+        <button type="button" class="title-btn">超市</button>
+      </div>
+    </div>
+    <div class="title-wrap">
+      <h1 class="title">集团财务数据大屏</h1>
+      <div class="title-en">FINANCE OVERVIEW</div>
+      <div class="title-kpis">
+        <span class="tk"><i>集团总营业额</i><b class="cyan num" id="kpiRevenue"></b></span>
+        <span class="tk"><i>门店总数</i><b class="num" id="kpiStores"></b></span>
+        <span class="tk"><i>品牌总数</i><b class="num" id="kpiBrands"></b></span>
+      </div>
+    </div>
+    <div class="datetime">
+      <div class="date" id="dateText"></div>
+      <div class="clock num" id="clockText"></div>
+    </div>
+    <div class="header-line"></div>
+  </header>
+
+  <div class="bands">
+    <section class="overview" id="overviewBand"></section>
+
+    <section class="map-band">
+      <div class="panel map-frame" id="mapFrame">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div id="map" class="map-canvas"></div>
+        <div class="map-deep"></div>
+        <div class="map-tint"></div>
+        <div class="map-caption">全国门店分布</div>
+        <div class="map-label" id="mapLabel"></div>
+        <div class="point-tip" id="pointTip"></div>
+        <div class="sale-card" id="saleCard">
+          <div class="sale-brand"></div>
+          <div class="sale-store"></div>
+          <div class="sale-label">本次销售额</div>
+          <div class="sale-amount num"></div>
+          <i class="sale-arrow"></i>
+        </div>
+        <div class="map-legend"><i class="lg-dot"></i>门店点位</div>
+      </div>
+    </section>
+
+    <section class="matrix" id="matrixBand"></section>
+  </div>
+
+  <div class="popup" id="storePopup"></div>
+</div>
+
+<script>
+window._TMapSecurityConfig = { serviceHost: 'http://127.0.0.1:__WB_HTTP_PORT__/_TMapService/_wbt/__WB_TMAP_SECRET__' };
+</script>
+<script src="https://map.qq.com/api/gljs?v=1.exp"></script>
+<script>
+(function(){
+  var DATA = {"meta":{"totalRevenue":"34,102,300.00","totalStores":57,"totalBrands":15,"avgRule":"平均营业额 = 总营业额 ÷ 门店数，保留两位小数","currency":"元","storeRevenueRule":"门店营业额为品牌营业额的拆分，旗下门店营业额之和等于品牌营业额；品牌平均营业额 = 品牌营业额 ÷ 门店数，保留两位小数"},"regions":[{"name":"酒吧","brands":[{"name":"癸卯兔","fake":false,"revenue":"8,642,300.00","avg":"617,307.14","storeCount":14,"stores":[{"name":"群众青年（泉州店）","city":"泉州","lng":118.68,"lat":24.87,"revenue":"850,171.75"},{"name":"群众青年（福州店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"831,355.21"},{"name":"群众青年（宁波店）","city":"宁波","lng":121.55,"lat":29.87,"revenue":"796,477.24"},{"name":"群众青年（郑州店）","city":"郑州","lng":113.63,"lat":34.75,"revenue":"793,063.93"},{"name":"三横一竖（福州店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"771,620.67"},{"name":"群众青年（南京店）","city":"南京","lng":118.8,"lat":32.06,"revenue":"767,639.91"},{"name":"福州第谷","city":"福州","lng":119.3,"lat":26.07,"revenue":"635,697.32"},{"name":"赤红（福州店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"600,041.72"},{"name":"群众青年（南昌店）","city":"南昌","lng":115.86,"lat":28.68,"revenue":"530,227.30"},{"name":"群众青年（海口店）","city":"海口","lng":110.32,"lat":20.04,"revenue":"463,477.51"},{"name":"第三极（福州店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"438,335.63"},{"name":"群众青年（太原店）","city":"太原","lng":112.55,"lat":37.87,"revenue":"398,271.01"},{"name":"群众青年（济南店）","city":"济南","lng":117.12,"lat":36.65,"revenue":"383,160.46"},{"name":"第三极（龙山店）","city":"龙山","lng":109.43,"lat":29.44,"revenue":"382,760.34"}],"rank":1},{"name":"uday","fake":false,"revenue":"5,120,000.00","avg":"640,000.00","storeCount":8,"stores":[{"name":"UDCD2（成都）","city":"成都","lng":104.07,"lat":30.57,"revenue":"842,655.54"},{"name":"UDNJ（南京）","city":"南京","lng":118.8,"lat":32.06,"revenue":"752,895.99"},{"name":"UDCQ（重庆）","city":"重庆","lng":106.55,"lat":29.56,"revenue":"705,884.15"},{"name":"UDWH（武汉）","city":"武汉","lng":114.31,"lat":30.6,"revenue":"695,344.01"},{"name":"UDTJ（天津）","city":"天津","lng":117.2,"lat":39.08,"revenue":"642,430.59"},{"name":"UDHF（合肥）","city":"合肥","lng":117.23,"lat":31.86,"revenue":"584,062.91"},{"name":"UDCS（长沙）","city":"长沙","lng":112.94,"lat":28.23,"revenue":"468,941.84"},{"name":"UDGWD（西安）","city":"西安","lng":108.94,"lat":34.34,"revenue":"427,784.97"}],"rank":2},{"name":"辰色","fake":false,"revenue":"2,860,000.00","avg":"572,000.00","storeCount":5,"stores":[{"name":"青春九厂（合肥店）","city":"合肥","lng":117.23,"lat":31.86,"revenue":"764,918.86"},{"name":"青春九厂（泉州店）","city":"泉州","lng":118.68,"lat":24.87,"revenue":"760,813.01"},{"name":"辰色酒馆（西安钟楼店）","city":"西安","lng":108.94,"lat":34.34,"revenue":"487,998.00"},{"name":"辰色酒馆（成都339店）","city":"成都","lng":104.07,"lat":30.57,"revenue":"478,179.52"},{"name":"青春九厂（厦门店）","city":"厦门","lng":118.09,"lat":24.48,"revenue":"368,090.61"}],"rank":3},{"name":"其他","fake":false,"revenue":"1,480,000.00","avg":"370,000.00","storeCount":4,"stores":[{"name":"彼岸码头","city":"福州","lng":119.3,"lat":26.07,"revenue":"501,460.93"},{"name":"南京乔威尔","city":"南京","lng":118.8,"lat":32.06,"revenue":"423,115.37"},{"name":"啦蹦（建瓯店）","city":"建瓯","lng":118.36,"lat":27.05,"revenue":"314,263.82"},{"name":"G（福州店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"241,159.88"}],"rank":4},{"name":"梦星南","fake":false,"revenue":"780,000.00","avg":"780,000.00","storeCount":1,"stores":[{"name":"洲（贵阳二店）","city":"贵阳","lng":106.63,"lat":26.65,"revenue":"780,000.00"}],"rank":5},{"name":"佩齐","fake":false,"revenue":"520,000.00","avg":"520,000.00","storeCount":1,"stores":[{"name":"佩齐（贵阳店）","city":"贵阳","lng":106.63,"lat":26.65,"revenue":"520,000.00"}],"rank":6}],"revenue":"19,402,300.00","avg":"587,948.48","brandCount":6,"storeCount":33,"rank":1},{"name":"live house","brands":[{"name":"梦田","fake":false,"revenue":"3,680,000.00","avg":"920,000.00","storeCount":4,"stores":[{"name":"梦田（成都店）","city":"成都","lng":104.07,"lat":30.57,"revenue":"1,154,495.30"},{"name":"梦田（贵阳二店）","city":"贵阳","lng":106.63,"lat":26.65,"revenue":"1,014,921.51"},{"name":"梦田（成都二店）","city":"成都","lng":104.07,"lat":30.57,"revenue":"960,225.89"},{"name":"梦田（佛山店）","city":"佛山","lng":113.12,"lat":23.02,"revenue":"550,357.30"}],"rank":1},{"name":"叁两声","fake":false,"revenue":"760,000.00","avg":"760,000.00","storeCount":1,"stores":[{"name":"叁两声（厦门店）","city":"厦门","lng":118.09,"lat":24.48,"revenue":"760,000.00"}],"rank":2}],"revenue":"4,440,000.00","avg":"888,000.00","brandCount":2,"storeCount":5,"rank":2},{"name":"民谣","brands":[{"name":"民谣","fake":false,"revenue":"4,280,000.00","avg":"713,333.33","storeCount":6,"stores":[{"name":"拾叁唐 liveshow（太古仓店）","city":"广州","lng":113.32,"lat":23.13,"revenue":"947,399.97"},{"name":"民谣流域（珠海店）","city":"珠海","lng":113.58,"lat":22.27,"revenue":"895,689.61"},{"name":"拾叁唐 Livehouse（深圳南山店）","city":"深圳","lng":114.06,"lat":22.54,"revenue":"833,891.94"},{"name":"民谣流域城烧烤酒店（长安店）","city":"西安","lng":108.94,"lat":34.34,"revenue":"712,145.15"},{"name":"拾叁唐 Livehouse（深圳南山店）美食","city":"深圳","lng":114.06,"lat":22.54,"revenue":"451,568.41"},{"name":"拾叁唐 Live Show（花城汇店）","city":"广州","lng":113.32,"lat":23.13,"revenue":"439,304.92"}],"rank":1}],"revenue":"4,280,000.00","avg":"713,333.33","brandCount":1,"storeCount":6,"rank":3},{"name":"餐酒","brands":[{"name":"民谣集","fake":false,"revenue":"1,920,000.00","avg":"960,000.00","storeCount":2,"stores":[{"name":"民谣集（佛山店）","city":"佛山","lng":113.12,"lat":23.02,"revenue":"1,291,157.90"},{"name":"民谣集（江苏盐城店）","city":"盐城","lng":120.16,"lat":33.35,"revenue":"628,842.10"}],"rank":1},{"name":"破歌","fake":false,"revenue":"680,000.00","avg":"680,000.00","storeCount":1,"stores":[{"name":"破歌餐饮","city":"福州","lng":119.3,"lat":26.07,"revenue":"680,000.00"}],"rank":2},{"name":"崔小六","fake":false,"revenue":"450,000.00","avg":"450,000.00","storeCount":1,"stores":[{"name":"幺哥泸州菜","city":"泸州","lng":105.44,"lat":28.87,"revenue":"450,000.00"}],"rank":3}],"revenue":"3,050,000.00","avg":"762,500.00","brandCount":3,"storeCount":4,"rank":4},{"name":"超市","brands":[{"name":"邻里优选","fake":true,"revenue":"1,460,000.00","avg":"365,000.00","storeCount":4,"stores":[{"name":"邻里优选（泉州鲤城店）","city":"泉州","lng":118.68,"lat":24.87,"revenue":"451,401.25"},{"name":"邻里优选（福州鼓楼店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"430,127.45"},{"name":"邻里优选（福州仓山店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"362,039.11"},{"name":"邻里优选（厦门思明店）","city":"厦门","lng":118.09,"lat":24.48,"revenue":"216,432.19"}],"rank":1},{"name":"鲜选便利","fake":true,"revenue":"880,000.00","avg":"293,333.33","storeCount":3,"stores":[{"name":"鲜选便利（佛山禅城店）","city":"佛山","lng":113.12,"lat":23.02,"revenue":"355,944.63"},{"name":"鲜选便利（成都武侯店）","city":"成都","lng":104.07,"lat":30.57,"revenue":"351,281.49"},{"name":"鲜选便利（成都高新店）","city":"成都","lng":104.07,"lat":30.57,"revenue":"172,773.88"}],"rank":2},{"name":"优品集市","fake":true,"revenue":"590,000.00","avg":"295,000.00","storeCount":2,"stores":[{"name":"优品集市（广州天河店）","city":"广州","lng":113.32,"lat":23.13,"revenue":"399,714.68"},{"name":"优品集市（深圳南山店）","city":"深圳","lng":114.06,"lat":22.54,"revenue":"190,285.32"}],"rank":3}],"revenue":"2,930,000.00","avg":"325,555.56","brandCount":3,"storeCount":9,"rank":5}]};
+  var $ = function(s){ return document.querySelector(s); };
+  var num = function(n){ return Number(String(n).replace(/,/g,'')); };
+  var round2 = function(n){ return Math.round((n+Number.EPSILON)*100)/100; };
+  var money = function(n){ return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); };
+  var pad2 = function(n){ return String(n).padStart(2,'0'); };
+  var corners = function(){ return '<i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>'; };
+  var clamp = function(v,a,b){ return Math.max(a,Math.min(b,v)); };
+
+  var stageScale = 1;
+
+  function tick(){
+    var d = new Date();
+    var wd = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][d.getDay()];
+    $('#dateText').textContent = d.getFullYear()+'年'+pad2(d.getMonth()+1)+'月'+pad2(d.getDate())+'日 '+wd;
+    $('#clockText').textContent = pad2(d.getHours())+':'+pad2(d.getMinutes())+':'+pad2(d.getSeconds());
+  }
+  tick(); setInterval(tick,1000);
+
+  $('#kpiRevenue').textContent = money(DATA.meta.totalRevenue);
+  $('#kpiStores').textContent = String(DATA.meta.totalStores);
+  $('#kpiBrands').textContent = String(DATA.meta.totalBrands);
+
+  var regions = DATA.regions;
+  DATA.meta.totalRevenue = num(DATA.meta.totalRevenue);
+  regions.forEach(function(r){
+    r.revenue = num(r.revenue); r.avg = num(r.avg);
+    r.brands.forEach(function(b){ b.revenue = num(b.revenue); b.avg = num(b.avg); b.stores.forEach(function(st){ st.revenue = num(st.revenue); }); });
+  });
+  var maxRegionRev = Math.max.apply(null, regions.map(function(r){ return r.revenue; }));
+  var allStores = [];
+  regions.forEach(function(r,ri){
+    r.brands.forEach(function(b,bi){
+      b.stores.forEach(function(s,si){ allStores.push({ri:ri,bi:bi,si:si,r:r,b:b,s:s}); });
+    });
+  });
+
+  var hoverRegion = null, hoverBrand = null;
+  var map = null, markers = null, markerGeoms = [], saleMarkerId = -1, saleStyleTimer = null, salePoint = null;
+
+  var ov = $('#overviewBand');
+  regions.forEach(function(r,ri){
+    var el = document.createElement('div');
+    el.className = 'panel region-card';
+    el.setAttribute('data-ri',ri);
+    var pct = (r.revenue/maxRegionRev*100).toFixed(1);
+    el.innerHTML = corners() +
+      '<div class="rc-head"><span class="rc-rank">'+pad2(r.rank)+'</span><span class="rc-name">'+r.name+'</span></div>'+
+      '<div class="rc-main"><div class="rc-label">总营业额</div><div class="rc-revenue num">'+money(r.revenue)+'</div></div>'+
+      '<div class="rc-row"><span><span class="avg-full">平均营业额</span><span class="avg-short">平均</span></span><b class="num">'+money(r.avg)+'</b></div>'+
+      '<div class="rc-foot"><div class="rc-mini"><span><span class="brand-full">品牌数</span><span class="brand-short">品牌</span></span><b>'+r.brandCount+'</b></div></div>'+
+      '<div class="rc-bar" style="width:'+pct+'%"></div>';
+    el.addEventListener('mouseenter',function(){ setHoverRegion(ri); });
+    el.addEventListener('mouseleave',function(){ setHoverRegion(null); });
+    ov.appendChild(el);
+  });
+
+  var mb = $('#matrixBand');
+  regions.forEach(function(r,ri){
+    var block = document.createElement('div');
+    block.className = 'panel matrix-block';
+    block.setAttribute('data-ri',ri);
+    var rows = '';
+    r.brands.forEach(function(b,bi){
+      rows += '<div class="brand-row" data-bi="'+bi+'"><span class="br-rank">'+pad2(b.rank)+'</span><span class="br-name">'+b.name+'</span><span class="br-rev num">'+money(b.revenue)+'</span><span class="br-cnt">'+b.storeCount+' 店</span></div>';
+    });
+    block.innerHTML = corners() +
+      '<div class="mb-head"><span class="mb-rank">'+pad2(r.rank)+'</span><span class="mb-name">'+r.name+'</span><span class="mb-meta">品牌 '+r.brandCount+'</span><i class="mb-arrow"></i></div>'+
+      '<div class="mb-list"><div class="mb-track">'+rows+'</div></div>';
+    block.addEventListener('mouseenter',function(){ setHoverRegion(ri); });
+    block.addEventListener('mouseleave',function(){ setHoverRegion(null); });
+    block.querySelectorAll('.brand-row').forEach(function(row){
+      var bi = +row.getAttribute('data-bi');
+      row.addEventListener('mouseenter',function(){ setHoverBrand({ri:ri,bi:bi}); });
+      row.addEventListener('mouseleave',function(){ setHoverBrand(null); });
+      row.addEventListener('click',function(e){ e.stopPropagation(); openPopup(ri,bi); });
+    });
+    mb.appendChild(block);
+  });
+
+  function setupMarquee(){
+    document.querySelectorAll('.mb-list').forEach(function(list){
+      var track = list.querySelector('.mb-track');
+      if(!track) return;
+      track.querySelectorAll('.brand-row.clone').forEach(function(n){ n.remove(); });
+      list.classList.remove('scrolling');
+      track.style.animation = 'none';
+      track.style.removeProperty('--dur');
+      void list.offsetHeight;
+      var contentH = track.scrollHeight;
+      var viewH = list.clientHeight;
+      if(contentH > viewH + 2 && contentH > 0){
+        var orig = track.children.length;
+        for(var i=0;i<orig;i++){
+          var c = track.children[i].cloneNode(true);
+          c.classList.add('clone');
+          c.setAttribute('aria-hidden','true');
+          track.appendChild(c);
+        }
+        var dur = Math.max(4, contentH/26);
+        track.style.setProperty('--dur', dur.toFixed(2)+'s');
+        list.classList.add('scrolling');
+      }
+    });
+  }
+  requestAnimationFrame(setupMarquee);
+  window.addEventListener('load',setupMarquee);
+  var mqTimer = null;
+  window.addEventListener('resize',function(){
+    clearTimeout(mqTimer);
+    mqTimer = setTimeout(setupMarquee,120);
+  });
+
+  function setHoverRegion(ri){
+    hoverRegion = ri;
+    document.querySelectorAll('.region-card,.matrix-block').forEach(function(el){
+      el.classList.toggle('hl', ri !== null && +el.getAttribute('data-ri') === ri);
+    });
+    updateMapState();
+  }
+  function setHoverBrand(key){
+    hoverBrand = key;
+    updateMapState();
+  }
+  function updateMapState(){
+    refreshMarkerStyles();
+    var lab = $('#mapLabel'), text = '';
+    if(hoverBrand){ var b = regions[hoverBrand.ri].brands[hoverBrand.bi]; text = b.name+'　'+b.storeCount+' 家门店'; }
+    else if(hoverRegion !== null){ var r = regions[hoverRegion]; text = r.name+'　'+money(r.revenue); }
+    lab.textContent = text;
+    lab.classList.toggle('show', !!text);
+  }
+
+  var popupKey = null;
+  function openPopup(ri,bi){
+    var r = regions[ri], b = r.brands[bi], lines = '';
+    b.stores.forEach(function(s,i){
+      lines += '<div class="store-line" data-si="'+i+'"><span class="store-name">'+pad2(i+1)+'　'+s.name+'</span><span class="city">'+s.city+'</span><span class="store-rev num">'+money(s.revenue)+'</span></div>';
+    });
+    var p = $('#storePopup');
+    p.innerHTML = corners() +
+      '<div class="pop-head"><span class="pop-name">'+b.name+'</span><span class="pop-close" id="popClose">关闭</span></div>'+
+      '<div class="pop-fields">'+
+        '<div class="pop-field"><span>品牌排名</span><b>'+pad2(b.rank)+'</b></div>'+
+        '<div class="pop-field"><span>营业额</span><b class="num" data-field="revenue">'+money(b.revenue)+'</b></div>'+
+        '<div class="pop-field"><span>平均营业额</span><b class="num" data-field="avg">'+money(b.avg)+'</b></div>'+
+        '<div class="pop-field"><span>门店数</span><b>'+b.storeCount+'</b></div>'+
+      '</div><div class="pop-sub">门店清单</div>'+lines;
+    popupKey = {ri:ri,bi:bi};
+    p.classList.add('show');
+    $('#popClose').onclick = function(){ p.classList.remove('show'); popupKey = null; };
+  }
+  function refreshPopup(){
+    if(!popupKey) return;
+    var p = $('#storePopup');
+    if(!p.classList.contains('show')) return;
+    var b = regions[popupKey.ri].brands[popupKey.bi];
+    var rev = p.querySelector('[data-field="revenue"]');
+    var avg = p.querySelector('[data-field="avg"]');
+    if(rev) rev.textContent = money(b.revenue);
+    if(avg) avg.textContent = money(b.avg);
+    p.querySelectorAll('.store-line').forEach(function(line){
+      var i = +line.getAttribute('data-si');
+      var el = line.querySelector('.store-rev');
+      if(el && b.stores[i]) el.textContent = money(b.stores[i].revenue);
+    });
+  }
+
+  var frame = $('#mapFrame'), tip = $('#pointTip');
+
+  function svgIcon(size, coreR){
+    var c = size/2;
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'">'+
+      '<defs><radialGradient id="halo" cx="50%" cy="50%" r="50%">'+
+      '<stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>'+
+      '<stop offset="18%" stop-color="#00f0ff" stop-opacity="1"/>'+
+      '<stop offset="50%" stop-color="#00f0ff" stop-opacity="0.62"/>'+
+      '<stop offset="100%" stop-color="#00f0ff" stop-opacity="0"/>'+
+      '</radialGradient></defs>'+
+      '<circle cx="'+c+'" cy="'+c+'" r="'+c+'" fill="url(#halo)"/>'+
+      '<circle cx="'+c+'" cy="'+c+'" r="'+coreR+'" fill="#ffffff" opacity="1"/>'+
+      '</svg>';
+    return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  }
+
+  function localPoint(evt){
+    if(evt && evt.point && typeof evt.point.x === 'number') return {x:evt.point.x,y:evt.point.y};
+    var ce = evt && (evt.event || evt.originalEvent || evt);
+    if(ce && typeof ce.clientX === 'number'){
+      var r = frame.getBoundingClientRect();
+      return {x:(ce.clientX-r.left)/stageScale, y:(ce.clientY-r.top)/stageScale};
+    }
+    return null;
+  }
+
+  function refreshMarkerStyles(){
+    if(!markers || !markerGeoms.length) return;
+    var geoms = markerGeoms.map(function(g,idx){
+      var o = allStores[idx];
+      var bright = (saleMarkerId === idx) ||
+        (hoverBrand && hoverBrand.ri === o.ri && hoverBrand.bi === o.bi) ||
+        (hoverRegion !== null && o.ri === hoverRegion);
+      return { id:g.id, styleId: bright ? 'glow' : 'dot', position:g.position };
+    });
+    markers.updateGeometries(geoms);
+  }
+
+  function positionSaleCard(){
+    if(!map || !salePoint) return;
+    var card = $('#saleCard'), p;
+    try{ p = map.projectToContainer(new TMap.LatLng(salePoint.lat,salePoint.lng)); }catch(e){ return; }
+    var w = frame.clientWidth, h = frame.clientHeight;
+    var cw = card.offsetWidth || 170, ch = card.offsetHeight || 110;
+    var x = clamp(p.x-cw/2, 10, Math.max(10,w-cw-10));
+    var y = p.y-ch-16, below = false;
+    if(y < 10){ y = p.y+20; below = true; }
+    y = clamp(y,10,Math.max(10,h-ch-10));
+    card.style.left = x+'px'; card.style.top = y+'px';
+    card.classList.toggle('below',below);
+    var arrow = card.querySelector('.sale-arrow');
+    if(arrow) arrow.style.left = clamp(p.x-x,14,cw-14)+'px';
+  }
+
+  function initMap(){
+    var box = $('#map');
+    box.style.height = box.clientHeight+'px';
+    if(typeof TMap === 'undefined') return;
+    try{
+      map = new TMap.Map('map',{
+        zoom: 4,
+        center: new TMap.LatLng(36,104),
+        draggable: false,
+        scrollable: false,
+        doubleClickZoom: false
+      });
+      markerGeoms = allStores.map(function(o,idx){
+        return { id:String(idx), styleId:'dot', position:new TMap.LatLng(o.s.lat,o.s.lng) };
+      });
+      markers = new TMap.MultiMarker({
+        map: map,
+        styles: {
+          dot: new TMap.MarkerStyle({ width:34, height:34, anchor:{x:17,y:17}, src:svgIcon(34,7) }),
+          glow: new TMap.MarkerStyle({ width:62, height:62, anchor:{x:31,y:31}, src:svgIcon(62,10) })
+        },
+        geometries: markerGeoms
+      });
+      markers.on('mouseover', function(evt){
+        var id = evt && evt.geometry && evt.geometry.id;
+        if(id === undefined) return;
+        var o = allStores[+id], p = localPoint(evt);
+        if(!o) return;
+        tip.textContent = o.s.name+'　'+o.s.city;
+        tip.style.left = clamp((p ? p.x : frame.clientWidth/2)+12, 8, Math.max(8,frame.clientWidth-190))+'px';
+        tip.style.top = clamp((p ? p.y : frame.clientHeight/2)-8, 8, Math.max(8,frame.clientHeight-30))+'px';
+        tip.classList.add('show');
+      });
+      markers.on('mouseout', function(){ tip.classList.remove('show'); });
+      var minLat = Infinity, maxLat = -Infinity, minLng = Infinity, maxLng = -Infinity;
+      allStores.forEach(function(o){
+        minLat = Math.min(minLat,o.s.lat); maxLat = Math.max(maxLat,o.s.lat);
+        minLng = Math.min(minLng,o.s.lng); maxLng = Math.max(maxLng,o.s.lng);
+      });
+      var bounds = new TMap.LatLngBounds(new TMap.LatLng(minLat,minLng), new TMap.LatLng(maxLat,maxLng));
+      var pad = clamp(Math.round(Math.min(frame.clientWidth,frame.clientHeight)*0.08),24,72);
+      try{ map.fitBounds(bounds,{padding:pad}); }catch(e){ map.fitBounds(bounds); }
+      if(map.on){ map.on('bounds_changed',function(){ if($('#saleCard').classList.contains('show')) positionSaleCard(); }); }
+      setTimeout(positionSaleCard,300);
+    }catch(e){ markers = null; }
+  }
+  initMap();
+
+  function triggerSale(){
+    var ri = Math.floor(Math.random()*regions.length), r = regions[ri];
+    var bi = Math.floor(Math.random()*r.brands.length), b = r.brands[bi];
+    var si = Math.floor(Math.random()*b.stores.length), s = b.stores[si];
+    var idx = -1;
+    allStores.forEach(function(o,i){ if(o.ri===ri && o.bi===bi && o.si===si) idx = i; });
+    if(idx < 0) return;
+    saleMarkerId = idx;
+    refreshMarkerStyles();
+    clearTimeout(saleStyleTimer);
+    saleStyleTimer = setTimeout(function(){ saleMarkerId = -1; refreshMarkerStyles(); },3200);
+
+    var raw = b.revenue*(0.0015+Math.random()*0.004);
+    var amount = Math.round(raw*100)/100;
+
+    s.revenue = round2(s.revenue + amount);
+    b.revenue = round2(b.revenue + amount);
+    b.avg = round2(b.revenue / b.storeCount);
+    r.revenue = round2(r.brands.reduce(function(sum,x){ return sum + x.revenue; },0));
+    r.avg = round2(r.revenue / r.storeCount);
+    DATA.meta.totalRevenue = round2(DATA.meta.totalRevenue + amount);
+
+    $('#kpiRevenue').textContent = money(DATA.meta.totalRevenue);
+
+    var rc = document.querySelector('.region-card[data-ri="'+ri+'"]');
+    rc.querySelector('.rc-revenue').textContent = money(r.revenue);
+    rc.querySelector('.rc-row b').textContent = money(r.avg);
+    var curMax = Math.max.apply(null, regions.map(function(x){ return x.revenue; }));
+    rc.querySelector('.rc-bar').style.width = (r.revenue/curMax*100).toFixed(1)+'%';
+    rc.classList.remove('flash'); void rc.offsetWidth; rc.classList.add('flash');
+    setTimeout(function(){ rc.classList.remove('flash'); },1300);
+
+    var blk = document.querySelector('.matrix-block[data-ri="'+ri+'"]');
+    blk.querySelectorAll('.brand-row[data-bi="'+bi+'"] .br-rev').forEach(function(el){ el.textContent = money(b.revenue); });
+    refreshPopup();
+    var hitRows = blk.querySelectorAll('.brand-row[data-bi="'+bi+'"]');
+    hitRows.forEach(function(row){ row.classList.remove('sale-hl'); void row.offsetWidth; row.classList.add('sale-hl'); });
+    clearTimeout(blk._t);
+    blk._t = setTimeout(function(){ hitRows.forEach(function(row){ row.classList.remove('sale-hl'); }); },3000);
+
+    var card = $('#saleCard');
+    card.querySelector('.sale-brand').textContent = b.name;
+    card.querySelector('.sale-store').textContent = s.name;
+    card.querySelector('.sale-amount').textContent = money(amount);
+    salePoint = {lat:s.lat,lng:s.lng};
+    card.classList.add('show');
+    positionSaleCard();
+    clearTimeout(card._t); card._t = setTimeout(function(){ card.classList.remove('show'); },3000);
+  }
+  setTimeout(triggerSale,2600);
+  setInterval(triggerSale,4000);
+})();
+</script>
+</body>
+</html>
