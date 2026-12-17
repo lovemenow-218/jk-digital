@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>集团财务数据大屏</title>
+<title>集团经营数据中心</title>
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
 html, body { width:100%; height:100%; overflow:hidden; background:#030a1c; font-family:"Microsoft YaHei","PingFang SC","Helvetica Neue",Arial,sans-serif; }
@@ -16,27 +16,38 @@ html, body { width:100%; height:100%; overflow:hidden; background:#030a1c; font-
 .map-panel { position:absolute; inset:0; z-index:0; overflow:hidden; background-color:#05122c;
   background-image:linear-gradient(rgba(0,150,255,0.08) 1px,transparent 1px),linear-gradient(90deg,rgba(0,150,255,0.08) 1px,transparent 1px); background-size:clamp(32px,3vw,44px) clamp(32px,3vw,44px); }
 
-/* 顶部标题条 ~8% */
-header { position:relative; z-index:4; flex:0 0 8vh; min-height:52px; display:flex; align-items:center; justify-content:center;
+/* 顶部导航条 ~8% */
+header { position:relative; z-index:4; flex:0 0 8vh; min-height:52px; display:flex; align-items:center; gap:clamp(6px,.7vw,14px);
+  padding:0 clamp(12px,1.4vw,28px);
   background:linear-gradient(180deg, rgba(4,12,34,.96) 0%, rgba(5,17,44,.86) 62%, rgba(5,17,44,.40) 100%); }
-header .side { position:absolute; top:50%; transform:translateY(-50%); font-size:clamp(11px,.85vw,14px); letter-spacing:1px; color:#8fb8d6; white-space:nowrap; }
-header .date { left:clamp(14px,1.5vw,30px); }
-header .clock { right:clamp(14px,1.5vw,30px); font-size:clamp(14px,1.1vw,19px); color:#d7efff; font-weight:600; letter-spacing:2px; font-variant-numeric:tabular-nums; }
-.title-wrap { position:relative; padding:0 clamp(40px,5vw,110px); text-align:center; }
-/* 标题左侧的业务区域按钮：仅展示，不跳转、不联动 */
-.head-tabs { position:absolute; top:50%; transform:translateY(-50%); display:flex; align-items:center; gap:clamp(4px,.4vw,8px); z-index:5;
-  right:calc(50% + clamp(80px,8vw,136px) + clamp(16px,2vw,40px) + clamp(40px,5vw,110px) + 14px); }
-.htab { appearance:none; -webkit-appearance:none; cursor:pointer; white-space:nowrap; font-family:inherit; font-weight:600; letter-spacing:1px; line-height:1;
-  font-size:clamp(11px,.8vw,14px); padding:clamp(5px,.55vw,8px) clamp(6px,.55vw,10px); color:#bfeaff;
+.brand-lock { flex:0 0 auto; display:flex; flex-direction:column; justify-content:center; line-height:1.1; padding-right:clamp(8px,1vw,18px); border-right:1px solid rgba(0,229,255,.35); }
+.brand-lock b { font-size:clamp(15px,1.4vw,24px); font-weight:800; letter-spacing:clamp(2px,.25vw,4px); color:#7dffef;
+  text-shadow:0 0 10px rgba(0,229,255,.9),0 0 26px rgba(43,140,255,.6); white-space:nowrap; }
+.brand-lock small { margin-top:2px; font-size:clamp(9px,.62vw,11px); letter-spacing:clamp(2px,.2vw,4px); color:#9fc6e2; white-space:nowrap; }
+.nav-biz, .nav-corp { flex:0 0 auto; display:flex; align-items:center; gap:clamp(4px,.42vw,9px); }
+.nav-corp { margin-left:auto; }
+.htab { appearance:none; -webkit-appearance:none; cursor:pointer; white-space:nowrap; font-family:inherit; font-weight:600; letter-spacing:.5px; line-height:1;
+  font-size:clamp(10px,.82vw,14px); padding:clamp(5px,.55vw,8px) clamp(7px,.62vw,12px); color:#bfeaff;
   background:rgba(8,30,70,.72); border:1px solid rgba(0,229,255,.55); border-radius:6px;
   box-shadow:0 0 10px rgba(0,140,255,.22),inset 0 0 10px rgba(0,140,255,.12); transition:border-color .2s,box-shadow .2s,color .2s,background .2s; }
 .htab:hover, .htab:focus-visible { border-color:#00e5ff; color:#f2fcff; background:rgba(0,120,200,.25); box-shadow:0 0 16px rgba(0,229,255,.75),inset 0 0 12px rgba(0,229,255,.22); outline:none; }
-h1 { margin:0; font-size:clamp(20px,2vw,34px); font-weight:700; letter-spacing:clamp(4px,.5vw,10px); color:#f2fcff; line-height:1.15;
-  text-shadow:0 0 10px rgba(0,229,255,0.85),0 0 28px rgba(43,140,255,0.65),0 0 60px rgba(0,140,255,0.35); }
-.title-wrap::before, .title-wrap::after { content:''; position:absolute; top:50%; width:clamp(24px,3vw,48px); height:8px; border-top:2px solid rgba(0,229,255,0.75); border-bottom:1px solid rgba(0,229,255,0.35); }
-.title-wrap::before { left:0; transform:translateY(-50%) skewX(-35deg); }
-.title-wrap::after { right:0; transform:translateY(-50%) skewX(35deg); }
+.htab .hbadge { display:inline-block; margin-left:5px; padding:1px 5px; border-radius:8px; background:#e23b4e; color:#fff; font-size:clamp(9px,.7vw,11px); font-weight:700; line-height:1.3;
+  box-shadow:0 0 8px rgba(226,59,78,.7); vertical-align:1px; }
+.head-status { flex:0 0 auto; display:flex; align-items:center; gap:clamp(6px,.7vw,14px); padding-left:clamp(8px,1vw,18px); border-left:1px solid rgba(0,229,255,.3);
+  font-size:clamp(10px,.8vw,13px); color:#a9cfe8; white-space:nowrap; }
+.hs-ok { display:inline-flex; align-items:center; gap:5px; color:#7dffcf; }
+.hs-dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:#2fe0a0; box-shadow:0 0 9px #2fe0a0; }
+.hs-todo b { color:#ffd88a; font-weight:700; }
+.hs-date { color:#cfe9ff; font-variant-numeric:tabular-nums; }
+.hs-clock { color:#e6f7ff; font-weight:600; letter-spacing:1px; font-variant-numeric:tabular-nums; }
 .top-line { position:absolute; bottom:0; left:clamp(14px,1.6vw,32px); right:clamp(14px,1.6vw,32px); height:2px; background:linear-gradient(90deg,transparent,rgba(0,229,255,0.25) 12%,#00e5ff 50%,rgba(0,229,255,0.25) 88%,transparent); box-shadow:0 0 16px rgba(0,229,255,0.75); }
+@media (orientation: landscape) and (min-width:981px) and (max-width:1400px) {
+  header { gap:5px; padding:0 10px; }
+  .htab { font-size:11px; padding:5px 7px; letter-spacing:0; }
+  .brand-lock b { font-size:15px; }
+  .brand-lock small { font-size:9px; }
+  .head-status { font-size:10px; gap:6px; padding-left:8px; }
+}
 
 /* 主区：横屏栅格。第 1 行五张区域卡；第 2、3 行左列两张、右列两张统计图；中间三列两行留给自绘地图 */
 .board { position:relative; z-index:2; flex:1; min-height:0; width:100%; pointer-events:none;
@@ -274,6 +285,39 @@ h1 { margin:0; font-size:clamp(20px,2vw,34px); font-weight:700; letter-spacing:c
 .oc-amt { font-size:clamp(11px,.88vw,14px); font-weight:600; color:#7dffef; text-shadow:0 0 8px rgba(0,229,255,.35); text-align:right; white-space:nowrap; letter-spacing:.2px; }
 .oc-store { margin-top:1px; font-size:clamp(9px,.72vw,11.5px); line-height:1.4; color:#9fc3e8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
+/* 集团导航弹层 */
+.modal-mask { position:fixed; inset:0; z-index:9000; display:none; align-items:center; justify-content:center; background:rgba(2,8,22,.78); backdrop-filter:blur(3px); }
+.modal-mask.show { display:flex; }
+.modal { width:min(1000px,92vw); max-height:86vh; display:flex; flex-direction:column; overflow:hidden; background:linear-gradient(160deg,rgba(9,31,70,.98),rgba(4,16,40,.98));
+  border:1px solid #00e5ff; border-radius:12px; box-shadow:0 0 40px rgba(0,229,255,.35),0 20px 50px rgba(0,0,0,.55); }
+.modal-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 18px; border-bottom:1px solid rgba(0,229,255,.28); }
+.modal-head h2 { margin:0; font-size:clamp(16px,1.3vw,22px); color:#eaffff; text-shadow:0 0 12px rgba(0,229,255,.5); }
+.modal-close { appearance:none; cursor:pointer; width:30px; height:30px; border-radius:6px; background:rgba(8,30,70,.8); color:#bfeaff; border:1px solid rgba(0,229,255,.5); font-size:17px; line-height:1; }
+.modal-close:hover { border-color:#00e5ff; color:#fff; }
+.modal-body { padding:14px 18px 18px; overflow:auto; }
+.modal-note { color:#ffd88a; font-size:11px; margin-bottom:10px; }
+.rank-tabs { display:flex; gap:8px; margin-bottom:12px; }
+.rank-tab { appearance:none; cursor:pointer; padding:6px 14px; border-radius:6px; font-family:inherit; font-size:12px; color:#bcdff5; background:rgba(8,30,70,.7); border:1px solid rgba(0,229,255,.3); }
+.rank-tab:hover, .rank-tab.active { color:#02142c; background:#00e5ff; border-color:#00e5ff; font-weight:700; }
+.rank-list { display:flex; flex-direction:column; gap:6px; }
+.rank-row { display:flex; align-items:center; gap:10px; padding:8px 12px; border-radius:7px; background:rgba(0,229,255,.06); border:1px solid rgba(0,229,255,.16); font-size:12px; color:#d6ecfb; }
+.rank-no { flex:0 0 26px; height:26px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:rgba(0,229,255,.16); color:#7dffef; font-weight:700; }
+.rank-no.top { background:#00e5ff; color:#03152e; }
+.rank-name { flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.rank-val { flex:0 0 auto; color:#eaffff; font-weight:600; font-variant-numeric:tabular-nums; }
+.risk-tag { flex:0 0 auto; padding:2px 8px; border-radius:9px; font-size:10px; font-weight:700; }
+.risk-high { color:#ffd7dc; background:rgba(226,59,78,.22); border:1px solid rgba(226,59,78,.6); }
+.risk-mid { color:#ffe6bd; background:rgba(255,170,60,.16); border:1px solid rgba(255,170,60,.5); }
+.risk-low { color:#bfe9ff; background:rgba(43,140,255,.16); border:1px solid rgba(43,140,255,.5); }
+.ai-summary { line-height:1.8; font-size:13px; color:#d6ecfb; }
+.ai-summary b { color:#7dffef; }
+.ai-meta { margin-top:8px; font-size:11px; color:#7fb0d4; }
+.ai-ask { display:flex; gap:8px; margin-top:16px; }
+.ai-ask input { flex:1; padding:9px 12px; border-radius:6px; background:rgba(4,16,40,.9); border:1px solid rgba(0,229,255,.35); color:#eaffff; font-family:inherit; font-size:12px; outline:none; }
+.ai-ask input:focus { border-color:#00e5ff; }
+.ai-ask button { padding:9px 18px; border-radius:6px; cursor:pointer; font-family:inherit; font-size:12px; font-weight:700; color:#03152e; background:#00e5ff; border:1px solid #00e5ff; }
+.ai-answer { margin-top:12px; padding:10px 12px; border-radius:7px; background:rgba(0,229,255,.06); border:1px solid rgba(0,229,255,.2); font-size:12px; color:#cfe9ff; line-height:1.7; display:none; }
+
 /* 横屏大屏：卡片撑满整列，品牌逐行铺开 */
 @media (orientation: landscape) and (min-width: 981px) {
   #rc-0, #rc-1, #rc-2, #rc-3, #rc-4 { align-self:stretch; }
@@ -292,11 +336,11 @@ h1 { margin:0; font-size:clamp(20px,2vw,34px); font-weight:700; letter-spacing:c
   .chart, #chartDonut, #chartLine, #chartBar, #chartStore { grid-column:auto; grid-row:auto; }
   .chart { height:clamp(108px,15vh,138px); }
   #chartStore { height:clamp(118px,15.6vh,144px); }
-  header { flex:0 0 auto; min-height:0; flex-direction:column; justify-content:center; row-gap:5px; padding:8px 0 7px; }
-  header .side { top:6px; transform:none; height:26px; line-height:26px; }
-  .title-wrap { order:1; padding:0 clamp(34px,8vw,60px); }
-  .head-tabs { position:static; transform:none; order:2; justify-content:center; gap:6px; }
-  .htab { font-size:12px; padding:5px 9px; }
+  header { flex:0 0 auto; min-height:0; flex-wrap:wrap; justify-content:center; row-gap:6px; padding:8px 10px; }
+  .brand-lock { flex:1 1 100%; align-items:center; border-right:0; border-bottom:1px solid rgba(0,229,255,.25); padding:0 0 5px; text-align:center; }
+  .nav-biz, .nav-corp { flex-wrap:wrap; justify-content:center; margin-left:0; }
+  .head-status { flex-wrap:wrap; justify-content:center; border-left:0; padding-left:0; }
+  .htab { font-size:11px; padding:5px 8px; }
   .r-card { padding:6px 10px; }
   .rc-meta { padding:2px 0; }
   .btag { padding:1px 5px; }
@@ -350,16 +394,26 @@ h1 { margin:0; font-size:clamp(20px,2vw,34px); font-weight:700; letter-spacing:c
   <div class="map-panel" id="mapPanel"><div id="mapLayer" class="map-layer map-svg"></div></div>
 
   <header>
-    <div class="side date" id="date"></div>
-    <nav class="head-tabs">
+    <div class="brand-lock"><b>JK DIGITAL</b><small>集团经营数据中心</small></div>
+    <nav class="nav-biz" aria-label="五大业务入口">
       <button type="button" class="htab">酒吧</button>
-      <button type="button" class="htab">live house</button>
-      <button type="button" class="htab">民谣</button>
+      <button type="button" class="htab">Live House</button>
       <button type="button" class="htab">餐酒</button>
       <button type="button" class="htab">超市</button>
+      <button type="button" class="htab">民谣</button>
     </nav>
-    <div class="title-wrap"><h1>集团财务数据大屏</h1></div>
-    <div class="side clock" id="clock"></div>
+    <nav class="nav-corp" aria-label="集团管理入口">
+      <button type="button" class="htab" data-modal="mAlert">预警中心<span class="hbadge">08</span></button>
+      <button type="button" class="htab" data-modal="mRank">经营排行</button>
+      <button type="button" class="htab" data-modal="mFin">财务中心</button>
+      <button type="button" class="htab" data-modal="mAi">AI 助手</button>
+    </nav>
+    <div class="head-status">
+      <span class="hs-ok"><i class="hs-dot"></i>数据正常</span>
+      <span class="hs-todo">待办 <b>06</b></span>
+      <span class="hs-date" id="date"></span>
+      <span class="hs-clock" id="clock"></span>
+    </div>
     <div class="top-line"></div>
   </header>
 
@@ -1213,6 +1267,128 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   setTimeout(triggerSale, 300);
   setTimeout(triggerSale, 2600);
   setInterval(triggerSale, 4000);
+})();
+</script>
+
+<div class="modal-mask" id="mAlert">
+  <div class="modal" style="width:min(760px,92vw)">
+    <div class="modal-head"><h2>预警中心 <span style="color:#ff6b7d;font-size:.8em">08 未处理</span></h2><button class="modal-close" data-close="mAlert" aria-label="关闭">×</button></div>
+    <div class="modal-body" id="mAlertBody"></div>
+  </div>
+</div>
+<div class="modal-mask" id="mRank">
+  <div class="modal">
+    <div class="modal-head"><h2>经营排行</h2><button class="modal-close" data-close="mRank" aria-label="关闭">×</button></div>
+    <div class="modal-body">
+      <div class="rank-tabs"><button class="rank-tab active" data-rt="rev">营收</button><button class="rank-tab" data-rt="profit">利润</button><button class="rank-tab" data-rt="rate">利润率</button></div>
+      <div class="rank-list" id="mRankBody"></div>
+    </div>
+  </div>
+</div>
+<div class="modal-mask" id="mFin">
+  <div class="modal" style="width:min(760px,92vw)">
+    <div class="modal-head"><h2>财务中心</h2><button class="modal-close" data-close="mFin" aria-label="关闭">×</button></div>
+    <div class="modal-body" id="mFinBody"></div>
+  </div>
+</div>
+<div class="modal-mask" id="mAi">
+  <div class="modal" style="width:min(840px,92vw)">
+    <div class="modal-head"><h2>AI 经营助手</h2><button class="modal-close" data-close="mAi" aria-label="关闭">×</button></div>
+    <div class="modal-body">
+      <div class="ai-summary" id="mAiSummary"></div>
+      <div class="ai-ask"><input id="mAiInput" type="text" placeholder="例如：为什么这个月酒吧业务利润下降了？"><button type="button" id="mAiSend">提问</button></div>
+      <div class="ai-answer" id="mAiAnswer"></div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  function money(n){ return formatMoney(round2(n)); }
+  function openModal(id){ var el=document.getElementById(id); if(el) el.classList.add('show'); }
+  function closeModal(id){ var el=document.getElementById(id); if(el) el.classList.remove('show'); }
+  function rows(list){
+    return list.map(function(x,i){
+      var tag = x.risk ? '<span class="risk-tag '+x.risk+'">'+(x.risk==='risk-high'?'高风险':(x.risk==='risk-mid'?'中风险':'低风险'))+'</span>' : '';
+      return '<div class="rank-row"><span class="rank-no'+(i<3?' top':'')+'">'+(i+1)+'</span><span class="rank-name">'+x.name+'</span>'+tag+'<span class="rank-val">'+x.val+'</span></div>';
+    }).join('');
+  }
+  var alerts = [
+    {name:'营业额异常下降', risk:'risk-high', val:'酒吧'},
+    {name:'利润率异常', risk:'risk-high', val:'live house'},
+    {name:'成本超预算', risk:'risk-mid', val:'餐酒'},
+    {name:'会员卡异常退款', risk:'risk-mid', val:'酒吧'},
+    {name:'库存损耗异常', risk:'risk-mid', val:'超市'},
+    {name:'收款与订单对账不一致', risk:'risk-mid', val:'超市'},
+    {name:'门店数据同步失败', risk:'risk-low', val:'民谣'}
+  ];
+  document.getElementById('mAlertBody').innerHTML =
+    '<div class="modal-note">08 条未处理预警，按风险等级排序。以下为演示数据。</div>' + rows(alerts);
+  var fin = [
+    '每日财务报表','月度财务报表','收入和成本分析','费用及预算管理',
+    '现金流分析','应收应付管理','会员储值资金监控','财务对账和月结情况'
+  ];
+  document.getElementById('mFinBody').innerHTML =
+    '<div class="modal-note">财务中心快捷入口。以下金额数据来自现有数据，指标口径为演示数据。</div>' +
+    fin.map(function(x,i){ return '<div class="rank-row"><span class="rank-no">'+(i+1)+'</span><span class="rank-name">'+x+'</span><span class="rank-val">进入</span></div>'; }).join('');
+
+  var bizProfitRate = {'酒吧':0.20,'live house':0.18,'民谣':0.20,'餐酒':0.18,'超市':0.07};
+  function biz(name){ for(var i=0;i<DATA.regions.length;i++) if(DATA.regions[i].name===name) return DATA.regions[i]; return null; }
+  function stores(){
+    var a=[]; DATA.regions.forEach(function(r){ r.brands.forEach(function(b){ b.stores.forEach(function(st){
+      a.push({name:st.name, rev:parseMoney(st.revenue), biz:r.name});
+    }); }); }); return a;
+  }
+  function rankData(kind){
+    var out=[];
+    if(kind==='rev'){
+      DATA.regions.slice().sort(function(a,b){ return parseMoney(b.revenue)-parseMoney(a.revenue); }).forEach(function(r){
+        out.push({name:r.name, val:money(parseMoney(r.revenue))});
+      });
+      out.push({name:'——', val:'门店营业额排名'});
+      stores().sort(function(a,b){ return b.rev-a.rev; }).slice(0,8).forEach(function(st){
+        out.push({name:st.name, val:money(st.rev)});
+      });
+    } else if(kind==='profit'){
+      DATA.regions.slice().sort(function(a,b){
+        return parseMoney(b.revenue)*(bizProfitRate[b.name]||0.1)-parseMoney(a.revenue)*(bizProfitRate[a.name]||0.1);
+      }).forEach(function(r){
+        out.push({name:r.name, val:money(parseMoney(r.revenue)*(bizProfitRate[r.name]||0.1))+'（演示）'});
+      });
+      out.push({name:'——', val:'门店利润率排名（演示）'});
+      stores().sort(function(a,b){ return b.rev-a.rev; }).slice(0,8).forEach(function(st,i){
+        out.push({name:st.name, val:((0.05+(i%6)*0.025)*100).toFixed(1)+'%（演示）'});
+      });
+    } else {
+      DATA.regions.slice().sort(function(a,b){ return (bizProfitRate[b.name]||0.1)-(bizProfitRate[a.name]||0.1); }).forEach(function(r){
+        out.push({name:r.name, val:((bizProfitRate[r.name]||0.1)*100).toFixed(1)+'%（演示）'});
+      });
+      out.push({name:'——', val:'同比增长排名'});
+      ['民谣','酒吧','餐酒','live house','超市'].forEach(function(n,i){ out.push({name:n, val:'+'+(15.2-i*2.1).toFixed(1)+'%（演示）'}); });
+      out.push({name:'——', val:'成本控制排名'});
+      ['餐酒','live house','酒吧','民谣','超市'].forEach(function(n,i){ out.push({name:n, val:'费用率 '+(46+i*2)+'%（演示）'}); });
+    }
+    return out;
+  }
+  var rankKind='rev';
+  function renderRank(){ document.getElementById('mRankBody').innerHTML =
+    '<div class="modal-note">营收与门店营业额为现有数据；利润、利润率、同比及成本为演示数据口径。</div>' + rows(rankData(rankKind)); }
+  renderRank();
+
+  var d=new Date();
+  document.getElementById('mAiSummary').innerHTML =
+    '<b>本周经营摘要</b><br>集团实现营业额 '+money(parseMoney(DATA.meta.totalRevenue))+' 元，覆盖 '+DATA.meta.totalStores+' 家门店、'+DATA.meta.totalBrands+' 个品牌。酒吧业务规模领先，live house 单店平均营业额较高。成本、利润与同比相关指标为演示数据口径，仅作展示。<br>'+
+    '<div class="ai-meta">数据依据：现有门店营业额与品牌汇总数据　分析时间：'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())+'</div>'+
+    '<div class="ai-meta">基于现有数据生成，无相关数据时不断言原因。</div>';
+  document.getElementById('mAiSend').addEventListener('click', function(){
+    var ans=document.getElementById('mAiAnswer');
+    ans.style.display='block';
+    ans.innerHTML='<b>示意回答</b><br>基于演示数据口径，酒吧业务利润受成本与营销费用影响。当前无成本明细数据，不断言具体下降原因，建议补充成本与费用台账后再做归因。';
+  });
+
+  document.querySelectorAll('[data-modal]').forEach(function(btn){ btn.addEventListener('click', function(){ openModal(btn.getAttribute('data-modal')); }); });
+  document.querySelectorAll('[data-close]').forEach(function(btn){ btn.addEventListener('click', function(){ closeModal(btn.getAttribute('data-close')); }); });
+  document.querySelectorAll('.modal-mask').forEach(function(mask){ mask.addEventListener('click', function(e){ if(e.target===mask) closeModal(mask.id); }); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ ['mAlert','mRank','mFin','mAi'].forEach(closeModal); } });
 })();
 </script>
 </body>
