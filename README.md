@@ -2,6 +2,14 @@
 
 财务部数字大屏的 HTML 原型，共三套版式，配套模拟数据、原型说明、工作记忆和对话记录。
 
+## 在线预览
+
+点下面的链接直接在浏览器里看三套原型（GitHub Pages 托管）：
+
+- [方案一 经典三栏式](https://lovemenow-218.github.io/jk-digital/dashboard/plan1.html)
+- [方案二 整页地图环抱式](https://lovemenow-218.github.io/jk-digital/dashboard/plan2.html)
+- [方案五 总览矩阵组合式](https://lovemenow-218.github.io/jk-digital/dashboard/plan5.html)
+
 ## 目录
 
 | 路径 | 内容 |
