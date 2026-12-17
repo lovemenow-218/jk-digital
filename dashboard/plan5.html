@@ -31,7 +31,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#020817;overflow:
 .clock{font-size:clamp(16px,1.5vw,26px);color:#00e5ff;text-shadow:0 0 12px rgba(0,229,255,.5);}
 .header-line{position:absolute;bottom:0;left:clamp(12px,1.6vw,30px);right:clamp(12px,1.6vw,30px);height:2px;background:linear-gradient(90deg,rgba(0,229,255,0),rgba(0,229,255,.9),rgba(43,140,255,.65),rgba(0,229,255,0));box-shadow:0 0 14px rgba(0,229,255,.75);}
 
-.bands{flex:1;min-height:0;display:grid;grid-template-rows:minmax(clamp(152px,18.8vh,172px),1.7fr) 7.5fr 2.3fr;gap:clamp(12px,1.4vh,18px);padding:clamp(8px,1.2vh,14px) clamp(12px,1.6vw,30px) clamp(10px,1.4vh,18px);position:relative;z-index:2;}
+.bands{flex:1;min-height:0;display:grid;grid-template-rows:minmax(clamp(168px,18.8vh,176px),1.7fr) 7.5fr 2.3fr;gap:clamp(12px,1.4vh,18px);padding:clamp(8px,1.2vh,14px) clamp(12px,1.6vw,30px) clamp(10px,1.4vh,18px);position:relative;z-index:2;}
 .overview,.matrix{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1vw,18px);min-height:0;}
 .map-band{min-height:0;}
 
@@ -188,7 +188,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#020817;overflow:
 .sale-arrow{position:absolute;width:10px;height:10px;background:rgba(5,20,50,.97);border-right:1px solid rgba(0,229,255,.7);border-bottom:1px solid rgba(0,229,255,.7);transform:translateX(-50%) rotate(45deg);bottom:-6px;left:50%;z-index:2;}
 .sale-card.below .sale-arrow{bottom:auto;top:-6px;border-right:none;border-bottom:none;border-left:1px solid rgba(0,229,255,.7);border-top:1px solid rgba(0,229,255,.7);}
 @media (max-height:760px) and (min-width:861px){
-  .bands{grid-template-rows:minmax(152px,1.7fr) 6.6fr 3fr;}
+  .bands{grid-template-rows:minmax(168px,1.7fr) 6.4fr 3fr;}
 }
 @media (max-width:1120px) and (min-width:701px){
   .title-btn{font-size:10px;padding:3px 7px;}
