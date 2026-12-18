@@ -461,6 +461,395 @@ header { flex:0 0 clamp(58px,7.4vh,76px); min-height:58px; }
 .store-table td.num { text-align:right; color:#e8f9ff; font-variant-numeric:tabular-nums; }
 .rule-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:8px; }
 .rule-cell { padding:8px 10px; border-left:2px solid #00e5ff; background:rgba(0,229,255,.06); border-radius:0 6px 6px 0; font-size:11px; color:#bcdff5; }
+
+/* ===== 方案7：九入口导航与工作台 ===== */
+.brand-title { cursor:pointer; }
+.brand-title:focus-visible { outline:1px solid #00e5ff; outline-offset:5px; border-radius:4px; }
+.nine-nav { position:relative; z-index:6; flex:0 0 46px; display:flex; align-items:center; padding:5px clamp(12px,1.25vw,24px); background:linear-gradient(180deg,rgba(4,17,43,.96),rgba(4,14,37,.86)); border-top:1px solid rgba(0,229,255,.14); border-bottom:1px solid rgba(0,229,255,.32); box-shadow:0 7px 22px rgba(0,6,24,.36); }
+.nine-nav::after { content:''; position:absolute; left:8%; right:8%; bottom:-1px; height:1px; background:linear-gradient(90deg,transparent,rgba(0,229,255,.75),rgba(255,216,138,.72),transparent); pointer-events:none; }
+.nine-nav-inner { width:100%; max-width:1880px; margin:0 auto; display:flex; align-items:center; gap:6px; }
+.nine-group-label { flex:0 0 auto; padding:0 7px 0 2px; font-size:9px; letter-spacing:1.5px; color:#6fa6cb; line-height:1.2; border-right:1px solid rgba(0,229,255,.18); height:20px; display:flex; align-items:center; }
+.nine-group-label.corp { color:#b99a62; border-right:0; border-left:1px solid rgba(255,216,138,.18); padding:0 2px 0 9px; }
+.nine-sep { flex:0 0 1px; height:22px; margin:0 5px; background:linear-gradient(180deg,transparent,rgba(255,216,138,.55),transparent); }
+.nine-tab { position:relative; flex:1 1 0; min-width:66px; height:34px; padding:0 10px; appearance:none; -webkit-appearance:none; cursor:pointer; white-space:nowrap; font-family:inherit; font-size:clamp(11px,.8vw,14px); font-weight:700; letter-spacing:.6px; color:#bcecff; background:rgba(7,29,63,.84); border:1px solid rgba(0,229,255,.28); border-radius:6px; transition:border-color .18s,box-shadow .18s,color .18s,background .18s,transform .18s; }
+.nine-tab::before { content:''; position:absolute; left:8%; right:8%; bottom:3px; height:1px; background:linear-gradient(90deg,transparent,rgba(0,229,255,.54),transparent); opacity:.55; }
+.nine-tab.corp { color:#ffe4ae; border-color:rgba(255,216,138,.32); background:rgba(34,31,35,.68); }
+.nine-tab.corp::before { background:linear-gradient(90deg,transparent,rgba(255,216,138,.62),transparent); }
+.nine-tab:hover { color:#f3fcff; border-color:#00e5ff; box-shadow:0 0 14px rgba(0,229,255,.32),inset 0 0 12px rgba(0,229,255,.08); }
+.nine-tab.corp:hover { color:#fff6e2; border-color:#ffd88a; box-shadow:0 0 14px rgba(255,216,138,.28),inset 0 0 12px rgba(255,216,138,.08); }
+.nine-tab.active { color:#02172e; border-color:#48efff; background:linear-gradient(135deg,#52f3ff,#00bce7); box-shadow:0 0 18px rgba(0,229,255,.52),inset 0 1px 0 rgba(255,255,255,.44); }
+.nine-tab.corp.active { color:#2b1a00; border-color:#ffe9b5; background:linear-gradient(135deg,#ffe7ad,#f0b957); box-shadow:0 0 18px rgba(255,216,138,.42),inset 0 1px 0 rgba(255,255,255,.44); }
+.nine-tab.active::before { background:rgba(3,30,45,.38); opacity:1; }
+.nine-tab:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+#ninePage { display:none; position:relative; z-index:3; flex:1 1 auto; min-height:0; width:100%; overflow-y:auto; overflow-x:hidden; padding:0 clamp(12px,1.25vw,24px) 24px; scroll-behavior:smooth; }
+#ninePage.open { display:block; }
+#ninePage::-webkit-scrollbar { width:8px; height:8px; }
+#ninePage::-webkit-scrollbar-track { background:rgba(3,12,30,.45); }
+#ninePage::-webkit-scrollbar-thumb { background:linear-gradient(180deg,rgba(0,229,255,.55),rgba(255,216,138,.45)); border-radius:8px; border:2px solid rgba(4,14,37,.9); }
+#app.nine-open .board, #app.nine-open .map-panel { display:none; }
+.np-wrap { width:100%; max-width:1880px; margin:0 auto; color:#d5eaf8; font-size:12px; line-height:1.55; }
+.np { --ac:#00e5ff; --ac-rgb:0,229,255; --ac-soft:rgba(0,229,255,.09); }
+.np-live { --ac:#8cb9ff; --ac-rgb:140,185,255; }
+.np-folk { --ac:#ffd07c; --ac-rgb:255,208,124; }
+.np-dining { --ac:#ffa075; --ac-rgb:255,160,117; }
+.np-market { --ac:#7dffdd; --ac-rgb:125,255,221; }
+.np-rank { --ac:#72bfff; --ac-rgb:114,191,255; }
+.np-finance { --ac:#ffd88a; --ac-rgb:255,216,138; }
+.np-ai { --ac:#b9a8ff; --ac-rgb:185,168,255; }
+.np-alerts { --ac:#ff8a98; --ac-rgb:255,138,152; }
+.np-hero { position:relative; margin-top:13px; padding:15px clamp(16px,1.35vw,24px); display:flex; align-items:center; justify-content:space-between; gap:20px; overflow:hidden; border:1px solid rgba(var(--ac-rgb),.36); border-radius:12px; background:linear-gradient(105deg,rgba(8,28,64,.97),rgba(7,23,52,.88) 62%,rgba(var(--ac-rgb),.07)); box-shadow:0 0 24px rgba(0,140,255,.12),inset 0 0 36px rgba(var(--ac-rgb),.035); }
+.np-hero::before { content:''; position:absolute; left:0; top:18px; bottom:18px; width:3px; background:var(--ac); border-radius:0 3px 3px 0; box-shadow:0 0 16px var(--ac); }
+.np-hero::after { content:''; position:absolute; right:-40px; top:-90px; width:340px; height:220px; border-radius:50%; pointer-events:none; background:radial-gradient(ellipse,rgba(var(--ac-rgb),.14),transparent 68%); }
+.np-eyebrow { margin-bottom:5px; font-size:10px; font-weight:700; letter-spacing:1.6px; color:var(--ac); text-transform:uppercase; }
+.np-hero h2 { margin:0; font-size:clamp(22px,1.72vw,31px); line-height:1.25; font-weight:800; letter-spacing:1.4px; color:#edfaff; text-shadow:0 0 20px rgba(var(--ac-rgb),.28); }
+.np-hero p { margin:7px 0 0; max-width:1080px; color:#9dc4e2; font-size:clamp(11px,.83vw,13.5px); line-height:1.65; }
+.np-hero-side { flex:0 0 auto; position:relative; z-index:1; display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+.np-badges { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:6px; }
+.np-tag { display:inline-flex; align-items:center; gap:4px; padding:3px 8px; border:1px solid rgba(var(--ac-rgb),.34); border-radius:4px; font-size:10px; line-height:1.35; color:#cbefff; background:rgba(5,25,54,.6); white-space:nowrap; }
+.np-tag.sample { color:#ffe0a1; border-color:rgba(255,216,138,.4); background:rgba(69,48,15,.38); }
+.np-tag.pending { color:#ffcdb0; border-color:rgba(255,160,117,.48); background:rgba(74,34,16,.38); }
+.np-tag.ok { color:#7dffef; border-color:rgba(125,255,239,.4); background:rgba(8,59,64,.36); }
+.np-tag.bad { color:#ffafb8; border-color:rgba(255,138,152,.45); background:rgba(74,18,31,.38); }
+.np-back { appearance:none; cursor:pointer; border:1px solid rgba(var(--ac-rgb),.35); background:rgba(5,22,50,.72); border-radius:6px; padding:5px 10px; color:#cdeeff; font-family:inherit; font-size:11px; letter-spacing:.4px; transition:border-color .18s,box-shadow .18s,background .18s; }
+.np-back:hover { border-color:var(--ac); background:rgba(var(--ac-rgb),.11); box-shadow:0 0 12px rgba(var(--ac-rgb),.22); }
+.np-kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr)); gap:10px; margin-top:11px; }
+.np-kpi { min-width:0; position:relative; overflow:hidden; padding:11px 13px 10px; border:1px solid rgba(var(--ac-rgb),.25); border-radius:9px; background:linear-gradient(155deg,rgba(8,29,63,.96),rgba(6,20,45,.92)); box-shadow:inset 0 0 22px rgba(var(--ac-rgb),.035); }
+.np-kpi::after { content:''; position:absolute; right:-24px; top:-24px; width:80px; height:80px; border-radius:50%; background:radial-gradient(circle,rgba(var(--ac-rgb),.13),transparent 68%); }
+.np-kpi span { display:block; font-size:10.5px; color:#82afce; letter-spacing:.25px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.np-kpi b { display:block; margin-top:4px; font-size:clamp(17px,1.36vw,24px); line-height:1.25; font-weight:750; color:#edfaff; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.np-kpi b.acc { color:var(--ac); text-shadow:0 0 18px rgba(var(--ac-rgb),.18); }
+.np-kpi b.good { color:#7dffef; }
+.np-kpi b.warn { color:#ffd88a; }
+.np-kpi b.bad { color:#ff8a98; }
+.np-kpi small { display:block; margin-top:4px; min-height:15px; font-size:10px; color:#729ec0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.np-layout { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:12px; margin-top:11px; align-items:stretch; }
+.np-s3 { grid-column:span 3; } .np-s4 { grid-column:span 4; } .np-s5 { grid-column:span 5; } .np-s6 { grid-column:span 6; } .np-s7 { grid-column:span 7; } .np-s8 { grid-column:span 8; } .np-s9 { grid-column:span 9; } .np-s12 { grid-column:span 12; }
+.np-card { position:relative; min-width:0; overflow:hidden; padding:13px 15px 14px; border:1px solid rgba(var(--ac-rgb),.21); border-radius:10px; background:linear-gradient(155deg,rgba(8,27,60,.95),rgba(6,20,44,.92)); box-shadow:0 0 18px rgba(0,140,255,.09),inset 0 0 24px rgba(var(--ac-rgb),.022); }
+.np-card::before { content:''; position:absolute; left:0; right:0; top:0; height:1px; background:linear-gradient(90deg,transparent,rgba(var(--ac-rgb),.44),transparent); pointer-events:none; }
+.np-card-h { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:10px; }
+.np-card-h h3 { margin:0; color:#e7f7ff; font-size:clamp(13px,1vw,16px); line-height:1.35; font-weight:700; letter-spacing:.55px; }
+.np-card-h h3::before { content:''; display:inline-block; width:3px; height:.95em; margin-right:7px; vertical-align:-1px; border-radius:2px; background:var(--ac); box-shadow:0 0 9px rgba(var(--ac-rgb),.64); }
+.np-kicker { margin-bottom:2px; color:#6c9fc5; font-size:9px; font-weight:600; letter-spacing:1.15px; text-transform:uppercase; }
+.np-tagline { padding-top:3px; color:#78a4c4; font-size:10px; text-align:right; white-space:nowrap; }
+.np-note { color:#769fc0; font-size:10.5px; line-height:1.6; }
+.np-note strong { color:#b7dff4; font-weight:600; }
+.np-mt6 { margin-top:6px; } .np-mt8 { margin-top:8px; } .np-mt10 { margin-top:10px; } .np-mt12 { margin-top:12px; }
+.np-divider { height:1px; margin:11px 0 9px; background:linear-gradient(90deg,rgba(var(--ac-rgb),.28),rgba(var(--ac-rgb),.03)); }
+.np table { width:100%; border-collapse:collapse; table-layout:auto; }
+.np th { padding:6px 7px; border-bottom:1px solid rgba(var(--ac-rgb),.2); color:#7ea9c8; font-size:10.5px; font-weight:500; text-align:left; white-space:nowrap; }
+.np td { padding:6px 7px; border-bottom:1px solid rgba(0,229,255,.075); color:#c8e5f5; font-size:11.3px; vertical-align:middle; }
+.np tbody tr:last-child td { border-bottom:0; }
+.np tbody tr { transition:background .15s; }
+.np tbody tr:hover { background:rgba(var(--ac-rgb),.045); }
+.np th.n, .np td.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.np td b { color:#ecfbff; font-weight:600; }
+.np td small { display:block; margin-top:1px; color:#7099b8; font-size:9.5px; }
+.np .muted { color:#6f97b6; }
+.np .good { color:#7dffef; } .np .bad { color:#ff8a98; } .np .warn { color:#ffd88a; } .np .acc { color:var(--ac); }
+.np-pill { display:inline-flex; align-items:center; justify-content:center; gap:4px; padding:2px 7px; border:1px solid rgba(var(--ac-rgb),.32); border-radius:4px; color:#cdefff; background:rgba(var(--ac-rgb),.07); font-size:9.5px; line-height:1.5; white-space:nowrap; }
+.np-pill.ok { color:#7dffef; border-color:rgba(125,255,239,.38); background:rgba(125,255,239,.07); }
+.np-pill.warn { color:#ffdc98; border-color:rgba(255,216,138,.4); background:rgba(255,216,138,.07); }
+.np-pill.bad { color:#ff9da9; border-color:rgba(255,138,152,.42); background:rgba(255,138,152,.08); }
+.np-pill.neutral { color:#93bfdc; border-color:rgba(147,191,220,.3); background:rgba(147,191,220,.06); }
+.np-dot { display:inline-block; width:6px; height:6px; border-radius:50%; margin-right:4px; background:var(--ac); box-shadow:0 0 7px rgba(var(--ac-rgb),.62); vertical-align:1px; }
+.np-dot.warn { background:#ffd88a; box-shadow:0 0 7px rgba(255,216,138,.55); } .np-dot.bad { background:#ff8a98; box-shadow:0 0 7px rgba(255,138,152,.55); } .np-dot.ok { background:#7dffef; box-shadow:0 0 7px rgba(125,255,239,.55); }
+.np-track { display:block; width:100%; height:4px; border-radius:4px; overflow:hidden; background:rgba(141,183,216,.12); }
+.np-fill { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,rgba(var(--ac-rgb),.45),var(--ac)); box-shadow:0 0 8px rgba(var(--ac-rgb),.26); }
+.np-fill.warn { background:linear-gradient(90deg,#b78032,#ffd88a); } .np-fill.bad { background:linear-gradient(90deg,#c55264,#ff8a98); } .np-fill.ok { background:linear-gradient(90deg,#1e9e9a,#7dffef); }
+.np-fill.grey { background:linear-gradient(90deg,#44647e,#7da1bc); }
+.np-callout { display:flex; align-items:flex-start; gap:8px; margin-top:9px; padding:7px 9px; border-left:2px solid var(--ac); border-radius:0 5px 5px 0; background:rgba(var(--ac-rgb),.065); color:#b9dcef; font-size:10.5px; line-height:1.6; }
+.np-callout.warn { border-color:#ffd88a; background:rgba(255,216,138,.07); color:#f0dbb1; }
+.np-callout.bad { border-color:#ff8a98; background:rgba(255,138,152,.07); color:#ffdce1; }
+.np-callout strong { color:#f3fbff; font-weight:600; }
+.np-facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+.np-facts.two { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.np-fact { min-width:0; padding:7px 9px; border:1px solid rgba(var(--ac-rgb),.1); border-radius:6px; background:rgba(var(--ac-rgb),.045); }
+.np-fact span { display:block; color:#7ea7c5; font-size:9.8px; line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.np-fact b { display:block; margin-top:3px; color:#e6f7ff; font-size:14px; line-height:1.35; font-weight:650; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.np-fact small { display:block; margin-top:1px; color:#6f99b7; font-size:9px; }
+.np-fact.acc b { color:var(--ac); } .np-fact.warn b { color:#ffd88a; } .np-fact.bad b { color:#ff8a98; } .np-fact.good b { color:#7dffef; }
+.np-roadmap { margin-top:11px; padding:10px 14px; display:flex; align-items:flex-start; gap:11px; flex-wrap:wrap; border:1px dashed rgba(var(--ac-rgb),.22); border-radius:8px; background:rgba(5,20,45,.56); }
+.np-roadmap > b { flex:0 0 auto; color:#91b8d2; font-size:10.5px; line-height:23px; font-weight:600; letter-spacing:.5px; }
+.np-roadmap .np-tags { display:flex; flex:1; flex-wrap:wrap; gap:6px; }
+.np-roadmap .np-tag { color:#91b4ce; border-color:rgba(126,164,194,.22); background:rgba(22,43,69,.42); }
+.np-legend { display:flex; flex-direction:column; gap:7px; flex:1; min-width:0; }
+.np-legend-row { display:grid; grid-template-columns:8px minmax(64px,1fr) auto auto; align-items:center; gap:7px; font-size:11px; }
+.np-legend-row i { width:7px; height:7px; border-radius:50%; box-shadow:0 0 6px currentColor; }
+.np-legend-row span { color:#c1dff1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.np-legend-row em { font-style:normal; color:#e7f9ff; font-variant-numeric:tabular-nums; }
+.np-legend-row small { color:#75a0bf; font-size:9.5px; white-space:nowrap; }
+.np-donut-wrap { display:flex; align-items:center; gap:15px; }
+.np-donut { position:relative; flex:0 0 auto; width:138px; height:138px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 0 20px rgba(var(--ac-rgb),.12); }
+.np-donut::after { content:''; position:absolute; inset:20px; border-radius:50%; background:#071832; box-shadow:0 0 0 1px rgba(0,229,255,.1),inset 0 0 14px rgba(0,0,0,.34); }
+.np-donut span { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.np-donut b { color:#f0fbff; font-size:20px; line-height:1.15; font-weight:700; font-variant-numeric:tabular-nums; }
+.np-donut small { color:#7faaca; font-size:9px; margin-top:3px; }
+.np-cost-row { display:grid; grid-template-columns:76px 1fr 56px; align-items:center; gap:8px; margin-top:8px; font-size:10.8px; }
+.np-cost-row > span:first-child { color:#a9cedf; white-space:nowrap; }
+.np-cost-row > b { color:#e6f7ff; text-align:right; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.np-mini-list { display:flex; flex-direction:column; gap:0; margin-top:2px; }
+.np-mini-row { display:flex; justify-content:space-between; gap:10px; padding:5px 0; border-bottom:1px dashed rgba(0,229,255,.1); font-size:10.7px; color:#afd2e7; }
+.np-mini-row:last-child { border-bottom:0; }
+.np-mini-row b { color:#e6f9ff; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.np-warnline { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:6px 8px; margin-top:5px; border:1px solid rgba(255,216,138,.16); border-radius:5px; background:rgba(255,216,138,.045); color:#e6c990; font-size:10.5px; }
+.np-warnline b { color:#ffe9b5; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.np-slot-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; }
+.np-slot { padding:8px 9px; border:1px solid rgba(var(--ac-rgb),.14); border-radius:6px; background:rgba(var(--ac-rgb),.04); }
+.np-slot h4 { margin:0; color:#e3f6ff; font-size:11.5px; font-weight:600; }
+.np-slot small { display:block; margin-top:1px; color:#79a3c2; font-size:9px; white-space:nowrap; }
+.np-slot b { display:block; margin-top:7px; color:var(--ac); font-size:16px; line-height:1.2; font-weight:700; font-variant-numeric:tabular-nums; }
+.np-slot span { display:block; margin-top:2px; color:#8fbbd5; font-size:9.5px; white-space:nowrap; }
+.np-slot .np-track { margin-top:7px; }
+.np-slide-row { display:flex; align-items:center; gap:10px; margin-top:7px; }
+.np-slide-row > span { width:86px; flex:0 0 auto; color:#91b8d2; font-size:10.5px; }
+.np-slide-row > b { width:64px; flex:0 0 auto; text-align:right; color:#e7f9ff; font-size:10.8px; font-weight:600; font-variant-numeric:tabular-nums; }
+.np-slide-row .np-track { flex:1; }
+.np-spark { display:block; width:100%; height:72px; overflow:visible; }
+.np-svg-label { fill:#6f9bbb; font-size:9px; font-family:inherit; }
+.np-focus { margin-top:2px; }
+.np-focus-name { color:#f1fbff; font-weight:700; font-size:16px; line-height:1.4; }
+.np-focus-sub { color:#7fa9c8; font-size:10.5px; margin-top:1px; }
+.np-focus-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin-top:10px; }
+.np-select { display:inline-flex; gap:5px; flex-wrap:wrap; }
+.np-choice { appearance:none; cursor:pointer; padding:4px 10px; border:1px solid rgba(var(--ac-rgb),.3); border-radius:5px; background:rgba(8,30,64,.7); color:#a9d5ef; font-family:inherit; font-size:11px; line-height:1.5; transition:.17s; white-space:nowrap; }
+.np-choice:hover { color:#f0fbff; border-color:var(--ac); box-shadow:0 0 10px rgba(var(--ac-rgb),.16); }
+.np-choice.active { color:#021a2e; background:linear-gradient(135deg,#65f2ff,#1ec4e8); border-color:#6af4ff; font-weight:700; }
+.np-choice.corp.choice.active, .np-choice.gold.active { background:linear-gradient(135deg,#ffe7ad,#e8ac4e); border-color:#ffe7ad; color:#2a1a00; }
+.np-choice:focus-visible, .np-back:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+.np-filterbar { display:flex; flex-wrap:wrap; align-items:center; gap:9px 18px; margin-top:11px; padding:10px 14px; border:1px solid rgba(var(--ac-rgb),.2); border-radius:9px; background:rgba(6,23,51,.82); }
+.np-filter-group { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+.np-filter-group > label { color:#779fbe; font-size:10.5px; letter-spacing:.4px; margin-right:2px; }
+.np-field { appearance:none; outline:none; height:29px; min-width:110px; padding:0 9px; border:1px solid rgba(var(--ac-rgb),.24); border-radius:5px; background:rgba(4,18,42,.8); color:#d4effc; font-family:inherit; font-size:11px; }
+.np-field::placeholder { color:#5f88a8; }
+.np-field:focus { border-color:var(--ac); box-shadow:0 0 0 2px rgba(var(--ac-rgb),.12); }
+.np-section-title { display:flex; align-items:center; gap:8px; margin:13px 2px 0; color:#7da8c6; font-size:10px; letter-spacing:1.2px; }
+.np-section-title::after { content:''; flex:1; height:1px; background:linear-gradient(90deg,rgba(var(--ac-rgb),.25),transparent); }
+.np-scroll { overflow:auto; scrollbar-width:thin; scrollbar-color:rgba(var(--ac-rgb),.36) transparent; }
+.np-scroll::-webkit-scrollbar { width:5px; height:5px; }
+.np-scroll::-webkit-scrollbar-thumb { background:rgba(var(--ac-rgb),.36); border-radius:4px; }
+.np-table-scroll { overflow-x:auto; }
+/* 酒吧与餐酒通用结构 */
+.np-barline { display:grid; grid-template-columns:18px minmax(140px,1.8fr) minmax(85px,1fr) 62px; align-items:center; gap:8px; }
+.np-rank-no { display:inline-flex; width:18px; height:18px; align-items:center; justify-content:center; border-radius:4px; background:rgba(var(--ac-rgb),.1); color:#9bcbe6; font-size:10px; font-weight:600; }
+.np-rank-no.top { color:#041929; background:linear-gradient(135deg,#62f1ff,#13b9df); }
+.np-barline .np-track { height:3px; margin-top:4px; }
+/* live house 排期 */
+.np-shows { display:grid; grid-template-columns:repeat(7,minmax(115px,1fr)); gap:6px; overflow-x:auto; padding-bottom:4px; }
+.np-show { appearance:none; text-align:left; cursor:pointer; min-width:0; padding:8px 8px 7px; border:1px solid rgba(var(--ac-rgb),.16); border-radius:6px; background:rgba(var(--ac-rgb),.04); color:#d9effa; font-family:inherit; transition:.16s; }
+.np-show:hover { border-color:rgba(var(--ac-rgb),.52); background:rgba(var(--ac-rgb),.09); }
+.np-show.active { border-color:var(--ac); background:rgba(var(--ac-rgb),.12); box-shadow:0 0 13px rgba(var(--ac-rgb),.13); }
+.np-show small { display:block; color:#7eaac6; font-size:9.2px; white-space:nowrap; }
+.np-show b { display:block; margin-top:4px; color:#e9f8ff; font-size:11.1px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.np-show span { display:block; margin-top:4px; color:#83b0cc; font-size:9.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.np-show strong { display:block; margin-top:2px; font-size:12px; font-weight:650; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#7dffef; }
+.np-show strong.bad { color:#ff8a98; }
+.np-show-detail { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(230px,1fr); gap:16px; padding-top:2px; }
+.np-show-title { color:#f0fbff; font-size:15px; font-weight:700; line-height:1.4; }
+.np-show-title small { display:block; margin-top:2px; color:#7da8c8; font-size:10.5px; font-weight:400; }
+.np-funnel { display:flex; flex-direction:column; gap:9px; margin-top:6px; }
+.np-funnel-row { display:grid; grid-template-columns:76px 1fr 64px; align-items:center; gap:8px; font-size:10.5px; }
+.np-funnel-row > span { color:#95bbd4; }
+.np-funnel-row > b { color:#e9faFF; text-align:right; font-size:11px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.np-funnel-row .np-track { height:8px; border-radius:3px; background:rgba(var(--ac-rgb),.08); }
+/* 民谣 */
+.np-model-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.np-model { appearance:none; text-align:left; cursor:pointer; color:#d6edf9; font-family:inherit; padding:11px 12px 10px; border:1px solid rgba(var(--ac-rgb),.18); border-radius:8px; background:rgba(var(--ac-rgb),.035); transition:.18s; }
+.np-model:hover { border-color:rgba(var(--ac-rgb),.55); background:rgba(var(--ac-rgb),.075); }
+.np-model.active { border-color:var(--ac); background:rgba(var(--ac-rgb),.105); box-shadow:0 0 17px rgba(var(--ac-rgb),.12),inset 0 0 14px rgba(var(--ac-rgb),.045); }
+.np-model-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.np-model h4 { margin:0; color:#fff0d1; font-size:13.5px; font-weight:700; }
+.np-model p { margin:7px 0 0; color:#a8c9da; font-size:10.7px; line-height:1.7; }
+.np-model small { display:block; margin-top:7px; padding-top:6px; border-top:1px dashed rgba(var(--ac-rgb),.15); color:#7ca6c3; font-size:10px; line-height:1.6; }
+.np-config-row { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:6px; }
+.np-config-row > span { width:30px; flex:0 0 auto; color:#7ea7c4; font-size:10px; }
+.np-config-row .np-pill.disabled { opacity:.32; border-style:dashed; }
+.np-pipeline .np-tag { color:#9dbccf; border-color:rgba(126,164,194,.23); background:rgba(22,43,69,.42); }
+.np-bar-list { display:flex; flex-direction:column; gap:7px; margin-top:2px; }
+.np-bar-row { display:grid; grid-template-columns:minmax(95px,1.1fr) 2fr 60px; align-items:center; gap:9px; font-size:10.5px; }
+.np-bar-row span { color:#bbd9ea; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.np-bar-row b { color:#e5f8ff; text-align:right; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+/* 餐酒 */
+.np-menu-flex { display:flex; gap:16px; align-items:stretch; }
+.np-matrix { position:relative; flex:0 0 44%; min-height:270px; border:1px solid rgba(var(--ac-rgb),.22); border-radius:7px; overflow:hidden; background:linear-gradient(90deg,rgba(var(--ac-rgb),.025),rgba(var(--ac-rgb),.08)),linear-gradient(0deg,rgba(var(--ac-rgb),.025),rgba(var(--ac-rgb),.07)); }
+.np-matrix::before { content:''; position:absolute; left:50%; top:0; bottom:0; width:1px; background:rgba(var(--ac-rgb),.22); }
+.np-matrix::after { content:''; position:absolute; top:50%; left:0; right:0; height:1px; background:rgba(var(--ac-rgb),.22); }
+.np-quad { position:absolute; color:rgba(205,233,247,.42); font-size:9px; letter-spacing:.5px; z-index:1; }
+.np-q1 { right:8px; top:7px; color:#ffd88a; } .np-q2 { left:8px; top:7px; } .np-q3 { left:8px; bottom:7px; } .np-q4 { right:8px; bottom:7px; color:#ffb09d; }
+.np-axis { position:absolute; color:#6f98b6; font-size:9px; z-index:2; }
+.np-axis.x { right:8px; bottom:21px; } .np-axis.y { left:8px; top:23px; writing-mode:vertical-rl; transform:rotate(180deg); }
+.np-bub { position:absolute; z-index:3; width:30px; height:30px; margin:-15px 0 0 -15px; display:flex; align-items:center; justify-content:center; border-radius:50%; border:1px solid rgba(255,216,138,.7); background:radial-gradient(circle at 35% 30%,rgba(255,230,174,.35),rgba(155,101,37,.65)); color:#fff5d7; font-size:10px; font-weight:700; box-shadow:0 0 12px rgba(255,190,112,.22); cursor:default; }
+.np-bub.low { border-color:rgba(255,138,152,.6); background:rgba(117,39,46,.68); color:#ffdce0; }
+.np-menu-list { flex:1; min-width:0; }
+.np-menu-list table td, .np-menu-list table th { padding:5px 5px; font-size:10.5px; }
+.np-loss-row { display:grid; grid-template-columns:126px 1fr 54px; gap:8px; align-items:center; margin-top:8px; font-size:10.6px; }
+.np-loss-row span { color:#a8cbdc; white-space:nowrap; }
+.np-loss-row b { color:#e8f8ff; text-align:right; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.np-loss-row .np-track { height:6px; }
+.np-time-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.np-time-card { padding:9px 10px; border:1px solid rgba(var(--ac-rgb),.14); border-radius:6px; background:rgba(var(--ac-rgb),.035); }
+.np-time-card h4 { margin:0; color:#e4f6ff; font-size:12px; font-weight:600; }
+.np-time-card > small { display:block; margin-top:1px; color:#789fbd; font-size:9px; }
+.np-time-card dl { display:grid; grid-template-columns:1fr auto; gap:4px 7px; margin:8px 0 0; font-size:10.4px; }
+.np-time-card dt { color:#8cb4cd; } .np-time-card dd { margin:0; color:#e5f8ff; text-align:right; font-variant-numeric:tabular-nums; }
+/* 排行 */
+.np-rank-layout { display:grid; grid-template-columns:minmax(0,1.75fr) minmax(280px,1fr); gap:12px; margin-top:11px; align-items:start; }
+.np-rank-list { display:flex; flex-direction:column; gap:4px; margin-top:2px; }
+.np-rank-row { appearance:none; text-align:left; width:100%; cursor:pointer; display:grid; grid-template-columns:24px minmax(180px,1.4fr) minmax(90px,1.2fr) 92px 74px; gap:9px; align-items:center; padding:7px 8px; border:1px solid transparent; border-radius:6px; background:rgba(var(--ac-rgb),.035); color:#d3ebf9; font-family:inherit; font-size:11px; transition:.15s; }
+.np-rank-row:hover { background:rgba(var(--ac-rgb),.075); border-color:rgba(var(--ac-rgb),.26); }
+.np-rank-row.active { border-color:rgba(var(--ac-rgb),.5); background:rgba(var(--ac-rgb),.09); }
+.np-rank-row .np-rank-no { width:22px; height:22px; font-size:10.5px; }
+.np-rank-row .who b { display:block; color:#e5f7ff; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.np-rank-row .who small { display:block; color:#719ab8; font-size:9.4px; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.np-rank-row .val { text-align:right; font-size:13px; font-weight:700; color:#e4f8ff; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.np-rank-row .val.negative { color:#ff8a98; }
+.np-rank-row .bar { min-width:0; }
+.np-rank-row .bar .np-track { margin-top:5px; height:5px; }
+.np-rank-row .trend { font-size:10.5px; white-space:nowrap; color:#7dffef; text-align:right; font-variant-numeric:tabular-nums; }
+.np-rank-row .trend.neg { color:#ff8a98; }
+.np-side-stack { display:flex; flex-direction:column; gap:12px; }
+.np-focus { min-height:190px; }
+.np-movers { display:flex; flex-direction:column; gap:6px; }
+.np-mover { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:5px 7px; border-radius:4px; background:rgba(var(--ac-rgb),.04); font-size:10.5px; }
+.np-mover span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#b5d5e8; }
+.np-mover b { white-space:nowrap; font-variant-numeric:tabular-nums; color:#7dffef; }
+.np-mover.neg b { color:#ff8a98; }
+/* 财务 */
+.np-waterfall { display:flex; align-items:flex-end; gap:4px; min-height:148px; margin-top:10px; }
+.np-wf-col { display:flex; flex:1; min-width:0; flex-direction:column; align-items:center; justify-content:flex-end; gap:5px; }
+.np-wf-col .val { font-size:10.3px; color:#dff5ff; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.np-wf-col .bar { width:78%; min-height:2px; border-radius:3px 3px 0 0; background:linear-gradient(180deg,rgba(var(--ac-rgb),.82),rgba(var(--ac-rgb),.16)); box-shadow:0 0 9px rgba(var(--ac-rgb),.11); }
+.np-wf-col.cost .bar { background:linear-gradient(180deg,rgba(255,160,117,.64),rgba(255,160,117,.1)); }
+.np-wf-col.profit .bar { background:linear-gradient(180deg,#7dffef,rgba(125,255,239,.22)); }
+.np-wf-col .lb { font-size:9.5px; color:#84acc6; text-align:center; line-height:1.35; white-space:nowrap; }
+.np-progress-list { display:flex; flex-direction:column; gap:8px; margin-top:2px; }
+.np-progress-line { display:grid; grid-template-columns:76px 1fr 48px; gap:8px; align-items:center; font-size:10.7px; }
+.np-progress-line span { color:#b3d3e5; } .np-progress-line b { text-align:right; color:#e5f8ff; font-weight:600; font-variant-numeric:tabular-nums; }
+.np-progress-line .np-track { height:6px; border-radius:3px; }
+.np-check-list { display:flex; flex-direction:column; gap:6px; margin-top:2px; }
+.np-check-line { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:10.6px; padding:5px 0; border-bottom:1px dashed rgba(var(--ac-rgb),.1); }
+.np-check-line:last-child { border-bottom:0; }
+.np-check-line span { color:#b5d5e7; }
+/* AI 助手 */
+.np-ai-layout { display:grid; grid-template-columns:218px minmax(0,1fr) 288px; gap:12px; margin-top:11px; align-items:stretch; }
+.np-ai-side, .np-ai-right { min-height:0; align-self:stretch; }
+.np-ai-side h3, .np-ai-right h3 { color:#e7f7ff; font-size:14px; margin:0 0 10px; }
+.np-quick-list { display:flex; flex-direction:column; gap:7px; }
+.np-quick { appearance:none; text-align:left; cursor:pointer; padding:8px 9px; border:1px solid rgba(var(--ac-rgb),.2); border-radius:6px; background:rgba(var(--ac-rgb),.035); color:#cce6f7; font-family:inherit; font-size:11px; line-height:1.55; transition:.16s; }
+.np-quick:hover { border-color:var(--ac); background:rgba(var(--ac-rgb),.08); color:#f0fbff; }
+.np-quick span { display:block; color:#779dbb; font-size:9.2px; margin-top:3px; letter-spacing:.4px; }
+.np-side-divider { height:1px; margin:13px 0 10px; background:rgba(var(--ac-rgb),.15); }
+.np-session { display:flex; gap:8px; align-items:flex-start; padding:6px 7px; border-radius:5px; margin-top:4px; color:#8fb6d0; font-size:10.5px; }
+.np-session.active { background:rgba(var(--ac-rgb),.075); color:#d6effb; }
+.np-session i { width:5px; height:5px; border-radius:50%; background:var(--ac); box-shadow:0 0 6px var(--ac); margin-top:5px; flex:0 0 auto; }
+.np-chat { display:flex; flex-direction:column; min-height:500px; height:calc(100vh - 308px); max-height:700px; padding:0; }
+.np-chat-top { flex:0 0 auto; display:flex; justify-content:space-between; align-items:center; gap:10px; padding:11px 15px; border-bottom:1px solid rgba(var(--ac-rgb),.17); background:rgba(var(--ac-rgb),.035); }
+.np-chat-top strong { color:#e8f7ff; font-size:13px; }
+.np-chat-top small { display:block; color:#7da4c1; font-size:9.5px; margin-top:1px; }
+.np-chat-scroll { flex:1; min-height:0; overflow-y:auto; padding:14px 16px; display:flex; flex-direction:column; gap:11px; }
+.np-msg { max-width:92%; font-size:11.5px; line-height:1.75; }
+.np-msg.user { align-self:flex-end; max-width:76%; padding:8px 11px; border-radius:10px 2px 10px 10px; background:rgba(185,168,255,.16); border:1px solid rgba(185,168,255,.28); color:#eeeaff; }
+.np-msg.bot { align-self:flex-start; padding:10px 12px; border-radius:2px 10px 10px 10px; border:1px solid rgba(var(--ac-rgb),.19); background:rgba(var(--ac-rgb),.055); color:#cfe7f5; }
+.np-msg.bot .author { display:flex; align-items:center; gap:6px; margin-bottom:4px; color:#bbaaff; font-size:10px; letter-spacing:.4px; font-weight:700; }
+.np-msg.bot .author i { display:inline-flex; width:17px; height:17px; border-radius:5px; align-items:center; justify-content:center; background:linear-gradient(135deg,#b9a8ff,#7469eb); color:#fff; font-size:8.5px; font-style:normal; }
+.np-msg.bot p { margin:0 0 5px; } .np-msg.bot p:last-child { margin-bottom:0; }
+.np-msg.bot strong { color:#fff; font-weight:600; }
+.np-msg.bot .np-pill { vertical-align:1px; }
+.np-msg.bot ul { margin:4px 0 4px 17px; padding:0; } .np-msg.bot li { margin:2px 0; }
+.np-src-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.np-src { appearance:none; cursor:pointer; padding:4px 8px; border:1px solid rgba(var(--ac-rgb),.32); border-radius:4px; background:rgba(var(--ac-rgb),.06); color:#c8ebfb; font-family:inherit; font-size:10px; }
+.np-src:hover { border-color:#d4f7ff; background:rgba(var(--ac-rgb),.14); }
+.np-chat-input { flex:0 0 auto; display:flex; align-items:center; gap:8px; padding:10px 12px; border-top:1px solid rgba(var(--ac-rgb),.17); background:rgba(4,18,41,.58); }
+.np-chat-input .np-field { flex:1; min-width:0; height:34px; }
+.np-send { appearance:none; cursor:pointer; flex:0 0 auto; height:34px; padding:0 15px; border:1px solid #b9a8ff; border-radius:6px; background:linear-gradient(135deg,#cfc4ff,#8d7cff); color:#180f42; font-family:inherit; font-size:11.5px; font-weight:700; }
+.np-send:hover { box-shadow:0 0 16px rgba(185,168,255,.35); }
+.np-ai-foot { margin:10px 1px 0; display:flex; justify-content:space-between; gap:12px; color:#718fa9; font-size:10px; }
+.np-rule-list { display:flex; flex-direction:column; gap:8px; }
+.np-rule { display:flex; gap:8px; align-items:flex-start; padding-bottom:8px; border-bottom:1px dashed rgba(var(--ac-rgb),.13); font-size:10.6px; line-height:1.65; color:#a9c7d9; }
+.np-rule:last-child { border-bottom:0; padding-bottom:0; }
+.np-rule b { color:#e3f4ff; font-weight:600; display:block; }
+.np-rule em { flex:0 0 auto; font-style:normal; color:#b9a8ff; font-size:9px; padding:1px 4px; border:1px solid rgba(185,168,255,.27); border-radius:3px; margin-top:2px; }
+.np-code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:9.6px; color:#a996ff; background:rgba(185,168,255,.08); border:1px solid rgba(185,168,255,.14); border-radius:3px; padding:1px 4px; }
+/* 预警中心 */
+.np-alert-kpis { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:9px; margin-top:11px; }
+.np-akpi { --kc:#72bfff; --kr:114,191,255; position:relative; min-width:0; overflow:hidden; padding:10px 12px; border:1px solid rgba(var(--kr),.28); border-radius:9px; background:linear-gradient(155deg,rgba(var(--kr),.11),rgba(6,20,45,.92) 70%); }
+.np-akpi.red { --kc:#ff8a98; --kr:255,138,152; } .np-akpi.orange { --kc:#ffb86b; --kr:255,184,107; } .np-akpi.yellow { --kc:#ffe38d; --kr:255,227,141; } .np-akpi.teal { --kc:#7dffef; --kr:125,255,239; } .np-akpi.blue { --kc:#8cb9ff; --kr:140,185,255; }
+.np-akpi span { display:block; color:#96b6cc; font-size:10.5px; white-space:nowrap; }
+.np-akpi b { display:block; margin-top:2px; color:var(--kc); font-size:26px; font-weight:750; line-height:1.2; font-variant-numeric:tabular-nums; }
+.np-akpi small { display:block; color:#7f9fb8; font-size:9.5px; margin-top:1px; }
+.np-alert-layout { display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,1.25fr); gap:12px; margin-top:11px; align-items:start; }
+.np-alert-tools { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:8px; }
+.np-alert-list { max-height:min(65vh,650px); overflow-y:auto; padding-right:3px; margin-top:2px; }
+.np-alert-row { appearance:none; width:100%; text-align:left; display:grid; grid-template-columns:42px minmax(0,1fr) 64px; align-items:center; gap:8px; padding:7px 7px; margin-bottom:4px; border:1px solid transparent; border-radius:6px; background:rgba(var(--ac-rgb),.035); color:#d4ebf8; font-family:inherit; font-size:11px; cursor:pointer; transition:.15s; }
+.np-alert-row:hover { border-color:rgba(var(--ac-rgb),.25); background:rgba(var(--ac-rgb),.07); }
+.np-alert-row.active { border-color:rgba(var(--ac-rgb),.48); background:rgba(var(--ac-rgb),.085); }
+.np-lvl { display:inline-flex; align-items:center; justify-content:center; height:22px; padding:0 5px; border-radius:4px; font-size:10px; font-weight:700; white-space:nowrap; border:1px solid; }
+.np-lvl.red { color:#ffb6c0; background:rgba(255,105,124,.14); border-color:rgba(255,138,152,.4); }
+.np-lvl.orange { color:#ffd29e; background:rgba(255,170,87,.12); border-color:rgba(255,184,107,.35); }
+.np-lvl.yellow { color:#ffedb6; background:rgba(255,227,141,.09); border-color:rgba(255,227,141,.28); }
+.np-arow-main { min-width:0; }
+.np-arow-main b { display:block; color:#e9f8ff; font-size:11.1px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.np-arow-main small { display:block; margin-top:2px; color:#85aac4; font-size:9.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.np-arow-status { text-align:right; font-size:9.6px; color:#9dc0d6; white-space:nowrap; }
+.np-arow-status small { display:block; margin-top:2px; color:#6f95af; font-size:9px; }
+.np-alert-empty { padding:26px 10px; text-align:center; color:#779bbb; }
+.np-alert-detail { min-height:390px; }
+.np-alert-detail-top { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-bottom:7px; }
+.np-alert-id { color:#7398b6; font-size:10px; letter-spacing:.6px; font-variant-numeric:tabular-nums; }
+.np-alert-title { margin:0; color:#f2fbff; font-size:17px; line-height:1.45; font-weight:700; }
+.np-alert-sub { color:#8aafc8; font-size:10.5px; margin-top:2px; }
+.np-evidence { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-top:10px; }
+.np-evidence div { padding:7px 8px; border:1px solid rgba(var(--ac-rgb),.14); border-radius:5px; background:rgba(var(--ac-rgb),.04); }
+.np-evidence span { display:block; color:#84a9c4; font-size:9.5px; } .np-evidence b { display:block; margin-top:2px; color:#f0fbff; font-size:13px; font-weight:650; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.np-trend-box { margin-top:10px; padding:8px 10px 4px; border:1px solid rgba(var(--ac-rgb),.12); border-radius:6px; background:rgba(4,16,37,.36); }
+.np-trend-box h4 { margin:0; color:#a8cbdc; font-size:10.5px; font-weight:500; display:flex; justify-content:space-between; gap:8px; }
+.np-trend-box h4 small { color:#7397b1; font-size:9px; }
+.np-detail-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 12px; margin-top:8px; font-size:10.5px; }
+.np-df { display:flex; justify-content:space-between; align-items:baseline; gap:8px; padding:4px 0; border-bottom:1px dashed rgba(var(--ac-rgb),.1); }
+.np-df span { color:#7fa4bd; white-space:nowrap; } .np-df b { color:#daedf9; text-align:right; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.np-timeline { display:flex; flex-direction:column; gap:0; margin-top:8px; }
+.np-tl { position:relative; padding:0 0 8px 15px; font-size:10.5px; color:#afcddd; line-height:1.6; }
+.np-tl::before { content:''; position:absolute; left:2px; top:5px; width:5px; height:5px; border-radius:50%; background:#ff8a98; box-shadow:0 0 6px rgba(255,138,152,.6); }
+.np-tl:not(:last-child)::after { content:''; position:absolute; left:4px; top:12px; bottom:0; width:1px; background:rgba(var(--ac-rgb),.18); }
+.np-tl:last-child { padding-bottom:0; }
+.np-tl time { display:block; color:#6f96b2; font-size:9.2px; font-variant-numeric:tabular-nums; }
+.np-alert-actions { display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin-top:10px; }
+.np-action-btn { appearance:none; cursor:pointer; padding:6px 11px; border:1px solid rgba(var(--ac-rgb),.35); border-radius:5px; background:rgba(var(--ac-rgb),.08); color:#ddf3ff; font-family:inherit; font-size:11px; font-weight:600; transition:.15s; }
+.np-action-btn:hover { border-color:var(--ac); box-shadow:0 0 11px rgba(var(--ac-rgb),.22); }
+.np-action-btn.primary { color:#02172b; background:linear-gradient(135deg,#ffd4da,#ff92a0); border-color:#ffc5ce; }
+.np-alert-note { flex:1 1 190px; min-width:150px; height:30px; padding:0 8px; border:1px solid rgba(var(--ac-rgb),.24); border-radius:5px; background:rgba(4,16,37,.64); color:#d4edfb; font-family:inherit; font-size:10.5px; outline:none; }
+.np-alert-note:focus { border-color:var(--ac); }
+.np-alert-note::placeholder { color:#6387a3; }
+.np-response-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+.np-response { padding:9px 10px; border:1px solid rgba(255,138,152,.22); border-radius:7px; background:rgba(255,138,152,.045); }
+.np-response.orange { border-color:rgba(255,184,107,.22); background:rgba(255,184,107,.04); } .np-response.yellow { border-color:rgba(255,227,141,.2); background:rgba(255,227,141,.035); }
+.np-response h4 { margin:0 0 4px; font-size:12px; color:#ffb3bd; font-weight:700; } .np-response.orange h4 { color:#ffd3a0; } .np-response.yellow h4 { color:#ffedb6; } .np-response p { margin:0; font-size:10.5px; line-height:1.7; color:#b7d0df; }
+.np-response .np-tags { margin-top:7px; }
+/* 页面响应式 */
+@media (max-width:1240px) {
+  .np-s3 { grid-column:span 6; } .np-s4 { grid-column:span 6; } .np-s5 { grid-column:span 12; } .np-s7 { grid-column:span 12; } .np-s8 { grid-column:span 12; } .np-s9 { grid-column:span 12; }
+  .np-ai-layout { grid-template-columns:190px minmax(0,1fr); } .np-ai-right { grid-column:span 2; }
+  .np-model-grid { grid-template-columns:1fr; } .np-alert-kpis { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .np-nine-group-label, .nine-group-label { display:none; }
+}
+@media (max-width:900px) {
+  .np-s3, .np-s4, .np-s5, .np-s6, .np-s7, .np-s8, .np-s9 { grid-column:span 12; }
+  .np-hero { align-items:flex-start; flex-direction:column; } .np-hero-side { flex-direction:row; align-items:center; width:100%; justify-content:space-between; }
+  .np-alert-layout, .np-rank-layout { grid-template-columns:1fr; } .np-ai-layout { grid-template-columns:1fr; } .np-ai-right { grid-column:auto; } .np-ai-side { display:none; }
+  .np-donut-wrap, .np-menu-flex { flex-wrap:wrap; } .np-matrix { flex-basis:100%; } .np-menu-list { flex-basis:100%; }
+  .np-time-grid, .np-slot-grid, .np-response-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .np-slot-grid .np-slot { min-width:0; }
+  .np-show-detail { grid-template-columns:1fr; } .np-facts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .np-rank-row { grid-template-columns:24px minmax(120px,1fr) 96px 52px; } .np-rank-row .bar { display:none; }
+  .nine-nav { overflow-x:auto; } .nine-nav-inner { min-width:880px; } .nine-sep { display:none; }
+  .np-alert-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:620px) {
+  .np-facts { grid-template-columns:1fr 1fr; } .np-kpis { grid-template-columns:1fr 1fr; } .np-time-grid { grid-template-columns:1fr; }
+  .np-hero h2 { font-size:21px; } .np-chat { height:560px; } .np-evidence { grid-template-columns:1fr; } .np-detail-fields { grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #ninePage { scroll-behavior:auto; } .nine-tab, .np-show, .np-rank-row, .np-model, .np-quick { transition:none; }
+}
+
 </style>
 </head>
 <body>
@@ -481,6 +870,24 @@ header { flex:0 0 clamp(58px,7.4vh,76px); min-height:58px; }
       <div class="top-line"></div>
     </div>
   </header>
+  <nav class="nine-nav" aria-label="九大功能入口">
+    <div class="nine-nav-inner">
+      <span class="nine-group-label">业务入口</span>
+      <button type="button" class="nine-tab" data-page="bar">酒吧</button>
+      <button type="button" class="nine-tab" data-page="live">live house</button>
+      <button type="button" class="nine-tab" data-page="folk">民谣</button>
+      <button type="button" class="nine-tab" data-page="dining">餐酒</button>
+      <button type="button" class="nine-tab" data-page="market">超市</button>
+      <span class="nine-sep" aria-hidden="true"></span>
+      <span class="nine-group-label corp">集团入口</span>
+      <button type="button" class="nine-tab corp" data-page="rank">经营排行</button>
+      <button type="button" class="nine-tab corp" data-page="finance">财务中心</button>
+      <button type="button" class="nine-tab corp" data-page="ai">AI 助手</button>
+      <button type="button" class="nine-tab corp" data-page="alerts">预警中心</button>
+    </div>
+  </nav>
+  <div id="ninePage" aria-hidden="true"></div>
+
 
   <div class="board" id="board">
     <section class="col panel" id="leftCol">
@@ -1512,6 +1919,562 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   setTimeout(triggerSale, 2600);
   setInterval(triggerSale, 4000);
 })();
+</script>
+<script>
+(function () {
+  'use strict';
+  var root = document.getElementById('ninePage');
+  var app = document.getElementById('app');
+  var originalTitle = document.title;
+  var SAMPLE = '<span class="np-tag sample">原型样值</span>';
+  var nf = function (n, d) { return Number(n).toLocaleString('en-US', { minimumFractionDigits: d == null ? 0 : d, maximumFractionDigits: d == null ? 0 : d }); };
+  var money = function (n, d) { return '¥' + nf(n, d == null ? 0 : d); };
+  var wan = function (n, d) { return '¥' + nf(n / 10000, d == null ? 1 : d) + '万'; };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
+
+  function hero(eyebrow, title, sub, tags) {
+    return '<div class="np-hero"><div class="np-hero-text"><div class="np-eyebrow">' + eyebrow + '</div><h2>' + title + '</h2><p>' + sub + '</p></div>' +
+      '<div class="np-hero-side"><button type="button" class="np-back" data-home>← 返回集团总览</button><div class="np-badges">' + (tags || '') + '</div></div></div>';
+  }
+  function kpis(arr) {
+    return '<div class="np-kpis">' + arr.map(function (k) {
+      return '<div class="np-kpi"><span>' + k[0] + '</span><b class="' + (k[3] || '') + '">' + k[1] + '</b><small>' + (k[2] || '') + '</small></div>';
+    }).join('') + '</div>';
+  }
+  function card(span, title, kicker, extra, body) {
+    return '<section class="np-card np-' + span + '"><div class="np-card-h"><div><div class="np-kicker">' + (kicker || '') + '</div><h3>' + title + '</h3></div>' + (extra ? '<div class="np-tagline">' + extra + '</div>' : '') + '</div>' + body + '</section>';
+  }
+  function roadmap(items) {
+    return '<div class="np-roadmap"><b>后续扩展</b><div class="np-tags">' + items.map(function (x) { return '<span class="np-tag">' + x + '</span>'; }).join('') + '</div></div>';
+  }
+  function pill(text, cls) { return '<span class="np-pill ' + (cls || '') + '">' + text + '</span>'; }
+  function tag(text, cls) { return '<span class="np-tag ' + (cls || '') + '">' + text + '</span>'; }
+
+  function spark(vals, color, opt) {
+    opt = opt || {};
+    var w = opt.w || 360, h = opt.h || 64, pad = 6;
+    var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+    if (mn === mx) { mn -= 1; mx += 1; }
+    var pts = vals.map(function (v, i) { return [pad + i * (w - pad * 2) / (vals.length - 1), pad + (mx - v) * (h - pad * 2) / (mx - mn)]; });
+    var line = pts.map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
+    var area = line + ' L ' + pts[pts.length - 1][0].toFixed(1) + ' ' + (h - pad) + ' L ' + pts[0][0].toFixed(1) + ' ' + (h - pad) + ' Z';
+    var last = pts[pts.length - 1];
+    return '<svg class="np-spark" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" role="img" aria-label="' + (opt.label || '趋势样值') + '"><path d="' + area + '" fill="' + color + '" opacity=".08"/><path d="' + line + '" fill="none" stroke="' + color + '" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/><circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="2.3" fill="' + color + '"/></svg>';
+  }
+
+  /* ===== 01 酒吧 ===== */
+  function renderBar() {
+    var cats = [['洋酒', 31, 76, '#00e5ff'], ['啤酒', 26, 65, '#2b8cff'], ['鸡尾酒', 22, 73, '#7dffef'], ['无酒精', 12, 64, '#ffd88a'], ['其他', 9, 56, '#8a7cff']];
+    var pos = 0, stops = cats.map(function (c) { var a = pos; pos += c[1]; return c[3] + ' ' + a + '% ' + pos + '%'; }).join(',');
+    var legend = cats.map(function (c) { return '<div class="np-legend-row"><i style="background:' + c[3] + ';color:' + c[3] + '"></i><span>' + c[0] + '</span><em>' + c[1] + '%</em><small>毛利率 ' + c[2] + '%</small></div>'; }).join('');
+    var storeRows = [
+      ['群众青年（泉州店）', '癸卯兔', '850,171.75', '25.8%', '92.4%', '-18.4%', '关注'],
+      ['UDCD2（成都）', 'uday', '842,655.54', '27.1%', '101.2%', '+8.6%', ''],
+      ['群众青年（福州店）', '癸卯兔', '831,355.21', '24.6%', '96.8%', '+4.1%', ''],
+      ['群众青年（宁波店）', '癸卯兔', '796,477.24', '23.9%', '97.2%', '+6.4%', ''],
+      ['群众青年（郑州店）', '癸卯兔', '793,063.93', '26.2%', '104.6%', '+9.1%', ''],
+      ['洲（贵阳二店）', '梦星南', '780,000.00', '22.4%', '98.3%', '+3.2%', ''],
+      ['三横一竖（福州店）', '癸卯兔', '771,620.67', '20.1%', '89.6%', '-3.8%', '预算偏差'],
+      ['群众青年（南京店）', '癸卯兔', '767,639.91', '27.4%', '103.5%', '+11.2%', ''],
+      ['青春九厂（合肥店）', '辰色', '764,918.86', '21.6%', '94.1%', '+2.7%', '']
+    ];
+    var storeHTML = storeRows.map(function (s, i) {
+      var badG = s[5].charAt(0) === '-', badB = parseFloat(s[4]) < 92;
+      return '<tr><td><span class="np-rank-no ' + (i < 3 ? 'top' : '') + '" style="margin-right:7px">' + (i + 1) + '</span><b>' + s[0] + '</b><small style="display:inline;margin-left:8px">' + s[1] + '</small></td><td class="n">¥' + s[2] + '</td><td class="n">' + s[3] + '</td><td class="n ' + (badB ? 'warn' : '') + '">' + s[4] + '</td><td class="n ' + (badG ? 'bad' : 'good') + '">' + s[5] + '</td><td>' + (s[6] ? pill(s[6], 'warn') : pill('正常', 'ok')) + '</td></tr>';
+    }).join('');
+    var body = hero('业务入口 01 / 酒水驱动型夜间经营', '酒吧经营驾驶舱', '把酒水结构、会员储值与成本保本连成一条线：先看真实消耗，再看离保本多远、哪家店在赚钱。', SAMPLE + tag('口径待确认', 'pending') + tag('33 家门店') + tag('6 个品牌')) +
+      kpis([
+        ['期间营业额', '¥19,402,300.00', '占集团 56.9% / 原表口径', 'acc'],
+        ['酒水收入占比', '69.1%', '酒水毛利额 ¥1,341.6万', ''],
+        ['期末储值余额', '¥286.4万', '待履约负债 / 不等于收入', 'warn'],
+        ['经营利润', '¥4,268,506.00', '利润率 22.0% / 样值', 'good'],
+        ['安全边际', '39.6%', '保本营收 ¥1,171.0万', '']
+      ]) +
+      '<div class="np-layout">' +
+      card('s5', '酒水结构与毛利', 'P0 / 收入结构与 SKU', '洋酒贡献最高', '<div class="np-donut-wrap"><div class="np-donut" style="background:conic-gradient(' + stops + ')"><span><b>69.1%</b><small>酒水收入占比</small></span></div><div class="np-legend">' + legend + '</div></div><div class="np-divider"></div><div class="np-mini-list"><div class="np-mini-row"><span>SKU 01 / 黑牌12年 / 洋酒</span><b>销售额 ¥86.4万</b></div><div class="np-mini-row"><span>SKU 02 / 科罗娜 / 啤酒</span><b>销售额 ¥64.2万</b></div><div class="np-mini-row"><span>结构提示 / 赠饮不计收入但计成本</span><b>赠饮成本 ¥6.8万</b></div></div>') +
+      card('s4', '会员与储值', 'P0 / 先看消耗，不把充值当收入', '样值', '<div class="np-facts"><div class="np-fact acc"><span>本期充值</span><b>¥126.8万</b></div><div class="np-fact good"><span>实际消耗</span><b>¥98.4万</b></div><div class="np-fact warn"><span>期末未耗余额</span><b>¥286.4万</b></div><div class="np-fact"><span>新增会员</span><b>1,284</b></div><div class="np-fact"><span>活跃会员</span><b>8,620</b></div><div class="np-fact"><span>复购率</span><b>41.6%</b></div></div><div class="np-progress-line np-mt12"><span>充值消耗比</span><span class="np-track"><i class="np-fill" style="width:77.6%"></i></span><b>77.6%</b></div><div class="np-warnline"><span>大额充值待核验 / 超90天未消费余额</span><b>12笔 / ¥18.6万</b></div><div class="np-callout warn">储值充值增加现金流，但不确认营业收入；未耗余额列作待履约负债，需与财务账对账。</div>') +
+      card('s3', '成本、保本与利润', 'P0 / 离保本还有多远', '营业收入 = 100%', '<div class="np-cost-row"><span>直接成本</span><span class="np-track"><i class="np-fill grey" style="width:79.6%"></i></span><b>39.8%</b></div><div class="np-cost-row"><span>人工</span><span class="np-track"><i class="np-fill grey" style="width:34.6%"></i></span><b>17.3%</b></div><div class="np-cost-row"><span>房租场地</span><span class="np-track"><i class="np-fill grey" style="width:17%"></i></span><b>8.5%</b></div><div class="np-cost-row"><span>其他费用</span><span class="np-track"><i class="np-fill grey" style="width:24.8%"></i></span><b>12.4%</b></div><div class="np-cost-row"><span>经营利润</span><span class="np-track"><i class="np-fill ok" style="width:44%"></i></span><b>22.0%</b></div><div class="np-divider"></div><div class="np-facts two"><div class="np-fact"><span>边际贡献率</span><b>60.2%</b></div><div class="np-fact"><span>保本营收</span><b>¥1,171.0万</b></div></div><div class="np-callout">保本按固定成本 ÷ 边际贡献率测算。成本率与利润为原型样值，正式口径待确认。</div>') +
+      '</div><div class="np-layout">' +
+      card('s7', '门店经营对比', 'P0 / 规模不是唯一答案', '按营业额展示前 9 家', '<div class="np-table-scroll"><table><thead><tr><th>门店 / 品牌</th><th class="n">营业额</th><th class="n">经营利润率</th><th class="n">预算达成</th><th class="n">同店增长</th><th>信号</th></tr></thead><tbody>' + storeHTML + '</tbody></table></div><div class="np-note np-mt8">只有营业额外列可追溯原表；利润率、预算达成与同店增长为样值。新店爬坡、装修店应单列，不用大店天然排第一。</div>') +
+      card('s5', '时段与台位效率', 'P1 / 黄金场是否被低估，凌晨是否赔钱', 'RevPASH 样值', '<div class="np-slot-grid"><div class="np-slot"><h4>预热</h4><small>18:00-20:00</small><b>¥28.6</b><span>开台 32% / 翻台 0.8</span><span class="np-track mt6"><i class="np-fill grey" style="width:24%"></i></span></div><div class="np-slot"><h4>晚市</h4><small>20:00-22:00</small><b>¥71.4</b><span>开台 78% / 翻台 1.3</span><span class="np-track mt6"><i class="np-fill" style="width:60%"></i></span></div><div class="np-slot"><h4>黄金场</h4><small>22:00-01:00</small><b>¥118.9</b><span>开台 96% / 排队 16桌</span><span class="np-track mt6"><i class="np-fill ok" style="width:100%"></i></span></div><div class="np-slot"><h4>凌晨场</h4><small>01:00-03:00</small><b>¥42.3</b><span>开台 31% / 专属成本</span><span class="np-track mt6"><i class="np-fill warn" style="width:36%"></i></span></div></div><div class="np-callout warn">黄金场排队与凌晨场空台同时出现：先核查凌晨专属人工与能耗是否被覆盖，再决定延时或调价。</div><div class="np-note np-mt8">RevPASH = 时段营业收入 ÷ 可售台位数 ÷ 营业小时；需门禁、POS 与台位数据，当前为样值。</div>') +
+      '</div><div class="np-layout">' +
+      card('s4', '营销与渠道', 'P1 / 看净毛利，不只看曝光', '投入产出样值', '<table><thead><tr><th>渠道 / 活动</th><th class="n">投入</th><th class="n">增量毛利</th><th class="n">ROI</th></tr></thead><tbody><tr><td>私域会员券</td><td class="n">¥8.2万</td><td class="n">¥19.6万</td><td class="n good">2.39</td></tr><tr><td>达人探店</td><td class="n">¥12.5万</td><td class="n">¥26.2万</td><td class="n">2.10</td></tr><tr><td>公域投放</td><td class="n">¥9.8万</td><td class="n">¥17.7万</td><td class="n warn">1.81</td></tr></tbody></table><div class="np-note np-mt8">ROI = 增量毛利 ÷ 渠道投入。增量应对比同时段、同星期基线；首触或末触归因规则待确认。</div>') +
+      card('s4', '库存、存酒与损耗', 'P1 / 高毛利可能漏在库存里', '期末样值', '<div class="np-facts"><div class="np-fact"><span>库存金额</span><b>¥164.2万</b></div><div class="np-fact"><span>周转天数</span><b>38天</b></div><div class="np-fact warn"><span>损耗率</span><b>1.7%</b></div><div class="np-fact"><span>临期/低动销 SKU</span><b>23个</b></div><div class="np-fact"><span>存酒待履约</span><b>¥42.6万</b></div><div class="np-fact warn"><span>盘亏金额</span><b>¥3.6万</b></div></div><div class="np-callout">赠酒不计酒水营收，却消耗成本；存酒是待履约义务，不等同当期收入。</div>') +
+      card('s4', '人效与排班', 'P1 / 找高峰缺岗与平峰闲置', '考勤样值', '<div class="np-facts"><div class="np-fact acc"><span>人均边际贡献</span><b>¥412</b></div><div class="np-fact"><span>有效工时利用率</span><b>78.4%</b></div><div class="np-fact warn"><span>高峰缺岗</span><b>6人次</b></div><div class="np-fact"><span>加班工时占比</span><b>8.6%</b></div><div class="np-fact"><span>每万元营收工时</span><b>5.8h</b></div><div class="np-fact good"><span>平峰排班冗余额</span><b>-4.2%</b></div></div><div class="np-note np-mt8">人效以边际贡献 ÷ 有效工时观察，提成与薪酬归因规则需与人事、财务共同确认。</div>') +
+      '</div>' + roadmap(['P2 营销人员贡献 / 订台到店与爽约', 'P2 退款与归因净毛利', 'P2 新人爬坡', 'P1 门禁与台位数据接入', 'P1 采购价趋势']);
+    root.innerHTML = '<div class="np-wrap np np-bar">' + body + '</div>';
+  }
+
+  /* ===== 02 live house ===== */
+  function renderLive() {
+    var shows = [
+      { id: 's6', date: '12-12', time: '20:00', name: '冬夜回声', venue: '梦田（成都店）', status: '已结算', sold: 312, cap: 360, ticket: 124800, onsite: 86400, cost: 176300 },
+      { id: 's5', date: '12-13', time: '20:00', name: '山海专场', venue: '梦田（贵阳二店）', status: '已结算', sold: 368, cap: 420, ticket: 147200, onsite: 98600, cost: 190400 },
+      { id: 's3', date: '12-14', time: '19:30', name: '城市民谣夜', venue: '叁两声（厦门店）', status: '已结算', sold: 228, cap: 300, ticket: 79800, onsite: 56400, cost: 108600 },
+      { id: 's4', date: '12-15', time: '20:00', name: 'NOVA 现场', venue: '梦田（成都二店）', status: '已结算', sold: 182, cap: 320, ticket: 65520, onsite: 48300, cost: 132800 },
+      { id: 's1', date: '12-16', time: '20:00', name: '回声走廊', venue: '梦田（佛山店）', status: '已开演', sold: 196, cap: 260, ticket: 70560, onsite: 37200, cost: 94500 },
+      { id: 's2', date: '12-17', time: '19:30', name: '晚风计划', venue: '梦田（成都店）', status: '待开场', sold: 210, cap: 360, ticket: 71400, onsite: 0, cost: 0 },
+      { id: 's7', date: '12-18', time: '20:00', name: '重音之夜', venue: '梦田（贵阳二店）', status: '售票中', sold: 288, cap: 420, ticket: 102240, onsite: 0, cost: 0 }
+    ];
+    var selected = 's4';
+    var showButtons = shows.map(function (s) {
+      var rev = s.ticket + s.onsite, con = rev - s.cost, settled = s.status === '已结算';
+      return '<button type="button" class="np-show" data-show="' + s.id + '"><small>' + s.date + ' ' + s.time + '</small><b>' + s.name + '</b><span>' + s.venue + '</span><strong class="' + (settled && con < 0 ? 'bad' : '') + '">' + (settled ? (con < 0 ? '-' : '+') + '¥' + nf(Math.abs(con)) : s.status) + '</strong></button>';
+    }).join('');
+    var body = hero('业务入口 02 / 以单场演出为利润单元', 'live house 经营驾驶舱', '集团汇总掩盖不了单场亏损。把排期、票务到场、现场消费和专属成本放到同一场次下看。', SAMPLE + tag('票务系统待接入', 'pending') + tag('46 场样值')) +
+      kpis([
+        ['期间营业额', '¥4,440,000.00', '5 家门店 / 2 个品牌 / 原表口径', 'acc'],
+        ['票房实收', '¥2,686,000', '现场酒水餐食 ¥1,754,000', ''],
+        ['演出场次', '46 场', '已结算场次为样值', ''],
+        ['场均贡献', '¥17,374', '总贡献 ¥799,200 / 46 场', 'good'],
+        ['到场率', '88.9%', '核销到场 6,824 / 出票 7,680', 'warn']
+      ]) + '<div class="np-layout">' +
+      card('s8', '排期日历与单场驾驶舱', 'P0 / 点击任一场次查看', '2026-12-12 至 12-18', '<div class="np-shows">' + showButtons + '</div><div class="np-divider"></div><div class="np-show-detail" id="liveShowDetail"></div>') +
+      card('s4', '票务与到场', 'P0 / 票务、门禁与 POS 分开', '全期样值', '<div class="np-funnel"><div class="np-funnel-row"><span>计划售票</span><span class="np-track"><i class="np-fill" style="width:100%"></i></span><b>8,400</b></div><div class="np-funnel-row"><span>实际出票</span><span class="np-track"><i class="np-fill" style="width:91.4%"></i></span><b>7,680</b></div><div class="np-funnel-row"><span>退票</span><span class="np-track"><i class="np-fill bad" style="width:3.7%"></i></span><b>284</b></div><div class="np-funnel-row"><span>核销</span><span class="np-track"><i class="np-fill" style="width:83.9%"></i></span><b>7,046</b></div><div class="np-funnel-row"><span>到场</span><span class="np-track"><i class="np-fill ok" style="width:81.2%"></i></span><b>6,824</b></div></div><div class="np-divider"></div><div class="np-facts"><div class="np-fact"><span>自营渠道</span><b>46%</b></div><div class="np-fact"><span>合作票务</span><b>39%</b></div><div class="np-fact"><span>现场/包场</span><b>15%</b></div></div><div class="np-warnline"><span>平台票款应收未结</span><b>¥428,600</b></div><div class="np-callout warn">票款未结算不是可用现金。出票、到场不能用现场营业额反推；正式接入前需确认票务平台关联字段。</div>') +
+      '</div><div class="np-layout">' +
+      card('s5', '现场酒水餐食与转化', 'P0 / 票房之外的第二利润', '样值', '<div class="np-donut-wrap"><div class="np-donut" style="width:126px;height:126px;background:conic-gradient(#8cb9ff 0 72%,#ffd88a 72% 100%)"><span><b>72%</b><small>现场酒水占比</small></span></div><div class="np-facts two" style="flex:1"><div class="np-fact acc"><span>现场营业额</span><b>¥1,754,000</b></div><div class="np-fact"><span>现场客单</span><b>¥94.0</b></div><div class="np-fact good"><span>每张票带动现场消费</span><b>¥228.4</b></div><div class="np-fact"><span>酒水连带率</span><b>1.86</b></div></div></div><div class="np-divider"></div><div class="np-progress-line"><span>票房实收</span><span class="np-track"><i class="np-fill" style="width:100%"></i></span><b>¥268.6万</b></div><div class="np-progress-line np-mt6"><span>现场消费</span><span class="np-track"><i class="np-fill warn" style="width:65.3%"></i></span><b>¥175.4万</b></div><div class="np-note np-mt8">票务与现场各自确认收入；未消费储值充值不计入现场消费，赠饮计入成本。</div>') +
+      card('s3', '分场次成本与贡献', 'P0 / 专属成本先归集', '成本结构样值', '<div class="np-cost-row"><span>演出报酬</span><span class="np-track"><i class="np-fill grey" style="width:56%"></i></span><b>28%</b></div><div class="np-cost-row"><span>制作灯光音响</span><span class="np-track"><i class="np-fill grey" style="width:36%"></i></span><b>18%</b></div><div class="np-cost-row"><span>票务抽佣</span><span class="np-track"><i class="np-fill grey" style="width:16%"></i></span><b>8%</b></div><div class="np-cost-row"><span>现场人工</span><span class="np-track"><i class="np-fill grey" style="width:30%"></i></span><b>15%</b></div><div class="np-cost-row"><span>专属营销</span><span class="np-track"><i class="np-fill grey" style="width:18%"></i></span><b>9%</b></div><div class="np-cost-row"><span>分摊场地</span><span class="np-track"><i class="np-fill grey" style="width:44%"></i></span><b>22%</b></div><div class="np-callout">场次贡献 = 票房实收 + 现场消费 - 专属成本 - 分摊成本。续办、加场、调价先看贡献，分摊规则须透明。</div>') +
+      '</div><div class="np-layout">' +
+      card('s4', '营销活动与会员', 'P1 / 拉新能否变长期顾客', '样值', '<div class="np-facts"><div class="np-fact acc"><span>本期营销投入</span><b>¥18.0万</b></div><div class="np-fact"><span>新增会员</span><b>1,246</b></div><div class="np-fact"><span>新客占比</span><b>38.4%</b></div><div class="np-fact"><span>复购率</span><b>29.6%</b></div><div class="np-fact"><span>活动核销率</span><b>64.2%</b></div><div class="np-fact good"><span>预售带动现场客单</span><b>¥94.0</b></div></div><div class="np-note np-mt8">区分票房促销与会员留存。达人、渠道与优惠码要能看到核销及后续复购。</div>') +
+      card('s4', '商品库存与损耗', 'P1 / 高峰断货与积压都损失利润', '样值', '<div class="np-facts"><div class="np-fact acc"><span>备货满足率</span><b>92.4%</b></div><div class="np-fact warn"><span>高峰缺货</span><b>2品</b></div><div class="np-fact"><span>库存周转</span><b>22天</b></div><div class="np-fact"><span>库存金额</span><b>¥86.4万</b></div><div class="np-fact warn"><span>损耗率</span><b>1.9%</b></div><div class="np-fact"><span>赠饮成本</span><b>¥2.8万</b></div></div><div class="np-callout">活动前备货、沽清、赠饮与损耗应围绕具体场次，不能只看总库存。</div>') +
+      card('s4', '排班人效与门店对比', 'P1 / 同类型场次才可直接比较', '样值', '<div class="np-facts"><div class="np-fact"><span>每场服务人手</span><b>11.8人</b></div><div class="np-fact"><span>兼职占比</span><b>34%</b></div><div class="np-fact warn"><span>加班工时占比</span><b>6.2%</b></div><div class="np-fact acc"><span>场均现场营业额</span><b>¥38,130</b></div><div class="np-fact"><span>场均现场人效</span><b>¥3,231</b></div><div class="np-fact"><span>排班满足率</span><b>91.8%</b></div></div><div class="np-note np-mt8">把场次质量与现场运营质量分开，跨门店只比同类型、同规模场次。</div>') +
+      '</div>' + roadmap(['P1 持门店演出比价', 'P1 排班与兼职成本归因', 'P2 会员粉丝运营', '票务平台导出与对账', '门禁核销与 POS 场次关联']);
+    root.innerHTML = '<div class="np-wrap np np-live">' + body + '</div>';
+    var detail = root.querySelector('#liveShowDetail');
+    function showDetail(id) {
+      var s = shows.filter(function (x) { return x.id === id; })[0] || shows[3];
+      var settled = s.status === '已结算', rev = s.ticket + s.onsite, con = rev - s.cost, rate = s.ticket / s.sold;
+      selected = s.id;
+      root.querySelectorAll('.np-show').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-show') === id); });
+      var costs = [['演出报酬', 0.28], ['制作与灯光音响', 0.18], ['票务抽佣', 0.08], ['现场人工', 0.15], ['专属营销', 0.09], ['分摊场地', 0.22]];
+      detail.innerHTML = '<div><div class="np-show-title">' + s.date + ' ' + s.time + ' / ' + s.name + '<small>' + s.venue + ' / ' + s.status + '</small></div>' +
+        '<div class="np-facts" style="margin-top:9px"><div class="np-fact acc"><span>票务实收</span><b>¥' + nf(s.ticket) + '</b></div><div class="np-fact"><span>现场消费</span><b>' + (settled ? '¥' + nf(s.onsite) : '待发生') + '</b></div><div class="np-fact"><span>售出 / 容量</span><b>' + s.sold + ' / ' + s.cap + '</b><small>售出率 ' + (s.sold / s.cap * 100).toFixed(1) + '%</small></div><div class="np-fact"><span>平均票价</span><b>¥' + rate.toFixed(0) + '</b></div></div>' +
+        (settled ? '<div class="np-callout ' + (con < 0 ? 'bad' : '') + '"><strong>' + (con < 0 ? '本场贡献为负' : '本场贡献为正') + '：' + (con < 0 ? '-¥' : '+¥') + nf(Math.abs(con)) + '</strong>，收入 ¥' + nf(rev) + '，专属与分摊成本合计 ¥' + nf(s.cost) + '。' + (con < 0 ? '优先复核票档定价、到场与现场转化。' : '贡献为正仍需复核分摊口径。') + '</div>' : '<div class="np-callout warn">' + s.status + '场次仅展示已售与实时票房，不计算最终贡献；待票务结算与费用归集。</div>') +
+        '<div class="np-note np-mt8">单场记录以日期 + 场地 + 开演时间为键；分摊规则透明、跨场可比。</div></div>' +
+        '<div><div class="np-kicker">COST BREAKDOWN / 单场成本样值</div>' + costs.map(function (c) { var amt = settled ? s.cost * c[1] : 0; return '<div class="np-cost-row" style="grid-template-columns:92px 1fr 68px"><span>' + c[0] + '</span><span class="np-track"><i class="np-fill ' + (con < 0 ? 'bad' : '') + '" style="width:' + (settled ? c[1] * 100 : 0) + '%"></i></span><b>' + (settled ? '¥' + nf(amt) : '待归集') + '</b></div>'; }).join('') + '</div>';
+    }
+    root.querySelectorAll('.np-show').forEach(function (b) { b.addEventListener('click', function () { showDetail(b.getAttribute('data-show')); }); });
+    showDetail(selected);
+  }
+
+  /* ===== DATA 辅助（原表真实口径） ===== */
+  var DATA_REF = window.DATA || { regions: [] };
+  function parseNum(s) { return parseFloat(String(s).replace(/,/g, '')) || 0; }
+  function getBiz(name) { for (var i = 0; i < DATA_REF.regions.length; i++) { if (DATA_REF.regions[i].name === name) return DATA_REF.regions[i]; } return null; }
+  function getStoreRows(name) {
+    var r = getBiz(name), out = [];
+    if (!r) return out;
+    r.brands.forEach(function (b) { b.stores.forEach(function (st) { out.push({ name: st.name, city: st.city, brand: b.name, rev: parseNum(st.revenue), revText: st.revenue }); }); });
+    return out.sort(function (a, b) { return b.rev - a.rev; });
+  }
+  function getBrandRows(name) {
+    var r = getBiz(name), out = [];
+    if (!r) return out;
+    r.brands.forEach(function (b) { out.push({ name: b.name, rev: parseNum(b.revenue), revText: b.revenue, stores: b.storeCount, region: name }); });
+    return out.sort(function (a, b) { return b.rev - a.rev; });
+  }
+
+  /* ===== 03 民谣 ===== */
+  function renderFolk() {
+    var models = [
+      { id: 'A', title: '驻唱 + 酒水餐饮', tag: '推荐起点（待确认）', desc: '复用酒吧的酒水结构、会员储值和成本保本；增加演出排期、节目/演艺成本、分时段客流。', tail: '不做票务大盘与演出收入占比，避免把餐饮包装成演艺。', active: ['酒水会员', '成本保本', '分时段客流', '演艺成本'], pending: ['票务占比', '演出 ROI', '艺人 ROI'] },
+      { id: 'B', title: '按场次演出 / 包场', tag: '备选形态（待确认）', desc: '以场次日历、票务或定金、单场贡献为骨架，复用 live house 的排期与专属成本。', tail: '按真实业务保留票档与包场，不先堆重票务、粉丝大盘。', active: ['场次日历', '票务或定金', '单场 P&L', '演艺成本'], pending: ['重票务大盘', '艺人 ROI', '酒水会员'] },
+      { id: 'C', title: '文艺餐饮', tag: '备选形态（待确认）', desc: '以菜单毛利、食材损耗、台位时段和保本为主干，餐酒口径优先；演出内容与演艺成本轻量挂接。', tail: '不先套酒水驱动模型，不造演出 ROI 或艺人 ROI。', active: ['菜单毛利', '食材损耗', '时段台位', '演艺成本'], pending: ['票务', '演出 ROI', '酒水会员'] }
+    ];
+    var cfg = { A: { en: ['P0 经营总览', 'P0 酒水结构与会员', 'P0 成本保本与门店', 'P1 分时段客流', 'P1 演艺成本归集'], dis: ['票务大盘', '演出收入占比', '艺人 ROI'] }, B: { en: ['P0 场次日历', 'P0 票务或包场台账', 'P0 单场贡献', 'P0 专属与分摊成本', 'P1 到场/取消/定金'], dis: ['重票务中台', '艺人 ROI', '酒水会员大盘'] }, C: { en: ['P0 菜单毛利', 'P0 食材成本损耗', 'P0 时段与台位', 'P0 保本与门店', 'P1 轻量演艺成本'], dis: ['票务大盘', '演出 ROI', '艺人 ROI'] } };
+    var selectedModel = null;
+    var stores = getStoreRows('民谣'), maxRev = stores.length ? stores[0].rev : 1;
+    var storeRows = stores.map(function (s, i) { return '<tr><td><span class="np-rank-no ' + (i < 3 ? 'top' : '') + '" style="margin-right:7px">' + (i + 1) + '</span><b>' + esc(s.name) + '</b><small>' + s.city + '</small></td><td class="n">¥' + s.revText + '</td><td><span class="np-track" style="display:inline-block;width:92px;vertical-align:middle"><i class="np-fill" style="width:' + (s.rev / maxRev * 100).toFixed(1) + '%"></i></span></td></tr>'; }).join('');
+    var body = hero('业务入口 03 / 名称不是经营模型', '民谣经营驾驶舱', '先确认是驻唱餐饮、按场次演出还是文艺餐饮。模型未定前，先搭可切换的原型骨架，不用演出口径替它下结论。', tag('经营模型待确认', 'pending') + tag('6 家门店') + tag('1 个品牌')) +
+      kpis([
+        ['期间营业额', '¥4,280,000.00', '原表口径 / 6 店 1 品牌', 'acc'],
+        ['经营利润', '¥856,000.00', '利润率 20.0% / 首页样值', 'warn'],
+        ['收入结构', '待拆分', '酒水 / 餐食 / 演出可能重叠', 'warn'],
+        ['演出相关收入', '待确认', '不预设独立票价或占比', 'warn'],
+        ['演艺成本归属', '待确认', '不能归到单场就不算 ROI', 'warn']
+      ]) +
+      '<div class="np-layout">' + card('s12', '先选经营形态，再看需要哪些模块', 'P0 / 配置预览，不写回需求', '未选择时仅展示待确认框架', '<div class="np-model-grid" id="folkModels">' + models.map(function (m) { return '<button type="button" class="np-model" data-model="' + m.id + '" aria-pressed="false"><div class="np-model-top"><h4>' + m.title + '</h4>' + tag(m.tag, 'pending') + '</div><p>' + m.desc + '</p><small>' + m.tail + '</small></button>'; }).join('') + '</div>') + '</div>' +
+      '<div class="np-layout">' +
+      card('s7', '经营总览与收入结构', '先看现有可核实事实', '原表营业额 + 占位样值', '<div class="np-facts"><div class="np-fact acc"><span>酒水收入占比</span><b>54.0%</b><small>占位样值</small></div><div class="np-fact"><span>餐食收入占比</span><b>28.0%</b><small>占位样值</small></div><div class="np-fact warn"><span>演出相关及其他</span><b>18.0%</b><small>待拆分 / 样值</small></div></div><div class="np-divider"></div><div class="np-facts"><div class="np-fact"><span>可确认营业额</span><b>¥4,280,000.00</b></div><div class="np-fact"><span>6 店月均营业额</span><b>¥713,333.33</b></div><div class="np-fact"><span>客单价</span><b>待确认口径</b></div></div><div class="np-callout warn">收入结构只是占位样值：驻唱演出、现场酒水与餐食可能共用同一笔账单。口径未确认前不作为经营结论，也不计算演出收入占比。</div>') +
+      card('s5', '形态配置预览', '根据选择启用，不混套全部指标', '待确认', '<div id="folkConfig"></div>') +
+      '</div><div class="np-layout">' +
+      card('s7', '门店规模明细', '仅列原表可核实字段', '按营业额排序', '<table><thead><tr><th>门店 / 城市</th><th class="n">营业额</th><th>相对规模</th></tr></thead><tbody>' + storeRows + '</tbody></table><div class="np-note np-mt8">只展示营业额、占位结构；不展示利润率、演出 ROI 或艺人贡献等未确认口径。名称含 Livehouse 也不能自动等同按场次售票模型。</div>') +
+      card('s5', '确认模型前的问题清单', '待业务方 / 门店确认', '不阻塞原型搭建', '<div class="np-rule-list"><div class="np-rule"><em>01</em><div><b>收入是否独立？</b>演出是否单独售票、定价或包场？还是仅作为驻唱内容带动酒水餐食？</div></div><div class="np-rule"><em>02</em><div><b>成本能否归到单场或单个节目？</b>演艺费、舞台制作、器材、票务抽佣是否有独立合同或单据？</div></div><div class="np-rule"><em>03</em><div><b>餐饮和演艺共用哪些资源？</b>共用场地、人工、会员、库存时，分摊规则是否已确认？</div></div><div class="np-rule"><em>04</em><div><b>是否需要票务 / 定金 / 包场台账？</b>先确认最小字段，再决定复用 live house 的哪一段。</div></div></div><div class="np-callout">没有独立收入与可归集成本，就不要生成演出 ROI、艺人 ROI 或内容转化率。</div>') +
+      '</div>' + roadmap(['P1 分时段客流与驻唱班次', 'P1 轻量演出排期', 'P1 演艺合同与费用归集', 'P2 内容与驻唱效益（仅确认后）', 'P2 艺人 / 节目 ROI（仅确认后）']);
+    root.innerHTML = '<div class="np-wrap np np-folk">' + body + '</div>';
+    var cfgEl = root.querySelector('#folkConfig');
+    function drawConfig() {
+      if (!selectedModel) {
+        cfgEl.innerHTML = '<div class="np-callout warn" style="margin-top:0"><strong>当前：模型待确认。</strong>请点选上方任一形态，预览原型将启用的模块；点击只影响本页预览，不改变需求结论。</div><div class="np-kicker np-mt12">通用 P0（模型明确后仍保留）</div><div class="np-tags np-mt6"><span class="np-tag">经营总览</span><span class="np-tag">成本保本</span><span class="np-tag">门店对比</span></div><div class="np-kicker np-mt12">暂不启用（依据待补）</div><div class="np-tags np-mt6"><span class="np-tag" style="opacity:.5">票务大盘</span><span class="np-tag" style="opacity:.5">演出 ROI</span><span class="np-tag" style="opacity:.5">艺人 ROI</span></div><div class="np-note np-mt12">建议先做最小访谈与字段盘点，再锁定一个经营形态。本页骨架不依赖最终选择。</div>';
+        return;
+      }
+      var c = cfg[selectedModel], m = models.filter(function (x) { return x.id === selectedModel; })[0];
+      cfgEl.innerHTML = '<div class="np-tags"><span class="np-tag sample">仅预览：' + m.title + '</span></div><div class="np-kicker np-mt12">建议启用</div><div class="np-config-row"><span>P0</span><div class="np-tags">' + c.en.filter(function (x) { return x.indexOf('P0') === 0; }).map(function (x) { return '<span class="np-pill ok">' + x.slice(2).trim() + '</span>'; }).join('') + '</div></div><div class="np-config-row"><span>P1</span><div class="np-tags">' + c.en.filter(function (x) { return x.indexOf('P1') === 0; }).map(function (x) { return '<span class="np-pill">' + x.slice(2).trim() + '</span>'; }).join('') + '</div></div><div class="np-kicker np-mt12">暂不启用</div><div class="np-tags np-mt6">' + c.dis.map(function (x) { return '<span class="np-pill disabled" style="opacity:.42;border-style:dashed">' + x + '</span>'; }).join('') + '</div><div class="np-callout warn">这是按形态建议的预览。当前仍是待确认项，不代表业务方已经选择或批准该形态。</div>';
+    }
+    root.querySelectorAll('.np-model').forEach(function (b) { b.addEventListener('click', function () { selectedModel = b.getAttribute('data-model'); root.querySelectorAll('.np-model').forEach(function (x) { var on = x === b; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); }); drawConfig(); }); });
+    drawConfig();
+  }
+
+  /* ===== 04 餐酒 ===== */
+  function renderDining() {
+    var dishes = [
+      ['1', '招牌黑椒牛柳', 1286, 68.4, 38.2, '明星', 'good', 80, 78],
+      ['2', '秘制烤鸡', 1042, 63.2, 42.6, '明星', 'good', 69, 66],
+      ['3', '战斧牛排', 284, 72.6, 89.4, '机会', 'warn', 24, 84],
+      ['4', '海鲜意面', 326, 67.8, 46.8, '机会', 'warn', 39, 68],
+      ['5', '四季沙律', 1120, 42.4, 18.6, '走量', '', 78, 37],
+      ['6', '手工薯条', 1486, 48.1, 9.8, '走量', '', 61, 28],
+      ['7', '冷萃乌龙', 214, 35.2, 11.4, '待优化', 'bad', 28, 23]
+    ];
+    var bubbles = dishes.map(function (d, i) { return '<span class="np-bub ' + (d[6] === 'bad' || d[6] === '走量' ? 'low' : '') + '" style="left:' + d[7] + '%;top:' + (100 - d[8]) + '%" title="' + d[1] + ' / 毛利率 ' + d[3] + '%">' + d[0] + '</span>'; }).join('');
+    var dishRows = dishes.map(function (d) { return '<tr><td><b>' + d[0] + ' ' + d[1] + '</b></td><td class="n">' + nf(d[2]) + '份</td><td class="n ' + (d[3] >= 65 ? 'good' : d[3] < 45 ? 'bad' : '') + '">' + d[3] + '%</td><td class="n">¥' + d[4].toFixed(2) + '</td><td>' + pill(d[5], d[6]) + '</td></tr>'; }).join('');
+    var costRows = [['配方偏差', '0.7pp', 44, 'warn'], ['实际损耗', '1.6pp', 100, 'bad'], ['退赠折扣', '0.8pp', 50, 'warn'], ['盘点差异', '0.3pp', 19, '']].map(function (c) { return '<div class="np-loss-row"><span>' + c[0] + '</span><span class="np-track"><i class="np-fill ' + c[3] + '" style="width:' + c[2] + '%"></i></span><b>' + c[1] + '</b></div>'; }).join('');
+    var body = hero('业务入口 04 / 餐食与酒饮组合经营', '餐酒经营驾驶舱', '先看菜单里哪道菜真赚钱，再看食材标准成本与实际耗用的差额，最后落到时段、台位、出品和保本。', SAMPLE + tag('食材/出品口径待确认', 'pending') + tag('4 家门店') + tag('3 个品牌')) +
+      kpis([
+        ['期间营业额', '¥3,050,000.00', '4 家门店 / 3 个品牌 / 原表口径', 'acc'],
+        ['综合毛利率', '62.4%', '样值 / 菜品与酒水混合', 'good'],
+        ['经营利润', '¥518,500.00', '利润率 17.0% / 首页样值', ''],
+        ['安全边际', '25.2%', '保本营收 ¥2,280,000', 'warn'],
+        ['食材实际成本率', '34.2%', '理论 30.8% / 差额 +3.4pp', 'warn']
+      ]) +
+      '<div class="np-layout">' + card('s7', '菜单工程矩阵与菜品明细', 'P0 / 销量 × 毛利率 × 标准成本', '点击圆点看菜名提示', '<div class="np-menu-flex"><div class="np-matrix" role="img" aria-label="菜单工程矩阵样值，横轴销量，纵轴毛利率"><span class="np-quad np-q1">高毛利高销量 / 明星</span><span class="np-quad np-q2">高毛利低销量 / 机会</span><span class="np-quad np-q3">低毛利低销量 / 待优化</span><span class="np-quad np-q4">低毛利高销量 / 走量</span><span class="np-axis y">毛利率 ↑</span><span class="np-axis x">销量 →</span>' + bubbles + '</div><div class="np-menu-list"><div class="np-table-scroll"><table><thead><tr><th># 菜品</th><th class="n">销量</th><th class="n">毛利率</th><th class="n">标准成本</th><th>定位</th></tr></thead><tbody>' + dishRows + '</tbody></table></div><div class="np-note np-mt8">矩阵坐标与菜品指标均为样值。标准成本按配方 BOM × 采购价核算；实际成本还受损耗、退赠、折扣影响，不能混为一谈。</div></div></div>') +
+      card('s5', '成本、损耗与保本', 'P0 / 从理论成本追到实际耗用', '差额拆解样值', '<div class="np-facts"><div class="np-fact"><span>理论食材成本率</span><b>30.8%</b></div><div class="np-fact warn"><span>实际耗用成本率</span><b>34.2%</b></div><div class="np-fact bad"><span>待解释差额</span><b>+3.4pp</b></div></div><div class="np-kicker np-mt12">差额拆解 / 合计 +3.4pp</div>' + costRows + '<div class="np-divider"></div><div class="np-facts"><div class="np-fact"><span>边际贡献率</span><b>58.6%</b></div><div class="np-fact"><span>保本营收</span><b>¥2,280,000</b></div><div class="np-fact good"><span>安全边际</span><b>25.2%</b></div></div><div class="np-callout">实际成本率 = 实际耗用成本 ÷ 餐食收入。损耗、退赠、配方偏差与盘点差异分别归因；盘点差异不能直接全部当成浪费。</div>') +
+      '</div><div class="np-layout">' +
+      card('s7', '台位、时段与出品效率', 'P0 / 晚市赚不赚钱，还看等位与出品', 'RevPASH / 出餐样值', '<div class="np-time-grid"><div class="np-time-card"><h4>午市</h4><small>11:30-14:00</small><dl><dt>翻台率</dt><dd>1.2</dd><dt>桌均消费</dt><dd>¥268</dd><dt>RevPASH</dt><dd>¥43</dd><dt>平均出餐</dt><dd>28分钟</dd><dt>等位流失</dt><dd>8桌</dd></dl></div><div class="np-time-card" style="border-color:rgba(255,160,117,.36)"><h4>晚市（重点）</h4><small>17:30-21:30</small><dl><dt>翻台率</dt><dd>1.8</dd><dt>桌均消费</dt><dd>¥426</dd><dt>RevPASH</dt><dd>¥112</dd><dt>平均出餐</dt><dd class="warn">36分钟</dd><dt>等位流失</dt><dd class="warn">23桌</dd></dl></div><div class="np-time-card"><h4>夜酒</h4><small>21:30-01:00</small><dl><dt>翻台率</dt><dd>0.9</dd><dt>桌均消费</dt><dd>¥310</dd><dt>RevPASH</dt><dd>¥62</dd><dt>平均出酒</dt><dd>6分钟</dd><dt>等位流失</dt><dd>2桌</dd></dl></div></div><div class="np-facts np-mt10"><div class="np-fact"><span>台位总数</span><b>34桌</b><small>样值</small></div><div class="np-fact"><span>晚市平均等位</span><b>14分钟</b><small>样值</small></div><div class="np-fact warn"><span>晚市出餐超时率</span><b>18.6%</b><small>样值</small></div></div><div class="np-callout warn">晚市桌均与 RevPASH 最高，却同时出现出餐 36 分钟与等位流失 23 桌：优先核查出品瓶颈和翻台节奏，而不是只推更多客流。</div>') +
+      card('s5', '渠道、酒水与会员', 'P1 / 团购核销后还留下多少净贡献', '样值', '<table><thead><tr><th>渠道</th><th class="n">核销 / 实收</th><th class="n">净贡献</th></tr></thead><tbody><tr><td>平台团购套餐</td><td class="n">412份 / ¥24.8万</td><td class="n warn">¥5.2万</td></tr><tr><td>达人探店</td><td class="n">164份 / ¥8.6万</td><td class="n">¥1.7万</td></tr><tr><td>私域会员券</td><td class="n">528份 / ¥12.4万</td><td class="n good">¥6.4万</td></tr></tbody></table><div class="np-divider"></div><div class="np-facts"><div class="np-fact"><span>酒水收入占比</span><b>41.8%</b></div><div class="np-fact"><span>会员复购率</span><b>45.2%</b></div><div class="np-fact"><span>储值余额</span><b>¥86.4万</b></div></div><div class="np-callout">团购净贡献 = 核销实收 - 菜品成本 - 平台抽佣 - 优惠让利。净贡献不是营业额；储值余额仍属待履约。</div>') +
+      '</div><div class="np-layout">' +
+      card('s6', '人效与排班', 'P1 / 餐期波峰波谷与厨师瓶颈', '样值', '<div class="np-facts"><div class="np-fact acc"><span>人均营业收入</span><b>¥28,400</b></div><div class="np-fact"><span>后厨占比</span><b>46%</b></div><div class="np-fact"><span>前厅占比</span><b>38%</b></div><div class="np-fact"><span>兼职占比</span><b>24%</b></div><div class="np-fact warn"><span>晚市高峰缺岗</span><b>3人次</b></div><div class="np-fact"><span>加班工时占比</span><b>7.8%</b></div></div><div class="np-callout">分岗看人效：厨师关键岗缺岗与晚市出餐变慢应联合判断；薪酬与提成口径待确认。</div>') +
+      card('s6', '库存与报损', 'P1 / 配方标准成本要靠库存盘点闭环', '样值', '<div class="np-facts"><div class="np-fact"><span>食材库存金额</span><b>¥42.8万</b></div><div class="np-fact"><span>库存周转</span><b>12天</b></div><div class="np-fact warn"><span>食材报损率</span><b>2.1%</b></div><div class="np-fact"><span>酒水库存金额</span><b>¥31.6万</b></div><div class="np-fact"><span>盘点差异金额</span><b>¥1.2万</b></div><div class="np-fact bad"><span>报损偏高品类</span><b>3类</b></div></div><div class="np-callout">库存盘点是实际耗用的依据；临期、加工损耗、退菜与员工餐应分开记录，避免都混进“损耗”。</div>') +
+      '</div>' + roadmap(['P1 分店 / 分供应商采购价差', 'P1 等位与预订转化', 'P2 宴会 / 包场贡献', 'P2 菜单改版与价格弹性', '外卖与堂食分渠道口径（待确认）']);
+    root.innerHTML = '<div class="np-wrap np np-dining">' + body + '</div>';
+  }
+
+  /* ===== 05 超市 ===== */
+  function renderMarket() {
+    var cats = [
+      ['生鲜', 26, 16.8, 86.2, 64, '缺货关注', 'warn'],
+      ['饮料酒水', 22, 22.4, 81.4, 42, '稳定', 'good'],
+      ['休闲食品', 18, 26.1, 78.8, 55, '稳定', 'good'],
+      ['粮油调味', 17, 18.5, 72.4, 66, '库存偏高', 'warn'],
+      ['日化百货', 17, 29.2, 69.5, 74, '低动销', '']
+    ];
+    var colors = ['#7dffdd', '#00e5ff', '#2b8cff', '#ffd88a', '#9aa8ff'], pos = 0;
+    var stops = cats.map(function (c, i) { var a = pos; pos += c[1]; return colors[i] + ' ' + a + '% ' + pos + '%'; }).join(',');
+    var legend = cats.map(function (c, i) { return '<div class="np-legend-row"><i style="background:' + colors[i] + ';color:' + colors[i] + '"></i><span>' + c[0] + '</span><em>' + c[1] + '%</em><small>毛利率 ' + c[2] + '%</small></div>'; }).join('');
+    var catRows = cats.map(function (c) {
+      var amt = 2930000 * c[1] / 100;
+      return '<tr><td><b>' + c[0] + '</b></td><td class="n">¥' + nf(amt, 2) + '</td><td class="n ' + (c[2] >= 22 ? 'good' : 'warn') + '">' + c[2].toFixed(1) + '%</td><td class="n">' + c[3].toFixed(1) + '%</td><td class="n ' + (c[4] > 60 ? 'warn' : '') + '">' + c[4] + '天</td><td><span class="np-pill ' + c[6] + '">' + c[5] + '</span></td></tr>';
+    }).join('');
+    var stores = getStoreRows('超市'), maxRev = stores[0].rev;
+    var storeRows = stores.slice(0, 7).map(function (s, i) { return '<div class="np-bar-row" style="grid-template-columns:18px minmax(125px,1.3fr) 1.3fr 62px"><span class="np-rank-no ' + (i < 3 ? 'top' : '') + '">' + (i + 1) + '</span><span style="color:#d5edf9">' + esc(s.name) + '<small style="display:block;color:#7098b5;font-size:9px">' + s.brand + ' / ' + s.city + '</small></span><span class="np-track"><i class="np-fill" style="width:' + (s.rev / maxRev * 100).toFixed(1) + '%"></i></span><b>¥' + s.revText + '</b></div>'; }).join('');
+    var body = hero('业务入口 05 / 独立零售口径', '超市零售经营驾驶舱', '用品类、SKU、库存周转、缺货损耗和促销净贡献看零售。这里不沿用夜场的台位、翻台、RevPASH 或演出指标。', SAMPLE + tag('零售口径待确认', 'pending') + tag('9 家门店') + tag('3 个品牌')) +
+      kpis([
+        ['营业收入', '¥2,930,000.00', '9 家门店 / 3 个品牌 / 原表口径', 'acc'],
+        ['综合毛利率', '22.1%', '按品类占比加权 / 样值', 'good'],
+        ['经营利润', '¥234,400.00', '利润率 8.0% / 首页样值', ''],
+        ['库存周转天数', '48天', '样值 / 目标 45 天', 'warn'],
+        ['动销率', '73.8%', '动销 1,286 / 在库 1,742 SKU', '']
+      ]) +
+      '<div class="np-layout">' +
+      card('s5', '品类结构与毛利', 'P0 / 零售先看品类组合', '品类销售额按原表营业额拆分', '<div class="np-donut-wrap"><div class="np-donut" style="width:132px;height:132px;background:conic-gradient(' + stops + ')"><span><b>22.1%</b><small>综合毛利率</small></span></div><div class="np-legend">' + legend + '</div></div><div class="np-divider"></div><div class="np-facts"><div class="np-fact"><span>动销 SKU</span><b>1,286</b></div><div class="np-fact"><span>在库 SKU</span><b>1,742</b></div><div class="np-fact warn"><span>缺货率</span><b>4.2%</b></div></div>') +
+      card('s4', '库存与周转', 'P0 / 库存账龄与缺货一起看', '样值', '<div class="np-facts"><div class="np-fact acc"><span>期末库存金额</span><b>¥582万</b></div><div class="np-fact"><span>周转次数</span><b>5.8次</b></div><div class="np-fact warn"><span>周转天数</span><b>48天</b></div></div><div class="np-kicker np-mt12">库存账龄结构</div><div class="np-progress-line np-mt6"><span>0-30 天</span><span class="np-track"><i class="np-fill" style="width:54%"></i></span><b>54%</b></div><div class="np-progress-line np-mt6"><span>31-60 天</span><span class="np-track"><i class="np-fill" style="width:24%"></i></span><b>24%</b></div><div class="np-progress-line np-mt6"><span>61-90 天</span><span class="np-track"><i class="np-fill warn" style="width:13%"></i></span><b>13%</b></div><div class="np-progress-line np-mt6"><span>90 天以上</span><span class="np-track"><i class="np-fill bad" style="width:9%"></i></span><b>9%</b></div><div class="np-warnline"><span>临期与滞销库存 / 缺货 SKU</span><b>¥26.8万 / 54个</b></div>') +
+      card('s3', '采购、供应商与损耗', 'P0 / 盘点差异不是全部损耗', '样值', '<div class="np-facts two"><div class="np-fact"><span>本期采购额</span><b>¥1,864万</b></div><div class="np-fact"><span>到货及时率</span><b>92.6%</b></div><div class="np-fact"><span>退货率</span><b>1.4%</b></div><div class="np-fact warn"><span>损耗率</span><b>1.8%</b></div><div class="np-fact"><span>盘点差异</span><b>¥3.6万</b></div><div class="np-fact"><span>供应商数</span><b>68家</b></div></div><div class="np-callout warn">盘点差异可能来自账务、串码或计量。报损、临期处理、赠品与内部消耗要单列，不混成损耗。</div>') +
+      '</div><div class="np-layout">' +
+      card('s7', '品类经营明细', 'P0 / 不带夜场指标', '销售额 = 营业额 × 品类占比', '<div class="np-table-scroll"><table><thead><tr><th>品类</th><th class="n">销售额</th><th class="n">毛利率</th><th class="n">动销率</th><th class="n">库存天数</th><th>信号</th></tr></thead><tbody>' + catRows + '</tbody></table></div><div class="np-callout warn">生鲜贡献 26% 销售额但毛利率仅 16.8%、库存 64 天且缺货率高：先核查损耗、订货与品类角色，不能只看销量。表中品类占比样值之和对应原表总营业额。</div><div class="np-note np-mt8">零售不使用台位、翻台、RevPASH 或演出指标；门店对比优先看同业态、同商圈和同面积可比值。</div>') +
+      card('s5', '促销、会员与渠道', 'P1 / 促销看净贡献，不只看 GMV', '样值', '<div class="np-facts"><div class="np-fact"><span>促销销售占比</span><b>18.6%</b></div><div class="np-fact"><span>折扣折让率</span><b>3.4%</b></div><div class="np-fact"><span>会员销售占比</span><b>57.2%</b></div><div class="np-fact"><span>会员复购率</span><b>39.6%</b></div><div class="np-fact good"><span>会员客单</span><b>¥86.4</b></div><div class="np-fact"><span>新增会员</span><b>2,046</b></div></div><div class="np-divider"></div><table><thead><tr><th>活动</th><th class="n">增量销售</th><th class="n">净贡献</th></tr></thead><tbody><tr><td>周二会员日</td><td class="n">¥18.6万</td><td class="n good">¥4.8万</td></tr><tr><td>满减券包</td><td class="n">¥12.4万</td><td class="n warn">¥1.6万</td></tr><tr><td>到家平台满减</td><td class="n">¥8.8万</td><td class="n warn">¥0.9万</td></tr></tbody></table><div class="np-note np-mt8">净贡献应扣折扣、成本和平台履约费；无对照组时只能作样值观察，不宣称因果。</div>') +
+      '</div><div class="np-layout">' +
+      card('s7', '门店规模对比', 'P1 / 先核实面积、商圈和业态', '仅展示原表可核实的营业额', '<div class="np-bar-list">' + storeRows + '</div><div class="np-note np-mt8">展示营业额前 7 家；仅说明营业规模，不代表店效或利润率排名。需统一可比门店集合、期间与口径后再比较。</div>') +
+      card('s5', '人效、补货与缺货机会', 'P1 / 缺货损失必须标注估算假设', '样值', '<div class="np-facts"><div class="np-fact acc"><span>人均营业收入</span><b>¥22,800</b></div><div class="np-fact"><span>全职占比</span><b>76%</b></div><div class="np-fact"><span>工时利用率</span><b>81.6%</b></div><div class="np-fact"><span>补货及时率</span><b>88.2%</b></div><div class="np-fact warn"><span>缺货 SKU</span><b>54个</b></div><div class="np-fact warn"><span>估算缺货损失</span><b>¥8.4万</b><small>按同类替代率假设</small></div></div><div class="np-callout">缺货损失是估算，不等于确定未成交；需说明假设的替代率与可售天数，并保留人工复核。</div>') +
+      '</div>' + roadmap(['P2 生鲜称重 / 熟食毛利（确认后启用）', 'P2 供应商结算与价差', 'P1 到家平台履约成本', 'P1 会员分层与复购', 'P1 门店改造前后对比']);
+    root.innerHTML = '<div class="np-wrap np np-market">' + body + '</div>';
+  }
+
+  /* ===== 经营排行 ===== */
+  function hashNum(s, salt) {
+    var h = (2166136261 ^ salt) >>> 0;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return Math.abs(h >>> 0);
+  }
+  function synth(entity, region, salt) {
+    var key = region + '|' + entity, base = { '酒吧': 22, 'live house': 18, '民谣': 20, '餐酒': 17, '超市': 8 }[region] || 15;
+    if (salt === 'margin') return Math.max(2.5, base - 9 + (hashNum(key, 13) % 1900) / 100);
+    if (salt === 'growth') return -12 + (hashNum(key, 29) % 3000) / 100;
+    if (salt === 'budget') return 80 + (hashNum(key, 47) % 3500) / 100;
+    return 0;
+  }
+  function renderRank() {
+    var state = { region: '酒吧', scope: 'store', metric: 'revenue', selected: null };
+    var regionToPage = { '酒吧': 'bar', 'live house': 'live', '民谣': 'folk', '餐酒': 'dining', '超市': 'market' };
+    var metrics = {
+      revenue: { label: '营业额', sample: false, fmt: function (v) { return '¥' + nf(v, 2); }, get: function (r) { return r.rev; } },
+      margin: { label: '经营利润率', sample: true, fmt: function (v) { return v.toFixed(1) + '%'; }, get: function (r) { return +r.margin.toFixed(1); } },
+      growth: { label: '同店增长', sample: true, fmt: function (v) { return (v > 0 ? '+' : '') + v.toFixed(1) + '%'; }, get: function (r) { return +r.growth.toFixed(1); } },
+      budget: { label: '预算达成', sample: true, fmt: function (v) { return v.toFixed(1) + '%'; }, get: function (r) { return +r.budget.toFixed(1); } }
+    };
+    var body = hero('集团入口 01 / 比较与差距定位', '经营排行', '同一业务里换指标看差距：谁规模领先，谁利润更健康，谁在退步，谁可能值得核查。混合业务不直接排同一张榜。', tag('仅营业额为原表值', 'ok') + tag('其余指标为样值', 'pending') + tag('默认：酒吧 / 门店 / 营业额')) +
+      '<div class="np-filterbar"><div class="np-filter-group"><label>对象</label><div class="np-select" id="rankScope"><button class="np-choice" data-scope="brand">品牌</button><button class="np-choice active" data-scope="store">门店</button></div></div>' +
+      '<div class="np-filter-group"><label>业务</label><div class="np-select" id="rankBiz">' + DATA_REF.regions.map(function (r) { return '<button class="np-choice ' + (r.name === state.region ? 'active' : '') + '" data-region="' + esc(r.name) + '">' + esc(r.name) + '</button>'; }).join('') + '</div></div>' +
+      '<div class="np-filter-group"><label>指标</label><div class="np-select" id="rankMetric"><button class="np-choice active" data-metric="revenue">营业额</button><button class="np-choice" data-metric="margin">经营利润率</button><button class="np-choice" data-metric="growth">同店增长</button><button class="np-choice" data-metric="budget">预算达成</button></div></div>' +
+      '<span class="np-note">集团混合榜需统一口径并确认同店集合，当前不提供。</span></div>' +
+      '<div class="np-rank-layout"><section class="np-card"><div class="np-card-h"><div><div class="np-kicker">RANKING / 同业务可比</div><h3 id="rankTitle"></h3></div><div class="np-tagline" id="rankHint"></div></div><div class="np-rank-list" id="rankList"></div><div class="np-note np-mt8">排行默认只展示当前选择业务内的对象。点击一行可查看门店快照与跳转入口；标签只是样值提示，不是处罚结论。</div></section>' +
+      '<div class="np-side-stack"><section class="np-card"><div class="np-card-h"><div><div class="np-kicker">STORE SNAPSHOT / 快照</div><h3>当前对象</h3></div><div class="np-tagline">点击榜单切换</div></div><div class="np-focus" id="rankFocus"></div></section>' +
+      '<section class="np-card"><div class="np-card-h"><div><div class="np-kicker">GROWTH / 变动观察</div><h3>增长与退步</h3></div><div class="np-tagline">同店增长样值</div></div><div class="np-movers" id="rankMovers"></div><div class="np-tagline np-mt8" style="text-align:left;white-space:normal">同店只纳入可比门店；新店与闭店另看。</div></section>' +
+      '<section class="np-card"><div class="np-card-h"><div><div class="np-kicker">USAGE / 榜单使用提醒</div><h3>先看口径，再看名次</h3></div></div><div class="np-rule-list"><div class="np-rule"><em>01</em><div>营利、增长、预算均为原型样值，只有营业额来自原表。</div></div><div class="np-rule"><em>02</em><div>同业务、同期间、同类型门店才可比；不把酒吧和超市混排。</div></div><div class="np-rule"><em>03</em><div>排名用于定位问题，不直接等同于绩效奖惩。</div></div></div></section></div></div>' +
+      roadmap(['P1 规模 × 利润率二维矩阵', 'P1 区域 / 品牌 / 城市下钻', 'P1 同比与目标双基准', 'P2 改进建议与责任跟进', 'P2 导出与定时快照']);
+    root.innerHTML = '<div class="np-wrap np np-rank">' + body + '</div>';
+    var listEl = root.querySelector('#rankList'), titleEl = root.querySelector('#rankTitle'), hintEl = root.querySelector('#rankHint'), focusEl = root.querySelector('#rankFocus'), moversEl = root.querySelector('#rankMovers');
+    function makeRows() {
+      var arr = state.scope === 'brand' ? getBrandRows(state.region) : getStoreRows(state.region);
+      return arr.map(function (r) {
+        var m = synth(r.name, state.region, 'margin'), g = synth(r.name, state.region, 'growth'), b = synth(r.name, state.region, 'budget');
+        return { name: r.name, rev: r.rev, brand: r.brand || r.name, city: r.city || '', stores: r.stores || 0, region: state.region, margin: m, growth: g, budget: b };
+      });
+    }
+    var currentRows = [];
+    function draw() {
+      var mt = metrics[state.metric], rows = makeRows();
+      rows.sort(function (a, b) { return mt.get(b) - mt.get(a); });
+      currentRows = rows;
+      var count = rows.length;
+      if (!state.selected || !rows.some(function (r) { return r.name === state.selected; })) state.selected = rows[0].name;
+      titleEl.textContent = state.region + ' / ' + (state.scope === 'brand' ? '品牌' : '门店') + ' / ' + mt.label + '排行';
+      hintEl.textContent = '共 ' + count + ' 个对象 / ' + (mt.sample ? '样值' : '原表营业额');
+      var numericVals = rows.map(function (r) { return Math.abs(mt.get(r)); }), maxVal = Math.max.apply(null, numericVals) || 1;
+      listEl.innerHTML = rows.map(function (r, i) {
+        var v = mt.get(r), w = Math.max(2, Math.abs(v) / maxVal * 100);
+        var neg = state.metric === 'growth' && v < 0;
+        var trendText = state.metric === 'growth' ? '利润率 ' + r.margin.toFixed(1) + '%' : (state.metric === 'budget' ? '利润率 ' + r.margin.toFixed(1) + '%' : (state.metric === 'margin' ? '预算 ' + r.budget.toFixed(1) + '%' : '利润率 ' + r.margin.toFixed(1) + '%'));
+        var sub = state.scope === 'brand' ? r.region + ' / ' + r.stores + ' 家门店' : r.region + ' / ' + r.brand + ' / ' + r.city;
+        return '<button type="button" class="np-rank-row ' + (r.name === state.selected ? 'active' : '') + '" data-focus="' + esc(r.name) + '"><span class="np-rank-no ' + (i < 3 ? 'top' : '') + '">' + (i + 1) + '</span><span class="who"><b>' + esc(r.name) + '</b><small>' + esc(sub) + '</small></span><span class="bar"><span class="np-track"><i class="np-fill ' + (neg ? 'bad' : '') + '" style="width:' + w.toFixed(1) + '%"></i></span></span><span class="val ' + (neg ? 'negative' : '') + '">' + mt.fmt(v) + '</span><span class="trend ' + (neg ? 'neg' : '') + '">' + trendText + '</span></button>';
+      }).join('');
+      listEl.querySelectorAll('.np-rank-row').forEach(function (b) { b.addEventListener('click', function () { state.selected = b.getAttribute('data-focus'); draw(); }); });
+      drawFocus(); drawMovers();
+    }
+    function drawFocus() {
+      var rows = currentRows, idx = rows.findIndex(function (r) { return r.name === state.selected; }), r = rows[idx]; if (!r) return;
+      var mt = metrics[state.metric], isRevenue = state.metric === 'revenue';
+      var vals = rows.map(function (x) { return mt.get(x); }).slice().sort(function (a, b) { return a - b; });
+      var med = vals.length % 2 ? vals[(vals.length - 1) / 2] : (vals[vals.length / 2 - 1] + vals[vals.length / 2]) / 2;
+      focusEl.innerHTML = '<div class="np-focus-name">' + esc(r.name) + '</div><div class="np-focus-sub">' + state.region + ' / ' + (state.scope === 'brand' ? r.stores + ' 家门店 / 品牌总部' : r.brand + ' / ' + r.city) + '</div><div class="np-focus-grid"><div class="np-fact acc"><span>当前指标排名</span><b>第 ' + (idx + 1) + ' / ' + rows.length + ' 名</b></div><div class="np-fact"><span>业务中位数</span><b>' + mt.fmt(med) + '</b></div><div class="np-fact"><span>营业额（原表）</span><b>¥' + nf(r.rev, 2) + '</b></div><div class="np-fact ' + (r.margin < 15 ? 'warn' : '') + '"><span>经营利润率（样值）</span><b>' + r.margin.toFixed(1) + '%</b></div><div class="np-fact ' + (r.growth < 0 ? 'bad' : 'good') + '"><span>同店增长（样值）</span><b>' + (r.growth > 0 ? '+' : '') + r.growth.toFixed(1) + '%</b></div><div class="np-fact"><span>预算达成（样值）</span><b>' + r.budget.toFixed(1) + '%</b></div></div><div class="np-src-row"><button type="button" class="np-src" data-goto="' + regionToPage[state.region] + '">进入' + state.region + '业务页</button><button type="button" class="np-src" data-goto="alerts">查看预警中心</button></div>';
+    }
+    function drawMovers() {
+      var rows = currentRows.slice().sort(function (a, b) { return b.growth - a.growth; });
+      var top = rows.slice(0, 3), bottom = rows.slice(-3).reverse();
+      moversEl.innerHTML = '<div class="np-kicker">相对进步 / TOP 3</div>' + top.map(function (r) { return '<button type="button" class="np-mover" style="width:100%;border:0;font-family:inherit;cursor:pointer;text-align:left" data-focus2="' + esc(r.name) + '"><span>' + esc(r.name) + '</span><b>+' + r.growth.toFixed(1) + '%</b></button>'; }).join('') + '<div class="np-kicker np-mt10">相对退步 / BOTTOM 3</div>' + bottom.map(function (r) { return '<button type="button" class="np-mover neg" style="width:100%;border:0;font-family:inherit;cursor:pointer;text-align:left" data-focus2="' + esc(r.name) + '"><span>' + esc(r.name) + '</span><b>' + r.growth.toFixed(1) + '%</b></button>'; }).join('');
+      moversEl.querySelectorAll('[data-focus2]').forEach(function (b) { b.addEventListener('click', function () { state.selected = b.getAttribute('data-focus2'); draw(); }); });
+    }
+    root.querySelectorAll('#rankScope .np-choice').forEach(function (b) { b.addEventListener('click', function () { state.scope = b.getAttribute('data-scope'); state.selected = null; root.querySelectorAll('#rankScope .np-choice').forEach(function (x) { x.classList.toggle('active', x === b); }); draw(); }); });
+    root.querySelectorAll('#rankBiz .np-choice').forEach(function (b) { b.addEventListener('click', function () { state.region = b.getAttribute('data-region'); state.selected = null; root.querySelectorAll('#rankBiz .np-choice').forEach(function (x) { x.classList.toggle('active', x === b); }); draw(); }); });
+    root.querySelectorAll('#rankMetric .np-choice').forEach(function (b) { b.addEventListener('click', function () { state.metric = b.getAttribute('data-metric'); root.querySelectorAll('#rankMetric .np-choice').forEach(function (x) { x.classList.toggle('active', x === b); }); draw(); }); });
+    draw();
+  }
+
+  /* ===== 集团 02 财务中心 ===== */
+  function renderFinance() {
+    var wf = [
+      ['营业收入', 3410.23, '', ''],
+      ['直接成本', 1517.63, 'cost', '44.5%'],
+      ['人工费用', 569.30, 'cost', '16.7%'],
+      ['租金场地', 281.40, 'cost', '8.3%'],
+      ['其他费用', 393.90, 'cost', '11.6%'],
+      ['经营利润', 648.00, 'profit', '19.0%']
+    ];
+    var wfHTML = wf.map(function (w) { var h = Math.max(4, w[1] / 3410.23 * 128); return '<div class="np-wf-col ' + w[2] + '"><span class="val">' + (w[0] === '经营利润' ? '¥' : '') + nf(w[1], 2) + '万</span><span class="bar" style="height:' + h.toFixed(1) + 'px"></span><span class="lb">' + w[0] + (w[3] ? '<br>' + w[3] : '') + '</span></div>'; }).join('');
+    var budget = [['酒吧', 82.4, 100, 'ok'], ['live house', 74.6, 100, ''], ['民谣', 76.1, 100, ''], ['餐酒', 80.3, 100, ''], ['超市', 68.9, 100, 'warn']];
+    var budgetHTML = budget.map(function (b) { return '<div class="np-progress-line"><span>' + b[0] + '</span><span class="np-track"><i class="np-fill ' + b[3] + '" style="width:' + b[1] + '%"></i></span><b>' + b[1] + '%</b></div>'; }).join('');
+    var cash = [1380, 1320, 1265, 1210, 1150, 1080, 1030, 985, 940, 905, 880, 870, 864];
+    var body = hero('集团入口 02 / 财务分析与管理驾驶舱', '财务中心', '把管理报表、成本费用、预算筹建、资金债务和对账月结放到同一处。管理口径服务经营诊断，不替代会计入账。', SAMPLE + tag('管理口径待财务确认', 'pending') + tag('非入账系统')) +
+      kpis([
+        ['营业收入', '¥34,102,300.00', '原表口径 / 57 家门店', 'acc'],
+        ['成本费用', '¥27,622,300', '样值 / 占收入 81.0%', ''],
+        ['经营利润', '¥6,480,000', '样值 / 利润率 19.0%', 'good'],
+        ['可用资金', '¥864.0万', '样值 / 不含受限储值', ''],
+        ['预算执行', '78.6%', '首页口径 / 进度需确认', 'warn'],
+        ['现金短债覆盖', '0.82倍', '样值 / 低于 1.00 安全线', 'bad']
+      ]) +
+      '<div class="np-filterbar"><div class="np-filter-group"><label>快速定位</label><div class="np-select"><button class="np-choice gold" data-anchor="fin-report">管理报表</button><button class="np-choice gold" data-anchor="fin-budget">预算筹建</button><button class="np-choice gold" data-anchor="fin-cash">资金债务</button><button class="np-choice gold" data-anchor="fin-recon">对账月结</button></div></div><span class="np-note">同一利润名称只保留一个管理口径，并注明与会计口径的桥接。</span></div>' +
+      '<div class="np-layout">' +
+      card('s7', '管理报表与利润总览', '管理报表 / 从收入到经营利润', '金额单位：万元 / 样值', '<div id="fin-report"><div class="np-waterfall" role="img" aria-label="营业收入3410.23万元，扣减成本费用后经营利润648万元，其他均为样值">' + wfHTML + '</div><div class="np-note np-mt8">营业收入来自原表；成本、人工、租金、其他费用与经营利润为原型样值。管理利润与会计利润的税、折旧摊销、投资收益等桥接项待财务确认。</div><div class="np-callout">经营利润率 19.0%。直接成本 44.5%、人工 16.7%、租金 8.3%、其他费用 11.6%，四项合计 81.0%。</div></div>') +
+      card('s5', '预算执行与筹建预算', '预算费用 / 执行进度与责任', '执行率样值', '<div id="fin-budget"><div class="np-progress-list">' + budgetHTML + '</div><div class="np-callout">预算执行需同时看时间进度、签约与实际支付，不可只看已用额度。低于进度不一定是节约，高于进度先定位是节奏还是超支。</div><div class="np-kicker np-mt12">筹建与资本性支出 / 项目样值</div><div class="np-facts np-mt6"><div class="np-fact"><span>总投资预算</span><b>¥2,800万</b></div><div class="np-fact warn"><span>累计已用</span><b>¥1,926万</b><small>预算的 68.8%</small></div><div class="np-fact"><span>预算变更</span><b>3项</b><small>不可预见费余额 ¥168万</small></div></div></div>') +
+      '</div><div class="np-layout">' +
+      card('s5', '资金与现金流', '资金管理 / 可用资金不等于利润', '滚动 13 周样值', '<div id="fin-cash"><div class="np-facts"><div class="np-fact acc"><span>可用资金</span><b>¥864万</b></div><div class="np-fact"><span>最低安全余额</span><b>¥500万</b></div><div class="np-fact"><span>现金安全月数</span><b>3.6个月</b></div></div><div class="np-trend-box"><h4>滚动 13 周可用资金余额（万元）<small>样值 / 下行趋势</small></h4>' + spark(cash, '#ffd88a', { h: 64, label: '可用资金余额从1380万元下降到864万元' }) + '<div style="display:flex;justify-content:space-between;color:#6f96b2;font-size:9px;padding:2px 2px 4px"><span>第 1 周</span><span>第 7 周</span><span>第 13 周</span></div></div><div class="np-warnline"><span>短期到期债务 / 覆盖倍数</span><b>¥1,053万 / 0.82倍</b></div><div class="np-callout bad">可用资金低于短期到期债务覆盖安全线。储值余额 ¥286.4万是待履约义务，不应全部视作自由支配资金；建议优先排出现金缺口、授信可用与回款安排。</div></div>') +
+      card('s4', '债务融资与到期结构', '资金管理 / 未来 90 天到期墙', '样值', '<div class="np-facts"><div class="np-fact"><span>应收账款</span><b>¥1,264万</b></div><div class="np-fact"><span>应付账款</span><b>¥2,180万</b></div><div class="np-fact"><span>有息借款</span><b>¥1,500万</b></div><div class="np-fact"><span>可用授信</span><b>¥620万</b></div><div class="np-fact warn"><span>待履约-储值</span><b>¥286.4万</b></div><div class="np-fact warn"><span>平台票款未结</span><b>¥428.6万</b></div></div><div class="np-kicker np-mt12">未来 90 天到期金额</div><div class="np-loss-row"><span>7 天内</span><span class="np-track"><i class="np-fill bad" style="width:24.4%"></i></span><b>¥186万</b></div><div class="np-loss-row"><span>8-30 天</span><span class="np-track"><i class="np-fill warn" style="width:68.8%"></i></span><b>¥524万</b></div><div class="np-loss-row"><span>31-90 天</span><span class="np-track"><i class="np-fill" style="width:100%"></i></span><b>¥762万</b></div><div class="np-note np-mt8">负债、诉讼、担保与授信条件待补充；到期结构按合同本金样值，不含利息。</div>') +
+      card('s3', '对账、月结与数据质量', '对账月结 / 差异有原因、有处理人', '样值', '<div id="fin-recon"><div class="np-facts two"><div class="np-fact acc"><span>银行流水已对账</span><b>98.2%</b></div><div class="np-fact warn"><span>未达账</span><b>4笔</b></div><div class="np-fact"><span>月结进度</span><b>72%</b></div><div class="np-fact"><span>数据完整率</span><b>96.4%</b></div></div><div class="np-kicker np-mt12">月结检查清单</div><div class="np-check-list"><div class="np-check-line"><span>收银订单与实收对账</span>' + pill('已完成', 'ok') + '</div><div class="np-check-line"><span>银行流水与日记账核对</span>' + pill('待复核', 'warn') + '</div><div class="np-check-line"><span>平台票款 / 团购结算单</span>' + pill('进行中', '') + '</div><div class="np-check-line"><span>存货与期末往来勾稽</span>' + pill('待处理', 'bad') + '</div><div class="np-check-line"><span>储值待履约余额核对</span>' + pill('进行中', '') + '</div><div class="np-check-line"><span>跨期挂账清理</span>' + pill('待处理', 'bad') + '</div></div><div class="np-callout warn">差异需记录金额、原因、责任岗与调整凭证；未达账不能直接冲销。平台未结算余额应列应收并关注结算周期。</div></div>') +
+      '</div>' + roadmap(['P1 管理口径与会计口径桥接表', 'P1 门店 / 业务成本责任中心', 'P1 现金流预测情景', 'P2 税务摘要（仅取得授权后）', 'P2 压力测试与债务再融资情景', '审计追踪与调整版本']);
+    root.innerHTML = '<div class="np-wrap np np-finance">' + body + '</div>';
+    root.querySelectorAll('[data-anchor]').forEach(function (b) { b.addEventListener('click', function () { var el = root.querySelector('#' + b.getAttribute('data-anchor')); if (!el) return; var y = el.getBoundingClientRect().top - root.getBoundingClientRect().top + root.scrollTop - 16; root.scrollTo({ top: y, behavior: 'smooth' }); }); });
+  }
+
+  /* ===== 集团 03 AI 助手 ===== */
+  function renderAI() {
+    var answers = {
+      margin: { html: '<p><span class="np-pill bad">样值筛选（不是真实考核）</span> 按当前酒吧经营利润率样值，低于目标线 20% 的门店包括：</p><ul><li><strong>G（福州店）</strong>：16.4%</li><li><strong>啦蹦（建瓯店）</strong>：17.8%</li><li><strong>辰色酒馆（西安钟楼店）</strong>：18.6%</li></ul><p>正式接入后，需先确认目标线按业务、店龄、区域还是预算版本取值。建议进入经营排行切换「经营利润率」看完整名次。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="rank">来源：经营排行</button><button type="button" class="np-src" data-goto="bar">来源：酒吧业务页</button></div>' },
+      brief: { html: '<p><span class="np-pill ok">可核实事实</span> 集团总营业额 <strong>¥34,102,300.00</strong>，57 家门店、15 个品牌。按原表营业额，酒吧贡献 <strong>56.9%</strong>，live house 13.0%，民谣 12.6%，餐酒 8.9%，超市 8.6%。</p><p><span class="np-pill warn">需核查的风险样值</span> 最高优先是红色预警：群众青年（泉州店）营收异常、梦田（成都店）演出成本超预算、集团现金短债覆盖低于安全线。它们目前是原型样值，需责任岗核实证据。</p><p><span class="np-pill neutral">建议</span> 先看红色三条是否超时与是否已接单，再对橙色预警做当日处置；不要仅凭排行做奖惩。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="finance">来源：财务中心</button><button type="button" class="np-src" data-goto="alerts">来源：预警中心</button></div>' },
+      why: { html: '<p><span class="np-pill bad">无法判断因果</span> 现有样值和汇总口径不足以回答“为什么”。可以核实的只是结构：酒吧贡献原始总营业额的 56.9%，live house 13.0%，民谣 12.6%，餐酒 8.9%，超市 8.6%。</p><p><span class="np-pill neutral">还缺什么</span> 同店增长、客流、客单、品类、渠道、活动日历与基期口径。汇总之和与经营变化不是同一件事，不能编造原因。</p><p><span class="np-pill warn">建议的拆解顺序</span> 先确认期间和同店集合 → 按业务拆 → 同店 / 新店 / 闭店拆 → 营业额 = 客流 × 客单 → 再定位品类或渠道。每一步都保留来源，变化幅度为样值时不作结论。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="finance">来源：财务中心</button><button type="button" class="np-src" data-goto="rank">来源：经营排行</button></div>' },
+      live: { html: '<p><span class="np-pill bad">样例单场亏损</span> 排期样值中，<strong>NOVA 现场</strong>（12-15 20:00，梦田成都二店）的贡献为负：票务实收 <strong>¥65,520</strong> + 现场消费 <strong>¥48,300</strong> - 成本 <strong>¥132,800</strong> = <strong class="bad">-¥18,980</strong>。</p><p>本场售出 182 / 320，售出率 56.9%。这只说明该场需要复核，不能直接推断是票价、到场、现场转化还是成本问题。建议先看票档与到场，再看现场消费转化、专属成本明细。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="live">来源：live house 场次</button><button type="button" class="np-src" data-goto="alerts">来源：预警中心</button></div>' },
+      folk: { html: '<p><span class="np-pill bad">无法判断</span> 当前不能计算民谣的演出 ROI。经营模型尚未确认，演出相关收入是否独立、演艺成本能否归到单场或节目都没有口径。</p><p>要先确认四件事：① 演出是否单独售票、定价或包场；② 演艺费、制作、票务抽佣是否有独立单据；③ 场地、人工、会员、库存如何分摊；④ 是否需要票务 / 定金台账。</p><p>在确认前不生成演出收入占比、演出 ROI 或艺人 ROI，避免把推断当结论。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="folk">来源：民谣业务页</button></div>' },
+      alerts: { html: '<p><span class="np-pill bad">当前有效样值 22 条</span> 红色 3 条、橙色 7 条、黄色 12 条；待接单 12 条、处理中 7 条、待复核 3 条。红色 2 小时内响应，橙色当日处置，黄色周会跟进。</p><p><strong>优先看红色：</strong></p><ul><li>营收异常：群众青年（泉州店）周营业额环比 <strong>-18.4%</strong></li><li>费用超预算：梦田（成都店）演出成本超预算 <strong>12.6%</strong></li><li>现金短债覆盖：集团 <strong>0.82 倍</strong>，低于 1.00 安全线</li></ul><p>每条都要核对证据、阈值版本和偏差，再由责任岗处置；AI 不能替你确认或关闭预警。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="alerts">来源：预警中心</button></div>' },
+      fallback: { html: '<p>当前页面是<strong>固定样例问答</strong>，没有接入真实大模型或经营数据。可以查询：找低于目标的门店、生成经营简报、解释口径、查看单场亏损、说明为何不能算民谣 ROI、查看最急预警。</p><p>请点击左侧快捷提问，或输入包含这些关键词的问题。正式接入前，不会发送问题到网络，也不能为任意问题编造答案。</p>' }
+    };
+    var body = hero('集团入口 03 / 有来源的经营分析', 'AI 经营助手', '用自然语言找数、拆解和总结；每个数字应回到指标、期间与来源。当前原型只内置固定样例问答，未接入模型、权限或真实经营数据。', tag('固定样例', 'pending') + tag('未接模型') + tag('不编数 / 不越权')) +
+      '<div class="np-ai-layout">' +
+      '<aside class="np-card np-ai-side"><div class="np-kicker">ASK / 快捷提问</div><h3>你可以这样问</h3><div class="np-quick-list"><button type="button" class="np-quick" data-ask="margin">哪些酒吧利润率低于目标？<span>跨门店筛选、样值</span></button><button type="button" class="np-quick" data-ask="brief">本周经营有哪些亮点与风险？<span>事实与样值分开</span></button><button type="button" class="np-quick" data-ask="why">为什么整体营业额环比变化？<span>检查归因边界</span></button><button type="button" class="np-quick" data-ask="live">哪些 live house 场次亏损？<span>单场贡献</span></button><button type="button" class="np-quick" data-ask="folk">查一下民谣的演出 ROI<span>口径不足时拒答</span></button><button type="button" class="np-quick" data-ask="alerts">现在哪些预警最急？<span>分级与责任</span></button></div><div class="np-side-divider"></div><div class="np-kicker">SESSIONS / 会话</div><div class="np-session active"><i></i><div>今日经营简报<br><small style="color:#6f95b3">固定样例 / 当前</small></div></div><div class="np-session"><i style="background:#6f88a2;box-shadow:none"></i><div>储值余额异动解释<br><small style="color:#6f95b3">历史样例 / 只读</small></div></div></aside>' +
+      '<section class="np-card np-chat"><div class="np-chat-top"><div><strong>经营分析助手</strong><small>当前范围：集团总部 / 全业务 / 57 家门店</small></div><div class="np-tags">' + pill('固定回答', 'warn') + pill('当前会话只读', 'neutral') + '</div></div><div class="np-chat-scroll" id="aiChat"></div><div class="np-chat-input"><input id="aiInput" class="np-field" type="text" placeholder="输入问题，例如：哪些酒吧利润率低于目标？" autocomplete="off" aria-label="向经营分析助手的原型样例提问"><button type="button" class="np-send" id="aiSend">发送</button></div></section>' +
+      '<aside class="np-card np-ai-right"><div class="np-kicker">GUARDRAILS / 取数与边界</div><h3>回答背后是什么</h3><div class="np-rule-list"><div class="np-rule"><em>范围</em><div><b>集团总部 / 全业务 / 57 店</b>期间与数据快照需在正式接入后按请求固化，不自动跨权限查数。</div></div><div class="np-rule"><em>事实</em><div><b>仅总营业额、门店与品牌营业额可追溯原表</b>其余经营指标均为原型样值。</div></div><div class="np-rule"><em>证据</em><div><b>能回到来源与口径</b>回答区分事实、计算、推断和建议；资料不足就明确说无法判断。</div></div><div class="np-rule"><em>权限</em><div><b>不因会话扩大权限</b>不替用户确认、转派或关闭预警，不对外承诺，不替代人工复核。</div></div><div class="np-rule"><em>审计</em><div><b>正式接入要记录提问、范围、模型与数据版本</b>当前为固定样例，不发送网络请求、不保存真实对话。</div></div></div><div class="np-callout">当前页面只展示回答结构与证据回链，不是可用的大模型产品，也不代表已经完成系统接入。</div></aside></div>' +
+      '<div class="np-ai-foot"><span>原型说明：点击快捷提问或输入关键词，返回固定样例；不会调用网络或模型 API。</span><span>建议用于评审交互与内容结构，不用于真实经营决策。</span></div>';
+    root.innerHTML = '<div class="np-wrap np np-ai">' + body + '</div>';
+    var chat = root.querySelector('#aiChat'), input = root.querySelector('#aiInput');
+    function scrollBottom() { chat.scrollTop = chat.scrollHeight; }
+    function bot(html) { var el = document.createElement('div'); el.className = 'np-msg bot'; el.innerHTML = '<div class="author"><i>AI</i>经营分析助手 <span class="np-pill" style="font-size:8.5px;margin-left:3px">固定样例</span></div>' + html; chat.appendChild(el); }
+    function user(text) { var el = document.createElement('div'); el.className = 'np-msg user'; el.textContent = text; chat.appendChild(el); }
+    bot('<p>你好，我是<strong>经营分析助手的原型样例</strong>。我可以展示找数、解释口径、单场贡献和预警摘要，但当前没有接入真实大模型或经营数据。</p><p>目前只有集团总营业额、门店与品牌营业额可追溯原表；利润率、客流、预算等均为<strong>样值</strong>。请在左侧选择快捷提问，或输入包含“利润率”“亮点”“场次”“ROI”“预警”等问题。</p><p>对于缺口径的问题，我会明确说无法判断，不编造数字或原因。</p>');
+    function answer(key) { var a = answers[key] || answers.fallback; var el = document.createElement('div'); el.className = 'np-msg bot'; el.innerHTML = '<div class="author"><i>AI</i>经营分析助手 <span class="np-pill" style="font-size:8.5px;margin-left:3px">固定样例</span></div>' + a.html; chat.appendChild(el); scrollBottom(); }
+    function route(text) {
+      var t = text.toLowerCase();
+      if (t.indexOf('利润率') >= 0 || t.indexOf('低于目标') >= 0) return 'margin';
+      if (t.indexOf('roi') >= 0 || t.indexOf('民谣') >= 0) return 'folk';
+      if (t.indexOf('场次') >= 0 || t.indexOf('live') >= 0 || t.indexOf('亏损') >= 0) return 'live';
+      if (t.indexOf('为什么') >= 0 || t.indexOf('环比') >= 0) return 'why';
+      if (t.indexOf('预警') >= 0 || t.indexOf('最急') >= 0) return 'alerts';
+      if (t.indexOf('亮点') >= 0 || t.indexOf('风险') >= 0 || t.indexOf('简报') >= 0) return 'brief';
+      return 'fallback';
+    }
+    function ask(key, text) { user(text); setTimeout(function () { answer(key); }, 90); }
+    root.querySelectorAll('.np-quick').forEach(function (b) { b.addEventListener('click', function () { ask(b.getAttribute('data-ask'), b.firstChild.textContent); }); });
+    function submit() { var v = input.value.trim(); if (!v) return; input.value = ''; ask(route(v), v); }
+    root.querySelector('#aiSend').addEventListener('click', submit);
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); submit(); } });
+    scrollBottom();
+  }
+
+  /* ===== 集团 04 预警中心 ===== */
+  function renderAlerts() {
+    var raw = [
+      ['A01','red','营收异常','营收周环比异常下滑','群众青年（泉州店）','酒吧','12-18 09:10','-18.4%','≤ -15%','-3.4pp','陈琳','2小时','待接单','近 7 日净营业额 48.6 万元，较前 7 日下降 18.4%；已排除退单与汇总口径变化，待核查渠道、活动与排班。',[59.5,57.8,55.2,52.4,50.1,49.2,48.6],'周营业额环比下降超过 15%'],
+      ['A02','red','费用超预算','演出成本超预算且未见变更审批','梦田（成都店）','live house','12-18 08:40','112.6%','≤ 100% 预算','+12.6pp','周航','2小时','待接单','近期演出成本 52.4 万元，预算 46.5 万元；超支 5.9 万元，当前未见审批变更单。',[42.1,44.6,46.2,48.3,49.8,52.4],'单场及周度直接成本超过预算版本'],
+      ['A03','red','现金短债覆盖','可用资金低于短期到期债务','集团','集团','12-18 08:15','0.82倍','≥ 1.00倍','-0.18倍','李雯','2小时','待接单','可用资金 864 万元，短期到期债务 1053 万元，覆盖 0.82 倍；储值余额及受限资金未计入可用资金。',[1.20,1.14,1.06,0.97,0.89,0.82],'现金短债覆盖倍数低于 1.00'],
+      ['A04','orange','成本异常','食材损耗率超过目标线','山丘餐酒（天津店）','餐酒','12-18 08:05','4.8%','≤ 3.2%','+1.6pp','徐蕾','当日','处理中','近 7 日食材损耗 4.8%，目标 3.2%；待厨房复盘领用、盘点与报损记录。',[3.1,3.4,3.8,4.1,4.6,4.8],'连续 3 日损耗率高于目标'],
+      ['A05','orange','会员储值','储值余额单日异常减少','星辰酒吧（武汉店）','酒吧','12-18 09:30','-¥36.8万','日变动 ≤ 10%','-12.8%','陈琳','当日','待接单','储值余额从 286.4 万降至 249.6 万，单日变动 -36.8 万（-12.8%）；待核对核销、退款与大额消费凭证。',[312,308,306,300,286.4,249.6],'单日储值余额变动超过 10%'],
+      ['A06','orange','负贡献场次','单场演出贡献为负','NOVA 现场（梦田成都二店）','live house','12-15 20:00','-¥18,980','单场贡献 ≥ ¥0','-¥18,980','周航','当日','处理中','票务实收 65,520 元 + 现场消费 48,300 元 - 成本 132,800 元 = -18,980 元；售出 182/320。',[31200,24500,10800,-5000,-12800,-18980],'单场贡献连续低于 0'],
+      ['A07','orange','出品效率','高峰出餐等待超时','老街小馆（广州店）','餐酒','12-18 12:15','36分钟','≤ 20分钟','+16分钟','徐蕾','当日','待接单','午高峰平均出餐等待 36 分钟，目标 20 分钟；待核对工序、缺岗与外卖平台共用产能。',[24,27,29,32,34,36],'高峰平均出餐等待超过 20 分钟'],
+      ['A08','orange','安全库存','高毛利 SKU 预计可售天数不足','喜悦超市-城东店','超市','12-18 07:50','0.6天','≥ 2.0天','-1.4天','韩松','当日','处理中','高毛利 SKU 预计可售 0.6 天，配送在途未到；待确认补货单与替代陈列。',[2.4,2.1,1.9,1.5,1.0,0.6],'预计可售天数低于 2.0 天'],
+      ['A09','orange','往来异常','平台票款未结算超账期','集团-live house','live house','12-18 08:20','¥428.6万','账龄 < 15天','超账期3天','李雯','当日','待复核','平台票款未结 428.6 万元，其中 18 万元已超约定账期 3 天；已提交结算单与对账明细待复核。',[286,302,318,344,371,398],'平台结算账龄超过合同约定'],
+      ['A10','orange','成本异常','酒水成本率上升超过目标线','G（福州店）','酒吧','12-18 08:00','15.6%','≤ 14.5%','+1.1pp','徐蕾','当日','待接单','近 7 日酒水成本率 15.6%，目标 14.5%；待区分调价、赠饮、盘点差异与产品结构。',[11.8,12.4,13.1,13.8,14.9,15.6],'酒水成本率连续 3 周高于目标'],
+      ['A11','yellow','同店下滑','同店营业额连续下降','小酒馆（长沙店）','酒吧','12-18 08:00','-6.8%','≥ -3.0%','-3.8pp','陈琳','本周','待接单','同店营业额周环比 -6.8%，目标区间 -3.0% 以内；待看分时段与老客回访。',[-1.2,-2.4,-3.1,-4.3,-5.9,-6.8],'连续 3 周同店营业额下降'],
+      ['A12','yellow','动销下降','精酿啤酒 SKU 动销下降','长夜酒馆（南昌店）','酒吧','12-18 07:30','7.2箱/日','≥ 9.0箱/日','-1.8箱/日','韩松','本周','处理中','该 SKU 近 7 日日均动销 7.2 箱，目标 9.0 箱；待调整陈列并检查替代品与库存新鲜度。',[9.2,8.8,8.4,8.1,7.5,7.2],'核心 SKU 日均动销低于目标'],
+      ['A13','yellow','临期滞销','临期与滞销库存金额上升','喜悦超市-城南店','超市','12-18 07:40','¥26.8万','≤ ¥20万','+¥6.8万','韩松','本周','待接单','临期与滞销库存合计 26.8 万元，目标不高于 20 万元；待确认临期分级、退换货与促销清单。',[12.4,15.8,18.6,21.4,23.8,26.8],'库存账龄超 60 天金额高于目标'],
+      ['A14','yellow','排队超时','周末高峰期排队超时','山丘餐酒（天津店）','餐酒','12-15 21:00','14分钟','≤ 10分钟','+4分钟','徐蕾','本周','待接单','周末高峰期平均排队 14 分钟，目标 10 分钟；待看台位释放、预订到店与翻台衔接。',[5,7,8,10,12,14],'高峰期平均排队超过 10 分钟'],
+      ['A15','yellow','活动ROI走低','近 4 期活动 ROI 走低','星辰酒吧（武汉店）','酒吧','12-18 08:10','1.2','≥ 1.5','-0.3','陈琳','本周','待复核','最近 4 期主题活动 ROI 1.2，目标 1.5；已提交券核销与活动费用复盘待复核。',[2.6,2.3,2.1,1.8,1.5,1.2],'近 4 期活动 ROI 低于目标'],
+      ['A16','yellow','开演前售出偏低','开演前 48 小时售出率偏低','夏夜现场（梦田二店）','live house','12-17 14:00','48.6%','≥ 60%','-11.4pp','周航','本周','处理中','开演前 48 小时售出 48.6%，目标 60%；待核实票档曝光、渠道库存与推送节奏。',[81,74,68,60,54,48.6],'开演前 48 小时售出率低于 60%'],
+      ['A17','yellow','库存结构','低动销 SKU 占比偏高','喜悦超市-城东店','超市','12-18 07:35','14.2%','≤ 10%','+4.2pp','韩松','本周','待接单','低动销 SKU 销售额占比 14.2%，目标不高于 10%；待做品类角色与淘汰建议。',[8.6,9.8,11.2,12.5,13.4,14.2],'低动销 SKU 占比高于 10%'],
+      ['A18','yellow','赠饮成本','赠饮与招待成本率上升','小酒馆（长沙店）','酒吧','12-18 08:05','3.9%','≤ 3.0%','+0.9pp','徐蕾','本周','待接单','近 7 日赠饮与招待成本率 3.9%，目标 3.0%；待核对审批、活动归属与赠饮去向。',[1.8,2.1,2.4,2.9,3.4,3.9],'赠饮成本率高于目标'],
+      ['A19','yellow','会员新增','新增有效会员数量下降','民谣部落（北京店）','民谣','12-18 08:25','-12.4%','≥ -5%','-7.4pp','陈琳','本周','处理中','周新增有效会员环比 -12.4%，目标不低于 -5%；待排除渠道归因与注册口径变化。',[-3.2,-5.1,-6.4,-8.8,-10.2,-12.4],'周新增有效会员环比降幅超过 5%'],
+      ['A20','yellow','库存周转','库存周转天数上升','喜悦超市-城北店','超市','12-18 07:45','56天','≤ 45天','+11天','韩松','本周','待接单','库存周转 56 天，目标不高于 45 天；待按品类拆分呆滞与补货批量。',[42,44,47,50,53,56],'库存周转天数高于目标 10 天以上'],
+      ['A21','yellow','时段贡献','深夜时段经营贡献下降','G（福州店）','酒吧','12-18 08:30','-28.4%','≥ -20%','-8.4pp','陈琳','本周','待复核','深夜时段贡献环比 -28.4%，目标降幅不超过 20%；已提交排班与低销品检查记录待复核。',[6.4,6.1,5.7,5.1,4.7,4.2],'连续 3 周时段贡献下降超过 20%'],
+      ['A22','yellow','往来余额','平台未结算余额上升','集团-线上零售','超市','12-18 08:35','+8.6%','< 5%','+3.6pp','李雯','本周','待接单','平台未结算余额周环比 +8.6%，目标低于 5%；待核对结算周期、退款在途与渠道账期。',[286,302,318,344,371,398],'平台未结算余额周增幅超过 5%']
+    ];
+    var names = { red: '红色', orange: '橙色', yellow: '黄色' };
+    var state = { level: 'all', q: '', selected: 'A01' };
+    var alerts = raw.map(function (r) {
+      var a = { id: r[0], level: r[1], cat: r[2], title: r[3], entity: r[4], biz: r[5], time: r[6], value: r[7], threshold: r[8], dev: r[9], owner: r[10], due: r[11], status: r[12], evidence: r[13], trend: r[14], rule: r[15], overdue: r[0] === 'A02' || r[0] === 'A03' };
+      a.timeline = [{ time: a.time, text: '规则「' + a.rule + '」触发，已通知责任岗 ' + a.owner }];
+      if (a.status === '处理中' || a.status === '待复核') a.timeline.push({ time: '已接单', text: '责任岗已确认并开始核查证据' });
+      if (a.status === '待复核') a.timeline.push({ time: '待复核', text: '已提交销项说明，等待复核抽查' });
+      return a;
+    });
+    var levels = [{ v: 'all', t: '全部 22' }, { v: 'red', t: '红色 3' }, { v: 'orange', t: '橙色 7' }, { v: 'yellow', t: '黄色 12' }];
+    var body = hero('集团入口 04 / 预警、责任与复核闭环', '预警中心', '把「哪里偏了」变成「谁在什么时候核查、处置了什么、是否真的改善」。红色先响应，但任何预警都必须有证据和阈值版本，不能把样值当结论。', tag('全部为原型样值', 'warn') + tag('处置为本地预览') + tag('关闭需复核')) +
+      '<div class="np-alert-kpis">' +
+      [['有效预警', '22', '三条规则样值', 'blue'], ['红色', '3', '2 小时内响应', 'red'], ['橙色', '7', '当日处置', 'orange'], ['黄色', '12', '周会跟进', 'yellow'], ['已超时', '2', '按响应时限（样值）', 'red'], ['已闭环', '0', '本地关闭会实时计数', 'teal']].map(function (k) { return '<div class="np-akpi ' + k[3] + '"><span>' + k[0] + '</span><b>' + k[1] + '</b><small>' + k[2] + '</small></div>'; }).join('') +
+      '</div>' +
+      '<div class="np-alert-layout"><section class="np-card"><div class="np-alert-tools"><div class="np-filter-group"><label>级别</label><div class="np-select">' + levels.map(function (l) { return '<button type="button" class="np-choice lvl-filter' + (l.v === 'all' ? ' active' : '') + '" data-level="' + l.v + '">' + l.t + '</button>'; }).join('') + '</div></div><input class="np-field" id="alertSearch" type="search" placeholder="搜索对象、预警、责任岗" aria-label="搜索预警" autocomplete="off"></div><div class="np-alert-list" id="alertList"></div></section><section class="np-card np-alert-detail" id="alertDetail"></section></div>' +
+      '<div class="np-section-title">响应、处置与复核闭环 <small>样值预览 / 系统接入后状态以服务端为准</small></div><div class="np-response-grid"><div class="np-response"><h4>红色（立即响应）</h4><p>2 小时内由责任岗接单，说明已影响的现金、收入或合规风险，列出证据缺口与临时控制。涉及费用超支先核实是否已审批，不能直接对外定性。</p><div class="np-tags">' + pill('接单', '') + pill('证据复核', 'warn') + pill('升级', 'bad') + '</div></div><div class="np-response orange"><h4>橙色（当日处置）</h4><p>定位业务、门店和时间段，查看趋势与明细，提交处置动作和预期改善。跨门店问题交业务负责人，集团本部门问题回到财务、运营或供应链。</p><div class="np-tags">' + pill('责任到岗', '') + pill('动作', 'warn') + pill('跟进', '') + '</div></div><div class="np-response yellow"><h4>黄色（周会跟进）</h4><p>跟踪趋势与结构变化，判断是否持续需要转橙，避免所有问题都当紧急事件。长期无改善时结合业务判断调阈值或改数据规则，而不是直接关闭。</p><div class="np-tags">' + pill('趋势', '') + pill('复盘', 'warn') + pill('观察', '') + '</div></div></div>' +
+      '<div class="np-section-title">样值处置的边界 <small>接入真实业务前需确认规则与审批</small></div>' + roadmap(['阈值必须按业务、规模、店龄与旺季校正', '预警规则需有 owner、版本与生效日期', '每条预警保留快照、触发证据与时间线', '责任岗与响应 SLA 需与组织分工确认', '关闭前复查指标是否恢复或风险是否受控', '重大成本、资金与法律风险需人工升级']) + tag('这是预警处置原型，不会向任何真实人员发消息，也不会把样值写回门店经营。', 'sample');
+    root.innerHTML = '<div class="np-wrap np np-alerts">' + body + '</div>';
+    var list = root.querySelector('#alertList'), detail = root.querySelector('#alertDetail');
+    function getA(id) { return alerts.filter(function (a) { return a.id === id; })[0]; }
+    function updateCounts() {
+      var ks = root.querySelectorAll('.np-akpi b'); if (!ks.length) return;
+      var open = alerts.filter(function (a) { return a.status !== '已关闭'; });
+      var cols = [open.length, open.filter(function (a) { return a.level === 'red'; }).length, open.filter(function (a) { return a.level === 'orange'; }).length, open.filter(function (a) { return a.level === 'yellow'; }).length, open.filter(function (a) { return a.overdue && a.status === '待接单'; }).length, alerts.filter(function (a) { return a.status === '已关闭'; }).length];
+      ks.forEach(function (k, i) { k.textContent = cols[i]; });
+    }
+    function drawList() {
+      var shown = alerts.filter(function (a) { return (state.level === 'all' || a.level === state.level) && (!state.q || (a.id + a.cat + a.title + a.entity + a.biz + a.owner).toLowerCase().indexOf(state.q) >= 0); });
+      if (!shown.length) { list.innerHTML = '<div class="np-alert-empty">没有匹配的预警，试试清空搜索或切换级别。</div>'; return; }
+      list.innerHTML = shown.map(function (a) { return '<button type="button" class="np-alert-row ' + (a.id === state.selected ? 'active' : '') + '" data-id="' + a.id + '"><span class="np-lvl ' + a.level + '">' + names[a.level] + '</span><span class="np-arow-main"><b>' + esc(a.title) + ' / ' + esc(a.entity) + '</b><small>' + a.id + ' / ' + esc(a.biz) + ' / ' + esc(a.owner) + ' / 偏差 ' + esc(a.dev) + '</small></span><span class="np-arow-status">' + pill(a.status, a.status === '待复核' ? 'warn' : a.status === '已关闭' ? 'ok' : a.status === '处理中' ? 'info' : 'bad') + '<small>' + (a.overdue && a.status === '待接单' ? '已超时' : '响应 ' + a.due) + '</small></span></button>'; }).join('');
+      list.querySelectorAll('.np-alert-row').forEach(function (row) { row.addEventListener('click', function () { state.selected = row.getAttribute('data-id'); drawList(); drawDetail(); }); });
+    }
+    function actionBtn(act, text, cls) { return '<button type="button" class="np-action-btn ' + (cls || '') + '" data-act="' + act + '">' + text + '</button>'; }
+    function drawDetail() {
+      var a = getA(state.selected); if (!a) { detail.innerHTML = '<div class="np-alert-empty">暂无预警</div>'; return; }
+      var color = a.level === 'red' ? '#ff8a98' : a.level === 'orange' ? '#ffb86b' : '#ffe38d';
+      var input = '';
+      if (a.status === '待接单') input = '<button type="button" class="np-action-btn primary" data-act="accept">确认接单，进入处理中</button>';
+      else if (a.status === '处理中') input = '<input class="np-alert-note" id="alertNote" maxlength="120" placeholder="填写处置说明（最多 120 字）" aria-label="处置说明"><button type="button" class="np-action-btn primary" data-act="resolve">提交销项申请</button>';
+      else if (a.status === '待复核') input = '<input class="np-alert-note" id="alertNote" maxlength="120" placeholder="填写复核意见（可选）" aria-label="复核意见"><button type="button" class="np-action-btn primary" data-act="close">复核通过并关闭</button><button type="button" class="np-action-btn" data-act="reject">退回处理</button>';
+      else input = '<span class="np-pill ok">已闭环</span><span class="np-note">该样例已在本次本地预览中关闭；刷新会重置。</span>';
+      detail.innerHTML = '<div class="np-alert-detail-top"><div class="np-alert-id">' + a.id + ' / ' + esc(a.cat) + ' / 原型样值</div><div class="np-tags"><span class="np-lvl ' + a.level + '">' + names[a.level] + '预警</span>' + pill(a.status, a.status === '待复核' ? 'warn' : a.status === '已关闭' ? 'ok' : a.status === '处理中' ? 'info' : 'bad') + (a.overdue && a.status === '待接单' ? pill('已超时', 'bad') : '') + '</div></div><h3 class="np-alert-title">' + esc(a.title) + '</h3><div class="np-alert-sub">' + esc(a.entity) + ' / ' + esc(a.biz) + ' / ' + esc(a.time) + '</div>' +
+        '<div class="np-evidence"><div><span>当前值</span><b>' + esc(a.value) + '</b></div><div><span>预设阈值</span><b>' + esc(a.threshold) + '</b></div><div><span>偏差</span><b>' + esc(a.dev) + '</b></div></div>' +
+        '<div class="np-trend-box"><h4>近 6 期趋势（样值）<small>用于说明走势，不是因果结论</small></h4>' + spark(a.trend, color, { h: 64, label: a.title + '近6期样值趋势' }) + '</div>' +
+        '<div class="np-detail-fields"><div class="np-df"><span>责任岗</span><b>' + esc(a.owner) + '</b></div><div class="np-df"><span>响应时限</span><b>' + esc(a.due) + '</b></div><div class="np-df"><span>业务 / 对象</span><b>' + esc(a.biz) + ' / ' + esc(a.entity) + '</b></div><div class="np-df"><span>数据快照</span><b>原型样值 / 规则预览</b></div></div>' +
+        '<div class="np-callout">规则：' + esc(a.rule) + '。证据：' + esc(a.evidence) + ' 阈值与规则尚未确认，仅用于原型预览。</div>' +
+        '<div class="np-kicker np-mt10">时间线 / 证据与处置留痕</div><div class="np-timeline">' + a.timeline.map(function (t) { return '<div class="np-tl"><time>' + esc(t.time) + '</time>' + esc(t.text) + '</div>'; }).join('') + '</div>' +
+        '<div class="np-alert-actions" id="alertActions">' + input + '</div>';
+      var actWrap = detail.querySelector('#alertActions');
+      if (actWrap) actWrap.querySelectorAll('[data-act]').forEach(function (btn) { btn.addEventListener('click', function () { act(a, btn.getAttribute('data-act')); }); });
+    }
+    function act(a, actName) {
+      var noteEl = detail.querySelector('#alertNote'); var note = noteEl ? noteEl.value.trim() : '';
+      if (actName === 'accept') { a.status = '处理中'; a.timeline.push({ time: '本页操作', text: '责任岗 ' + a.owner + ' 确认接单，进入处置中（原型预览，未写入服务端）' }); }
+      else if (actName === 'resolve') { if (!note) { if (noteEl) { noteEl.focus(); noteEl.placeholder = '请先填写处置说明，再提交销项申请'; noteEl.style.borderColor = '#ff8a98'; } return; } a.status = '待复核'; a.timeline.push({ time: '本页操作', text: '提交处置说明：' + note + '（原型预览）' }); }
+      else if (actName === 'close') { a.status = '已关闭'; a.timeline.push({ time: '本页操作', text: '复核通过并关闭' + (note ? '：' + note : '；样例关闭，未校验指标是否恢复') + '（原型预览）' }); }
+      else if (actName === 'reject') { a.status = '处理中'; a.timeline.push({ time: '本页操作', text: '复核退回处理' + (note ? '：' + note : '') + '（原型预览）' }); }
+      drawList(); drawDetail(); updateCounts();
+    }
+    root.querySelectorAll('.lvl-filter').forEach(function (b) { b.addEventListener('click', function () { state.level = b.getAttribute('data-level'); root.querySelectorAll('.lvl-filter').forEach(function (x) { x.classList.toggle('active', x === b); }); drawList(); }); });
+    var search = root.querySelector('#alertSearch');
+    search.addEventListener('input', function () { state.q = search.value.trim().toLowerCase(); drawList(); });
+    drawList(); drawDetail();
+  }
+
+  /* ===== 路由、热区与清理 ===== */
+  var renderers = { bar: renderBar, live: renderLive, folk: renderFolk, dining: renderDining, market: renderMarket, rank: renderRank, finance: renderFinance, ai: renderAI, alerts: renderAlerts };
+  var pageTitles = { bar: '酒吧业务驾驶舱', live: 'Live House 场次经营', folk: '民谣业务驾驶舱', dining: '餐酒业务驾驶舱', market: '超市经营驾驶舱', rank: '集团经营排行', finance: '集团财务中心', ai: 'AI 经营助手', alerts: '集团预警中心' };
+  var activeKey = null;
+  function openPage(key) {
+    if (!renderers[key]) return;
+    try { renderers[key](); } catch (e) { root.innerHTML = '<div class="np-wrap"><div class="np-card"><h2 class="np-alert-title">这个页面暂时无法打开</h2><p class="np-note">请检查浏览器控制台中的脚本错误。</p></div></div>'; if (window.console && console.error) console.error(e); return; }
+    if (app) app.classList.add('nine-open');
+    root.classList.add('open'); root.setAttribute('aria-hidden', 'false');
+    document.querySelectorAll('.nine-tab[data-page]').forEach(function (t) { var on = t.getAttribute('data-page') === key; t.classList.toggle('active', on); if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
+    activeKey = key;
+    document.title = pageTitles[key] + '（方案7原型）';
+    root.scrollTop = 0;
+  }
+  function goHome() {
+    root.classList.remove('open'); root.setAttribute('aria-hidden', 'true'); root.innerHTML = '';
+    if (app) app.classList.remove('nine-open');
+    document.querySelectorAll('.nine-tab[data-page]').forEach(function (t) { t.classList.remove('active'); t.removeAttribute('aria-current'); });
+    activeKey = null; document.title = originalTitle; root.scrollTop = 0;
+  }
+  document.addEventListener('click', function (e) {
+    var go = e.target.closest && e.target.closest('[data-goto]');
+    if (go) { e.preventDefault(); openPage(go.getAttribute('data-goto')); return; }
+    var home = e.target.closest && e.target.closest('[data-home]');
+    if (home) { e.preventDefault(); goHome(); return; }
+    var nine = e.target.closest && e.target.closest('.nine-tab[data-page]');
+    if (nine) { e.preventDefault(); openPage(nine.getAttribute('data-page')); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && activeKey && !e.isComposing) goHome();
+    if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.id === 'brandHome') { e.preventDefault(); goHome(); }
+  });
+  var brand = document.querySelector('.brand-title');
+  if (brand) { brand.id = 'brandHome'; brand.setAttribute('role', 'button'); brand.setAttribute('tabindex', '0'); brand.title = '回到原方案7总览'; brand.addEventListener('click', goHome); }
+  window.openNinePage = openPage;
+})();
+
 </script>
 </body>
 </html>
