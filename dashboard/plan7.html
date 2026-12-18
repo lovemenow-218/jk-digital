@@ -55,7 +55,7 @@ h1 { margin:0; font-size:clamp(20px,2vw,34px); font-weight:700; letter-spacing:c
 .corner.tr{top:-1px;right:-1px;border-top:2px solid #00e5ff;border-right:2px solid #00e5ff;border-top-right-radius:10px}
 .corner.bl{bottom:-1px;left:-1px;border-bottom:2px solid #00e5ff;border-left:2px solid #00e5ff;border-bottom-left-radius:10px}
 .corner.br{bottom:-1px;right:-1px;border-bottom:2px solid #00e5ff;border-right:2px solid #00e5ff;border-bottom-right-radius:10px}
-.panel-title { position:relative; height:clamp(24px,2.4vh,34px); line-height:clamp(24px,2.4vh,34px); padding-left:clamp(10px,1vw,16px);
+.panel-title { position:relative; height:clamp(24px,2.4vh,34px); line-height:clamp(18px,calc(2.4vh - 6px),28px); padding-left:clamp(10px,1vw,16px);
   font-size:clamp(12px,.9vw,15px); letter-spacing:1px; color:#e4f6ff; font-weight:600; white-space:nowrap; }
 .panel-title::before { content:''; position:absolute; left:0; top:22%; bottom:22%; width:3px; background:#00e5ff; box-shadow:0 0 12px #00e5ff; }
 .panel-title::after { content:''; position:absolute; left:0; right:10px; bottom:0; height:1px; background:linear-gradient(90deg,rgba(0,229,255,0.45),transparent); }
@@ -138,14 +138,17 @@ h1 { margin:0; font-size:clamp(20px,2vw,34px); font-weight:700; letter-spacing:c
 .chart .cbody { position:relative; flex:1; min-height:0; }
 
 .donut-wrap { display:flex; align-items:center; justify-content:center; gap:clamp(6px,.7vw,14px); height:100%; padding:0 clamp(8px,.7vw,14px); }
-.donut-wrap svg { width:clamp(78px,min(8.3vw,24vh),190px); height:auto; aspect-ratio:1 / 1; flex:0 0 auto; }
+.donut-wrap svg { width:clamp(70px,min(7.4vw,20vh),150px); height:auto; aspect-ratio:1 / 1; flex:0 0 auto; }
 .donut-seg { cursor:pointer; transition:stroke-width .18s,opacity .18s; }
 .donut-seg:hover { stroke-width:15; opacity:1; }
 .donut-seg:not(:hover) { opacity:.78; }
+.donut-seg.hot { stroke-width:15; opacity:1; }
+.dl-row.hot { color:#eaffff; }
+.dl-row.hot b { color:#aef6ff; text-shadow:0 0 8px rgba(0,229,255,.55); }
 .donut-legend { flex:1; min-width:0; height:100%; display:flex; flex-direction:column; justify-content:space-evenly; }
-.dl-row { display:flex; align-items:center; gap:5px; font-size:clamp(11px,.82vw,14px); color:#bcdff5; margin:0; }
+.dl-row { display:flex; align-items:center; gap:10px; font-size:clamp(11px,.82vw,14px); color:#bcdff5; margin:0; }
 .dl-row i { width:8px; height:8px; border-radius:2px; flex:0 0 8px; box-shadow:0 0 6px currentColor; }
-.dl-row span { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dl-row span { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .dl-row b { color:#7dffef; font-weight:700; font-variant-numeric:tabular-nums; }
 .chart-body { height:100%; padding:0 clamp(4px,.5vw,10px) clamp(4px,.6vh,8px); }
 .chart-body svg { display:block; width:100%; height:100%; }
@@ -305,7 +308,7 @@ h1 { margin:0; font-size:clamp(20px,2vw,34px); font-weight:700; letter-spacing:c
   .rc-meta { padding:2px 0; }
   .btag { padding:1px 5px; }
   .donut-wrap { gap:5px; padding:0 6px; }
-  .donut-wrap svg { width:clamp(70px,17vw,96px); height:auto; }
+  .donut-wrap svg { width:clamp(60px,14vw,82px); height:auto; }
   .dl-row { margin:0; font-size:10px; gap:4px; }
   .dl-row i { width:7px; height:7px; flex:0 0 7px; }
   .sd-sum { padding:3px 4px 1px; }
@@ -479,6 +482,12 @@ header { flex:0 0 clamp(58px,7.4vh,76px); min-height:58px; }
 .risk-alert-list:hover .risk-alert-track { animation-play-state:paused; }
 @keyframes riskMarquee { from { transform:translateY(0); } to { transform:translateY(-50%); } }
 .risk-alert-list::-webkit-scrollbar { display:none; }
+.risk-alert-list.static { overflow-y:auto; scrollbar-width:thin; scrollbar-color:rgba(0,229,255,.35) transparent; }
+.risk-alert-list.static::-webkit-scrollbar { display:block; width:4px; }
+.risk-alert-list.static::-webkit-scrollbar-thumb { background:rgba(0,229,255,.3); border-radius:2px; }
+.risk-count.clickable { cursor:pointer; transition:border-color .18s,background .18s,box-shadow .18s; }
+.risk-count.clickable:hover { border-color:rgba(0,229,255,.5); background:rgba(0,229,255,.12); }
+.risk-count.active { border-color:#00e5ff; background:rgba(0,229,255,.16); box-shadow:0 0 10px rgba(0,229,255,.28); }
 .risk-alert-list .alert-item:first-child { margin-top:0; }
 .np-store-tr { cursor:pointer; }
 .np-store-tr:hover td { background:rgba(var(--ac-rgb,0,229,255),.10); }
@@ -1103,7 +1112,9 @@ header { flex:0 0 clamp(58px,7.4vh,76px); min-height:58px; }
     var item = e.target.closest && e.target.closest('.alert-item');
     if(!item) return;
     {
-    var k = item.getAttribute('data-alert'), d = ALERT[k] || ['','','',''];
+    var k = item.getAttribute('data-alert-title') || item.getAttribute('data-alert'), d;
+    if (item.dataset.entity) { d = [item.dataset.entity, item.dataset.desc, item.dataset.status, item.dataset.diag]; }
+    else { k = item.getAttribute('data-alert'); d = ALERT[k] || ['','','','']; }
     document.getElementById('alertModalTitle').textContent = k + ' 预警详情';
     document.getElementById('alertModalBody').innerHTML = ''+
       '<div class="ov-grid"><div class="ov-cell"><span>问题门店</span><b>'+d[0]+'</b></div><div class="ov-cell"><span>处理状态</span><b>'+d[2]+'</b></div></div>'+
@@ -1191,8 +1202,9 @@ function renderDonut() {
     s += '<circle class="donut-seg" data-ri="'+i+'" cx="65" cy="65" r="52" fill="none" stroke="' + PALETTE[i] + '" stroke-width="11" stroke-dasharray="' + Math.max(0,len-2).toFixed(2) + ' ' + (C-len+2).toFixed(2) + '" stroke-dashoffset="' + (-cum).toFixed(2) + '" transform="rotate(-90 65 65)"><title>' + r.name + ' 营业额 ¥' + r.revenue + '（原表）</title></circle>';
     cum += len;
   });
-  s += '<text x="65" y="61" fill="#7fb0d4" font-size="9" text-anchor="middle">总营业额</text>';
-  s += '<text x="65" y="77" fill="#eaffff" font-size="10" font-weight="700" text-anchor="middle">' + DATA.meta.totalRevenue + '</text>';
+  s += '<text id="donutCenterName" x="65" y="54" fill="#7fb0d4" font-size="9" text-anchor="middle">总营业额</text>';
+  s += '<text id="donutCenterValue" x="65" y="70" fill="#eaffff" font-size="10" font-weight="700" text-anchor="middle">' + DATA.meta.totalRevenue + '</text>';
+  s += '<text id="donutCenterPct" x="65" y="85" fill="#7fb0d4" font-size="9" text-anchor="middle"></text>';
   s += '</svg>';
   var lg = '<div class="donut-legend">';
   DATA.regions.forEach(function(r, i) {
@@ -1201,6 +1213,21 @@ function renderDonut() {
   });
   lg += '</div>';
   document.getElementById('donutChart').innerHTML = s + lg;
+  var cName = document.getElementById('donutCenterName'), cVal = document.getElementById('donutCenterValue'), cPct = document.getElementById('donutCenterPct');
+  function setCenter(name, val, pct) {
+    cName.textContent = name || '总营业额';
+    cVal.textContent = val || DATA.meta.totalRevenue;
+    cPct.textContent = pct || '';
+  }
+  function hotRI(ri) {
+    document.querySelectorAll('#donutChart [data-ri]').forEach(function (el) { el.classList.toggle('hot', el.getAttribute('data-ri') === String(ri)); });
+  }
+  document.querySelectorAll('#donutChart [data-ri]').forEach(function (el) {
+    var ri = el.getAttribute('data-ri'), r = DATA.regions[ri];
+    var pct = (parseMoney(r.revenue) / total * 100).toFixed(1) + '%';
+    el.addEventListener('mouseenter', function () { setCenter(r.name, '¥' + r.revenue, '占比 ' + pct); hotRI(ri); });
+    el.addEventListener('mouseleave', function () { setCenter(null, null, null); hotRI(null); });
+  });
 }
 
 function isPortraitView() { return (window.matchMedia && window.matchMedia('(orientation: portrait)').matches) || window.innerWidth < window.innerHeight; }
@@ -1864,6 +1891,43 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   computeFit();
   buildInset();
   initZoom();
+  function setupAlertFilter() {
+    var counts = Array.prototype.slice.call(document.querySelectorAll('.risk-counts-vert .risk-count'));
+    var list = document.querySelector('.risk-alert-list');
+    if(!counts.length || !list || list.dataset.filterInit) return;
+    list.dataset.filterInit = '1';
+    var baseHTML = list.innerHTML;
+    var LV = { high: 'red', mid: 'orange', wait: 'yellow' };
+    function esc(v){ return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+    function restore(){
+      counts.forEach(function(o){ o.classList.remove('active'); });
+      list.classList.remove('static');
+      delete list.dataset.marquee;
+      list.innerHTML = baseHTML;
+      setupAlertMarquee();
+    }
+    counts.forEach(function(c){
+      var lv = c.classList.contains('mid') ? 'mid' : (c.classList.contains('wait') ? 'wait' : 'high');
+      c.classList.add('clickable');
+      c.setAttribute('role','button');
+      c.setAttribute('aria-pressed','false');
+      c.addEventListener('click', function(){
+        if(c.classList.contains('active')){ restore(); return; }
+        counts.forEach(function(o){ o.classList.remove('active'); o.setAttribute('aria-pressed','false'); });
+        c.classList.add('active');
+        c.setAttribute('aria-pressed','true');
+        var rows = (window.NP_ALERT_ROWS || []).filter(function(r){ return r[1] === LV[lv]; });
+        var track = list.querySelector('.risk-alert-track');
+        if(track) track.remove();
+        list.classList.add('static');
+        list.innerHTML = rows.map(function(r){
+          var cls = r[1] === 'orange' ? ' level-mid' : (r[1] === 'yellow' ? ' level-info' : '');
+          return '<div class="alert-item' + cls + '" data-alert-title="' + esc(r[2]) + '" data-entity="' + esc(r[4]) + '" data-desc="' + esc(r[13]) + '" data-status="' + esc(r[12]) + '" data-diag="责任岗 ' + esc(r[10]) + '；响应时限 ' + esc(r[11]) + '；触发规则 ' + esc(r[15]) + '"><b>' + esc(r[2]) + '（' + esc(r[0]) + '）</b><span>' + esc(r[5]) + ' / ' + esc(r[4]) + ' / ' + esc(r[7]) + '</span></div>';
+        }).join('') || '<div class="alert-item level-info"><b>该级别暂无预警</b><span>再次点击计数卡可返回全部列表</span></div>';
+      });
+    });
+  }
+  setupAlertFilter();
   setupAlertMarquee();
   window.addEventListener('resize', function() {
     computeFit();
@@ -2553,31 +2617,33 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   }
 
   /* ===== 集团 04 预警中心 ===== */
+  var ALERT_RAW = [
+  ['A01','red','营收异常','营收周环比异常下滑','群众青年（泉州店）','酒吧','12-18 09:10','-18.4%','≤ -15%','-3.4pp','陈琳','2小时','待接单','近 7 日净营业额 48.6 万元，较前 7 日下降 18.4%；已排除退单与汇总口径变化，待核查渠道、活动与排班。',[59.5,57.8,55.2,52.4,50.1,49.2,48.6],'周营业额环比下降超过 15%'],
+  ['A02','red','费用超预算','演出成本超预算且未见变更审批','梦田（成都店）','live house','12-18 08:40','112.6%','≤ 100% 预算','+12.6pp','周航','2小时','待接单','近期演出成本 52.4 万元，预算 46.5 万元；超支 5.9 万元，当前未见审批变更单。',[42.1,44.6,46.2,48.3,49.8,52.4],'单场及周度直接成本超过预算版本'],
+  ['A03','red','现金短债覆盖','可用资金低于短期到期债务','集团','集团','12-18 08:15','0.82倍','≥ 1.00倍','-0.18倍','李雯','2小时','待接单','可用资金 864 万元，短期到期债务 1053 万元，覆盖 0.82 倍；储值余额及受限资金未计入可用资金。',[1.20,1.14,1.06,0.97,0.89,0.82],'现金短债覆盖倍数低于 1.00'],
+  ['A04','orange','成本异常','食材损耗率超过目标线','山丘餐酒（天津店）','餐酒','12-18 08:05','4.8%','≤ 3.2%','+1.6pp','徐蕾','当日','处理中','近 7 日食材损耗 4.8%，目标 3.2%；待厨房复盘领用、盘点与报损记录。',[3.1,3.4,3.8,4.1,4.6,4.8],'连续 3 日损耗率高于目标'],
+  ['A05','orange','会员储值','储值余额单日异常减少','星辰酒吧（武汉店）','酒吧','12-18 09:30','-¥36.8万','日变动 ≤ 10%','-12.8%','陈琳','当日','待接单','储值余额从 286.4 万降至 249.6 万，单日变动 -36.8 万（-12.8%）；待核对核销、退款与大额消费凭证。',[312,308,306,300,286.4,249.6],'单日储值余额变动超过 10%'],
+  ['A06','orange','负贡献场次','单场演出贡献为负','NOVA 现场（梦田成都二店）','live house','12-15 20:00','-¥18,980','单场贡献 ≥ ¥0','-¥18,980','周航','当日','处理中','票务实收 65,520 元 + 现场消费 48,300 元 - 成本 132,800 元 = -18,980 元；售出 182/320。',[31200,24500,10800,-5000,-12800,-18980],'单场贡献连续低于 0'],
+  ['A07','orange','出品效率','高峰出餐等待超时','老街小馆（广州店）','餐酒','12-18 12:15','36分钟','≤ 20分钟','+16分钟','徐蕾','当日','待接单','午高峰平均出餐等待 36 分钟，目标 20 分钟；待核对工序、缺岗与外卖平台共用产能。',[24,27,29,32,34,36],'高峰平均出餐等待超过 20 分钟'],
+  ['A08','orange','安全库存','高毛利 SKU 预计可售天数不足','喜悦超市-城东店','超市','12-18 07:50','0.6天','≥ 2.0天','-1.4天','韩松','当日','处理中','高毛利 SKU 预计可售 0.6 天，配送在途未到；待确认补货单与替代陈列。',[2.4,2.1,1.9,1.5,1.0,0.6],'预计可售天数低于 2.0 天'],
+  ['A09','orange','往来异常','平台票款未结算超账期','集团-live house','live house','12-18 08:20','¥428.6万','账龄 < 15天','超账期3天','李雯','当日','待复核','平台票款未结 428.6 万元，其中 18 万元已超约定账期 3 天；已提交结算单与对账明细待复核。',[286,302,318,344,371,398],'平台结算账龄超过合同约定'],
+  ['A10','orange','成本异常','酒水成本率上升超过目标线','G（福州店）','酒吧','12-18 08:00','15.6%','≤ 14.5%','+1.1pp','徐蕾','当日','待接单','近 7 日酒水成本率 15.6%，目标 14.5%；待区分调价、赠饮、盘点差异与产品结构。',[11.8,12.4,13.1,13.8,14.9,15.6],'酒水成本率连续 3 周高于目标'],
+  ['A11','yellow','同店下滑','同店营业额连续下降','小酒馆（长沙店）','酒吧','12-18 08:00','-6.8%','≥ -3.0%','-3.8pp','陈琳','本周','待接单','同店营业额周环比 -6.8%，目标区间 -3.0% 以内；待看分时段与老客回访。',[-1.2,-2.4,-3.1,-4.3,-5.9,-6.8],'连续 3 周同店营业额下降'],
+  ['A12','yellow','动销下降','精酿啤酒 SKU 动销下降','长夜酒馆（南昌店）','酒吧','12-18 07:30','7.2箱/日','≥ 9.0箱/日','-1.8箱/日','韩松','本周','处理中','该 SKU 近 7 日日均动销 7.2 箱，目标 9.0 箱；待调整陈列并检查替代品与库存新鲜度。',[9.2,8.8,8.4,8.1,7.5,7.2],'核心 SKU 日均动销低于目标'],
+  ['A13','yellow','临期滞销','临期与滞销库存金额上升','喜悦超市-城南店','超市','12-18 07:40','¥26.8万','≤ ¥20万','+¥6.8万','韩松','本周','待接单','临期与滞销库存合计 26.8 万元，目标不高于 20 万元；待确认临期分级、退换货与促销清单。',[12.4,15.8,18.6,21.4,23.8,26.8],'库存账龄超 60 天金额高于目标'],
+  ['A14','yellow','排队超时','周末高峰期排队超时','山丘餐酒（天津店）','餐酒','12-15 21:00','14分钟','≤ 10分钟','+4分钟','徐蕾','本周','待接单','周末高峰期平均排队 14 分钟，目标 10 分钟；待看台位释放、预订到店与翻台衔接。',[5,7,8,10,12,14],'高峰期平均排队超过 10 分钟'],
+  ['A15','yellow','活动ROI走低','近 4 期活动 ROI 走低','星辰酒吧（武汉店）','酒吧','12-18 08:10','1.2','≥ 1.5','-0.3','陈琳','本周','待复核','最近 4 期主题活动 ROI 1.2，目标 1.5；已提交券核销与活动费用复盘待复核。',[2.6,2.3,2.1,1.8,1.5,1.2],'近 4 期活动 ROI 低于目标'],
+  ['A16','yellow','开演前售出偏低','开演前 48 小时售出率偏低','夏夜现场（梦田二店）','live house','12-17 14:00','48.6%','≥ 60%','-11.4pp','周航','本周','处理中','开演前 48 小时售出 48.6%，目标 60%；待核实票档曝光、渠道库存与推送节奏。',[81,74,68,60,54,48.6],'开演前 48 小时售出率低于 60%'],
+  ['A17','yellow','库存结构','低动销 SKU 占比偏高','喜悦超市-城东店','超市','12-18 07:35','14.2%','≤ 10%','+4.2pp','韩松','本周','待接单','低动销 SKU 销售额占比 14.2%，目标不高于 10%；待做品类角色与淘汰建议。',[8.6,9.8,11.2,12.5,13.4,14.2],'低动销 SKU 占比高于 10%'],
+  ['A18','yellow','赠饮成本','赠饮与招待成本率上升','小酒馆（长沙店）','酒吧','12-18 08:05','3.9%','≤ 3.0%','+0.9pp','徐蕾','本周','待接单','近 7 日赠饮与招待成本率 3.9%，目标 3.0%；待核对审批、活动归属与赠饮去向。',[1.8,2.1,2.4,2.9,3.4,3.9],'赠饮成本率高于目标'],
+  ['A19','yellow','会员新增','新增有效会员数量下降','民谣部落（北京店）','民谣','12-18 08:25','-12.4%','≥ -5%','-7.4pp','陈琳','本周','处理中','周新增有效会员环比 -12.4%，目标不低于 -5%；待排除渠道归因与注册口径变化。',[-3.2,-5.1,-6.4,-8.8,-10.2,-12.4],'周新增有效会员环比降幅超过 5%'],
+  ['A20','yellow','库存周转','库存周转天数上升','喜悦超市-城北店','超市','12-18 07:45','56天','≤ 45天','+11天','韩松','本周','待接单','库存周转 56 天，目标不高于 45 天；待按品类拆分呆滞与补货批量。',[42,44,47,50,53,56],'库存周转天数高于目标 10 天以上'],
+  ['A21','yellow','时段贡献','深夜时段经营贡献下降','G（福州店）','酒吧','12-18 08:30','-28.4%','≥ -20%','-8.4pp','陈琳','本周','待复核','深夜时段贡献环比 -28.4%，目标降幅不超过 20%；已提交排班与低销品检查记录待复核。',[6.4,6.1,5.7,5.1,4.7,4.2],'连续 3 周时段贡献下降超过 20%'],
+  ['A22','yellow','往来余额','平台未结算余额上升','集团-线上零售','超市','12-18 08:35','+8.6%','< 5%','+3.6pp','李雯','本周','待接单','平台未结算余额周环比 +8.6%，目标低于 5%；待核对结算周期、退款在途与渠道账期。',[286,302,318,344,371,398],'平台未结算余额周增幅超过 5%']
+  ];
+  window.NP_ALERT_ROWS = ALERT_RAW;
   function renderAlerts() {
-    var raw = [
-      ['A01','red','营收异常','营收周环比异常下滑','群众青年（泉州店）','酒吧','12-18 09:10','-18.4%','≤ -15%','-3.4pp','陈琳','2小时','待接单','近 7 日净营业额 48.6 万元，较前 7 日下降 18.4%；已排除退单与汇总口径变化，待核查渠道、活动与排班。',[59.5,57.8,55.2,52.4,50.1,49.2,48.6],'周营业额环比下降超过 15%'],
-      ['A02','red','费用超预算','演出成本超预算且未见变更审批','梦田（成都店）','live house','12-18 08:40','112.6%','≤ 100% 预算','+12.6pp','周航','2小时','待接单','近期演出成本 52.4 万元，预算 46.5 万元；超支 5.9 万元，当前未见审批变更单。',[42.1,44.6,46.2,48.3,49.8,52.4],'单场及周度直接成本超过预算版本'],
-      ['A03','red','现金短债覆盖','可用资金低于短期到期债务','集团','集团','12-18 08:15','0.82倍','≥ 1.00倍','-0.18倍','李雯','2小时','待接单','可用资金 864 万元，短期到期债务 1053 万元，覆盖 0.82 倍；储值余额及受限资金未计入可用资金。',[1.20,1.14,1.06,0.97,0.89,0.82],'现金短债覆盖倍数低于 1.00'],
-      ['A04','orange','成本异常','食材损耗率超过目标线','山丘餐酒（天津店）','餐酒','12-18 08:05','4.8%','≤ 3.2%','+1.6pp','徐蕾','当日','处理中','近 7 日食材损耗 4.8%，目标 3.2%；待厨房复盘领用、盘点与报损记录。',[3.1,3.4,3.8,4.1,4.6,4.8],'连续 3 日损耗率高于目标'],
-      ['A05','orange','会员储值','储值余额单日异常减少','星辰酒吧（武汉店）','酒吧','12-18 09:30','-¥36.8万','日变动 ≤ 10%','-12.8%','陈琳','当日','待接单','储值余额从 286.4 万降至 249.6 万，单日变动 -36.8 万（-12.8%）；待核对核销、退款与大额消费凭证。',[312,308,306,300,286.4,249.6],'单日储值余额变动超过 10%'],
-      ['A06','orange','负贡献场次','单场演出贡献为负','NOVA 现场（梦田成都二店）','live house','12-15 20:00','-¥18,980','单场贡献 ≥ ¥0','-¥18,980','周航','当日','处理中','票务实收 65,520 元 + 现场消费 48,300 元 - 成本 132,800 元 = -18,980 元；售出 182/320。',[31200,24500,10800,-5000,-12800,-18980],'单场贡献连续低于 0'],
-      ['A07','orange','出品效率','高峰出餐等待超时','老街小馆（广州店）','餐酒','12-18 12:15','36分钟','≤ 20分钟','+16分钟','徐蕾','当日','待接单','午高峰平均出餐等待 36 分钟，目标 20 分钟；待核对工序、缺岗与外卖平台共用产能。',[24,27,29,32,34,36],'高峰平均出餐等待超过 20 分钟'],
-      ['A08','orange','安全库存','高毛利 SKU 预计可售天数不足','喜悦超市-城东店','超市','12-18 07:50','0.6天','≥ 2.0天','-1.4天','韩松','当日','处理中','高毛利 SKU 预计可售 0.6 天，配送在途未到；待确认补货单与替代陈列。',[2.4,2.1,1.9,1.5,1.0,0.6],'预计可售天数低于 2.0 天'],
-      ['A09','orange','往来异常','平台票款未结算超账期','集团-live house','live house','12-18 08:20','¥428.6万','账龄 < 15天','超账期3天','李雯','当日','待复核','平台票款未结 428.6 万元，其中 18 万元已超约定账期 3 天；已提交结算单与对账明细待复核。',[286,302,318,344,371,398],'平台结算账龄超过合同约定'],
-      ['A10','orange','成本异常','酒水成本率上升超过目标线','G（福州店）','酒吧','12-18 08:00','15.6%','≤ 14.5%','+1.1pp','徐蕾','当日','待接单','近 7 日酒水成本率 15.6%，目标 14.5%；待区分调价、赠饮、盘点差异与产品结构。',[11.8,12.4,13.1,13.8,14.9,15.6],'酒水成本率连续 3 周高于目标'],
-      ['A11','yellow','同店下滑','同店营业额连续下降','小酒馆（长沙店）','酒吧','12-18 08:00','-6.8%','≥ -3.0%','-3.8pp','陈琳','本周','待接单','同店营业额周环比 -6.8%，目标区间 -3.0% 以内；待看分时段与老客回访。',[-1.2,-2.4,-3.1,-4.3,-5.9,-6.8],'连续 3 周同店营业额下降'],
-      ['A12','yellow','动销下降','精酿啤酒 SKU 动销下降','长夜酒馆（南昌店）','酒吧','12-18 07:30','7.2箱/日','≥ 9.0箱/日','-1.8箱/日','韩松','本周','处理中','该 SKU 近 7 日日均动销 7.2 箱，目标 9.0 箱；待调整陈列并检查替代品与库存新鲜度。',[9.2,8.8,8.4,8.1,7.5,7.2],'核心 SKU 日均动销低于目标'],
-      ['A13','yellow','临期滞销','临期与滞销库存金额上升','喜悦超市-城南店','超市','12-18 07:40','¥26.8万','≤ ¥20万','+¥6.8万','韩松','本周','待接单','临期与滞销库存合计 26.8 万元，目标不高于 20 万元；待确认临期分级、退换货与促销清单。',[12.4,15.8,18.6,21.4,23.8,26.8],'库存账龄超 60 天金额高于目标'],
-      ['A14','yellow','排队超时','周末高峰期排队超时','山丘餐酒（天津店）','餐酒','12-15 21:00','14分钟','≤ 10分钟','+4分钟','徐蕾','本周','待接单','周末高峰期平均排队 14 分钟，目标 10 分钟；待看台位释放、预订到店与翻台衔接。',[5,7,8,10,12,14],'高峰期平均排队超过 10 分钟'],
-      ['A15','yellow','活动ROI走低','近 4 期活动 ROI 走低','星辰酒吧（武汉店）','酒吧','12-18 08:10','1.2','≥ 1.5','-0.3','陈琳','本周','待复核','最近 4 期主题活动 ROI 1.2，目标 1.5；已提交券核销与活动费用复盘待复核。',[2.6,2.3,2.1,1.8,1.5,1.2],'近 4 期活动 ROI 低于目标'],
-      ['A16','yellow','开演前售出偏低','开演前 48 小时售出率偏低','夏夜现场（梦田二店）','live house','12-17 14:00','48.6%','≥ 60%','-11.4pp','周航','本周','处理中','开演前 48 小时售出 48.6%，目标 60%；待核实票档曝光、渠道库存与推送节奏。',[81,74,68,60,54,48.6],'开演前 48 小时售出率低于 60%'],
-      ['A17','yellow','库存结构','低动销 SKU 占比偏高','喜悦超市-城东店','超市','12-18 07:35','14.2%','≤ 10%','+4.2pp','韩松','本周','待接单','低动销 SKU 销售额占比 14.2%，目标不高于 10%；待做品类角色与淘汰建议。',[8.6,9.8,11.2,12.5,13.4,14.2],'低动销 SKU 占比高于 10%'],
-      ['A18','yellow','赠饮成本','赠饮与招待成本率上升','小酒馆（长沙店）','酒吧','12-18 08:05','3.9%','≤ 3.0%','+0.9pp','徐蕾','本周','待接单','近 7 日赠饮与招待成本率 3.9%，目标 3.0%；待核对审批、活动归属与赠饮去向。',[1.8,2.1,2.4,2.9,3.4,3.9],'赠饮成本率高于目标'],
-      ['A19','yellow','会员新增','新增有效会员数量下降','民谣部落（北京店）','民谣','12-18 08:25','-12.4%','≥ -5%','-7.4pp','陈琳','本周','处理中','周新增有效会员环比 -12.4%，目标不低于 -5%；待排除渠道归因与注册口径变化。',[-3.2,-5.1,-6.4,-8.8,-10.2,-12.4],'周新增有效会员环比降幅超过 5%'],
-      ['A20','yellow','库存周转','库存周转天数上升','喜悦超市-城北店','超市','12-18 07:45','56天','≤ 45天','+11天','韩松','本周','待接单','库存周转 56 天，目标不高于 45 天；待按品类拆分呆滞与补货批量。',[42,44,47,50,53,56],'库存周转天数高于目标 10 天以上'],
-      ['A21','yellow','时段贡献','深夜时段经营贡献下降','G（福州店）','酒吧','12-18 08:30','-28.4%','≥ -20%','-8.4pp','陈琳','本周','待复核','深夜时段贡献环比 -28.4%，目标降幅不超过 20%；已提交排班与低销品检查记录待复核。',[6.4,6.1,5.7,5.1,4.7,4.2],'连续 3 周时段贡献下降超过 20%'],
-      ['A22','yellow','往来余额','平台未结算余额上升','集团-线上零售','超市','12-18 08:35','+8.6%','< 5%','+3.6pp','李雯','本周','待接单','平台未结算余额周环比 +8.6%，目标低于 5%；待核对结算周期、退款在途与渠道账期。',[286,302,318,344,371,398],'平台未结算余额周增幅超过 5%']
-    ];
+    var raw = ALERT_RAW;
     var names = { red: '红色', orange: '橙色', yellow: '黄色' };
     var state = { level: 'all', q: '', selected: 'A01' };
     var alerts = raw.map(function (r) {

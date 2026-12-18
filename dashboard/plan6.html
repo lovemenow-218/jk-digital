@@ -218,6 +218,7 @@ h1 { margin:0; font-size:clamp(20px,2vw,34px); font-weight:700; letter-spacing:c
 .lg-dot { display:inline-block; width:9px; height:9px; border-radius:50%; background:radial-gradient(circle,#ffffff 0%,#00f0ff 38%,rgba(0,240,255,.25) 70%,transparent 72%); box-shadow:0 0 8px rgba(0,240,255,.8); }
 
 /* 缩放按钮：沿用 .htab 风格，竖排在地图区右上角 */
+#mapPanel { cursor:grab; } #mapPanel.dragging { cursor:grabbing; }
 .map-zoom { position:absolute; right:clamp(8px,.8vw,14px); top:clamp(8px,.9vh,14px); z-index:14; display:flex; flex-direction:column; gap:clamp(5px,.55vh,7px); }
 .zoom-btn { appearance:none; -webkit-appearance:none; cursor:pointer; white-space:nowrap; font-family:inherit; font-weight:700; letter-spacing:1px; line-height:1;
   width:clamp(34px,2.6vw,40px); height:clamp(28px,2.2vw,34px); padding:0; margin:0; display:flex; align-items:center; justify-content:center;
@@ -713,7 +714,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     return { x:cx - w/2, y:cy - h/2, w:w, h:h, cx:cx, cy:cy };
   })();
   // 缩放状态：以默认视口中心为锚点，cur 为当前显示倍率，target 为动画目标倍率
-  var ZOOM = { min:0.75, max:3, step:1.25, cur:1, target:1, dur:260, from:1, t0:0, raf:0, timer:0, svg:null };
+  var ZOOM = { min:0.75, max:3, step:1.25, cur:1, target:1, dur:260, from:1, t0:0, raf:0, timer:0, svg:null, panX:0, panY:0 };
   var zoomInBtn = $('#zoomIn'), zoomOutBtn = $('#zoomOut'), zoomResetBtn = $('#zoomReset');
 
   // 区域毛利率 / 费用率：酒吧、live house、民谣、餐酒、超市
@@ -900,7 +901,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     ZOOM.cur = z;
     if(!ZOOM.svg || !FIT) return;
     var k = FIT.s*z;
-    ZOOM.svg.setAttribute('viewBox', (FIT.ax - FIT.rectCx/k).toFixed(2)+' '+(FIT.ay - FIT.rectCy/k).toFixed(2)+' '+(FIT.panelW/k).toFixed(2)+' '+(FIT.panelH/k).toFixed(2));
+    ZOOM.svg.setAttribute('viewBox', (FIT.ax + (ZOOM.panX||0) - FIT.rectCx/k).toFixed(2)+' '+(FIT.ay + (ZOOM.panY||0) - FIT.rectCy/k).toFixed(2)+' '+(FIT.panelW/k).toFixed(2)+' '+(FIT.panelH/k).toFixed(2));
     syncOverlays();
   }
   function updateZoomButtons() {
@@ -942,7 +943,27 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     updateZoomButtons();
     if(zoomInBtn) zoomInBtn.addEventListener('click', function() { zoomBy(1); });
     if(zoomOutBtn) zoomOutBtn.addEventListener('click', function() { zoomBy(-1); });
-    if(zoomResetBtn) zoomResetBtn.addEventListener('click', function() { zoomTo(1); });
+    if(zoomResetBtn) zoomResetBtn.addEventListener('click', function() { ZOOM.panX = 0; ZOOM.panY = 0; zoomTo(1); });
+    var mapDrag = null;
+    if(mapPanel){
+      mapPanel.addEventListener('mousedown', function(e){
+        if(e.button !== 0) return;
+        if(e.target.closest && (e.target.closest('.map-zoom') || e.target.closest('.sale-card') || e.target.closest('.metric-card'))) return;
+        mapDrag = { x:e.clientX, y:e.clientY };
+        mapPanel.classList.add('dragging');
+        if(typeof hideMetric === 'function') hideMetric();
+        e.preventDefault();
+      });
+      window.addEventListener('mousemove', function(e){
+        if(!mapDrag) return;
+        var k = FIT ? FIT.s * ZOOM.cur : 1;
+        ZOOM.panX = clampNum((ZOOM.panX||0) - (e.clientX - mapDrag.x)/k, -VIEW.w, VIEW.w);
+        ZOOM.panY = clampNum((ZOOM.panY||0) - (e.clientY - mapDrag.y)/k, -VIEW.h, VIEW.h);
+        mapDrag.x = e.clientX; mapDrag.y = e.clientY;
+        applyView(ZOOM.target);
+      });
+      window.addEventListener('mouseup', function(){ if(mapDrag){ mapDrag = null; mapPanel.classList.remove('dragging'); } });
+    }
   }
 
   function buildMap() {
