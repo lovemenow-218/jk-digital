@@ -212,8 +212,8 @@ h1 { margin:0; font-size:clamp(20px,2vw,34px); font-weight:700; letter-spacing:c
 .south-inset polygon { fill:#7fe9ff; }
 .south-inset circle { fill:#b9f8ff; }
 .si-label { position:absolute; right:6px; bottom:2px; font-size:clamp(9px,.72vw,11px); line-height:1.3; color:#9fe9ff; letter-spacing:1px; text-shadow:0 0 8px rgba(0,229,255,.55); }
-.map-legend { position:absolute; right:var(--inset-r); bottom:calc(var(--inset-b) + var(--inset-h) + 8px); display:inline-flex; align-items:center; justify-content:flex-end; gap:7px;
-  padding:clamp(3px,.45vh,5px) clamp(9px,.8vw,13px); font-size:clamp(10px,.8vw,12.5px); line-height:1.3; color:#c4e6fa; letter-spacing:1px; white-space:nowrap; pointer-events:none; z-index:5;
+.map-legend { position:absolute; right:var(--inset-r); bottom:calc(var(--inset-b) + var(--inset-h) + 8px); display:flex; align-items:center; justify-content:center; gap:7px;
+  box-sizing:border-box; width:calc(var(--inset-h) * .537); padding:clamp(3px,.45vh,5px) 4px; font-size:clamp(10px,.8vw,12.5px); line-height:1.3; color:#c4e6fa; letter-spacing:1px; white-space:nowrap; pointer-events:none; z-index:5;
   background:rgba(8,25,60,.94); border:1px solid rgba(0,229,255,.35); border-radius:8px; box-shadow:0 0 14px rgba(0,140,255,.2); }
 .lg-dot { display:inline-block; width:9px; height:9px; border-radius:50%; background:radial-gradient(circle,#ffffff 0%,#00f0ff 38%,rgba(0,240,255,.25) 70%,transparent 72%); box-shadow:0 0 8px rgba(0,240,255,.8); }
 
@@ -1442,6 +1442,24 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   // 顶部按钮暂不做跳转，仅保留展示与悬停效果
   document.getElementById('pvBack').addEventListener('click', hide);
   window.__pvShow=show; window.__pvHide=hide;
+})();
+</script>
+
+<script>
+// 门店点位图例框与南海诸岛框严格同宽
+(function(){
+  function syncLegendWidth(){
+    var legend=document.querySelector('.map-legend'), inset=document.querySelector('.south-inset');
+    if(!legend||!inset) return;
+    var w=inset.getBoundingClientRect().width;
+    if(w>0) legend.style.width=w+'px';
+  }
+  window.addEventListener('load', function(){ syncLegendWidth(); setTimeout(syncLegendWidth,300); });
+  window.addEventListener('resize', syncLegendWidth);
+  if(window.ResizeObserver){
+    var n=document.querySelector('.south-inset');
+    if(n) new ResizeObserver(syncLegendWidth).observe(n);
+  }
 })();
 </script>
 </body>
