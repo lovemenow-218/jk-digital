@@ -1,0 +1,366 @@
+openapi: 3.1.0
+info:
+  title: JK Finance Open API
+  version: 1.0.0-draft
+  description: 自研财务系统向 JK Digital 提供的只读数据接口。定时拉取为主，Webhook 仅作变更通知，历史数据通过异步导出。
+servers:
+  - url: https://finance-api.example.com/open-api/v1
+    description: 示例地址，需替换为测试或生产域名
+security:
+  - OAuth2ClientCredentials: [org.read, sales.read, finance.read]
+tags:
+  - name: Meta
+  - name: Changes
+  - name: Exports
+  - name: Sales
+  - name: Finance
+  - name: Reconciliation
+paths:
+  /health:
+    get:
+      tags: [Meta]
+      summary: API 健康检查
+      security: []
+      responses:
+        '200':
+          description: Healthy
+  /meta/stores:
+    get:
+      tags: [Meta]
+      summary: 获取门店列表
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+        - name: updated_since
+          in: query
+          schema: { type: string, format: date-time }
+      responses:
+        '200':
+          description: 门店分页数据
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PageResponse' }
+  /meta/business-types:
+    get:
+      tags: [Meta]
+      summary: 获取业务类型字典
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: 业务类型分页数据
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PageResponse' }
+  /meta/brands:
+    get:
+      tags: [Meta]
+      summary: 获取品牌列表
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: 品牌分页数据
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PageResponse' }
+  /changes:
+    get:
+      tags: [Changes]
+      summary: 获取源系统已提交的变更事件
+      description: 使用不透明 cursor；至少一次投递；客户端仅在整页数据可靠提交后持久化 next_cursor。upsert 需返回完整白名单实体快照，delete 返回 tombstone。
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+        - name: resources
+          in: query
+          description: 可选，逗号分隔的资源名称
+          schema: { type: string }
+      responses:
+        '200':
+          description: 变更事件页
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ChangePage' }
+        '410':
+          description: Cursor 过期，需要重新初始化快照
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorResponse' }
+  /exports:
+    post:
+      tags: [Exports]
+      summary: 创建历史数据异步导出任务
+      description: 导出任务返回 snapshot_cursor，历史导入完成后从该游标开始增量同步。
+      security:
+        - OAuth2ClientCredentials: [exports.read]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ExportRequest' }
+      responses:
+        '202':
+          description: 导出任务已创建
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ExportCreated' }
+  /exports/{export_id}:
+    get:
+      tags: [Exports]
+      summary: 查询导出任务状态
+      security:
+        - OAuth2ClientCredentials: [exports.read]
+      parameters:
+        - name: export_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: 导出任务状态
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ExportJob' }
+  /exports/{export_id}/manifest:
+    get:
+      tags: [Exports]
+      summary: 获取导出 manifest 和分片校验信息
+      security:
+        - OAuth2ClientCredentials: [exports.read]
+      parameters:
+        - name: export_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Manifest
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Manifest' }
+  /sales/orders:
+    get:
+      tags: [Sales]
+      summary: 查询订单历史数据或补数
+      parameters:
+        - name: store_id
+          in: query
+          schema: { type: string }
+        - name: business_date_from
+          in: query
+          schema: { type: string, format: date }
+        - name: business_date_to
+          in: query
+          schema: { type: string, format: date }
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: 订单分页数据
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PageResponse' }
+  /finance/vouchers:
+    get:
+      tags: [Finance]
+      summary: 查询会计凭证
+      parameters:
+        - name: store_id
+          in: query
+          schema: { type: string }
+        - name: period_from
+          in: query
+          schema: { type: string, format: date }
+        - name: period_to
+          in: query
+          schema: { type: string, format: date }
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: 凭证分页数据
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PageResponse' }
+  /reconciliation/summary:
+    get:
+      tags: [Reconciliation]
+      summary: 获取源端对账汇总
+      parameters:
+        - name: business_date_from
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: business_date_to
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: store_id
+          in: query
+          schema: { type: string }
+        - name: resource
+          in: query
+          schema: { type: string }
+      responses:
+        '200':
+          description: 对账汇总
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PageResponse' }
+components:
+  securitySchemes:
+    OAuth2ClientCredentials:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://finance-api.example.com/oauth2/token
+          scopes:
+            org.read: 读取组织字典
+            sales.read: 读取销售和支付数据
+            finance.read: 读取会计和财务数据
+            inventory.read: 读取库存数据
+            members.read: 读取获批的脱敏会员数据
+            exports.read: 创建/读取历史导出
+            reconciliation.read: 读取对账汇总
+  parameters:
+    Cursor:
+      name: cursor
+      in: query
+      required: false
+      schema: { type: string }
+      description: 服务端返回的不透明游标，不得自行解析或构造
+    Limit:
+      name: limit
+      in: query
+      required: false
+      schema: { type: integer, minimum: 1, maximum: 2000, default: 500 }
+  schemas:
+    PageResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items: { type: object, additionalProperties: true }
+        page: { $ref: '#/components/schemas/PageInfo' }
+        meta: { $ref: '#/components/schemas/ResponseMeta' }
+      required: [data, page, meta]
+    PageInfo:
+      type: object
+      properties:
+        next_cursor: { type: string }
+        has_more: { type: boolean }
+        limit: { type: integer }
+      required: [next_cursor, has_more, limit]
+    ResponseMeta:
+      type: object
+      properties:
+        request_id: { type: string }
+        server_time: { type: string, format: date-time }
+      required: [request_id, server_time]
+    ChangePage:
+      type: object
+      properties:
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/ChangeEvent' }
+        page: { $ref: '#/components/schemas/PageInfo' }
+        meta:
+          allOf:
+            - $ref: '#/components/schemas/ResponseMeta'
+            - type: object
+              properties:
+                high_watermark: { type: string }
+      required: [data, page, meta]
+    ChangeEvent:
+      type: object
+      properties:
+        event_id: { type: string }
+        sequence: { type: string }
+        transaction_id: { type: string }
+        resource: { type: string }
+        operation: { type: string, enum: [upsert, delete] }
+        entity_id: { type: string }
+        store_id: { type: [string, 'null'] }
+        entity_version: { type: [integer, string] }
+        occurred_at: { type: string, format: date-time }
+        data:
+          type: [object, 'null']
+          additionalProperties: true
+      required: [event_id, sequence, resource, operation, entity_id, occurred_at]
+    ExportRequest:
+      type: object
+      properties:
+        resources:
+          type: array
+          items: { type: string }
+        filters:
+          type: object
+          properties:
+            business_date_from: { type: string, format: date }
+            business_date_to: { type: string, format: date }
+            store_ids:
+              type: array
+              items: { type: string }
+        format: { type: string, enum: [jsonl, csv], default: jsonl }
+        include_manifest: { type: boolean, default: true }
+      required: [resources, filters, format]
+    ExportCreated:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            export_id: { type: string }
+            status: { type: string, enum: [queued, running, completed, failed, cancelled] }
+            snapshot_cursor: { type: string }
+            created_at: { type: string, format: date-time }
+          required: [export_id, status, created_at]
+      required: [data]
+    ExportJob:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            export_id: { type: string }
+            status: { type: string }
+            progress_percent: { type: number }
+            records_total: { type: integer }
+            error_code: { type: string }
+            error_message: { type: string }
+      required: [data]
+    Manifest:
+      type: object
+      properties:
+        export_id: { type: string }
+        snapshot_cursor: { type: string }
+        schema_version: { type: string }
+        generated_at: { type: string, format: date-time }
+        parts:
+          type: array
+          items:
+            type: object
+            properties:
+              part_id: { type: string }
+              resource: { type: string }
+              record_count: { type: integer }
+              size_bytes: { type: integer }
+              sha256: { type: string }
+              download_url: { type: string, format: uri }
+            required: [part_id, resource, record_count, size_bytes, sha256]
+      required: [export_id, snapshot_cursor, parts]
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code: { type: string }
+            message: { type: string }
+            retryable: { type: boolean }
+            request_id: { type: string }
+          required: [code, message, retryable, request_id]
+      required: [error]
