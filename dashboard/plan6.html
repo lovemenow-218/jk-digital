@@ -176,8 +176,8 @@ h1 { margin:0; font-size:clamp(20px,2vw,34px); font-weight:700; letter-spacing:c
 @keyframes mapIn { from{opacity:0;transform:scale(.955);} to{opacity:1;transform:scale(1);} }
 .map-svg .flat-layer { animation:provIn .5s ease both; }
 .map-svg .prov-flat { cursor:pointer; pointer-events:auto; }
-.map-svg .prov-flat .flat { fill:url(#mFlat); stroke:rgba(90,150,220,.28); stroke-width:.55; stroke-linejoin:round; transition:fill .2s,stroke .2s,stroke-width .2s; }
-.map-svg .prov-flat:hover .flat { fill:url(#mFlatHover); stroke:rgba(120,190,240,.5); stroke-width:.95; }
+.map-svg .prov-flat .flat { fill:url(#mFlat); stroke:rgba(90,190,220,.28); stroke-width:.55; stroke-linejoin:round; transition:fill .2s,stroke .2s,stroke-width .2s; }
+.map-svg .prov-flat:hover .flat { fill:url(#mFlatHover); stroke:rgba(120,215,240,.5); stroke-width:.95; }
 .map-svg .prov3d { cursor:pointer; pointer-events:auto; transition:transform .24s cubic-bezier(.22,.8,.3,1); animation:provIn .5s ease both; }
 @keyframes provIn { from{opacity:0;} to{opacity:1;} }
 .map-svg .prov3d .depth { fill:url(#mDepth); }
@@ -1069,11 +1069,11 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
 
     mapLayer.innerHTML = '<svg viewBox="'+VIEW.x.toFixed(2)+' '+VIEW.y.toFixed(2)+' '+VIEW.w.toFixed(2)+' '+VIEW.h.toFixed(2)+'" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
       '<defs>'+
-      '<linearGradient id="mFlat" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#0a1e40"/><stop offset="1" stop-color="#061432"/></linearGradient>'+
-      '<linearGradient id="mFlatHover" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#12335f"/><stop offset="1" stop-color="#0d2347"/></linearGradient>'+
-      '<linearGradient id="mTop" x1="0" y1="0" x2=".55" y2="1"><stop offset="0" stop-color="#123c7e"/><stop offset=".55" stop-color="#17599f"/><stop offset="1" stop-color="#1c6fc0"/></linearGradient>'+
-      '<linearGradient id="mTopHover" x1="0" y1="0" x2=".55" y2="1"><stop offset="0" stop-color="#2f8fe0"/><stop offset=".5" stop-color="#45b8ef"/><stop offset="1" stop-color="#5fd9ff"/></linearGradient>'+
-      '<linearGradient id="mDepth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f6ab2"/><stop offset=".62" stop-color="#14508f"/><stop offset=".74" stop-color="#0d3a75"/><stop offset=".88" stop-color="#08234c"/><stop offset="1" stop-color="#04122c"/></linearGradient>'+
+      '<linearGradient id="mFlat" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#0a2e40"/><stop offset="1" stop-color="#062132"/></linearGradient>'+
+      '<linearGradient id="mFlatHover" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#124a5f"/><stop offset="1" stop-color="#0d3447"/></linearGradient>'+
+      '<linearGradient id="mTop" x1="0" y1="0" x2=".55" y2="1"><stop offset="0" stop-color="#125c7e"/><stop offset=".55" stop-color="#17829f"/><stop offset="1" stop-color="#1ca0c0"/></linearGradient>'+
+      '<linearGradient id="mTopHover" x1="0" y1="0" x2=".55" y2="1"><stop offset="0" stop-color="#2fc4e0"/><stop offset=".5" stop-color="#45ebef"/><stop offset="1" stop-color="#5ffff5"/></linearGradient>'+
+      '<linearGradient id="mDepth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f96b2"/><stop offset=".62" stop-color="#14758f"/><stop offset=".74" stop-color="#0d5975"/><stop offset=".88" stop-color="#08374c"/><stop offset="1" stop-color="#04122c"/></linearGradient>'+
       '<radialGradient id="dotHalo"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".22" stop-color="#00f0ff" stop-opacity=".9"/><stop offset=".55" stop-color="#00f0ff" stop-opacity=".38"/><stop offset="1" stop-color="#00f0ff" stop-opacity="0"/></radialGradient>'+
       '</defs><g class="flat-layer">'+flatHtml+'</g><g class="provs">'+provHtml+'</g><g class="dots">'+dotsHtml+'</g></svg>';
 
