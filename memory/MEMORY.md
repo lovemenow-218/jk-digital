@@ -1,7 +1,5 @@
 # 项目工作记忆 财务系统数字大屏原型
 
-> 来源：由 WorkBuddy 与 DSH 共同维护，标注规则见 memory/来源标注.md。
-
 ## 协作约定
 - 用户每发一次指令，先把最新对话记录、指令清单和记忆推送到 GitHub 仓库 lovemenow-218/jk-digital（读本项目会话 jsonl 导出 conversations/对话记录.md，更新 memory/指令清单.md、memory/MEMORY.md、memory/日期.md，提交推送）
 - 任务中断后续做：先读 memory/指令清单.md 和 conversations/对话记录.md，逐条核对用户指令哪些已完成、哪些未完成，没完成的接着做；本机会话 jsonl 在 ~/.workbuddy/projects/Users-jk-WorkBuddy-spaces-2026_12_16_15-28-43/ 下
