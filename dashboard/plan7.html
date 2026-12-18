@@ -359,7 +359,7 @@ header { flex:0 0 clamp(58px,7.4vh,76px); min-height:58px; }
 .meta-chip.demo { color:#ffd88a; border-color:rgba(255,190,90,.55); background:rgba(70,42,8,.5); font-weight:700; }
 .live-dot { width:7px; height:7px; border-radius:50%; background:#7dffef; box-shadow:0 0 9px #7dffef; }
 
-.board { display:grid; grid-template-columns:24% 49% 27%; grid-template-rows:minmax(0,1fr); gap:clamp(8px,.8vw,14px); padding:0 clamp(10px,1vw,18px) clamp(8px,1vh,14px); }
+.board { display:grid; grid-template-columns:minmax(0,24fr) minmax(0,49fr) minmax(0,27fr); grid-template-rows:minmax(0,1fr); gap:clamp(8px,.8vw,14px); padding:0 clamp(10px,1vw,18px) clamp(8px,1vh,14px); }
 .col { min-width:0; min-height:0; }
 .panel { position:relative; background:rgba(8,25,60,.94); border:1px solid rgba(0,229,255,.35); border-radius:10px;
   box-shadow:0 0 18px rgba(0,140,255,.18),inset 0 0 20px rgba(0,140,255,.07); }
@@ -439,7 +439,7 @@ header { flex:0 0 clamp(58px,7.4vh,76px); min-height:58px; }
 .insight-sum { font-size:clamp(10px,.78vw,12.5px); color:#d8f2ff; line-height:1.55; }
 .insight-note { margin-top:5px; padding:5px 7px; border-radius:5px; background:rgba(255,190,90,.08); color:#ffd88a; font-size:clamp(9px,.68vw,11px); line-height:1.45; }
 .insight-link { display:inline-block; margin-top:6px; color:#00e5ff; font-size:clamp(10px,.75vw,12px); cursor:pointer; border-bottom:1px dashed rgba(0,229,255,.5); }
-.todo-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; }
+.todo-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; }
 .todo { padding:5px 6px; border-radius:5px; background:rgba(0,229,255,.07); border:1px solid rgba(0,229,255,.18); text-align:center; }
 .todo b { display:block; color:#7dffef; font-size:clamp(13px,1vw,17px); }
 .todo span { font-size:9px; color:#7fb0d4; white-space:nowrap; }
@@ -474,7 +474,10 @@ header { flex:0 0 clamp(58px,7.4vh,76px); min-height:58px; }
 .risk-flex { display:flex; gap:9px; align-items:stretch; }
 .risk-counts-vert { flex:0 0 auto; width:74px; display:flex; flex-direction:column; gap:6px; margin-bottom:0; }
 .risk-counts-vert .risk-count { flex:none; }
-.risk-alert-list { flex:1; min-width:0; overflow-y:auto; scrollbar-width:none; }
+.risk-alert-list { flex:1; min-width:0; overflow:hidden; position:relative; }
+.risk-alert-track { display:flex; flex-direction:column; animation:riskMarquee var(--marquee-dur,14s) linear infinite; }
+.risk-alert-list:hover .risk-alert-track { animation-play-state:paused; }
+@keyframes riskMarquee { from { transform:translateY(0); } to { transform:translateY(-50%); } }
 .risk-alert-list::-webkit-scrollbar { display:none; }
 .risk-alert-list .alert-item:first-child { margin-top:0; }
 .np-store-tr { cursor:pointer; }
@@ -1096,14 +1099,18 @@ header { flex:0 0 clamp(58px,7.4vh,76px); min-height:58px; }
     }); });
     openModal('bizMask');
   };
-  document.querySelectorAll('.alert-item').forEach(function(item){ item.addEventListener('click', function(){
+  document.addEventListener('click', function(e){
+    var item = e.target.closest && e.target.closest('.alert-item');
+    if(!item) return;
+    {
     var k = item.getAttribute('data-alert'), d = ALERT[k] || ['','','',''];
     document.getElementById('alertModalTitle').textContent = k + ' 预警详情';
     document.getElementById('alertModalBody').innerHTML = ''+
       '<div class="ov-grid"><div class="ov-cell"><span>问题门店</span><b>'+d[0]+'</b></div><div class="ov-cell"><span>处理状态</span><b>'+d[2]+'</b></div></div>'+
       '<div class="tab-content" style="margin-top:12px"><b>影响</b><br>'+d[1]+'<br><br><b>AI 诊断</b><br><span class="warn">'+d[3]+'</span></div>';
     openModal('alertMask');
-  }); });
+    }
+  });
   document.getElementById('aiReportLink').addEventListener('click', function(){
     document.getElementById('alertModalTitle').textContent = 'AI 经营报告';
     document.getElementById('alertModalBody').innerHTML = '<div class="tab-content">本周覆盖营收、利润、成本、营销、资金、会员、库存、财务异常 8 类预警；不同业务按业务规则分别评估：酒吧侧重会员储值/酒水成本/营销，live house 侧重票务/演出成本/上座率，餐酒侧重食材成本/损耗，超市侧重库存周转/毛利/损耗。</div>';
@@ -1664,26 +1671,18 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     }
   }
 
-  function setupAlertAutoScroll() {
+  function setupAlertMarquee() {
     var list = document.querySelector('.risk-alert-list');
-    if(!list || list.dataset.autoscroll) return;
-    list.dataset.autoscroll = '1';
-    var raf = 0, pauseUntil = 0;
-    function now() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
-    function step() {
-      raf = 0;
-      if(!document.body.contains(list)) return;
-      var max = list.scrollHeight - list.clientHeight;
-      if(max > 6 && !list.matches(':hover')){
-        var t = now();
-        if(t >= pauseUntil){
-          list.scrollTop += 0.35;
-          if(list.scrollTop >= max){ list.scrollTop = 0; pauseUntil = t + 1400; }
-        }
-      }
-      raf = requestAnimationFrame(step);
-    }
-    raf = requestAnimationFrame(step);
+    if(!list || list.dataset.marquee) return;
+    list.dataset.marquee = '1';
+    var track = document.createElement('div');
+    track.className = 'risk-alert-track';
+    var items = Array.prototype.slice.call(list.children);
+    if(!items.length) return;
+    items.forEach(function(it){ track.appendChild(it); });
+    items.forEach(function(it){ track.appendChild(it.cloneNode(true)); });
+    list.appendChild(track);
+    track.style.setProperty('--marquee-dur', Math.max(12, items.length * 4) + 's');
   }
 
   function buildMap() {
@@ -1865,7 +1864,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   computeFit();
   buildInset();
   initZoom();
-  setupAlertAutoScroll();
+  setupAlertMarquee();
   window.addEventListener('resize', function() {
     computeFit();
     applyView(ZOOM.cur || 1);
