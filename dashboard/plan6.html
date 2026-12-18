@@ -40,7 +40,7 @@ h1 { margin:0; font-size:clamp(20px,2vw,34px); font-weight:700; letter-spacing:c
 .title-wrap::before, .title-wrap::after { content:''; position:absolute; top:50%; width:clamp(24px,3vw,48px); height:8px; border-top:2px solid rgba(0,229,255,0.75); border-bottom:1px solid rgba(0,229,255,0.35); }
 .title-wrap::before { left:0; transform:translateY(-50%) skewX(-35deg); }
 .title-wrap::after { right:0; transform:translateY(-50%) skewX(35deg); }
-.top-line { position:absolute; bottom:0; left:clamp(14px,1.6vw,32px); right:clamp(14px,1.6vw,32px); height:2px; background:linear-gradient(90deg,transparent,rgba(0,229,255,0.25) 12%,#00e5ff 50%,rgba(0,229,255,0.25) 88%,transparent); box-shadow:0 0 16px rgba(0,229,255,0.75); }
+.top-line { display:none; }
 
 /* 主区：横屏栅格。第 1 行五张区域卡；第 2、3 行左列两张、右列两张统计图；中间三列两行留给自绘地图 */
 .board { position:relative; z-index:2; flex:1; min-height:0; width:100%; pointer-events:none;
