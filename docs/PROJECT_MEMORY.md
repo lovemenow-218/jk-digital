@@ -326,3 +326,67 @@
 5. 公开仓库中的素材任何人都可能访问。涉及内部商业信息的文件应脱敏，或改存私有仓库。
 6. 大文件或二进制文件可以采用 GitHub 支持的二进制提交方式；超过 GitHub 常规文件限制的内容应改用 Git LFS 或外部受控存储，并在仓库中保留说明和链接。
 7. 每次归档后验证 GitHub 文件路径和内容可正常读取，再向用户报告提交结果。
+
+
+## 19. 财务系统 API 接入方向（用户已确认，2026-12-18）
+
+### 19.1 用户已确认的接入选择
+
+- **数据同步方式：** 完整开放 API，由 JK Digital 定时拉取。
+- **财务系统配合能力：** 可以开发 API + Webhook 推送。
+- **历史数据能力：** 可以开发三年以上历史数据批量导出接口。
+- **权威数据源：** 现有自研财务系统。
+- **JK Digital 数据库：** 继续采用独立 PostgreSQL 分析数据库；不与源 MySQL 共用数据库，也不把生产 MySQL 直接暴露给大屏或 AI。
+
+### 19.2 正式推荐模式
+
+采用 **定时 API 拉取为主 + Webhook 变更通知加速 + 三年以上历史异步导出 + 夜间对账兜底**。
+
+Webhook 不作为第二条独立记账通道，也不直接推送金额让大屏累加。它只通知 JK Digital 有哪些资源更新以及最新 high_watermark；JK Digital 收到后仍通过全局变更接口拉取完整事件。即使 Webhook 丢失，定时 cursor 拉取仍必须能补齐全部变化。
+
+### 19.3 API 契约关键要求
+
+- API 根路径建议为 /open-api/v1。
+- 首选 OAuth 2.0 Client Credentials，使用独立只读 scopes；HTTPS、IP 白名单、密钥轮换和请求审计。
+- ID 使用字符串；金额使用十进制字符串；时间戳使用 ISO 8601；营业日期与时间戳分开。
+- 所有可同步业务资源应提供稳定主键、门店归属、创建/更新时间、版本和状态。
+- 必须有 GET /changes 全局变更流，使用服务端签发的不透明 cursor；事件提供 event_id、resource、operation、entity_id、entity_version、occurred_at、transaction_id。
+- upsert 事件返回完整同步白名单实体快照；delete 事件返回 tombstone。退款、冲销、凭证调整、库存成本调整、会员卡余额调整均应有明确事件语义。
+- cursor 只能在 JK Digital 将整页事件可靠提交到 PostgreSQL 后推进。事件至少一次投递，依靠 event_id 和实体版本实现幂等。
+- 三年以上历史数据通过异步导出任务、分片文件、manifest、记录数和 SHA-256 校验。
+- 历史导出 manifest 必须提供 snapshot_cursor，导入完成后从该 cursor 开始增量同步，以避免导出期间变化遗漏。若无法跨资源一致快照，应说明各资源快照边界并进行关联检查及财务对账。
+- 提供按门店、日期、资源的源端对账摘要接口。
+
+### 19.4 主要资源接口范围
+
+组织字典：business-types、brands、stores、regions、finance-subjects、products、payment-methods、member-card-types。
+
+业务及财务资源：sales/orders、sales/order-items、sales/refunds、sales/payments、finance/expenses、finance/vouchers、finance/voucher-lines、finance/budgets、finance/ar-ap、finance/bank-transactions、inventory/products、inventory/movements、inventory/balances、members（脱敏字段）、member-cards/transactions、hr/payroll-summaries。
+
+具体资源是否可提供，以源财务系统实际数据和字段审查为准。以上是目标 API 范围，不代表源系统目前已经存在所有这些业务表。
+
+### 19.5 JK Digital 同步服务
+
+规划独立 jk-sync-service，包含 Finance API Client、历史导出/分片下载 Worker、Change Feed Worker、Webhook Receiver、Normalizer、PostgreSQL Upsert Writer、Reconciliation Worker、Retry/DLQ、Sync Admin API。
+
+推荐初始频率（需要压测后冻结）：
+- 订单、明细、退款、支付、会员卡交易：每 5 分钟定时拉取，并由 Webhook 加速。
+- 费用、凭证、库存变动：每 10–15 分钟。
+- 商品、会员、门店字典：每小时或每日。
+- 预算、工资汇总：每日及变更后。
+- 银行流水、应收应付：每 15–60 分钟，按源端更新频率调整。
+- 夜间执行资源级对账和补扫。
+
+### 19.6 双方任务分工
+
+现有财务系统团队：源数据字典和字段关系盘点、Open API 认证与只读权限、组织字典接口、全部业务资源接口、事务性 outbox/change_log、全局 /changes、三年以上异步导出与 manifest、Webhook 签名/重试、源端对账接口。
+
+JK Digital 团队：API Client、历史导入和断点续传、cursor 增量同步、Webhook 验签/去重/入队、PostgreSQL ODS/DIM/DWD/DWS/ADS/integration/ai 分层、幂等写入、数据标准化、财务对账、同步监控和管理端、报表及 AI 查询服务。
+
+### 19.7 本次新增正式设计文件
+
+- docs/API_INTEGRATION_SPEC.md：Open API 集成规范 V1.0 草案。
+- docs/财务系统API开发任务清单.md：财务系统团队与 JK Digital 团队的任务拆分及验收清单。
+- api/openapi-v1.yaml：OpenAPI 3.1 契约初稿，当前覆盖基础/代表性路径；后续需依据确认后的资源字段补齐所有端点和 schemas。
+
+以上均标注为 ChatGPT 整理并上传；需经财务系统开发团队、JK Digital 开发团队和财务负责人评审后冻结。特别是字段、枚举、snapshot_cursor 语义、outbox 实现、数据保留期、接口限流与财务口径尚待源数据字典确认。
