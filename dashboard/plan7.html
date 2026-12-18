@@ -510,6 +510,7 @@ header { flex:0 0 clamp(58px,7.4vh,76px); min-height:58px; }
 .np-tag.pending { color:#ffcdb0; border-color:rgba(255,160,117,.48); background:rgba(74,34,16,.38); }
 .np-tag.ok { color:#7dffef; border-color:rgba(125,255,239,.4); background:rgba(8,59,64,.36); }
 .np-tag.bad { color:#ffafb8; border-color:rgba(255,138,152,.45); background:rgba(74,18,31,.38); }
+.np-hero-back { display:flex; justify-content:flex-end; margin-top:13px; }
 .np-back { appearance:none; cursor:pointer; border:1px solid rgba(var(--ac-rgb),.35); background:rgba(5,22,50,.72); border-radius:6px; padding:5px 10px; color:#cdeeff; font-family:inherit; font-size:11px; letter-spacing:.4px; transition:border-color .18s,box-shadow .18s,background .18s; }
 .np-back:hover { border-color:var(--ac); background:rgba(var(--ac-rgb),.11); box-shadow:0 0 12px rgba(var(--ac-rgb),.22); }
 .np-kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr)); gap:10px; margin-top:11px; }
@@ -1933,9 +1934,8 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   var wan = function (n, d) { return '¥' + nf(n / 10000, d == null ? 1 : d) + '万'; };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
 
-  function hero(eyebrow, title, sub) {
-    return '<div class="np-hero"><div class="np-hero-text"><div class="np-eyebrow">' + eyebrow + '</div><h2>' + title + '</h2><p>' + sub + '</p></div>' +
-      '<div class="np-hero-side"><button type="button" class="np-back" data-home>← 返回集团总览</button></div></div>';
+  function hero() {
+    return '<div class="np-hero-back"><button type="button" class="np-back" data-home>← 返回集团总览</button></div>';
   }
   var RANGE = {}, RANGE_FACTORS = { '今日': 1, '昨日': 0.93, '本周': 6.35, '本月': 27.2 };
   function scVal(v) {
@@ -2251,9 +2251,9 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '<section class="np-card"><div class="np-card-h"><div><div class="np-kicker">USAGE / 榜单使用提醒</div><h3>先看口径，再看名次</h3></div></div><div class="np-rule-list"><div class="np-rule"><em>01</em><div>营利、增长、预算均为样值，只有营业额来自原表。</div></div><div class="np-rule"><em>02</em><div>同业务、同期间、同类型门店才可比；不把酒吧和超市混排。</div></div><div class="np-rule"><em>03</em><div>排名用于定位问题，不直接等同于绩效奖惩。</div></div></div></section></div></div>' +
       '<div class="np-layout">' +
       card('s7', '二维矩阵与气泡', 'MATRIX / 规模 × 利润率', '横轴营业额 / 纵轴利润率', '<div class="np-matrix-flex"><div class="np-matrix" id="rankMatrix"><span class="np-quad" style="left:8px;top:8px">小规模 高利润</span><span class="np-quad" style="right:8px;top:8px">大规模 高利润</span><span class="np-quad" style="left:8px;bottom:8px">小规模 低利润</span><span class="np-quad" style="right:8px;bottom:8px">大规模 低利润</span><span class="np-axis x">营业额（原表）</span><span class="np-axis y">利润率（样值）</span></div><div class="np-matrix-side"><div class="np-rule-list"><div class="np-rule"><em>右上</em><div>规模与盈利兼得，总结打法并向其他门店复制。</div></div><div class="np-rule"><em>右下</em><div>规模大但利润薄，优先查成本结构与折扣。</div></div><div class="np-rule"><em>左上</em><div>小而美，先验证可复制性再谈扩张。</div></div><div class="np-rule"><em>左下</em><div>双重落后，进入改进清单或评估调整。</div></div></div><div class="np-note">气泡随上方对象、业务与指标筛选联动更新。</div></div></div>') +
-      card('s5', '自定义榜单', 'CUSTOM / 指标组合', '归一化等权综合分', '<div class="np-filter-group"><label>参与指标（可多选）</label><div class="np-select" id="customMetrics"><button type="button" class="np-choice active" data-cm="revenue">营业额</button><button type="button" class="np-choice" data-cm="margin">利润率</button><button type="button" class="np-choice" data-cm="growth">同店增长</button><button type="button" class="np-choice" data-cm="budget">预算达成</button></div></div><button type="button" class="np-src np-mt10" id="customRun">生成综合榜单</button><div class="np-mini-list np-mt8" id="customList"><div class="np-mini-row"><span>选择指标后点击生成</span><b>综合分</b></div></div><div class="np-note np-mt8" id="customHint">各指标归一化后等权平均，只在当前业务与对象范围内计算。</div>') +
+      card('s5', '自定义榜单', 'CUSTOM / 指标组合', '归一化等权综合分', '<div class="np-filter-group"><label>参与指标（可多选）</label><div class="np-select" id="customMetrics"><button type="button" class="np-choice active" data-cm="revenue">营业额</button><button type="button" class="np-choice" data-cm="margin">利润率</button><button type="button" class="np-choice" data-cm="growth">同店增长</button><button type="button" class="np-choice" data-cm="budget">预算达成</button></div></div><button type="button" class="np-src np-mt10" id="customRun">生成综合榜单</button><div class="np-mini-list np-mt8" id="customList"></div><div class="np-note np-mt8" id="customHint">各指标归一化后等权平均，只在当前业务与对象范围内计算。</div>') +
       '</div><div class="np-layout">' +
-      card('s12', '区域与城市比较', 'REGION / 城市分布', '城市分组待业务确认', '<div class="np-table-scroll"><table><thead><tr><th>业务</th><th class="n">营业额（原表）</th><th class="n">门店数</th><th class="n">品牌数</th><th>主要城市（原表门店分布）</th></tr></thead><tbody>' + DATA_REF.regions.map(function (r) { var cities = {}; getStoreRows(r.name).forEach(function (s) { cities[s.city] = (cities[s.city] || 0) + 1; }); var top = Object.keys(cities).sort(function (a, b) { return cities[b] - cities[a]; }).slice(0, 4).map(function (c) { return c + ' x' + cities[c]; }).join('、'); return '<tr><td><b>' + esc(r.name) + '</b></td><td class="n">¥' + nf(r.revenue, 2) + '</td><td class="n">' + r.brands.reduce(function (a, b) { return a + b.storeCount; }, 0) + '</td><td class="n">' + r.brands.length + '</td><td>' + top + '</td></tr>'; }).join('') + '</tbody></table></div><div class="np-note np-mt8">区域与可比组的划分方式（按城市、商圈或店龄）确认后，再在此页补区域利润率与区域排名。</div>') +
+      card('s12', '区域与城市比较', 'REGION / 城市分布', '城市分组待业务确认', '<div class="np-table-scroll"><table><thead><tr><th>业务</th><th class="n">营业额（原表）</th><th class="n">门店数</th><th class="n">品牌数</th><th>主要城市（原表门店分布）</th></tr></thead><tbody>' + DATA_REF.regions.map(function (r) { var cities = {}; getStoreRows(r.name).forEach(function (s) { cities[s.city] = (cities[s.city] || 0) + 1; }); var top = Object.keys(cities).sort(function (a, b) { return cities[b] - cities[a]; }).slice(0, 4).map(function (c) { return c + ' x' + cities[c]; }).join('、'); return '<tr><td><b>' + esc(r.name) + '</b></td><td class="n">¥' + nf(parseNum(r.revenue), 2) + '</td><td class="n">' + r.brands.reduce(function (a, b) { return a + b.storeCount; }, 0) + '</td><td class="n">' + r.brands.length + '</td><td>' + top + '</td></tr>'; }).join('') + '</tbody></table></div><div class="np-note np-mt8">区域与可比组的划分方式（按城市、商圈或店龄）确认后，再在此页补区域利润率与区域排名。</div>') +
       '</div>' +
       roadmap(['P1 同比与目标双基准', 'P1 九宫格地图与榜单联动', 'P2 改进建议与责任跟进', 'P2 导出与定时快照']);
     root.innerHTML = '<div class="np-wrap np np-rank">' + body + '</div>';
@@ -2317,7 +2317,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     }
     var cmEl = root.querySelector('#customMetrics'), cmList = root.querySelector('#customList');
     cmEl.querySelectorAll('.np-choice').forEach(function (b) { b.addEventListener('click', function () { var k = b.getAttribute('data-cm'); if (Object.keys(cmSet).length === 1 && cmSet[k]) return; if (cmSet[k]) { delete cmSet[k]; b.classList.remove('active'); } else { cmSet[k] = true; b.classList.add('active'); } }); });
-    root.querySelector('#customRun').addEventListener('click', function () {
+    function runCustom() {
       var keys = Object.keys(cmSet); if (!keys.length) return;
       var labels = { revenue: '营业额（原表）', margin: '利润率（样值）', growth: '同店增长（样值）', budget: '预算达成（样值）' };
       var rows = currentRows, scores = rows.map(function (r) {
@@ -2332,7 +2332,9 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       }).sort(function (a, b) { return b.s - a.s; }).slice(0, 6);
       cmList.innerHTML = scores.map(function (x, i) { return '<div class="np-mini-row"><span>' + (i + 1) + '. ' + esc(x.name) + '</span><b>' + x.s.toFixed(1) + '分</b></div>'; }).join('');
       root.querySelector('#customHint').textContent = '口径：' + keys.map(function (k) { return labels[k]; }).join(' + ') + '，归一化后等权平均。';
-    });
+    }
+    root.querySelector('#customRun').addEventListener('click', runCustom);
+    runCustom();
     root.querySelectorAll('#rankScope .np-choice').forEach(function (b) { b.addEventListener('click', function () { state.scope = b.getAttribute('data-scope'); state.selected = null; root.querySelectorAll('#rankScope .np-choice').forEach(function (x) { x.classList.toggle('active', x === b); }); draw(); }); });
     root.querySelectorAll('#rankBiz .np-choice').forEach(function (b) { b.addEventListener('click', function () { state.region = b.getAttribute('data-region'); state.selected = null; root.querySelectorAll('#rankBiz .np-choice').forEach(function (x) { x.classList.toggle('active', x === b); }); draw(); }); });
     root.querySelectorAll('#rankMetric .np-choice').forEach(function (b) { b.addEventListener('click', function () { state.metric = b.getAttribute('data-metric'); root.querySelectorAll('#rankMetric .np-choice').forEach(function (x) { x.classList.toggle('active', x === b); }); draw(); }); });
