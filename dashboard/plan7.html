@@ -904,7 +904,6 @@ header { flex:0 0 clamp(58px,7.4vh,76px); min-height:58px; }
       <div class="brand-title"><h1><em>金阔</em>财务系统数字大脑</h1></div>
       <div class="header-meta">
         <span class="meta-chip" id="date"></span>
-        <span class="meta-chip">数据更新时间 <b id="clock"></b></span>
       </div>
       <div class="top-line"></div>
     </div>
@@ -1314,8 +1313,7 @@ function renderStoreDist(storeItems) {
 function tick() {
   var d = new Date();
   var wk = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][d.getDay()];
-  document.getElementById('date').textContent = d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + wk;
-  document.getElementById('clock').textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  document.getElementById('date').textContent = d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + wk + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
 }
 
 
