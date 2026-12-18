@@ -1926,15 +1926,14 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   var root = document.getElementById('ninePage');
   var app = document.getElementById('app');
   var originalTitle = document.title;
-  var SAMPLE = '<span class="np-tag sample">原型样值</span>';
   var nf = function (n, d) { return Number(n).toLocaleString('en-US', { minimumFractionDigits: d == null ? 0 : d, maximumFractionDigits: d == null ? 0 : d }); };
   var money = function (n, d) { return '¥' + nf(n, d == null ? 0 : d); };
   var wan = function (n, d) { return '¥' + nf(n / 10000, d == null ? 1 : d) + '万'; };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
 
-  function hero(eyebrow, title, sub, tags) {
+  function hero(eyebrow, title, sub) {
     return '<div class="np-hero"><div class="np-hero-text"><div class="np-eyebrow">' + eyebrow + '</div><h2>' + title + '</h2><p>' + sub + '</p></div>' +
-      '<div class="np-hero-side"><button type="button" class="np-back" data-home>← 返回集团总览</button><div class="np-badges">' + (tags || '') + '</div></div></div>';
+      '<div class="np-hero-side"><button type="button" class="np-back" data-home>← 返回集团总览</button></div></div>';
   }
   function kpis(arr) {
     return '<div class="np-kpis">' + arr.map(function (k) {
@@ -1982,7 +1981,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       var badG = s[5].charAt(0) === '-', badB = parseFloat(s[4]) < 92;
       return '<tr><td><span class="np-rank-no ' + (i < 3 ? 'top' : '') + '" style="margin-right:7px">' + (i + 1) + '</span><b>' + s[0] + '</b><small style="display:inline;margin-left:8px">' + s[1] + '</small></td><td class="n">¥' + s[2] + '</td><td class="n">' + s[3] + '</td><td class="n ' + (badB ? 'warn' : '') + '">' + s[4] + '</td><td class="n ' + (badG ? 'bad' : 'good') + '">' + s[5] + '</td><td>' + (s[6] ? pill(s[6], 'warn') : pill('正常', 'ok')) + '</td></tr>';
     }).join('');
-    var body = hero('业务入口 01 / 酒水驱动型夜间经营', '酒吧经营驾驶舱', '把酒水结构、会员储值与成本保本连成一条线：先看真实消耗，再看离保本多远、哪家店在赚钱。', SAMPLE + tag('口径待确认', 'pending') + tag('33 家门店') + tag('6 个品牌')) +
+    var body = hero('业务入口 01 / 酒水驱动型夜间经营', '酒吧经营驾驶舱', '把酒水结构、会员储值与成本保本连成一条线：先看真实消耗，再看离保本多远、哪家店在赚钱。') +
       kpis([
         ['期间营业额', '¥19,402,300.00', '占集团 56.9% / 原表口径', 'acc'],
         ['酒水收入占比', '69.1%', '酒水毛利额 ¥1,341.6万', ''],
@@ -2021,7 +2020,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       var rev = s.ticket + s.onsite, con = rev - s.cost, settled = s.status === '已结算';
       return '<button type="button" class="np-show" data-show="' + s.id + '"><small>' + s.date + ' ' + s.time + '</small><b>' + s.name + '</b><span>' + s.venue + '</span><strong class="' + (settled && con < 0 ? 'bad' : '') + '">' + (settled ? (con < 0 ? '-' : '+') + '¥' + nf(Math.abs(con)) : s.status) + '</strong></button>';
     }).join('');
-    var body = hero('业务入口 02 / 以单场演出为利润单元', 'live house 经营驾驶舱', '集团汇总掩盖不了单场亏损。把排期、票务到场、现场消费和专属成本放到同一场次下看。', SAMPLE + tag('票务系统待接入', 'pending') + tag('46 场样值')) +
+    var body = hero('业务入口 02 / 以单场演出为利润单元', 'live house 经营驾驶舱', '集团汇总掩盖不了单场亏损。把排期、票务到场、现场消费和专属成本放到同一场次下看。') +
       kpis([
         ['期间营业额', '¥4,440,000.00', '5 家门店 / 2 个品牌 / 原表口径', 'acc'],
         ['票房实收', '¥2,686,000', '现场酒水餐食 ¥1,754,000', ''],
@@ -2085,7 +2084,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var selectedModel = null;
     var stores = getStoreRows('民谣'), maxRev = stores.length ? stores[0].rev : 1;
     var storeRows = stores.map(function (s, i) { return '<tr><td><span class="np-rank-no ' + (i < 3 ? 'top' : '') + '" style="margin-right:7px">' + (i + 1) + '</span><b>' + esc(s.name) + '</b><small>' + s.city + '</small></td><td class="n">¥' + s.revText + '</td><td><span class="np-track" style="display:inline-block;width:92px;vertical-align:middle"><i class="np-fill" style="width:' + (s.rev / maxRev * 100).toFixed(1) + '%"></i></span></td></tr>'; }).join('');
-    var body = hero('业务入口 03 / 名称不是经营模型', '民谣经营驾驶舱', '先确认是驻唱餐饮、按场次演出还是文艺餐饮。模型未定前，先搭可切换的原型骨架，不用演出口径替它下结论。', tag('经营模型待确认', 'pending') + tag('6 家门店') + tag('1 个品牌')) +
+    var body = hero('业务入口 03 / 名称不是经营模型', '民谣经营驾驶舱', '先确认是驻唱餐饮、按场次演出还是文艺餐饮。模型未定前，先搭可切换的原型骨架，不用演出口径替它下结论。') +
       kpis([
         ['期间营业额', '¥4,280,000.00', '原表口径 / 6 店 1 品牌', 'acc'],
         ['经营利润', '¥856,000.00', '利润率 20.0% / 首页样值', 'warn'],
@@ -2129,7 +2128,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var bubbles = dishes.map(function (d, i) { return '<span class="np-bub ' + (d[6] === 'bad' || d[6] === '走量' ? 'low' : '') + '" style="left:' + d[7] + '%;top:' + (100 - d[8]) + '%" title="' + d[1] + ' / 毛利率 ' + d[3] + '%">' + d[0] + '</span>'; }).join('');
     var dishRows = dishes.map(function (d) { return '<tr><td><b>' + d[0] + ' ' + d[1] + '</b></td><td class="n">' + nf(d[2]) + '份</td><td class="n ' + (d[3] >= 65 ? 'good' : d[3] < 45 ? 'bad' : '') + '">' + d[3] + '%</td><td class="n">¥' + d[4].toFixed(2) + '</td><td>' + pill(d[5], d[6]) + '</td></tr>'; }).join('');
     var costRows = [['配方偏差', '0.7pp', 44, 'warn'], ['实际损耗', '1.6pp', 100, 'bad'], ['退赠折扣', '0.8pp', 50, 'warn'], ['盘点差异', '0.3pp', 19, '']].map(function (c) { return '<div class="np-loss-row"><span>' + c[0] + '</span><span class="np-track"><i class="np-fill ' + c[3] + '" style="width:' + c[2] + '%"></i></span><b>' + c[1] + '</b></div>'; }).join('');
-    var body = hero('业务入口 04 / 餐食与酒饮组合经营', '餐酒经营驾驶舱', '先看菜单里哪道菜真赚钱，再看食材标准成本与实际耗用的差额，最后落到时段、台位、出品和保本。', SAMPLE + tag('食材/出品口径待确认', 'pending') + tag('4 家门店') + tag('3 个品牌')) +
+    var body = hero('业务入口 04 / 餐食与酒饮组合经营', '餐酒经营驾驶舱', '先看菜单里哪道菜真赚钱，再看食材标准成本与实际耗用的差额，最后落到时段、台位、出品和保本。') +
       kpis([
         ['期间营业额', '¥3,050,000.00', '4 家门店 / 3 个品牌 / 原表口径', 'acc'],
         ['综合毛利率', '62.4%', '样值 / 菜品与酒水混合', 'good'],
@@ -2167,7 +2166,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     }).join('');
     var stores = getStoreRows('超市'), maxRev = stores[0].rev;
     var storeRows = stores.slice(0, 7).map(function (s, i) { return '<div class="np-bar-row" style="grid-template-columns:18px minmax(125px,1.3fr) 1.3fr 62px"><span class="np-rank-no ' + (i < 3 ? 'top' : '') + '">' + (i + 1) + '</span><span style="color:#d5edf9">' + esc(s.name) + '<small style="display:block;color:#7098b5;font-size:9px">' + s.brand + ' / ' + s.city + '</small></span><span class="np-track"><i class="np-fill" style="width:' + (s.rev / maxRev * 100).toFixed(1) + '%"></i></span><b>¥' + s.revText + '</b></div>'; }).join('');
-    var body = hero('业务入口 05 / 独立零售口径', '超市零售经营驾驶舱', '用品类、SKU、库存周转、缺货损耗和促销净贡献看零售。这里不沿用夜场的台位、翻台、RevPASH 或演出指标。', SAMPLE + tag('零售口径待确认', 'pending') + tag('9 家门店') + tag('3 个品牌')) +
+    var body = hero('业务入口 05 / 独立零售口径', '超市零售经营驾驶舱', '用品类、SKU、库存周转、缺货损耗和促销净贡献看零售。这里不沿用夜场的台位、翻台、RevPASH 或演出指标。') +
       kpis([
         ['营业收入', '¥2,930,000.00', '9 家门店 / 3 个品牌 / 原表口径', 'acc'],
         ['综合毛利率', '22.1%', '按品类占比加权 / 样值', 'good'],
@@ -2211,7 +2210,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       growth: { label: '同店增长', sample: true, fmt: function (v) { return (v > 0 ? '+' : '') + v.toFixed(1) + '%'; }, get: function (r) { return +r.growth.toFixed(1); } },
       budget: { label: '预算达成', sample: true, fmt: function (v) { return v.toFixed(1) + '%'; }, get: function (r) { return +r.budget.toFixed(1); } }
     };
-    var body = hero('集团入口 01 / 比较与差距定位', '经营排行', '同一业务里换指标看差距：谁规模领先，谁利润更健康，谁在退步，谁可能值得核查。混合业务不直接排同一张榜。', tag('仅营业额为原表值', 'ok') + tag('其余指标为样值', 'pending') + tag('默认：酒吧 / 门店 / 营业额')) +
+    var body = hero('集团入口 01 / 比较与差距定位', '经营排行', '同一业务里换指标看差距：谁规模领先，谁利润更健康，谁在退步，谁可能值得核查。混合业务不直接排同一张榜。') +
       '<div class="np-filterbar"><div class="np-filter-group"><label>对象</label><div class="np-select" id="rankScope"><button class="np-choice" data-scope="brand">品牌</button><button class="np-choice active" data-scope="store">门店</button></div></div>' +
       '<div class="np-filter-group"><label>业务</label><div class="np-select" id="rankBiz">' + DATA_REF.regions.map(function (r) { return '<button class="np-choice ' + (r.name === state.region ? 'active' : '') + '" data-region="' + esc(r.name) + '">' + esc(r.name) + '</button>'; }).join('') + '</div></div>' +
       '<div class="np-filter-group"><label>指标</label><div class="np-select" id="rankMetric"><button class="np-choice active" data-metric="revenue">营业额</button><button class="np-choice" data-metric="margin">经营利润率</button><button class="np-choice" data-metric="growth">同店增长</button><button class="np-choice" data-metric="budget">预算达成</button></div></div>' +
@@ -2283,7 +2282,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var budget = [['酒吧', 82.4, 100, 'ok'], ['live house', 74.6, 100, ''], ['民谣', 76.1, 100, ''], ['餐酒', 80.3, 100, ''], ['超市', 68.9, 100, 'warn']];
     var budgetHTML = budget.map(function (b) { return '<div class="np-progress-line"><span>' + b[0] + '</span><span class="np-track"><i class="np-fill ' + b[3] + '" style="width:' + b[1] + '%"></i></span><b>' + b[1] + '%</b></div>'; }).join('');
     var cash = [1380, 1320, 1265, 1210, 1150, 1080, 1030, 985, 940, 905, 880, 870, 864];
-    var body = hero('集团入口 02 / 财务分析与管理驾驶舱', '财务中心', '把管理报表、成本费用、预算筹建、资金债务和对账月结放到同一处。管理口径服务经营诊断，不替代会计入账。', SAMPLE + tag('管理口径待财务确认', 'pending') + tag('非入账系统')) +
+    var body = hero('集团入口 02 / 财务分析与管理驾驶舱', '财务中心', '把管理报表、成本费用、预算筹建、资金债务和对账月结放到同一处。管理口径服务经营诊断，不替代会计入账。') +
       kpis([
         ['营业收入', '¥34,102,300.00', '原表口径 / 57 家门店', 'acc'],
         ['成本费用', '¥27,622,300', '样值 / 占收入 81.0%', ''],
@@ -2316,7 +2315,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       alerts: { html: '<p><span class="np-pill bad">当前有效样值 22 条</span> 红色 3 条、橙色 7 条、黄色 12 条；待接单 12 条、处理中 7 条、待复核 3 条。红色 2 小时内响应，橙色当日处置，黄色周会跟进。</p><p><strong>优先看红色：</strong></p><ul><li>营收异常：群众青年（泉州店）周营业额环比 <strong>-18.4%</strong></li><li>费用超预算：梦田（成都店）演出成本超预算 <strong>12.6%</strong></li><li>现金短债覆盖：集团 <strong>0.82 倍</strong>，低于 1.00 安全线</li></ul><p>每条都要核对证据、阈值版本和偏差，再由责任岗处置；AI 不能替你确认或关闭预警。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="alerts">来源：预警中心</button></div>' },
       fallback: { html: '<p>当前页面是<strong>固定样例问答</strong>，没有接入真实大模型或经营数据。可以查询：找低于目标的门店、生成经营简报、解释口径、查看单场亏损、说明为何不能算民谣 ROI、查看最急预警。</p><p>请点击左侧快捷提问，或输入包含这些关键词的问题。正式接入前，不会发送问题到网络，也不能为任意问题编造答案。</p>' }
     };
-    var body = hero('集团入口 03 / 有来源的经营分析', 'AI 经营助手', '用自然语言找数、拆解和总结；每个数字应回到指标、期间与来源。当前原型只内置固定样例问答，未接入模型、权限或真实经营数据。', tag('固定样例', 'pending') + tag('未接模型') + tag('不编数 / 不越权')) +
+    var body = hero('集团入口 03 / 有来源的经营分析', 'AI 经营助手', '用自然语言找数、拆解和总结；每个数字应回到指标、期间与来源。当前原型只内置固定样例问答，未接入模型、权限或真实经营数据。') +
       '<div class="np-ai-layout">' +
       '<aside class="np-card np-ai-side"><div class="np-kicker">ASK / 快捷提问</div><h3>你可以这样问</h3><div class="np-quick-list"><button type="button" class="np-quick" data-ask="margin">哪些酒吧利润率低于目标？<span>跨门店筛选、样值</span></button><button type="button" class="np-quick" data-ask="brief">本周经营有哪些亮点与风险？<span>事实与样值分开</span></button><button type="button" class="np-quick" data-ask="why">为什么整体营业额环比变化？<span>检查归因边界</span></button><button type="button" class="np-quick" data-ask="live">哪些 live house 场次亏损？<span>单场贡献</span></button><button type="button" class="np-quick" data-ask="folk">查一下民谣的演出 ROI<span>口径不足时拒答</span></button><button type="button" class="np-quick" data-ask="alerts">现在哪些预警最急？<span>分级与责任</span></button></div><div class="np-side-divider"></div><div class="np-kicker">SESSIONS / 会话</div><div class="np-session active"><i></i><div>今日经营简报<br><small style="color:#6f95b3">固定样例 / 当前</small></div></div><div class="np-session"><i style="background:#6f88a2;box-shadow:none"></i><div>储值余额异动解释<br><small style="color:#6f95b3">历史样例 / 只读</small></div></div></aside>' +
       '<section class="np-card np-chat"><div class="np-chat-top"><div><strong>经营分析助手</strong><small>当前范围：集团总部 / 全业务 / 57 家门店</small></div><div class="np-tags">' + pill('固定回答', 'warn') + pill('当前会话只读', 'neutral') + '</div></div><div class="np-chat-scroll" id="aiChat"></div><div class="np-chat-input"><input id="aiInput" class="np-field" type="text" placeholder="输入问题，例如：哪些酒吧利润率低于目标？" autocomplete="off" aria-label="向经营分析助手的原型样例提问"><button type="button" class="np-send" id="aiSend">发送</button></div></section>' +
@@ -2383,7 +2382,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       return a;
     });
     var levels = [{ v: 'all', t: '全部 22' }, { v: 'red', t: '红色 3' }, { v: 'orange', t: '橙色 7' }, { v: 'yellow', t: '黄色 12' }];
-    var body = hero('集团入口 04 / 预警、责任与复核闭环', '预警中心', '把「哪里偏了」变成「谁在什么时候核查、处置了什么、是否真的改善」。红色先响应，但任何预警都必须有证据和阈值版本，不能把样值当结论。', tag('全部为原型样值', 'warn') + tag('处置为本地预览') + tag('关闭需复核')) +
+    var body = hero('集团入口 04 / 预警、责任与复核闭环', '预警中心', '把「哪里偏了」变成「谁在什么时候核查、处置了什么、是否真的改善」。红色先响应，但任何预警都必须有证据和阈值版本，不能把样值当结论。') +
       '<div class="np-alert-kpis">' +
       [['有效预警', '22', '三条规则样值', 'blue'], ['红色', '3', '2 小时内响应', 'red'], ['橙色', '7', '当日处置', 'orange'], ['黄色', '12', '周会跟进', 'yellow'], ['已超时', '2', '按响应时限（样值）', 'red'], ['已闭环', '0', '本地关闭会实时计数', 'teal']].map(function (k) { return '<div class="np-akpi ' + k[3] + '"><span>' + k[0] + '</span><b>' + k[1] + '</b><small>' + k[2] + '</small></div>'; }).join('') +
       '</div>' +
