@@ -473,6 +473,10 @@ header { flex:0 0 clamp(58px,7.4vh,76px); min-height:58px; }
 .store-table th { color:#7fb0d4; font-weight:600; }
 .store-table td.num { text-align:right; color:#e8f9ff; font-variant-numeric:tabular-nums; }
 .store-table td { color:#cfe6f7; }
+.brand-tree .brand-row td { color:#9fe8ff; font-weight:600; background:rgba(0,229,255,.06); border-bottom:1px solid rgba(0,229,255,.25); }
+.brand-tree .brand-row td.num { color:#eaffff; }
+.brand-tree .brand-badge { display:inline-block; margin-left:8px; padding:1px 7px; font-style:normal; font-weight:400; font-size:10px; color:#7fb0d4; background:rgba(0,229,255,.08); border:1px solid rgba(0,229,255,.22); border-radius:8px; }
+.brand-tree td.indent { padding-left:26px; }
 .ov-grid.cols3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
 .risk-flex { display:flex; gap:9px; align-items:stretch; }
 .risk-counts-vert { flex:0 0 auto; width:74px; display:flex; flex-direction:column; gap:6px; margin-bottom:0; }
@@ -1058,15 +1062,13 @@ header { flex:0 0 clamp(58px,7.4vh,76px); min-height:58px; }
     h += '<div class="ov-cell"><span>利润 / 元</span><b>'+moneyText(profit)+'</b></div></div>';
     h += '<div class="tabs">'+MODULES.map(function(m,i){ return '<button class="tab'+(i===0?' active':'')+'" data-mod="'+i+'">'+m+'</button>'; }).join('')+'</div>';
     h += '<div class="tab-content" id="bizTabContent"></div>';
-    h += '<table class="store-table brand-table"><thead><tr><th>所属品牌</th><th style="text-align:right">营业额 / 元</th><th style="text-align:right">门店数</th><th style="text-align:right">平均营业额 / 元</th></tr></thead><tbody>';
+    h += '<table class="store-table brand-tree"><thead><tr><th>品牌 / 门店</th><th>城市</th><th style="text-align:right">营业额 / 元</th><th style="text-align:right">利润 / 元</th></tr></thead><tbody>';
     r.brands.forEach(function(b){
-      h += '<tr><td>'+b.name+'</td><td class="num">'+b.revenue+'</td><td class="num">'+b.storeCount+'</td><td class="num">'+b.avg+'</td></tr>';
+      h += '<tr class="brand-row"><td>'+b.name+'<i class="brand-badge">'+b.storeCount+' 家门店 · 平均 '+b.avg+'</i></td><td></td><td class="num">'+b.revenue+'</td><td class="num">'+moneyText(round2(parseMoney(b.revenue)*0.22))+'</td></tr>';
+      b.stores.forEach(function(st){
+        h += '<tr><td class="indent">'+st.name+'</td><td>'+st.city+'</td><td class="num">'+st.revenue+'</td><td class="num">'+moneyText(round2(parseMoney(st.revenue)*0.22))+'</td></tr>';
+      });
     });
-    h += '</tbody></table>';
-    h += '<table class="store-table"><thead><tr><th>所属门店</th><th>品牌</th><th>城市</th><th style="text-align:right">营业额 / 元</th><th style="text-align:right">利润 / 元</th></tr></thead><tbody>';
-    r.brands.forEach(function(b){ b.stores.forEach(function(st){
-      h += '<tr><td>'+st.name+'</td><td>'+b.name+'</td><td>'+st.city+'</td><td class="num">'+st.revenue+'</td><td class="num">'+moneyText(round2(parseMoney(st.revenue)*0.22))+'</td></tr>';
-    }); });
     h += '</tbody></table>';
     document.getElementById('bizModalBody').innerHTML = h;
     var body = document.getElementById('bizModalBody');
@@ -1953,7 +1955,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     });
   });
 
-  var orderList = $('#orderList'), ORDER_MAX = 4;
+  var orderList = $('#orderList'), ORDER_MAX = 3;
   function pushOrder(brandName, storeName, amount, shortTime) {
     var item = document.createElement('div');
     item.className = 'oc-item new';
