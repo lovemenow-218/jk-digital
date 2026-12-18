@@ -25,6 +25,10 @@
 | docs/原型说明.md | 六套方案的版式、数据口径、交互规则 |
 | docs/方案七页面原型规范.md | 方案七六个页面的布局、指标公式与口径、数据库字段 |
 | docs/九按钮模块规划分析.md | 顶部九个入口的定位、业务模块设计、集团职能设计、优先级、口径及待确认事项（规划建议，未实施） |
+| docs/PROJECT_MEMORY.md | ChatGPT 整理并上传的 JK Digital 项目记忆、已确认决策和待办 |
+| docs/API_INTEGRATION_SPEC.md | ChatGPT 整理并上传的自研财务系统 Open API 集成规范 V1.0 草案 |
+| docs/财务系统API开发任务清单.md | ChatGPT 整理并上传的财务系统与 JK Digital 双方开发任务及验收清单 |
+| api/openapi-v1.yaml | ChatGPT 整理并上传的 OpenAPI 3.1 接口契约初稿（代表性接口，待补齐） |
 | memory/ | 项目工作记忆（每日工作记录） |
 | conversations/对话记录.md | 需求沟通全过程记录（用户与助手的往来消息，按时间排列） |
 | conversations/原始会话记录.jsonl | 会话的原始记录文件（含工具调用与成员回报） |
