@@ -34,7 +34,12 @@
 | api/openapi-v1.yaml | ChatGPT 整理并上传的 OpenAPI 3.1 接口契约初稿（代表性接口，待补齐） |
 | memory/ | 项目工作记忆（每日工作记录） |
 | conversations/对话记录.md | 需求沟通全过程记录（用户与助手的往来消息，按时间排列） |
-| conversations/原始会话记录.jsonl | 会话的原始记录文件（含工具调用与成员回报） |
+| conversations/原始会话记录.jsonl | WorkBuddy 会话的原始记录文件（含工具调用与成员回报） |
+| conversations/旧会话-餐酒吧大屏文档分析与开发完善.md | 旧工作区会话 18 轮完整整理（迁移时归档） |
+| conversations/旧会话-原始日志.jsonl | 旧工作区会话的原始事件日志（15.9MB） |
+| conversations/dsh-sessions/ | DSH 各会话的原始事件日志 .jsonl（f84a1ab7 当前会话、ee55caad、68e1eb66、417e2596）与 index.json |
+| docs/迁移接续说明.md | 旧会话迁移到本工作区的接续说明（中断原因、停在哪、待办） |
+| docs/附件-用户屏幕截图-2560x1392.jpg | 旧会话最后一轮用户发的屏幕截图（2560×1392） |
 
 ## 预览方式
 

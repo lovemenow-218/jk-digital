@@ -1,0 +1,30 @@
+{
+ "session-417e2596-c11e-493e-a2a9-cdb178031f84": {
+  "title": "数据大屏是否需要后台管理",
+  "created": 1797776209993,
+  "last": 1797776283043,
+  "userCount": 1,
+  "bytes": 84407
+ },
+ "session-68e1eb66-0e60-42d9-af85-b5493aeca78c": {
+  "title": "修复截图报错与推送403",
+  "created": 1797729889589,
+  "last": 1797736411907,
+  "userCount": 2,
+  "bytes": 4718113
+ },
+ "session-ee55caad-0d91-4a66-8688-85687067f6b0": {
+  "title": "对话迁移及推送与界面问题",
+  "created": 1797693832518,
+  "last": 1797759806630,
+  "userCount": 8,
+  "bytes": 2301098
+ },
+ "session-f84a1ab7-58b0-4dfb-9590-a6e8b58bb882": {
+  "title": "修复推送403并新增品牌门店切换",
+  "created": 1797737583643,
+  "last": 1797780892041,
+  "userCount": 11,
+  "bytes": 8888412
+ }
+}
