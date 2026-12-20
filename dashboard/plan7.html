@@ -1285,7 +1285,7 @@ function renderLine() {
   for (var g = 0; g < 3; g++) { var gy = T + (B - T) * g / 2; s += '<line x1="' + L + '" y1="' + gy + '" x2="' + R + '" y2="' + gy + '" stroke="rgba(0,229,255,0.10)" stroke-width="1"/>'; }
   s += '<path d="' + areaD + '" fill="url(#areaGrad)"/>';
   s += '<path d="' + lineD + '" fill="none" stroke="#00e5ff" stroke-width="' + (pv ? 2 : 2.6) + '" stroke-linejoin="round" stroke-linecap="round" style="filter:drop-shadow(0 0 4px rgba(0,229,255,0.8))"/>';
-  var step = n > 8 ? 2 : 1;
+  var step = n > 10 ? 3 : (n > 8 ? 2 : 1);
   pts.forEach(function(p, i) {
     s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (pv ? 2.6 : 3.4) + '" fill="#eaffff" stroke="#00e5ff" stroke-width="1.2"/>';
     if (i % step === 0 || i === n - 1) s += '<text x="' + p[0].toFixed(1) + '" y="' + labelY.toFixed(1) + '" fill="#7fb0d4" font-size="' + labelFs.toFixed(2) + '" text-anchor="' + (i === 0 ? 'start' : (i === n - 1 ? 'end' : 'middle')) + '">' + labels[i] + '</text>';
