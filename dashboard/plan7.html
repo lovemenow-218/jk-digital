@@ -671,10 +671,30 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-filterbar { display:flex; flex-wrap:wrap; align-items:center; gap:9px 18px; margin-top:11px; padding:10px 14px; border:1px solid rgba(var(--ac-rgb),.2); border-radius:9px; background:rgba(6,23,51,.82); }
 .np-filter-group { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
 .np-filter-group > label { color:#779fbe; font-size:10.5px; letter-spacing:.4px; margin-right:2px; }
-.np-scope { margin-left:auto; }
-.np-sel { cursor:pointer; padding:3px 8px; border:1px solid rgba(var(--ac-rgb),.3); border-radius:5px; background:rgba(8,30,64,.7); color:#d9f3ff; font-family:inherit; font-size:11px; line-height:1.5; color-scheme:dark; }
-.np-sel:hover { border-color:var(--ac); }
-.np-scope-note { margin-top:6px; font-size:11px; line-height:1.6; color:#8fc4e2; }
+.np-scope { margin-left:auto; position:relative; }
+.np-scope-btn { appearance:none; cursor:pointer; padding:3px 10px; border:1px solid rgba(var(--ac-rgb),.35); border-radius:5px; background:rgba(8,30,64,.7); color:#d9f3ff; font-family:inherit; font-size:11px; line-height:1.5; }
+.np-scope-btn:hover, .np-scope-btn[aria-expanded="true"] { border-color:var(--ac); color:#eaffff; }
+.np-scope-btn i { font-style:normal; opacity:.7; margin-left:2px; }
+.np-picker { position:absolute; top:calc(100% + 6px); right:0; z-index:80; width:300px; padding:8px; border:1px solid rgba(var(--ac-rgb),.45); border-radius:8px; background:rgba(4,18,42,.98); box-shadow:0 8px 30px rgba(0,0,0,.5); }
+.np-picker[hidden] { display:none; }
+.np-picker-search { width:100%; box-sizing:border-box; height:26px; margin-bottom:6px; }
+.np-picker-list { max-height:min(300px,42vh); overflow-y:auto; display:flex; flex-direction:column; gap:2px; }
+.np-picker-row { display:flex; align-items:center; gap:6px; width:100%; text-align:left; cursor:pointer; appearance:none; border:0; background:transparent; color:#cfe9f8; font-family:inherit; font-size:11px; padding:4px 6px; border-radius:4px; }
+.np-picker-row:hover { background:rgba(var(--ac-rgb),.14); color:#eaffff; }
+.np-picker-row.active { background:rgba(var(--ac-rgb),.2); color:#eaffff; font-weight:700; }
+.np-picker-row span { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.np-picker-row em { font-style:normal; color:#7dffef; font-variant-numeric:tabular-nums; font-size:10.5px; }
+.np-picker-row small { color:#7098b5; font-size:9.5px; }
+.np-picker-brand { font-weight:700; }
+.np-picker-store { padding-left:22px; }
+.np-scope-note { margin-top:6px; font-size:11px; line-height:1.6; color:#8fc4e2; display:flex; align-items:center; flex-wrap:wrap; gap:4px; }
+.np-crumb { appearance:none; border:0; background:transparent; padding:0; cursor:pointer; color:#9fd0ea; font-family:inherit; font-size:11px; }
+.np-crumb:hover { color:#eaffff; text-decoration:underline; }
+.np-crumb.active { color:#eaffff; font-weight:700; }
+.np-crumb-sep { color:#4d7490; }
+.np-scope-info { margin-left:6px; color:#8fc4e2; }
+.np-pick-row { cursor:pointer; }
+.np-pick-row:hover td { background:rgba(var(--ac-rgb,0,229,255),.10); }
 .np-field { appearance:none; outline:none; height:29px; min-width:110px; padding:0 9px; border:1px solid rgba(var(--ac-rgb),.24); border-radius:5px; background:rgba(4,18,42,.8); color:#d4effc; font-family:inherit; font-size:11px; }
 .np-field::placeholder { color:#5f88a8; }
 .np-field:focus { border-color:var(--ac); box-shadow:0 0 0 2px rgba(var(--ac-rgb),.12); }
@@ -2194,25 +2214,41 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   }
   var SCOPE_BIZ = { bar: '酒吧', live: 'live house', folk: '民谣', dining: '餐酒', market: '超市' };
   var SCOPE = {};
-  function scopeState(key) { if (!SCOPE[key]) SCOPE[key] = { mode: 'overview', brand: '', store: '' }; return SCOPE[key]; }
+  function scopeState(key) { if (!SCOPE[key]) SCOPE[key] = { brand: '', store: '' }; return SCOPE[key]; }
   function scopePick(key) {
     var biz = SCOPE_BIZ[key], st = scopeState(key), brands = getBrandRows(biz);
-    if (!brands.length) return null;
-    if (st.mode === 'overview') return { mode: 'overview' };
+    if (!brands.length || !st.brand) return { level: 'overview' };
     var b = brands.filter(function (x) { return x.name === st.brand; })[0];
-    if (!b) { b = brands[0]; st.brand = b.name; }
-    if (st.mode === 'brand') return { mode: 'brand', brand: b, rev: b.rev };
-    var stores = getStoreRows(biz).filter(function (x) { return x.brand === b.name; });
-    var s = stores.filter(function (x) { return x.name === st.store; })[0];
-    if (!s) { s = stores[0]; if (s) st.store = s.name; }
-    if (!s) { st.mode = 'brand'; return { mode: 'brand', brand: b, rev: b.rev }; }
-    return { mode: 'store', brand: b, store: s, rev: s.rev };
+    if (!b) { st.brand = ''; st.store = ''; return { level: 'overview' }; }
+    if (!st.store) return { level: 'brand', brand: b, rev: b.rev };
+    var s = getStoreRows(biz).filter(function (x) { return x.brand === b.name && x.name === st.store; })[0];
+    if (!s) { st.store = ''; return { level: 'brand', brand: b, rev: b.rev }; }
+    return { level: 'store', brand: b, store: s, rev: s.rev };
   }
   function scopeNote(key) {
     var biz = SCOPE_BIZ[key], p = scopePick(key), tot = parseNum(getBiz(biz).revenue);
-    if (!p || p.mode === 'overview') return '当前查看：' + biz + ' 总览 / ' + getBrandRows(biz).length + ' 个品牌 / ' + getStoreRows(biz).length + ' 家门店';
-    if (p.mode === 'brand') return '当前查看：品牌 ' + p.brand.name + ' / ' + p.brand.stores + ' 家门店 / 营业额 ¥' + p.brand.revText + '（占' + biz + ' ' + (p.brand.rev / tot * 100).toFixed(1) + '%）';
-    return '当前查看：门店 ' + p.store.name + ' / 品牌 ' + p.brand.name + ' / ' + p.store.city + ' / 营业额 ¥' + p.store.revText + '（占' + biz + ' ' + (p.store.rev / tot * 100).toFixed(1) + '%）';
+    if (!p || p.level === 'overview') return '<span class="np-crumb">' + biz + ' 总览</span><span class="np-scope-info">' + getBrandRows(biz).length + ' 个品牌 / ' + getStoreRows(biz).length + ' 家门店</span>';
+    var h = '<button type="button" class="np-crumb" data-pick-brand="" data-pick-store="">' + biz + '</button><span class="np-crumb-sep">/</span>';
+    if (p.level === 'brand') {
+      h += '<span class="np-crumb active">' + esc(p.brand.name) + '</span><span class="np-scope-info">' + p.brand.stores + ' 家门店 / 营业额 ¥' + p.brand.revText + '（占' + biz + ' ' + (p.brand.rev / tot * 100).toFixed(1) + '%）</span>';
+    } else {
+      h += '<button type="button" class="np-crumb" data-pick-brand="' + esc(p.brand.name) + '" data-pick-store="">' + esc(p.brand.name) + '</button><span class="np-crumb-sep">/</span><span class="np-crumb active">' + esc(p.store.name) + '</span>';
+      h += '<span class="np-scope-info">' + esc(p.store.city) + ' / 营业额 ¥' + p.store.revText + '（占' + biz + ' ' + (p.store.rev / tot * 100).toFixed(1) + '%）</span>';
+    }
+    return h;
+  }
+  function scopePicker(pageKey) {
+    var biz = SCOPE_BIZ[pageKey], st = scopeState(pageKey), brands = getBrandRows(biz), rows = '';
+    rows += '<button type="button" class="np-picker-row np-picker-all' + (!st.brand ? ' active' : '') + '" data-pick-brand="" data-pick-store="" data-q="">总览</button>';
+    brands.forEach(function (b) {
+      var q = b.name.toLowerCase();
+      rows += '<button type="button" class="np-picker-row np-picker-brand' + (st.brand === b.name && !st.store ? ' active' : '') + '" data-pick-brand="' + esc(b.name) + '" data-pick-store="" data-q="' + esc(q) + '"><span>' + esc(b.name) + '</span><em>¥' + b.revText + '</em><small>' + b.stores + ' 店</small></button>';
+      getStoreRows(biz).filter(function (x) { return x.brand === b.name; }).forEach(function (st2) {
+        var q2 = (b.name + ' ' + st2.name + ' ' + st2.city).toLowerCase();
+        rows += '<button type="button" class="np-picker-row np-picker-store' + (st.brand === b.name && st.store === st2.name ? ' active' : '') + '" data-pick-brand="' + esc(b.name) + '" data-pick-store="' + esc(st2.name) + '" data-q="' + esc(q2) + '"><span>' + esc(st2.name) + '</span><em>¥' + st2.revText + '</em><small>' + esc(st2.city) + '</small></button>';
+      });
+    });
+    return '<div class="np-picker" hidden><input class="np-field np-picker-search" type="search" placeholder="搜索品牌或门店" autocomplete="off" aria-label="搜索品牌或门店"><div class="np-picker-list">' + rows + '</div></div>';
   }
   function timebar(pageKey) {
     var opts = ['今日', '昨日', '本周', '本月'];
@@ -2220,17 +2256,9 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var left = '<div class="np-filter-group"><label>时间对比</label><div class="np-select">' + opts.map(function (o) { return '<button type="button" class="np-choice np-tbtn' + (o === cur ? ' active' : '') + '" data-range="' + o + '">' + o + '</button>'; }).join('') + '</div></div>';
     var right = '';
     if (pageKey && SCOPE_BIZ[pageKey]) {
-      var st = scopeState(pageKey), biz = SCOPE_BIZ[pageKey], brands = getBrandRows(biz);
-      var valid = brands.filter(function (x) { return x.name === st.brand; })[0];
-      if (st.mode !== 'overview' && !valid) st.brand = brands.length ? brands[0].name : '';
-      if (st.mode === 'overview') st.brand = '';
-      var stores = st.mode === 'store' && st.brand ? getStoreRows(biz).filter(function (x) { return x.brand === st.brand; }) : [];
-      if (st.mode === 'store' && stores.length && !stores.some(function (x) { return x.name === st.store; })) st.store = stores[0].name;
-      var modes = [['overview', '总览'], ['brand', '品牌'], ['store', '门店']].map(function (m) { return '<button type="button" class="np-choice np-scope-mode' + (st.mode === m[0] ? ' active' : '') + '" data-scope-mode="' + m[0] + '">' + m[1] + '</button>'; }).join('');
-      var sel = '';
-      if (st.mode !== 'overview') sel += '<select class="np-sel np-scope-brand" aria-label="选择品牌">' + brands.map(function (x) { return '<option value="' + esc(x.name) + '"' + (x.name === st.brand ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') + '</select>';
-      if (st.mode === 'store') sel += '<select class="np-sel np-scope-store" aria-label="选择门店">' + stores.map(function (x) { return '<option value="' + esc(x.name) + '"' + (x.name === st.store ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') + '</select>';
-      right = '<div class="np-filter-group np-scope"><label>查看范围</label><div class="np-select">' + modes + '</div>' + sel + '</div>';
+      var pk = scopePick(pageKey);
+      var btnText = pk.level === 'store' ? pk.store.name : (pk.level === 'brand' ? pk.brand.name : '总览');
+      right = '<div class="np-filter-group np-scope"><label>查看范围</label><button type="button" class="np-scope-btn" data-scope-btn aria-expanded="false">' + esc(btnText) + ' <i>▾</i></button>' + scopePicker(pageKey) + '</div>';
     }
     var out = '<div class="np-filterbar">' + left + right + '</div>';
     if (pageKey && SCOPE_BIZ[pageKey]) out += '<div class="np-scope-note">' + scopeNote(pageKey) + '</div>';
@@ -2249,7 +2277,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   function applyScope(key) {
     if (!SCOPE_BIZ[key]) return;
     var p = scopePick(key);
-    if (!p || p.mode === 'overview') return;
+    if (!p || p.level === 'overview') return;
     var biz = SCOPE_BIZ[key], tot = parseNum(getBiz(biz).revenue), f = p.rev / tot;
     if (!(f > 0)) return;
     var nodes = [], nd, walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
@@ -2260,6 +2288,24 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       if (par && par.closest && par.closest('.np-filterbar,.np-scope-note,table')) return;
       node.nodeValue = scaleMoneyText(node.nodeValue, f);
     });
+  }
+  function filterPicker(pk, q) {
+    var rows = pk.querySelectorAll('.np-picker-row'), n = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i], qq = r.getAttribute('data-q') || '';
+      if (r.classList.contains('np-picker-all')) qq = '';
+      var hide = q && qq.indexOf(q) < 0;
+      r.hidden = hide ? true : false;
+      if (!hide) n++;
+    }
+    var nEl = pk.querySelector('.np-picker-none');
+    if (!nEl) { nEl = document.createElement('div'); nEl.className = 'np-picker-none'; nEl.style.cssText = 'padding:6px;color:#7098b5;font-size:11px;'; pk.querySelector('.np-picker-list').appendChild(nEl); }
+    nEl.textContent = n === 0 ? '无匹配的品牌或门店' : '';
+  }
+  function closePicker() {
+    if (!root) return;
+    root.querySelectorAll('.np-picker').forEach(function (pk) { pk.hidden = true; });
+    root.querySelectorAll('.np-scope-btn').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
   }
   function card(span, title, kicker, extra, body) {
     return '<section class="np-card np-' + span + '"><div class="np-card-h"><div><div class="np-kicker">' + (kicker || '') + '</div><h3>' + title + '</h3></div>' + (extra ? '<div class="np-tagline">' + extra + '</div>' : '') + '</div>' + body + '</section>';
@@ -2300,7 +2346,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     ];
     var storeHTML = storeRows.map(function (s, i) {
       var badG = s[5].charAt(0) === '-', badB = parseFloat(s[4]) < 92;
-      return '<tr class="np-store-tr" data-i="' + i + '"><td><span class="np-rank-no ' + (i < 3 ? 'top' : '') + '" style="margin-right:7px">' + (i + 1) + '</span><b>' + s[0] + '</b><small style="display:inline;margin-left:8px">' + s[1] + '</small></td><td class="n">¥' + s[2] + '</td><td class="n">' + s[3] + '</td><td class="n ' + (badB ? 'warn' : '') + '">' + s[4] + '</td><td class="n ' + (badG ? 'bad' : 'good') + '">' + s[5] + '</td><td>' + (s[6] ? pill(s[6], 'warn') : pill('正常', 'ok')) + '</td></tr>';
+      return '<tr class="np-store-tr np-pick-row" data-i="' + i + '" data-pick-brand-name="' + esc(s[1]) + '" data-pick-store-name="' + esc(s[0]) + '"><td><span class="np-rank-no ' + (i < 3 ? 'top' : '') + '" style="margin-right:7px">' + (i + 1) + '</span><b>' + s[0] + '</b><small style="display:inline;margin-left:8px">' + s[1] + '</small></td><td class="n">¥' + s[2] + '</td><td class="n">' + s[3] + '</td><td class="n ' + (badB ? 'warn' : '') + '">' + s[4] + '</td><td class="n ' + (badG ? 'bad' : 'good') + '">' + s[5] + '</td><td>' + (s[6] ? pill(s[6], 'warn') : pill('正常', 'ok')) + '</td></tr>';
     }).join('');
     var body = hero('业务入口 01 / 酒水驱动型夜间经营', '酒吧经营驾驶舱', '把酒水结构、会员储值与成本保本连成一条线：先看真实消耗，再看离保本多远、哪家店在赚钱。') + timebar('bar') +
       kpis([
@@ -2379,7 +2425,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       card('s4', '营销活动与会员', 'P1 / 拉新能否变长期顾客', '', '<div class="np-facts"><div class="np-fact acc"><span>本期营销投入</span><b>¥18.0万</b></div><div class="np-fact"><span>新增会员</span><b>1,246</b></div><div class="np-fact"><span>新客占比</span><b>38.4%</b></div><div class="np-fact"><span>复购率</span><b>29.6%</b></div><div class="np-fact"><span>活动核销率</span><b>64.2%</b></div><div class="np-fact good"><span>预售带动现场客单</span><b>¥94.0</b></div></div>') +
       card('s4', '商品库存与损耗', 'P1 / 高峰断货与积压都损失利润', '', '<div class="np-facts"><div class="np-fact acc"><span>备货满足率</span><b>92.4%</b></div><div class="np-fact warn"><span>高峰缺货</span><b>2品</b></div><div class="np-fact"><span>库存周转</span><b>22天</b></div><div class="np-fact"><span>库存金额</span><b>¥86.4万</b></div><div class="np-fact warn"><span>损耗率</span><b>1.9%</b></div><div class="np-fact"><span>赠饮成本</span><b>¥2.8万</b></div></div>') +
       card('s4', '排班人效与门店对比', 'P1 / 同类型场次才可直接比较', '', '<div class="np-facts"><div class="np-fact"><span>每场服务人手</span><b>11.8人</b></div><div class="np-fact"><span>兼职占比</span><b>34%</b></div><div class="np-fact warn"><span>加班工时占比</span><b>6.2%</b></div><div class="np-fact acc"><span>场均现场营业额</span><b>¥38,130</b></div><div class="np-fact"><span>场均现场人效</span><b>¥3,231</b></div><div class="np-fact"><span>排班满足率</span><b>91.8%</b></div></div>') +
-      '</div>' + roadmap(['P1 持门店演出比价', 'P1 排班与兼职成本归因', 'P2 会员粉丝运营', '票务平台导出与对账', '门禁核销与 POS 场次关联']);
+      '</div><div class="np-layout">' + card('s12', '品牌与门店明细', 'P0 / 原表品牌与门店', '按营业额排序', brandSummaryTable('live house') + storeTable('live house')) + '</div>' + roadmap(['P1 持门店演出比价', 'P1 排班与兼职成本归因', 'P2 会员粉丝运营', '票务平台导出与对账', '门禁核销与 POS 场次关联']);
     root.innerHTML = '<div class="np-wrap np np-live">' + body + '</div>';
     var detail = root.querySelector('#liveShowDetail');
     function showDetail(id) {
@@ -2411,13 +2457,13 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   function brandSummaryTable(biz) {
     var rows = getBrandRows(biz).map(function (b) {
       var avg = b.stores ? Math.round(b.rev / b.stores) : b.rev;
-      return '<tr><td><b>' + esc(b.name) + '</b></td><td class="n">¥' + b.revText + '</td><td class="n">' + b.stores + '</td><td class="n">¥' + nf(avg, 2) + '</td></tr>';
+      return '<tr class="np-pick-row" data-pick-brand-name="' + esc(b.name) + '"><td><b>' + esc(b.name) + '</b></td><td class="n">¥' + b.revText + '</td><td class="n">' + b.stores + '</td><td class="n">¥' + nf(avg, 2) + '</td></tr>';
     }).join('');
     return '<div class="np-table-scroll"><table><thead><tr><th>品牌（原表）</th><th class="n">营业额</th><th class="n">门店数</th><th class="n">平均营业额</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
   function storeTable(biz) {
     var rows = getStoreRows(biz).map(function (s) {
-      return '<tr><td><b>' + esc(s.name) + '</b><small style="display:block;color:#7098b5;font-size:9px">' + esc(s.brand) + ' / ' + esc(s.city) + '</small></td><td class="n">¥' + s.revText + '</td></tr>';
+      return '<tr class="np-pick-row" data-pick-brand-name="' + esc(s.brand) + '" data-pick-store-name="' + esc(s.name) + '"><td><b>' + esc(s.name) + '</b><small style="display:block;color:#7098b5;font-size:9px">' + esc(s.brand) + ' / ' + esc(s.city) + '</small></td><td class="n">¥' + s.revText + '</td></tr>';
     }).join('');
     return '<div class="np-table-scroll" style="margin-top:8px"><table><thead><tr><th>门店 / 品牌 / 城市</th><th class="n">营业额（原表）</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
@@ -2438,7 +2484,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var cfg = { A: { en: ['P0 经营总览', 'P0 酒水结构与会员', 'P0 成本保本与门店', 'P1 分时段客流', 'P1 演艺成本归集'], dis: ['票务大盘', '演出收入占比', '艺人 ROI'] }, B: { en: ['P0 场次日历', 'P0 票务或包场台账', 'P0 单场贡献', 'P0 专属与分摊成本', 'P1 到场/取消/定金'], dis: ['重票务中台', '艺人 ROI', '酒水会员大盘'] }, C: { en: ['P0 菜单毛利', 'P0 食材成本损耗', 'P0 时段与台位', 'P0 保本与门店', 'P1 轻量演艺成本'], dis: ['票务大盘', '演出 ROI', '艺人 ROI'] } };
     var selectedModel = null;
     var stores = getStoreRows('民谣'), maxRev = stores.length ? stores[0].rev : 1;
-    var storeRows = stores.map(function (s, i) { return '<tr><td><span class="np-rank-no ' + (i < 3 ? 'top' : '') + '" style="margin-right:7px">' + (i + 1) + '</span><b>' + esc(s.name) + '</b><small>' + s.city + '</small></td><td class="n">¥' + s.revText + '</td><td><span class="np-track" style="display:inline-block;width:92px;vertical-align:middle"><i class="np-fill" style="width:' + (s.rev / maxRev * 100).toFixed(1) + '%"></i></span></td></tr>'; }).join('');
+    var storeRows = stores.map(function (s, i) { return '<tr class="np-pick-row" data-pick-brand-name="' + esc(s.brand) + '" data-pick-store-name="' + esc(s.name) + '"><td><span class="np-rank-no ' + (i < 3 ? 'top' : '') + '" style="margin-right:7px">' + (i + 1) + '</span><b>' + esc(s.name) + '</b><small>' + s.city + '</small></td><td class="n">¥' + s.revText + '</td><td><span class="np-track" style="display:inline-block;width:92px;vertical-align:middle"><i class="np-fill" style="width:' + (s.rev / maxRev * 100).toFixed(1) + '%"></i></span></td></tr>'; }).join('');
     var body = hero('业务入口 03 / 名称不是经营模型', '民谣经营驾驶舱', '先确认是驻唱餐饮、按场次演出还是文艺餐饮。模型未定前，先搭可切换的页面骨架，不用演出口径替它下结论。') + timebar('folk') +
       kpis([
         ['期间营业额', '¥4,280,000.00', '原表口径 / 6 店 1 品牌', 'acc'],
@@ -2524,7 +2570,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       return '<tr><td><b>' + c[0] + '</b></td><td class="n">¥' + nf(amt, 2) + '</td><td class="n ' + (c[2] >= 22 ? 'good' : 'warn') + '">' + c[2].toFixed(1) + '%</td><td class="n">' + c[3].toFixed(1) + '%</td><td class="n ' + (c[4] > 60 ? 'warn' : '') + '">' + c[4] + '天</td><td><span class="np-pill ' + c[6] + '">' + c[5] + '</span></td></tr>';
     }).join('');
     var stores = getStoreRows('超市'), maxRev = stores[0].rev;
-    var storeRows = stores.slice(0, 7).map(function (s, i) { return '<div class="np-bar-row" style="grid-template-columns:18px minmax(125px,1.3fr) 1.3fr 62px"><span class="np-rank-no ' + (i < 3 ? 'top' : '') + '">' + (i + 1) + '</span><span style="color:#d5edf9">' + esc(s.name) + '<small style="display:block;color:#7098b5;font-size:9px">' + s.brand + ' / ' + s.city + '</small></span><span class="np-track"><i class="np-fill" style="width:' + (s.rev / maxRev * 100).toFixed(1) + '%"></i></span><b>¥' + s.revText + '</b></div>'; }).join('');
+    var storeRows = stores.slice(0, 7).map(function (s, i) { return '<div class="np-bar-row np-pick-row" data-pick-brand-name="' + esc(s.brand) + '" data-pick-store-name="' + esc(s.name) + '" style="grid-template-columns:18px minmax(125px,1.3fr) 1.3fr 62px"><span class="np-rank-no ' + (i < 3 ? 'top' : '') + '">' + (i + 1) + '</span><span style="color:#d5edf9">' + esc(s.name) + '<small style="display:block;color:#7098b5;font-size:9px">' + s.brand + ' / ' + s.city + '</small></span><span class="np-track"><i class="np-fill" style="width:' + (s.rev / maxRev * 100).toFixed(1) + '%"></i></span><b>¥' + s.revText + '</b></div>'; }).join('');
     var body = hero('业务入口 05 / 独立零售口径', '超市零售经营驾驶舱', '用品类、SKU、库存周转、缺货损耗和促销净贡献看零售。这里不沿用夜场的台位、翻台、RevPASH 或演出指标。') + timebar('market') +
       kpis([
         ['营业收入', '¥2,930,000.00', '9 家门店 / 3 个品牌 / 原表口径', 'acc'],
@@ -2885,10 +2931,41 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     activeKey = null; document.title = originalTitle; root.scrollTop = 0;
   }
   document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('.np-scope')) closePicker();
     var tb = e.target.closest && e.target.closest('.np-tbtn[data-range]');
     if (tb && activeKey) { RANGE[activeKey] = tb.getAttribute('data-range'); openPage(activeKey); return; }
-    var sm = e.target.closest && e.target.closest('.np-scope-mode[data-scope-mode]');
-    if (sm && activeKey && SCOPE_BIZ[activeKey]) { scopeState(activeKey).mode = sm.getAttribute('data-scope-mode'); openPage(activeKey, true); return; }
+    var sb = e.target.closest && e.target.closest('.np-scope-btn');
+    if (sb && activeKey) {
+      var pk = sb.parentNode.querySelector('.np-picker');
+      var open = pk && pk.hidden;
+      closePicker();
+      if (pk && open) { pk.hidden = false; sb.setAttribute('aria-expanded', 'true'); var inp = pk.querySelector('.np-picker-search'); if (inp) { inp.value = ''; filterPicker(pk, ''); inp.focus(); } }
+      return;
+    }
+    var pr = e.target.closest && e.target.closest('.np-picker-row');
+    if (pr && activeKey && SCOPE_BIZ[activeKey]) {
+      var stp = scopeState(activeKey);
+      stp.brand = pr.getAttribute('data-pick-brand') || '';
+      stp.store = pr.getAttribute('data-pick-store') || '';
+      openPage(activeKey, true);
+      return;
+    }
+    var cr = e.target.closest && e.target.closest('.np-crumb');
+    if (cr && activeKey && SCOPE_BIZ[activeKey]) {
+      var stc = scopeState(activeKey);
+      stc.brand = cr.getAttribute('data-pick-brand') || '';
+      stc.store = '';
+      openPage(activeKey, true);
+      return;
+    }
+    var dr = e.target.closest && e.target.closest('.np-pick-row');
+    if (dr && activeKey && SCOPE_BIZ[activeKey]) {
+      var std = scopeState(activeKey);
+      if (dr.hasAttribute('data-pick-brand-name')) std.brand = dr.getAttribute('data-pick-brand-name');
+      if (dr.hasAttribute('data-pick-store-name')) std.store = dr.getAttribute('data-pick-store-name');
+      openPage(activeKey, true);
+      return;
+    }
     var go = e.target.closest && e.target.closest('[data-goto]');
     if (go) { e.preventDefault(); openPage(go.getAttribute('data-goto')); return; }
     var home = e.target.closest && e.target.closest('[data-home]');
@@ -2896,14 +2973,18 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var nine = e.target.closest && e.target.closest('.nine-tab[data-page]');
     if (nine) { e.preventDefault(); openPage(nine.getAttribute('data-page')); }
   });
-  document.addEventListener('change', function (e) {
-    if (!activeKey || !SCOPE_BIZ[activeKey]) return;
-    var st = scopeState(activeKey);
-    if (e.target.classList.contains('np-scope-brand')) { st.brand = e.target.value; if (st.mode === 'store') st.store = ''; openPage(activeKey, true); return; }
-    if (e.target.classList.contains('np-scope-store')) { st.store = e.target.value; openPage(activeKey, true); return; }
+  document.addEventListener('input', function (e) {
+    if (e.target && e.target.classList && e.target.classList.contains('np-picker-search')) {
+      var pk = e.target.closest('.np-picker');
+      if (pk) filterPicker(pk, e.target.value.trim().toLowerCase());
+    }
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && activeKey && !e.isComposing) goHome();
+    if (e.key === 'Escape' && activeKey && !e.isComposing) {
+      var anyOpen = root.querySelector('.np-picker:not([hidden])');
+      if (anyOpen) { closePicker(); return; }
+      goHome();
+    }
     if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.id === 'brandHome') { e.preventDefault(); goHome(); }
   });
   var brand = document.querySelector('.brand-title');
