@@ -138,7 +138,7 @@ h1 { margin:0; font-size:clamp(20px,2vw,34px); font-weight:700; letter-spacing:c
 .chart .cbody { position:relative; flex:1; min-height:0; }
 
 .donut-wrap { display:flex; align-items:center; justify-content:center; gap:clamp(6px,.7vw,14px); height:100%; padding:0 clamp(8px,.7vw,14px); }
-.donut-wrap svg { width:clamp(110px,min(10.5vw,28vh),220px); height:auto; aspect-ratio:1 / 1; flex:0 0 auto; }
+.donut-wrap svg { width:auto; height:100%; max-width:100%; aspect-ratio:1 / 1; flex:0 0 auto; }
 .donut-seg { cursor:pointer; transition:stroke-width .18s,opacity .18s; }
 .donut-seg:hover { stroke-width:15; opacity:1; }
 .donut-seg:not(:hover) { opacity:.78; }
@@ -366,6 +366,10 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .live-dot { width:7px; height:7px; border-radius:50%; background:#7dffef; box-shadow:0 0 9px #7dffef; }
 
 .board { display:grid; grid-template-columns:minmax(0,24fr) minmax(0,49fr) minmax(0,27fr); grid-template-rows:minmax(0,1fr); gap:clamp(8px,.8vw,14px); padding:0 clamp(10px,1vw,18px) clamp(8px,1vh,14px); }
+/* 超宽屏（2560 等）：两侧卡片收窄、中间地图加宽 */
+@media (min-width: 2200px) {
+  .board { grid-template-columns:minmax(0,20fr) minmax(0,58fr) minmax(0,22fr); }
+}
 .col { min-width:0; min-height:0; }
 .panel { position:relative; background:rgba(8,25,60,.94); border:1px solid rgba(0,229,255,.35); border-radius:10px;
   box-shadow:0 0 18px rgba(0,140,255,.18),inset 0 0 20px rgba(0,140,255,.07); }
@@ -409,7 +413,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .kpi small { display:block; font-size:9px; color:#ffd88a; }
 .kpi .blue { color:#bfe6ff; }
 #midCol .map-window { display:block; flex:1 1 auto; height:auto; min-height:0; border-radius:10px; --inset-h:min(38%,150px); }
-.mid-bottom { flex:0 0 clamp(118px,16.5vh,166px); display:grid; grid-template-columns:1fr 1.15fr; gap:clamp(7px,.7vw,12px); pointer-events:auto; }
+.mid-bottom { flex:0 0 clamp(118px,16.5vh,166px); min-height:0; display:grid; grid-template-columns:1fr 1.15fr; gap:clamp(7px,.7vw,12px); pointer-events:auto; }
 .mid-bottom .chart, .mid-bottom #chartDonut, .mid-bottom #chartLine { grid-column:auto !important; grid-row:auto !important; }
 .mid-bottom .chart { background:rgba(8,25,60,.94); border:1px solid rgba(0,229,255,.35); border-radius:10px; box-shadow:0 0 16px rgba(0,140,255,.16); overflow:hidden; }
 .panel-title { padding-top:clamp(6px,.65vh,9px); font-size:clamp(11px,.85vw,14px); font-weight:600; color:#bfe6ff; letter-spacing:1px; }
@@ -485,9 +489,9 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .risk-counts-vert { flex:0 0 auto; width:74px; display:flex; flex-direction:column; gap:6px; margin-bottom:0; }
 .risk-counts-vert .risk-count { flex:none; }
 .risk-alert-list { flex:1; min-width:0; overflow:hidden; position:relative; }
-.risk-alert-track { display:flex; flex-direction:column; animation:riskMarquee var(--marquee-dur,14s) linear infinite; }
+.risk-alert-track { display:flex; flex-direction:column; animation:riskMarquee var(--marquee-dur,14s) linear infinite; will-change:transform; }
 .risk-alert-list:hover .risk-alert-track { animation-play-state:paused; }
-@keyframes riskMarquee { from { transform:translateY(0); } to { transform:translateY(-50%); } }
+@keyframes riskMarquee { from { transform:translateY(0); } to { transform:translateY(calc(-1 * var(--marquee-shift, 180px))); } }
 .risk-alert-list::-webkit-scrollbar { display:none; }
 .risk-alert-list.static { overflow-y:auto; scrollbar-width:thin; scrollbar-color:rgba(0,229,255,.35) transparent; }
 .risk-alert-list.static::-webkit-scrollbar { display:block; width:4px; }
@@ -1239,8 +1243,15 @@ function renderLine() {
   for (var i = 0; i < 7; i++) vals.push(base * (0.70 + i * 0.055 + (i % 3 === 0 ? 0.05 : 0)));
   var max = Math.max.apply(null, vals) * 1.08;
   var pv = isPortraitView();
-  var VW = pv ? 235 : 300, VH = pv ? 120 : 224;
-  var L = pv ? 44 : 46, R = pv ? 224 : 290, T = pv ? 16 : 18, B = pv ? 104 : 188;
+  var host = document.getElementById('lineChart');
+  var box = host ? host.getBoundingClientRect() : null;
+  var VW = pv ? 235 : 300;
+  // viewBox 的高度按容器实际宽高比定，避免 preserveAspectRatio="none" 把文字压扁/拉宽
+  var VH = (box && box.width > 0 && box.height > 0) ? VW * box.height / box.width : (pv ? 120 : 224);
+  var L = VW * (pv ? 0.187 : 0.153), R = VW * (pv ? 0.953 : 0.967);
+  var T = VH * (pv ? 0.13 : 0.09), B = VH * (pv ? 0.86 : 0.82);
+  var labelY = VH * (pv ? 0.97 : 0.95);
+  var labelFs = (pv ? 9 : 11.5) * VW / (box && box.width > 0 ? box.width : VW);
   var pts = vals.map(function(v, i) { return [L + (R - L) * i / 6, B - (v / max) * (B - T)]; });
   var lineD = 'M' + pts.map(function(p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L');
   var areaD = lineD + ' L' + R + ' ' + B + ' L' + L + ' ' + B + ' Z';
@@ -1251,10 +1262,12 @@ function renderLine() {
   s += '<path d="' + lineD + '" fill="none" stroke="#00e5ff" stroke-width="' + (pv ? 2 : 2.6) + '" stroke-linejoin="round" stroke-linecap="round" style="filter:drop-shadow(0 0 4px rgba(0,229,255,0.8))"/>';
   pts.forEach(function(p, i) {
     s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (pv ? 2.6 : 3.4) + '" fill="#eaffff" stroke="#00e5ff" stroke-width="1.2"><title>' + WEEK_LABELS[i] + ' ' + formatMoney(vals[i]) + '</title></circle>';
-    if (i % 2 === 0) s += '<text x="' + p[0].toFixed(1) + '" y="' + (pv ? 118 : 212) + '" fill="#7fb0d4" font-size="' + (pv ? 9 : 12) + '" text-anchor="middle">' + WEEK_LABELS[i] + '</text>';
+    if (i % 2 === 0) s += '<text x="' + p[0].toFixed(1) + '" y="' + labelY.toFixed(1) + '" fill="#7fb0d4" font-size="' + labelFs.toFixed(2) + '" text-anchor="' + (i === 0 ? 'start' : (i === 6 ? 'end' : 'middle')) + '">' + WEEK_LABELS[i] + '</text>';
   });
   document.getElementById('lineChart').innerHTML = s;
 }
+if (window.ResizeObserver) { new ResizeObserver(renderLine).observe(document.getElementById('lineChart')); }
+window.addEventListener('resize', renderLine);
 
 // 区域平均营业额对比：按平均营业额从高到低排名，第一名在最上面
 function renderBar() {
@@ -1702,14 +1715,33 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var list = document.querySelector('.risk-alert-list');
     if(!list || list.dataset.marquee) return;
     list.dataset.marquee = '1';
-    var track = document.createElement('div');
-    track.className = 'risk-alert-track';
     var items = Array.prototype.slice.call(list.children);
     if(!items.length) return;
-    items.forEach(function(it){ track.appendChild(it); });
-    items.forEach(function(it){ track.appendChild(it.cloneNode(true)); });
+    var track = document.createElement('div');
+    track.className = 'risk-alert-track';
+    list.innerHTML = '';
     list.appendChild(track);
-    track.style.setProperty('--marquee-dur', Math.max(12, items.length * 4) + 's');
+    var N = items.length;
+    function addSet() { items.forEach(function(it){ track.appendChild(it.cloneNode(true)); }); }
+    function layout() {
+      while(track.firstChild) track.removeChild(track.firstChild);
+      addSet();
+      addSet();
+      var kids = track.children;
+      var period = kids[N].getBoundingClientRect().top - kids[0].getBoundingClientRect().top;
+      if(!(period > 1)) { track.style.setProperty('--marquee-shift', '180px'); return; }
+      // 复制到「可视区 + 一个完整周期」都被盖住，滚到 -period 时首尾正好接上，中间不留白
+      var sets = Math.ceil(list.clientHeight / period) + 1;
+      while(track.children.length < sets * N) addSet();
+      track.style.setProperty('--marquee-shift', period.toFixed(2) + 'px');
+      track.style.setProperty('--marquee-dur', Math.max(12, N * 4) + 's');
+    }
+    layout();
+    if(window.ResizeObserver) {
+      if(list._alertRO) list._alertRO.disconnect();
+      list._alertRO = new ResizeObserver(function(){ if(!list.classList.contains('static')) layout(); });
+      list._alertRO.observe(list);
+    } else window.addEventListener('resize', function(){ if(!list.classList.contains('static')) layout(); });
   }
 
   function buildMap() {
