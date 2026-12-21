@@ -807,7 +807,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-check-line { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:10.6px; padding:5px 0; border-bottom:1px dashed rgba(var(--ac-rgb),.1); }
 .np-check-line:last-child { border-bottom:0; }
 .np-check-line span { color:#b5d5e7; }
-/* AI 助手 */
+/* 金阔助手 */
 .np-ai-layout { display:grid; grid-template-columns:218px minmax(0,1fr) 288px; gap:12px; margin-top:11px; align-items:stretch; }
 .np-ai-side, .np-ai-right { min-height:0; align-self:stretch; }
 .np-ai-side h3, .np-ai-right h3 { color:#e7f7ff; font-size:14px; margin:0 0 10px; }
@@ -948,9 +948,9 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
       </nav>
       <div class="brand-title"><h1><em>金阔</em>财务系统数字大脑</h1></div>
       <nav class="head-corp" aria-label="集团管理入口">
-        <button type="button" class="nine-tab corp" data-page="rank">经营排行</button>
+        <button type="button" class="nine-tab corp" data-page="rank">经营分析</button>
         <button type="button" class="nine-tab corp" data-page="finance">财务中心</button>
-        <button type="button" class="nine-tab corp" data-page="ai">AI 助手</button>
+        <button type="button" class="nine-tab corp" data-page="ai">金阔助手</button>
         <button type="button" class="nine-tab corp" data-page="alerts">预警中心</button>
       </nav>
       <div class="side clock" id="clock"></div>
@@ -2685,7 +2685,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     root.innerHTML = '<div class="np-wrap np np-market">' + body + '</div>';
   }
 
-  /* ===== 经营排行 ===== */
+  /* ===== 经营分析 ===== */
   function hashNum(s, salt) {
     var h = (2166136261 ^ salt) >>> 0;
     for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
@@ -2707,7 +2707,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       growth: { label: '同店增长', sample: true, fmt: function (v) { return (v > 0 ? '+' : '') + v.toFixed(1) + '%'; }, get: function (r) { return +r.growth.toFixed(1); } },
       budget: { label: '预算达成', sample: true, fmt: function (v) { return v.toFixed(1) + '%'; }, get: function (r) { return +r.budget.toFixed(1); } }
     };
-    var body = hero('集团入口 01 / 比较与差距定位', '经营排行', '同一业务里换指标看差距：谁规模领先，谁利润更健康，谁在退步，谁可能值得核查。混合业务不直接排同一张榜。') + timebar() +
+    var body = hero('集团入口 01 / 比较与差距定位', '经营分析', '同一业务里换指标看差距：谁规模领先，谁利润更健康，谁在退步，谁可能值得核查。混合业务不直接排同一张榜。') + timebar() +
       '<div class="np-filterbar"><div class="np-filter-group"><div class="np-select" id="rankScope"><button class="np-choice" data-scope="brand">品牌</button><button class="np-choice active" data-scope="store">门店</button></div></div>' +
       '<div class="np-filter-group"><div class="np-select" id="rankBiz">' + DATA_REF.regions.map(function (r) { return '<button class="np-choice ' + (r.name === state.region ? 'active' : '') + '" data-region="' + esc(r.name) + '">' + esc(r.name) + '</button>'; }).join('') + '</div></div>' +
       '<div class="np-filter-group"><div class="np-select" id="rankMetric"><button class="np-choice active" data-metric="revenue">营业额</button><button class="np-choice" data-metric="margin">经营利润率</button><button class="np-choice" data-metric="growth">同店增长</button><button class="np-choice" data-metric="budget">预算达成</button></div></div>' +
@@ -2846,19 +2846,19 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     root.querySelectorAll('[data-anchor]').forEach(function (b) { b.addEventListener('click', function () { var el = root.querySelector('#' + b.getAttribute('data-anchor')); if (!el) return; var y = el.getBoundingClientRect().top - root.getBoundingClientRect().top + root.scrollTop - 16; root.scrollTo({ top: y, behavior: 'smooth' }); }); });
   }
 
-  /* ===== 集团 03 AI 助手 ===== */
+  /* ===== 集团 03 金阔助手 ===== */
   function renderAI() {
     var answers = {
-      margin: { html: '<p><span class="np-pill bad">口径筛选</span> 按当前酒吧经营利润率推演，低于目标线 20% 的门店包括：</p><ul><li><strong>G（福州店）</strong>：16.4%</li><li><strong>啦蹦（建瓯店）</strong>：17.8%</li><li><strong>辰色酒馆（西安钟楼店）</strong>：18.6%</li></ul><p>目标线按业务、店龄、区域还是预算版本取值，需先确认口径。建议进入经营排行切换「经营利润率」看完整名次。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="rank">来源：经营排行</button><button type="button" class="np-src" data-goto="bar">来源：酒吧业务页</button></div>' },
+      margin: { html: '<p><span class="np-pill bad">口径筛选</span> 按当前酒吧经营利润率推演，低于目标线 20% 的门店包括：</p><ul><li><strong>G（福州店）</strong>：16.4%</li><li><strong>啦蹦（建瓯店）</strong>：17.8%</li><li><strong>辰色酒馆（西安钟楼店）</strong>：18.6%</li></ul><p>目标线按业务、店龄、区域还是预算版本取值，需先确认口径。建议进入经营分析切换「经营利润率」看完整名次。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="rank">来源：经营分析</button><button type="button" class="np-src" data-goto="bar">来源：酒吧业务页</button></div>' },
       brief: { html: '<p><span class="np-pill ok">可核实事实</span> 集团总营业额 <strong>¥34,102,300.00</strong>，57 家门店、15 个品牌。按原表营业额，酒吧贡献 <strong>56.9%</strong>，live house 13.0%，民谣 12.6%，餐酒 8.9%，超市 8.6%。</p><p><span class="np-pill warn">需核查的风险线索</span> 最高优先是红色预警：群众青年（泉州店）营收异常、梦田（成都店）演出成本超预算、集团现金短债覆盖低于安全线。它们目前为推演，需责任岗核实证据。</p><p><span class="np-pill neutral">建议</span> 先看红色三条是否超时与是否已接单，再对橙色预警做当日处置；不要仅凭排行做奖惩。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="finance">来源：财务中心</button><button type="button" class="np-src" data-goto="alerts">来源：预警中心</button></div>' },
-      why: { html: '<p><span class="np-pill bad">无法判断因果</span> 现有推算数据与汇总口径不足以回答“为什么”。可以核实的只是结构：酒吧贡献原始总营业额的 56.9%，live house 13.0%，民谣 12.6%，餐酒 8.9%，超市 8.6%。</p><p><span class="np-pill neutral">还缺什么</span> 同店增长、客流、客单、品类、渠道、活动日历与基期口径。汇总之和与经营变化不是同一件事，不能编造原因。</p><p><span class="np-pill warn">建议的拆解顺序</span> 先确认期间和同店集合 → 按业务拆 → 同店 / 新店 / 闭店拆 → 营业额 = 客流 × 客单 → 再定位品类或渠道。每一步都保留来源，变化幅度为推算时不作结论。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="finance">来源：财务中心</button><button type="button" class="np-src" data-goto="rank">来源：经营排行</button></div>' },
+      why: { html: '<p><span class="np-pill bad">无法判断因果</span> 现有推算数据与汇总口径不足以回答“为什么”。可以核实的只是结构：酒吧贡献原始总营业额的 56.9%，live house 13.0%，民谣 12.6%，餐酒 8.9%，超市 8.6%。</p><p><span class="np-pill neutral">还缺什么</span> 同店增长、客流、客单、品类、渠道、活动日历与基期口径。汇总之和与经营变化不是同一件事，不能编造原因。</p><p><span class="np-pill warn">建议的拆解顺序</span> 先确认期间和同店集合 → 按业务拆 → 同店 / 新店 / 闭店拆 → 营业额 = 客流 × 客单 → 再定位品类或渠道。每一步都保留来源，变化幅度为推算时不作结论。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="finance">来源：财务中心</button><button type="button" class="np-src" data-goto="rank">来源：经营分析</button></div>' },
       live: { html: '<p><span class="np-pill bad">推演单场亏损</span> 排期推演中，<strong>NOVA 现场</strong>（12-15 20:00，梦田成都二店）的贡献为负：票务实收 <strong>¥65,520</strong> + 现场消费 <strong>¥48,300</strong> - 成本 <strong>¥132,800</strong> = <strong class="bad">-¥18,980</strong>。</p><p>本场售出 182 / 320，售出率 56.9%。这只说明该场需要复核，不能直接推断是票价、到场、现场转化还是成本问题。建议先看票档与到场，再看现场消费转化、专属成本明细。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="live">来源：live house 场次</button><button type="button" class="np-src" data-goto="alerts">来源：预警中心</button></div>' },
       folk: { html: '<p><span class="np-pill bad">无法判断</span> 当前不能计算民谣的演出 ROI。经营模型尚未确认，演出相关收入是否独立、演艺成本能否归到单场或节目都没有口径。</p><p>要先确认四件事：① 演出是否单独售票、定价或包场；② 演艺费、制作、票务抽佣是否有独立单据；③ 场地、人工、会员、库存如何分摊；④ 是否需要票务 / 定金台账。</p><p>在确认前不生成演出收入占比、演出 ROI 或艺人 ROI，避免把推断当结论。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="folk">来源：民谣业务页</button></div>' },
       alerts: { html: '<p><span class="np-pill bad">当前有效 22 条</span> 红色 3 条、橙色 7 条、黄色 12 条；待接单 12 条、处理中 7 条、待复核 3 条。红色 2 小时内响应，橙色当日处置，黄色周会跟进。</p><p><strong>优先看红色：</strong></p><ul><li>营收异常：群众青年（泉州店）周营业额环比 <strong>-18.4%</strong></li><li>费用超预算：梦田（成都店）演出成本超预算 <strong>12.6%</strong></li><li>现金短债覆盖：集团 <strong>0.82 倍</strong>，低于 1.00 安全线</li></ul><p>每条都要核对证据、阈值版本和偏差，再由责任岗处置；AI 不能替你确认或关闭预警。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="alerts">来源：预警中心</button></div>' },
-      daily: { html: '<p><span class="np-pill ok">今日日报 / 12-18</span> 集团营收<strong>¥128.4万</strong>，较昨日同期 +3.2%，达成率 96.4%，黄金场贡献 41.2%；新增会员 1,284，储值净增 ¥36.8万。</p><p><span class="np-pill warn">异动与归因线索</span> 泉州店营收环比 -18.4%（红色预警处置中）；梦田成都店演出成本超预算 ¥5.9万；门店食材损耗率 3.8% 高于 3.2% 目标。归因仅为待核实线索，结论以复盘为准。</p><p><span class="np-pill neutral">明日关注</span> 泉州店排班与渠道核查结果、NOVA 场次成本复盘、13 周现金预测是否触及安全线。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="alerts">来源：预警中心</button><button type="button" class="np-src" data-goto="finance">来源：财务中心</button><button type="button" class="np-src" data-goto="rank">来源：经营排行</button></div>' },
+      daily: { html: '<p><span class="np-pill ok">今日日报 / 12-18</span> 集团营收<strong>¥128.4万</strong>，较昨日同期 +3.2%，达成率 96.4%，黄金场贡献 41.2%；新增会员 1,284，储值净增 ¥36.8万。</p><p><span class="np-pill warn">异动与归因线索</span> 泉州店营收环比 -18.4%（红色预警处置中）；梦田成都店演出成本超预算 ¥5.9万；门店食材损耗率 3.8% 高于 3.2% 目标。归因仅为待核实线索，结论以复盘为准。</p><p><span class="np-pill neutral">明日关注</span> 泉州店排班与渠道核查结果、NOVA 场次成本复盘、13 周现金预测是否触及安全线。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="alerts">来源：预警中心</button><button type="button" class="np-src" data-goto="finance">来源：财务中心</button><button type="button" class="np-src" data-goto="rank">来源：经营分析</button></div>' },
       fallback: { html: '<p>这个问题暂未匹配到分析模板。可以在左侧选择快捷提问，或换个问法，例如「哪些门店低于目标」「本周经营亮点」「单场贡献」「最急预警」。</p><p>涉及口径不足的问题，我会明确说明无法判断，不编造数字或原因。</p>' }
     };
-    var body = hero('集团入口 03 / 有来源的经营分析', 'AI 经营助手', '用自然语言找数、拆解和总结；每个数字回到指标、期间与来源，结论供经营参考。') +
+    var body = hero('集团入口 03 / 有来源的经营分析', '金阔助手', '用自然语言找数、拆解和总结；每个数字回到指标、期间与来源，结论供经营参考。') +
       '<div class="np-ai-layout">' +
       '<aside class="np-card np-ai-side"><div class="np-kicker">ASK / 快捷提问</div><h3>你可以这样问</h3><div class="np-quick-list"><button type="button" class="np-quick" data-ask="margin">哪些酒吧利润率低于目标？<span>跨门店筛选</span></button><button type="button" class="np-quick" data-ask="brief">本周经营有哪些亮点与风险？<span>事实与推算分开</span></button><button type="button" class="np-quick" data-ask="why">为什么整体营业额环比变化？<span>检查归因边界</span></button><button type="button" class="np-quick" data-ask="live">哪些 live house 场次亏损？<span>单场贡献</span></button><button type="button" class="np-quick" data-ask="folk">查一下民谣的演出 ROI<span>口径不足时拒答</span></button><button type="button" class="np-quick" data-ask="alerts">现在哪些预警最急？<span>分级与责任</span></button><button type="button" class="np-quick" data-ask="daily">生成今日经营日报<span>日报 / 月报结构</span></button></div><div class="np-side-divider"></div><div class="np-kicker">SESSIONS / 会话</div><div class="np-session active"><i></i><div>今日经营简报<br><small style="color:#6f95b3">当前会话</small></div></div><div class="np-session"><i style="background:#6f88a2;box-shadow:none"></i><div>储值余额异动解释<br><small style="color:#6f95b3">历史会话</small></div></div></aside>' +
       '<section class="np-card np-chat"><div class="np-chat-top"><div><strong>经营分析助手</strong><small>当前范围：集团总部 / 全业务 / 57 家门店</small></div><div class="np-tags">' + pill('推演口径', 'neutral') + pill('当前会话', 'neutral') + '</div></div><div class="np-chat-scroll" id="aiChat"></div><div class="np-chat-input"><input id="aiInput" class="np-field" type="text" placeholder="输入问题，例如：哪些酒吧利润率低于目标？" autocomplete="off" aria-label="向经营分析助手提问"><button type="button" class="np-send" id="aiSend">发送</button></div></section>' +
@@ -2999,7 +2999,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
 
   /* ===== 路由、热区与清理 ===== */
   var renderers = { bar: renderBar, live: renderLive, folk: renderFolk, dining: renderDining, market: renderMarket, rank: renderRank, finance: renderFinance, ai: renderAI, alerts: renderAlerts };
-  var pageTitles = { bar: '酒吧业务驾驶舱', live: 'Live House 场次经营', folk: '民谣业务驾驶舱', dining: '餐酒业务驾驶舱', market: '超市经营驾驶舱', rank: '集团经营排行', finance: '集团财务中心', ai: 'AI 经营助手', alerts: '集团预警中心' };
+  var pageTitles = { bar: '酒吧业务驾驶舱', live: 'Live House 场次经营', folk: '民谣业务驾驶舱', dining: '餐酒业务驾驶舱', market: '超市经营驾驶舱', rank: '集团经营分析', finance: '集团财务中心', ai: '金阔助手', alerts: '集团预警中心' };
   var activeKey = null;
   function openPage(key, keepScroll) {
     if (!renderers[key]) return;
