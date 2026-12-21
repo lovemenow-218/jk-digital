@@ -928,6 +928,38 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
   #ninePage { scroll-behavior:auto; } .nine-tab, .np-show, .np-rank-row, .np-model, .np-quick { transition:none; }
 }
 
+
+/* ===== 金阔助手 悬浮入口与对话弹层 ===== */
+.assistant-fab { position:fixed; right:22px; bottom:22px; z-index:90; display:flex; align-items:center; gap:7px; height:44px; padding:0 16px; border-radius:22px; cursor:pointer; font-family:inherit; font-size:13px; font-weight:700; letter-spacing:1px; color:#03223d; background:linear-gradient(135deg,#52f3ff,#00bce7); border:1px solid rgba(255,255,255,.35); box-shadow:0 8px 24px rgba(0,180,220,.45),0 2px 8px rgba(0,10,30,.4); transition:transform .18s,box-shadow .18s; }
+.assistant-fab:hover { transform:translateY(-2px); box-shadow:0 12px 30px rgba(0,200,240,.55),0 2px 10px rgba(0,10,30,.4); }
+.assistant-fab .fab-dot { width:9px; height:9px; border-radius:50%; background:#ffe7ad; box-shadow:0 0 8px rgba(255,216,138,.9); }
+.assistant-pop { position:fixed; right:22px; bottom:78px; z-index:91; width:min(360px,calc(100vw - 32px)); max-height:min(540px,calc(100vh - 120px)); display:none; flex-direction:column; border-radius:16px 16px 6px 16px; border:1px solid rgba(0,229,255,.42); background:rgba(6,20,44,.98); box-shadow:0 20px 54px rgba(0,6,24,.62); overflow:visible; }
+.assistant-pop.open { display:flex; }
+.assistant-pop::after { content:''; position:absolute; right:36px; bottom:-8px; width:14px; height:14px; transform:rotate(45deg); border-right:1px solid rgba(0,229,255,.42); border-bottom:1px solid rgba(0,229,255,.42); background:rgba(6,20,44,.98); }
+.ap-head { display:flex; align-items:center; gap:8px; padding:11px 14px; border-bottom:1px solid rgba(0,229,255,.22); background:linear-gradient(90deg,rgba(0,229,255,.12),rgba(0,229,255,.03)); }
+.ap-head .ap-logo { width:26px; height:26px; border-radius:8px; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#52f3ff,#00bce7); color:#03223d; font-weight:800; font-size:12px; flex:0 0 auto; }
+.ap-head strong { font-size:13px; color:#eaffff; letter-spacing:1px; }
+.ap-head .ap-sub { margin-left:auto; font-size:10px; color:#8fb8d6; white-space:nowrap; }
+.ap-close { margin-left:8px; appearance:none; border:none; background:none; color:#8fb8d6; font-size:16px; cursor:pointer; line-height:1; padding:2px 4px; }
+.ap-close:hover { color:#eaffff; }
+.ap-body { flex:1; overflow-y:auto; padding:12px 14px; display:flex; flex-direction:column; gap:9px; }
+.ap-msg { max-width:94%; font-size:11.5px; line-height:1.8; }
+.ap-msg.bot { align-self:flex-start; padding:9px 12px; border-radius:2px 10px 10px 10px; border:1px solid rgba(0,229,255,.2); background:rgba(0,229,255,.06); color:#cfe7f5; }
+.ap-msg.user { align-self:flex-end; padding:8px 12px; border-radius:10px 2px 10px 10px; background:linear-gradient(135deg,rgba(82,243,255,.24),rgba(0,188,231,.16)); border:1px solid rgba(0,229,255,.36); color:#eaffff; }
+.ap-msg p { margin:0 0 5px; } .ap-msg p:last-child { margin-bottom:0; }
+.ap-msg strong { color:#eaffff; }
+.ap-msg .np-pill { margin:0 3px 0 0; }
+.ap-chips { display:flex; flex-wrap:wrap; gap:6px; padding:0 14px 4px; }
+.ap-chip { appearance:none; cursor:pointer; font-family:inherit; font-size:11px; padding:4px 10px; border-radius:12px; color:#bcecff; background:rgba(7,29,63,.85); border:1px solid rgba(0,229,255,.3); }
+.ap-chip:hover { color:#f3fcff; border-color:#00e5ff; }
+.ap-foot { display:flex; gap:7px; padding:10px 12px 12px; border-top:1px solid rgba(0,229,255,.18); }
+.ap-field { flex:1; min-width:0; height:32px; padding:0 10px; font-family:inherit; font-size:12px; color:#eaffff; background:rgba(4,18,42,.9); border:1px solid rgba(0,229,255,.3); border-radius:7px; outline:none; }
+.ap-field:focus { border-color:#00e5ff; box-shadow:0 0 10px rgba(0,229,255,.25); }
+.ap-field::placeholder { color:#5f7f9a; }
+.ap-send { height:32px; padding:0 14px; border-radius:7px; border:1px solid rgba(0,229,255,.5); background:rgba(0,229,255,.14); color:#d9f6ff; font-family:inherit; font-weight:700; font-size:12px; cursor:pointer; }
+.ap-send:hover { background:rgba(0,229,255,.24); }
+.ap-lock { padding:9px 14px 12px; font-size:11px; color:#ffd88a; border-top:1px solid rgba(255,216,138,.2); }
+@media (max-width:620px){ .assistant-fab { right:16px; bottom:16px; } .assistant-pop { right:16px; bottom:72px; } }
 </style>
 </head>
 <body>
@@ -3099,6 +3131,111 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var n=document.querySelector('.south-inset');
     if(n) new ResizeObserver(syncLegendWidth).observe(n);
   }
+})();
+</script>
+
+<button type="button" class="assistant-fab" id="assistantFab" aria-expanded="false"><span class="fab-dot"></span>金阔助手</button>
+<div class="assistant-pop" id="assistantPop" role="dialog" aria-label="金阔助手">
+  <div class="ap-head"><span class="ap-logo">阔</span><strong>金阔助手</strong><span class="ap-sub" id="apScope">集团总览</span><button type="button" class="ap-close" id="apClose" aria-label="关闭">×</button></div>
+  <div class="ap-body" id="apBody"></div>
+  <div class="ap-chips" id="apChips"></div>
+  <div class="ap-foot" id="apFoot"><input id="apInput" class="ap-field" type="text" placeholder="问点什么，例如：这个业务比上一周期怎么样？" autocomplete="off" aria-label="向金阔助手提问"><button type="button" class="ap-send" id="apSend">发送</button></div>
+</div>
+<script>
+(function () {
+  var CHAT_ENABLED = true; /* 对话权限开关：false = 只读分析，隐藏输入与快捷问题 */
+  var NAME = { home: '集团总览', bar: '酒吧', live: 'live house', folk: '民谣', dining: '餐酒', market: '超市', rank: '经营分析', finance: '财务中心', ai: '金阔助手', alerts: '预警中心' };
+  var BIZ = { bar: '酒吧', live: 'live house', folk: '民谣', dining: '餐酒', market: '超市' };
+  var DELTA = { bar: 0.063, live: 0.081, folk: 0.042, dining: 0.055, market: 0.031 }; /* 上一周期推演幅度 */
+  var MARGIN = { bar: '22.0%', live: '18.0%', folk: '20.0%', dining: '17.0%', market: '8.0%' };
+  function num(x) { return parseFloat(String(x).replace(/,/g, '')); }
+  function wan(n) { return (n / 10000).toFixed(1) + '万'; }
+  function curKey() { var t = document.querySelector('.nine-tab.active'); return t ? t.getAttribute('data-page') : 'home'; }
+  function region(key) { var b = BIZ[key]; if (!b) return null; var d = window.DATA || {}; return (d.regions || []).filter(function (r) { return r.name === b; })[0] || null; }
+  function total() { var d = window.DATA || {}; return num((d.meta || {}).totalRevenue || '0'); }
+  function pill(t, cls) { return '<span class="np-pill ' + (cls || 'neutral') + '">' + t + '</span>'; }
+  function alertInfo(key) {
+    var rows = window.NP_ALERT_ROWS || [];
+    if (BIZ[key]) { var f = rows.filter(function (r) { return r[5] === BIZ[key]; }); return f.length ? '该业务当前相关预警 ' + f.length + ' 条，最高级别「' + f[0][2] + ' / ' + f[0][3] + '（' + f[0][4] + '）」。' : '该业务当前暂无预警记录。'; }
+    var red = rows.filter(function (r) { return r[1] === 'red'; }).length, orange = rows.filter(function (r) { return r[1] === 'orange'; }).length, yellow = rows.filter(function (r) { return r[1] === 'yellow'; }).length;
+    return '集团当前预警 红 ' + red + ' / 橙 ' + orange + ' / 黄 ' + yellow + '，共 ' + rows.length + ' 条。';
+  }
+  function defaultHtml(key) {
+    var r = region(key);
+    if (r) {
+      var cur = num(r.revenue), share = (cur / total() * 100).toFixed(1), prev = cur / (1 + DELTA[key]), grow = (DELTA[key] * 100).toFixed(1);
+      var top = r.brands.slice().sort(function (a, b) { return num(b.revenue) - num(a.revenue); })[0];
+      return '<p>' + pill('原表') + '本期营业额 <strong>¥' + wan(cur) + '</strong>（' + r.brandCount + ' 品牌 / ' + r.storeCount + ' 门店），占集团 ' + share + '%；规模第一品牌「' + top.name + '」¥' + wan(num(top.revenue)) + '。</p>'
+        + '<p>' + pill('推演') + '对比上一周期：上期 ¥' + wan(prev) + '，本期 <strong>+' + grow + '%</strong>（推演口径，判断因素确认后细化）。</p>'
+        + '<p>' + pill('推演') + '经营利润率约 ' + MARGIN[key] + '，保本与费用结构见本页「成本、保本与利润」卡片。</p>';
+    }
+    return '<p>' + pill('原表') + '集团本期营业额 <strong>¥' + wan(total()) + '</strong>，15 品牌 / 57 门店；酒吧贡献 56.9%、live house 12.9%、民谣 12.5%、餐酒 8.9%、超市 8.5%。</p>'
+      + '<p>' + pill('推演') + '对比上一周期集团整体 +5.7%（推演口径）；进入具体业务页后，这里换成该业务与上一周期的对比。</p>';
+  }
+  function alertHtml(key) { return '<p>' + pill('预警') + ' ' + alertInfo(key) + '</p><p>' + pill('口径') + '明细与处置请进「预警中心」，接单与复核在那里完成。</p>'; }
+  function marginHtml(key) {
+    if (BIZ[key]) return '<p>' + pill('推演') + NAME[key] + '经营利润率约 <strong>' + MARGIN[key] + '</strong>（推演口径）。</p><p>' + pill('口径') + '利润率、费用与保本均为待确认口径，确认后以财务版本为准。</p>';
+    return '<p>' + pill('推演') + '各业务利润率：酒吧 22.0% / live house 18.0% / 民谣 20.0% / 餐酒 17.0% / 超市 8.0%（推演口径）。</p>';
+  }
+  function topStoresHtml(key) {
+    var r = region(key);
+    if (!r) return '<p>' + pill('口径') + '请先进入某个业务页，再查看门店对比。</p>';
+    var st = [];
+    r.brands.forEach(function (b) { b.stores.forEach(function (x) { st.push({ n: x.name, c: b.name, v: num(x.revenue) }); }); });
+    st.sort(function (a, b) { return b.v - a.v; });
+    var lis = st.slice(0, 3).map(function (s, i) { return '<li><strong>' + (i + 1) + '. ' + s.n + '</strong>（' + s.c + '）¥' + wan(s.v) + '</li>'; }).join('');
+    return '<p>' + pill('原表') + NAME[key] + '门店营业额 TOP3：</p><ul>' + lis + '</ul><p>' + pill('口径') + '完整名次与单店明细见本页「品牌与门店经营对比」。</p>';
+  }
+  function brandHtml(key) {
+    var r = region(key);
+    if (!r) return '<p>' + pill('口径') + '请先进入某个业务页，再查看品牌亮点。</p>';
+    var top = r.brands.slice().sort(function (a, b) { return num(b.revenue) - num(a.revenue); })[0];
+    return '<p>' + pill('原表') + NAME[key] + '规模第一品牌「<strong>' + top.name + '</strong>」营业额 ¥' + wan(num(top.revenue)) + '，' + top.storeCount + ' 家门店，平均 ¥' + wan(num(top.avg)) + '。</p><p>' + pill('口径') + '品牌利润与毛利结构为推演口径，见本页对应卡片。</p>';
+  }
+  var CHIPS = [['上一周期对比', 'cycle'], ['利润率', 'margin'], ['品牌亮点', 'brand'], ['门店 TOP3', 'stores'], ['相关预警', 'alert']];
+  var body = document.getElementById('apBody'), chips = document.getElementById('apChips'), foot = document.getElementById('apFoot'), pop = document.getElementById('assistantPop'), fab = document.getElementById('assistantFab'), scopeEl = document.getElementById('apScope');
+  var ANSWERS = { cycle: defaultHtml, margin: marginHtml, brand: brandHtml, stores: topStoresHtml, alert: alertHtml };
+  function scrollEnd() { body.scrollTop = body.scrollHeight; }
+  function bot(html) { var el = document.createElement('div'); el.className = 'ap-msg bot'; el.innerHTML = html; body.appendChild(el); scrollEnd(); }
+  function user(t) { var el = document.createElement('div'); el.className = 'ap-msg user'; el.textContent = t; body.appendChild(el); scrollEnd(); }
+  function route(t, key) {
+    if (/周期|环比|上周|对比/.test(t)) return ANSWERS.cycle(key);
+    if (/利润|毛利|保本/.test(t)) return ANSWERS.margin(key);
+    if (/品牌|亮点/.test(t)) return ANSWERS.brand(key);
+    if (/门店|TOP/.test(t)) return ANSWERS.stores(key);
+    if (/预警|异常/.test(t)) return ANSWERS.alert(key);
+    return '<p>暂未匹配到分析模板；当前版本默认对比上一周期，判断因素确认后会扩展更多问题。可以先点下方的问题标签。</p>';
+  }
+  function refresh(key) { scopeEl.textContent = NAME[key] || '集团总览'; body.innerHTML = ''; bot(defaultHtml(key)); }
+  function renderChips() {
+    chips.innerHTML = '';
+    CHIPS.forEach(function (c) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'ap-chip'; b.textContent = c[0];
+      b.addEventListener('click', function () { user(c[0]); bot(ANSWERS[c[1]](curKey())); });
+      chips.appendChild(b);
+    });
+  }
+  function applyPermission() {
+    if (CHAT_ENABLED) { foot.style.display = 'flex'; chips.style.display = 'flex'; return; }
+    foot.style.display = 'none'; chips.style.display = 'none';
+    if (!document.getElementById('apLock')) { var l = document.createElement('div'); l.className = 'ap-lock'; l.id = 'apLock'; l.textContent = '对话权限未开启，当前仅展示默认分析。'; pop.appendChild(l); }
+  }
+  function send() {
+    var inp = document.getElementById('apInput'); var t = (inp.value || '').trim(); if (!t) return;
+    user(t); inp.value = ''; setTimeout(function () { bot(route(t, curKey())); }, 240);
+  }
+  document.getElementById('apSend').addEventListener('click', send);
+  document.getElementById('apInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); send(); } });
+  document.getElementById('apClose').addEventListener('click', function () { pop.classList.remove('open'); fab.setAttribute('aria-expanded', 'false'); });
+  fab.addEventListener('click', function () {
+    var open = !pop.classList.contains('open');
+    if (open) { refresh(curKey()); renderChips(); applyPermission(); }
+    pop.classList.toggle('open', open); fab.setAttribute('aria-expanded', String(open));
+  });
+  new MutationObserver(function () {
+    if (!pop.classList.contains('open')) return;
+    refresh(curKey()); renderChips();
+  }).observe(document.getElementById('ninePage'), { childList: true });
 })();
 </script>
 </body>
