@@ -10,7 +10,7 @@
 - [方案二 整页地图环抱式](https://lovemenow-218.github.io/jk-digital/dashboard/plan2.html)
 - [方案五 总览矩阵组合式](https://lovemenow-218.github.io/jk-digital/dashboard/plan5.html)
 - [方案六 区域卡置顶 + 自绘地图](https://lovemenow-218.github.io/jk-digital/dashboard/plan6.html)
-- [方案七 集团经营驾驶舱](https://lovemenow-218.github.io/jk-digital/dashboard/plan7.html)
+- [方案七 集团经营驾驶舱](https://lovemenow-218.github.io/jk-digital/dashboard/金阔财务系统数字大脑.html)
 
 ## 目录
 
@@ -20,14 +20,14 @@
 | dashboard/plan2.html | 方案二 整页地图环抱式：地图铺满整页，底部一排 5 张区域卡，左右两列各 2 张统计图 |
 | dashboard/plan5.html | 方案五 总览矩阵组合式：顶部 5 张区域总览卡，中部自绘立体省份地图，底部 5 列品牌矩阵 |
 | dashboard/plan6.html | 方案六 方案二与方案五结合：5 张区域卡移到顶部，中间为自绘立体省份地图，左右各 2 张统计图 |
-| dashboard/plan7.html | 方案七 集团经营驾驶舱：顶栏九入口（5 业务 + 4 集团）整页切换，业务页与四个集团工作台按九按钮模块规划分析逐页实现，返回集团总览 |
+| dashboard/金阔财务系统数字大脑.html | 方案七 集团经营驾驶舱：顶栏九入口（5 业务 + 4 集团）整页切换，业务页与四个集团工作台按九按钮模块规划分析逐页实现，返回集团总览 |
 | dashboard/data.json | 五套原型共用的模拟数据（业务区域、品牌、门店三级，含门店营业额） |
 | docs/原型说明.md | 六套方案的版式、数据口径、交互规则 |
 | docs/方案七页面原型规范.md | 方案七六个页面的布局、指标公式与口径、数据库字段 |
 | docs/九按钮模块规划分析.md | 顶部九个入口的定位、业务模块设计、集团职能设计、优先级、口径及待确认事项（规划建议，未实施） |
 | docs/餐酒吧数据大屏驾驶舱体系文档.docx | 老板发来的原始体系文档（夜场业态的驾驶舱规格书，原件归档） |
 | docs/驾驶舱体系文档原文精读分析.md | 家里的 DeepSeek 对老板原件的独立精读：13 章结构、主屏/三视图/8 专项/筹建资金/人力/28 指标/16 数据源/红橙黄预警/实施路线（独立记忆，与九按钮规划分开看） |
-| docs/方案七与驾驶舱体系文档对照表.md | 方案七（plan7.html）与老板原件逐项对照：已实现 / 部分 / 未实现 / 不适用，含指标、预警、时段等差距 |
+| docs/方案七与驾驶舱体系文档对照表.md | 方案七（dashboard/金阔财务系统数字大脑.html）与老板原件逐项对照：已实现 / 部分 / 未实现 / 不适用，含指标、预警、时段等差距 |
 | docs/PROJECT_MEMORY.md | ChatGPT 整理并上传的 JK Digital 项目记忆、已确认决策和待办 |
 | docs/API_INTEGRATION_SPEC.md | ChatGPT 整理并上传的自研财务系统 Open API 集成规范 V1.0 草案 |
 | docs/财务系统API开发任务清单.md | ChatGPT 整理并上传的财务系统与 JK Digital 双方开发任务及验收清单 |
