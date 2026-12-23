@@ -948,7 +948,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .assistant-fab.thinking .fab-note, .assistant-fab.done .fab-note { opacity:1; }
 .assistant-fab.thinking .fab-note { transform:translateX(-50%) translateY(0); }
 .assistant-fab.thinking .fab-note.at-left { transform:translateY(0); }
-.fab-note em { font-style:normal; color:#7dffef; font-weight:800; animation:apDot 1s infinite; }
+.fab-note em { width:4px; height:4px; border-radius:50%; background:#7dffef; animation:apDot 1s infinite; }
 .fab-note em:nth-of-type(2) { animation-delay:.18s; }
 .fab-note em:nth-of-type(3) { animation-delay:.36s; }
 @keyframes apDot { 0%,100% { opacity:.25; transform:translateY(0); } 50% { opacity:1; transform:translateY(-2px); } }
@@ -1158,7 +1158,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
     h += '<div class="tab-content" id="bizTabContent"></div>';
     h += '<table class="store-table brand-tree"><thead><tr><th>品牌 / 门店</th><th>城市</th><th style="text-align:right">营业额 / 元</th><th style="text-align:right">利润 / 元</th></tr></thead><tbody>';
     r.brands.forEach(function(b){
-      h += '<tr class="brand-row"><td>'+b.name+'<i class="brand-badge">'+b.storeCount+' 家门店 · 平均 '+b.avg+'</i></td><td></td><td class="num">'+b.revenue+'</td><td class="num">'+moneyText(round2(parseMoney(b.revenue)*0.22))+'</td></tr>';
+      h += '<tr class="brand-row"><td>'+b.name+'<i class="brand-badge">'+b.storeCount+' 家门店，平均 '+b.avg+'</i></td><td></td><td class="num">'+b.revenue+'</td><td class="num">'+moneyText(round2(parseMoney(b.revenue)*0.22))+'</td></tr>';
       b.stores.forEach(function(st){
         h += '<tr><td class="indent">'+st.name+'</td><td>'+st.city+'</td><td class="num">'+st.revenue+'</td><td class="num">'+moneyText(round2(parseMoney(st.revenue)*0.22))+'</td></tr>';
       });
@@ -3164,7 +3164,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
 })();
 </script>
 
-<button type="button" class="assistant-fab" id="assistantFab" aria-expanded="false" aria-label="金阔助手"><span class="fab-avatar mascot-slot" aria-hidden="true"></span><span class="fab-badge" aria-hidden="true">✓</span><span class="fab-note" aria-hidden="true"><em>·</em><em>·</em><em>·</em><b class="note-txt">思考中</b></span></button>
+<button type="button" class="assistant-fab" id="assistantFab" aria-expanded="false" aria-label="金阔助手"><span class="fab-avatar mascot-slot" aria-hidden="true"></span><span class="fab-badge" aria-hidden="true">✓</span><span class="fab-note" aria-hidden="true"><em></em><em></em><em></em><b class="note-txt">思考中</b></span></button>
 <div class="assistant-pop" id="assistantPop" role="dialog" aria-label="金阔助手">
   <div class="ap-head"><strong>金阔助手</strong><button type="button" class="ap-close" id="apClose" aria-label="关闭">×</button></div>
   <div class="ap-body" id="apBody"></div>
@@ -3233,7 +3233,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         + '<p>' + pill('推演') + '利润率与费用结构暂沿用' + BIZ[key] + '整体推演（约 ' + MARGIN[key] + '），单品牌口径确认后细化。</p>';
     }
     if (sc && sc.level === 'store') {
-      return '<p>' + pill('原表') + '当前查看门店「<strong>' + escT(sc.name) + '</strong>」（' + escT(sc.brand) + (sc.city ? ' · ' + escT(sc.city) : '') + '）' + (sc.rev ? '本期营业额 <strong>¥' + sc.rev + '</strong>' + (sc.occ ? '，占' + BIZ[key] + ' ' + sc.occ + '%' : '') : '') + '。</p>'
+      return '<p>' + pill('原表') + '当前查看门店「<strong>' + escT(sc.name) + '</strong>」（' + escT(sc.brand) + (sc.city ? '，' + escT(sc.city) : '') + '）' + (sc.rev ? '本期营业额 <strong>¥' + sc.rev + '</strong>' + (sc.occ ? '，占' + BIZ[key] + ' ' + sc.occ + '%' : '') : '') + '。</p>'
         + '<p>' + pill('推演') + '对比上一周期：<strong>+' + (DELTA[key] * 100).toFixed(1) + '%</strong>（推演口径）。</p>'
         + '<p>' + pill('口径') + '单店利润率、费用与保本为推演口径，待确认后以财务版本为准。</p>';
     }
@@ -3291,7 +3291,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     chips.innerHTML = '';
     CHIPS.forEach(function (c) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'ap-chip'; b.textContent = c[0];
-      b.addEventListener('click', function () { user(c[0]); bot(ANSWERS[c[1]](curKey())); });
+      b.addEventListener('click', function () { if (fab.classList.contains('thinking')) return; user(c[0]); think(true); setTimeout(function () { bot(ANSWERS[c[1]](curKey())); }, 1300); });
       chips.appendChild(b);
     });
   }
@@ -3302,9 +3302,11 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   }
   function send() {
     var inp = document.getElementById('apInput'); var t = (inp.value || '').trim(); if (!t) return;
-    user(t); inp.value = '';
     var btn = document.getElementById('apSend');
+    if (btn.classList.contains('thinking')) return;
+    user(t); inp.value = '';
     btn.classList.add('thinking'); btn.disabled = true;
+    think(true);
     setTimeout(function () { btn.classList.remove('thinking'); btn.disabled = false; bot(route(t, curKey())); }, 1300);
   }
   document.getElementById('apSend').addEventListener('click', send);
@@ -3316,7 +3318,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     for (var i = 0; i < slots.length; i++) slots[i].innerHTML = mascotSvg(i);
   })();
   var noteEl = fab.querySelector('.fab-note'), thinkTimer = null, doneTimer = null;
-  function think() {
+  function think(chatMode) {
     var fr = fab.getBoundingClientRect();
     noteEl.classList.toggle('at-left', fr.left < 90);
     clearTimeout(thinkTimer); clearTimeout(doneTimer);
@@ -3325,9 +3327,9 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     thinkTimer = setTimeout(function () {
       fab.classList.remove('thinking'); fab.classList.add('done');
       noteEl.querySelector('.note-txt').textContent = '已结合当前对象更新';
-      if (pop.classList.contains('open')) { refresh(curKey()); renderChips(); }
+      if (!chatMode && pop.classList.contains('open')) { refresh(curKey()); renderChips(); }
       doneTimer = setTimeout(function () { fab.classList.remove('done'); }, 1800);
-    }, 1500);
+    }, chatMode ? 1300 : 1500);
   }
   document.addEventListener('click', function (e) {
     var t = e.target && e.target.closest ? e.target.closest('.np-picker-row, .np-crumb[data-pick-brand]') : null;
