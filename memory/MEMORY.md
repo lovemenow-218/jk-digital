@@ -4,6 +4,7 @@
 - 用户每发一次指令，先把最新对话记录、指令清单和记忆推送到 GitHub 仓库 lovemenow-218/jk-digital（读本项目会话 jsonl 导出 conversations/对话记录.md，更新 memory/指令清单.md、memory/MEMORY.md、memory/日期.md，提交推送）
 - 对话文件：conversations/ 下要有三份——对话记录.md（提炼版）、原始会话记录.jsonl（WorkBuddy 旧会话）、dsh-sessions/（DSH 各会话原始事件日志，含当前会话）；旧工作区迁移来的 旧会话-原始日志.jsonl 也放 conversations/。每次指令后一起推送。
 - 任务中断后续做：先读 memory/指令清单.md 和 conversations/对话记录.md，逐条核对用户指令哪些已完成、哪些未完成，没完成的接着做；本机会话 jsonl 在 ~/.workbuddy/projects/Users-jk-WorkBuddy-spaces-2026_12_16_15-28-43/ 下
+- Word 文档入库（2026-12-23 起）：GitHub 不能直接预览 .doc/.docx；遇到 Word 文档存仓库时，原件不删，同名同时存 PDF（在线预览）+ Markdown（阅读检索，图片放 docs/assets/ 相对引用），三种文件一起入库
 
 ## 交付物
 - dashboard/plan1.html 方案一 经典三栏式：左 5 张区域卡（点击弹二级面板看品牌与门店）/ 中地图（左下新增销售列表）/ 右 3 张统计图（占比环形、近 12 个月走势、平均营业额排名条形）
@@ -12,6 +13,7 @@
 - dashboard/plan6.html 方案六：方案二布局（5 张区域卡移到顶部一行，左右各 2 张统计图）+ 自绘地图平铺整页背景（平面省铺满、有门店立体省居中、无腾讯地图依赖），卡片尺寸与方案二一致，品牌行超长循环滚动
 - dashboard/data.json 四套共用模拟数据；文档归档在 GitHub lovemenow-218/jk-digital（Pages 预览见 README）
 - docs/九按钮模块规划分析.md：五业务入口（酒吧、live house、民谣、餐酒、超市）+ 四集团入口（经营排行、财务中心、AI 助手、预警中心）的模块设计、优先级、口径与待确认项；性质为建议，不是已确认需求
+- docs/餐酒吧数据大屏驾驶舱体系文档：原件 .docx（85,305 字节）保持未改；同名 .pdf（29 页，1,047,736 字节）供 GitHub 在线预览；同名 .md（612 行，36,244 字节，28 张表）供阅读检索，结构图在 docs/assets/
 
 ## 数据口径
 - 5 大业务区：酒吧、live house、民谣、餐酒、超市；区域按总营业额降序给排名，品牌按营业额降序给排名

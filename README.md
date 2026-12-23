@@ -26,6 +26,8 @@
 | docs/方案七页面原型规范.md | 方案七六个页面的布局、指标公式与口径、数据库字段 |
 | docs/九按钮模块规划分析.md | 顶部九个入口的定位、业务模块设计、集团职能设计、优先级、口径及待确认事项（规划建议，未实施） |
 | docs/餐酒吧数据大屏驾驶舱体系文档.docx | 老板发来的原始体系文档（夜场业态的驾驶舱规格书，原件归档） |
+| docs/餐酒吧数据大屏驾驶舱体系文档.pdf | 原件的 PDF 版（29 页，保留原版式，GitHub 可直接在线预览） |
+| docs/餐酒吧数据大屏驾驶舱体系文档.md | 原件的 Markdown 版（612 行，1 个标题、13 章、25 节、28 张表；内嵌结构图在 docs/assets/） |
 | docs/驾驶舱体系文档原文精读分析.md | 家里的 DeepSeek 对老板原件的独立精读：13 章结构、主屏/三视图/8 专项/筹建资金/人力/28 指标/16 数据源/红橙黄预警/实施路线（独立记忆，与九按钮规划分开看） |
 | docs/方案七与驾驶舱体系文档对照表.md | 方案七（dashboard/金阔财务系统数字大脑.html）与老板原件逐项对照：已实现 / 部分 / 未实现 / 不适用，含指标、预警、时段等差距 |
 | docs/PROJECT_MEMORY.md | ChatGPT 整理并上传的 JK Digital 项目记忆、已确认决策和待办 |
@@ -37,9 +39,13 @@
 | conversations/原始会话记录.jsonl | WorkBuddy 会话的原始记录文件（含工具调用与成员回报） |
 | conversations/旧会话-餐酒吧大屏文档分析与开发完善.md | 旧工作区会话 18 轮完整整理（迁移时归档） |
 | conversations/旧会话-原始日志.jsonl | 旧工作区会话的原始事件日志（15.9MB） |
-| conversations/dsh-sessions/ | DSH 各会话的原始事件日志 .jsonl（f84a1ab7 当前会话、ee55caad、68e1eb66、417e2596）与 index.json |
+| conversations/dsh-sessions/ | DSH 各会话的原始事件日志 .jsonl（cfebfb57 当前会话、cac3a0e6、e7bdea18、f84a1ab7、ee55caad、68e1eb66、417e2596）与 index.json |
 | docs/迁移接续说明.md | 旧会话迁移到本工作区的接续说明（中断原因、停在哪、待办） |
 | docs/附件-用户屏幕截图-2560x1392.jpg | 旧会话最后一轮用户发的屏幕截图（2560×1392） |
+
+## Word 文档归档
+
+Word 原件继续保留在 `docs/`，同名转存一份 PDF 供 GitHub 在线预览，再同名转存一份 Markdown 供在线阅读、全文检索和后续编辑；文档里的图片放到 `docs/assets/` 并在 Markdown 中相对引用。以后遇到新的 Word 文档入库，都按这个方式一起保存。
 
 ## 预览方式
 
