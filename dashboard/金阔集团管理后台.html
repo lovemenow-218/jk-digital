@@ -10,22 +10,32 @@
 body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:#1f2329; min-height:100vh; display:flex; }
 a { color:var(--ac); }
 ::-webkit-scrollbar { width:8px; height:8px; } ::-webkit-scrollbar-thumb { background:#c9cdd4; border-radius:4px; } ::-webkit-scrollbar-track { background:transparent; }
-aside { width:208px; flex:0 0 208px; border-right:1px solid #e5e6eb; background:#fff; padding:14px 10px 16px; position:sticky; top:0; height:100vh; overflow-y:auto; }
+aside { width:208px; flex:0 0 208px; border-right:1px solid #e5e6eb; background:#fff; padding:14px 10px 0; position:sticky; top:0; height:100vh; display:flex; flex-direction:column; overflow:hidden; }
 .logo { padding:6px 8px 14px; border-bottom:1px solid #f2f3f5; margin-bottom:12px; }
 .logo b { display:block; font-size:16px; color:#1f2329; letter-spacing:1px; }
 .logo small { display:block; margin-top:3px; font-size:10px; color:#8f959e; letter-spacing:.5px; }
-.nav-item { display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:6px; cursor:pointer; color:#4e5969; font-size:12.5px; margin-bottom:2px; border:none; user-select:none; }
+.nav-item { display:flex; align-items:center; gap:8px; padding:7px 10px; border-radius:6px; cursor:pointer; color:#4e5969; font-size:12.5px; margin-bottom:2px; border:none; user-select:none; position:relative; transition:background .12s,color .12s; }
 .nav-item:hover { background:#f2f3f5; color:#1f2329; }
-.nav-item.active { background:#e8efff; color:var(--ac); font-weight:600; }
+.nav-item.active { background:#eaf1ff; color:var(--ac); font-weight:600; }
 .nav-group { margin-bottom:2px; }
-.nav-ghead { display:flex; align-items:center; justify-content:space-between; padding:8px 10px 5px; font-size:10.5px; color:#86909c; letter-spacing:1px; cursor:pointer; user-select:none; border-radius:6px; }
-.nav-ghead:hover { color:#4e5969; }
-.nav-ghead i { width:6px; height:6px; border-right:1.5px solid #86909c; border-bottom:1.5px solid #86909c; transform:rotate(-45deg); transition:.15s; margin-top:-3px; }
+.nav-ghead { display:flex; align-items:center; justify-content:space-between; padding:9px 10px 6px; font-size:11.5px; color:#1d2329; font-weight:600; letter-spacing:1px; cursor:pointer; user-select:none; border-radius:6px; }
+.nav-ghead:hover { color:var(--ac); }
+.nav-ghead i { width:7px; height:7px; border-right:1.6px solid #b0b6bf; border-bottom:1.6px solid #b0b6bf; transform:rotate(-45deg); transition:.15s; margin-top:-3px; }
 .nav-group.collapsed .nav-ghead i { transform:rotate(45deg); margin-top:2px; }
 .nav-group.collapsed .nav-item.sub { display:none; }
-.nav-item.sub { padding-left:24px; }
-.side-foot { margin-top:14px; padding:10px; border-top:1px solid #f2f3f5; font-size:10px; color:#8f959e; line-height:1.7; }
-.side-foot b { color:#1f2329; }
+.nav-item.sub { padding-left:26px; }
+.nav-item.sub::before { content:''; position:absolute; left:15px; top:4px; bottom:4px; width:1px; background:#e5e6eb; }
+.nav-item.sub.active::before { left:10px; top:5px; bottom:5px; width:3px; background:var(--ac); border-radius:2px; }
+.nav-item.sub.nogo::before { display:none; }
+.nav-item.sub.nogo { color:#b8bfc9; }
+.nav-item.sub.nogo:hover { background:transparent; color:#b8bfc9; }
+#navTree { flex:1 1 auto; min-height:0; overflow-y:auto; padding:0 2px 8px; }
+#navTree::-webkit-scrollbar { width:6px; }
+#navTree::-webkit-scrollbar-thumb { background:#e0e3e8; border-radius:3px; }
+#navTree::-webkit-scrollbar-track { background:transparent; }
+.side-foot { flex:0 0 auto; padding:11px 10px 13px; border-top:1px solid #f2f3f5; }
+.side-foot .sf-row { display:flex; align-items:center; justify-content:space-between; font-size:10.5px; color:#86909c; line-height:2; }
+.side-foot b { color:#1f2329; font-weight:600; }
 main { flex:1; min-width:0; padding:14px 20px 30px; }
 .topbar { display:flex; align-items:center; gap:14px; padding:10px 14px; border:1px solid #e5e6eb; border-radius:8px; background:#fff; box-shadow:0 1px 2px rgba(31,35,41,.06); margin-bottom:14px; }
 .topbar h1 { font-size:16px; color:#1f2329; letter-spacing:.5px; }
@@ -129,33 +139,8 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
 <body>
 <aside>
   <div class="logo"><b>金阔数字大屏</b><small>管理后台 / 内容与规则中枢</small></div>
-  <div class="nav-item active" data-mod="m1"><span class="tt">集团总览</span></div>
-  <div class="nav-item" data-mod="m2"><span class="tt">组织与门店</span></div>
-  <div class="nav-group">
-    <div class="nav-ghead">数据与指标<i></i></div>
-    <div class="nav-item sub" data-mod="m3"><span class="tt">数据同步与台账</span></div>
-    <div class="nav-item sub" data-mod="m8"><span class="tt">指标与科目映射</span></div>
-  </div>
-  <div class="nav-group">
-    <div class="nav-ghead">权限与安全<i></i></div>
-    <div class="nav-item sub" data-mod="m4"><span class="tt">权限与角色模板</span></div>
-    <div class="nav-item sub" data-mod="m11"><span class="tt">系统设置</span></div>
-  </div>
-  <div class="nav-group">
-    <div class="nav-ghead">经营预警<i></i></div>
-    <div class="nav-item sub" data-mod="m5"><span class="tt">预警规则中心</span></div>
-    <div class="nav-item sub" data-mod="m6"><span class="tt">通知与值班</span></div>
-  </div>
-  <div class="nav-group">
-    <div class="nav-ghead">AI 与报告<i></i></div>
-    <div class="nav-item sub" data-mod="m9"><span class="tt">AI 配置</span></div>
-    <div class="nav-item sub" data-mod="m10"><span class="tt">报告管理</span></div>
-  </div>
-  <div class="nav-group">
-    <div class="nav-ghead">系统运维<i></i></div>
-    <div class="nav-item sub" data-mod="m7"><span class="tt">版本与审计</span></div>
-  </div>
-  <div class="side-foot">下发版本 <b id="pubVer">v1.5</b><br>最近下发 <b>2026-12-24 15:40</b></div>
+  <nav id="navTree"></nav>
+  <div class="side-foot"><div class="sf-row"><span>下发版本</span><b id="pubVer">v1.5</b></div><div class="sf-row"><span>最近下发</span><b id="pubTime">2026-12-24 15:40</b></div></div>
 </aside>
 <main>
   <div class="topbar">
@@ -377,6 +362,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     { name: '超市', brands: 3, stores: 9, rev: '2,930,000.00', avg: '325,555.56' }
   ];
   var BTREE = [{"biz": "酒吧", "brands": [{"name": "癸卯兔", "stores": ["群众青年（泉州店）", "群众青年（福州店）", "群众青年（宁波店）", "群众青年（郑州店）", "三横一竖（福州店）", "群众青年（南京店）", "福州第谷", "赤红（福州店）", "群众青年（南昌店）", "群众青年（海口店）", "第三极（福州店）", "群众青年（太原店）", "群众青年（济南店）", "第三极（龙山店）"]}, {"name": "uday", "stores": ["UDCD2（成都）", "UDNJ（南京）", "UDCQ（重庆）", "UDWH（武汉）", "UDTJ（天津）", "UDHF（合肥）", "UDCS（长沙）", "UDGWD（西安）"]}, {"name": "辰色", "stores": ["青春九厂（合肥店）", "青春九厂（泉州店）", "辰色酒馆（西安钟楼店）", "辰色酒馆（成都339店）", "青春九厂（厦门店）"]}, {"name": "其他", "stores": ["彼岸码头", "南京乔威尔", "啦蹦（建瓯店）", "G（福州店）"]}, {"name": "梦星南", "stores": ["洲（贵阳二店）"]}, {"name": "佩齐", "stores": ["佩齐（贵阳店）"]}]}, {"biz": "live house", "brands": [{"name": "梦田", "stores": ["梦田（成都店）", "梦田（贵阳二店）", "梦田（成都二店）", "梦田（佛山店）"]}, {"name": "叁两声", "stores": ["叁两声（厦门店）"]}]}, {"biz": "民谣", "brands": [{"name": "民谣", "stores": ["拾叁唐 liveshow（太古仓店）", "民谣流域（珠海店）", "拾叁唐 Livehouse（深圳南山店）", "民谣流域城烧烤酒店（长安店）", "拾叁唐 Livehouse（深圳南山店）美食", "拾叁唐 Live Show（花城汇店）"]}]}, {"biz": "餐酒", "brands": [{"name": "民谣集", "stores": ["民谣集（佛山店）", "民谣集（江苏盐城店）"]}, {"name": "破歌", "stores": ["破歌餐饮"]}, {"name": "崔小六", "stores": ["幺哥泸州菜"]}]}, {"biz": "超市", "brands": [{"name": "邻里优选", "stores": ["邻里优选（泉州鲤城店）", "邻里优选（福州鼓楼店）", "邻里优选（福州仓山店）", "邻里优选（厦门思明店）"]}, {"name": "鲜选便利", "stores": ["鲜选便利（佛山禅城店）", "鲜选便利（成都武侯店）", "鲜选便利（成都高新店）"]}, {"name": "优品集市", "stores": ["优品集市（广州天河店）", "优品集市（深圳南山店）"]}]}];
+  var NAV = [{"g": "工作台", "items": [["集团经营管理总览", "m1"], ["今日待办与待处理事项", "m1"], ["数据同步健康状态", "m3"], ["当前预警概况", "m1"], ["待校正数据与数据冲突", "m3"], ["待发布配置与版本", "m7"], ["最近操作记录", "m7"]]}, {"g": "组织与门店", "items": [["集团组织架构", "m2"], ["业务板块管理", "m2"], ["品牌管理", "m2"], ["区域管理", "m2"], ["门店管理", "m2"], ["品牌与门店归属关系", "m2"], ["财务系统组织 / 门店编码映射", "m2"], ["门店营业状态与开闭店档案", "m2"], ["组织变更记录", "m2"]]}, {"g": "业务管理", "items": [["五大业务类型管理", "m2"], ["统一业务模板管理", "m4"], ["八大经营模块配置", null], ["酒吧业务配置", null], ["Live House 业务配置", null], ["民谣业务配置", null], ["餐酒业务配置", null], ["超市零售业务配置", null], ["经营排行配置", null], ["专项分析页面配置", null], ["三种经营视图配置", "m4"]]}, {"g": "数据中心", "items": [["数据源管理", "m3"], ["API 接口管理", null], ["API 认证与数据授权", null], ["数据集与字段映射", null], ["定时同步计划", "m3"], ["手动同步与历史补同步", "m3"], ["同步任务监控", "m3"], ["同步失败与重试记录", "m3"], ["Webhook 接收与验签", null], ["原始数据台账", "m3"], ["标准化数据台账", "m3"], ["大屏数据台账", "m3"], ["本地人工校正", "m3"], ["数据冲突处理", "m3"], ["数据对账", "m3"], ["数据质量监控", null], ["数据导入 / 导出任务", null]]}, {"g": "财务中心", "items": [["财务科目管理与映射", "m8"], ["收入管理", null], ["成本费用管理", null], ["财务指标与计算口径", "m8"], ["管理报表与利润总览", null], ["预算目标管理", null], ["预算执行与偏差分析", null], ["筹建项目预算管理", null], ["资金计划管理", null], ["现金流管理", null], ["负债与偿债风险管理", null], ["应收应付与账龄", null], ["银行流水与支付对账", null], ["人力成本与人效管理", null], ["财务月结与对账状态", null]]}, {"g": "预警中心", "items": [["预警总览", "m5"], ["预警规则库", "m5"], ["规则模板管理", "m5"], ["五大业务类型预警规则", "m5"], ["页面 / 卡片 / 字段规则绑定", "m5"], ["指标与组织范围配置", "m5"], ["黄 / 橙 / 红阈值配置", "m5"], ["历史数据试算", "m5"], ["规则版本与发布", "m5"], ["当前触发预警", "m5"], ["预警详情与证据", "m5"], ["责任人、处理时限与升级规则", "m6"], ["预警处理记录与关闭复核", "m6"], ["预警统计与复盘", null]]}, {"g": "大屏管理", "items": [["页面管理", "m4"], ["页面模块管理", "m4"], ["卡片组件库", null], ["卡片规格管理", "m4"], ["页面 / 模块 / 卡片显隐配置", "m4"], ["敏感指标字段显隐配置", "m4"], ["角色展示模板", "m4"], ["模板实时预览", "m4"], ["设计尺寸预览", "m4"], ["卡片排序与受限拖动", null], ["固定主视觉区域布局", "m4"], ["单账号 / 单组织定制布局", "m4"], ["模板草稿管理", "m4"], ["模板发布与版本回滚", "m4"]]}, {"g": "AI 管理", "items": [["AI 服务商配置", "m9"], ["模型配置与路由", "m9"], ["API Key 安全管理", null], ["AI 连接测试", "m9"], ["AI 执行守则", "m9"], ["AI 可访问数据范围", "m9"], ["指标口径与业务知识库", null], ["提示词 / 分析模板管理", null], ["AI 问答与分析任务", null], ["日报 / 周报 / 月报生成任务", "m10"], ["预警解释与经营分析任务", null], ["AI 调用日志", null], ["Token 与成本统计", null], ["AI 失败任务与重试", null]]}, {"g": "报告中心", "items": [["报告模板管理", "m10"], ["集团经营日报", "m10"], ["业务板块经营报告", "m10"], ["品牌 / 门店经营报告", "m10"], ["财务专题报告", "m10"], ["预算与资金报告", "m10"], ["预警分析与复盘报告", "m10"], ["定时生成计划", "m10"], ["手动生成记录", "m10"], ["历史报告库", "m10"], ["报告查看与下载权限", "m10"], ["报告分发与订阅记录", "m10"]]}, {"g": "通知与值班", "items": [["通知渠道配置", "m6"], ["通知接收对象", "m6"], ["预警通知路由", "m6"], ["黄 / 橙 / 红分级通知策略", "m6"], ["响应时限与升级策略", "m6"], ["值班人员管理", "m6"], ["值班排班表", "m6"], ["通知发送记录", "m6"], ["发送失败记录", "m6"]]}, {"g": "系统管理", "items": [["用户管理", "m4"], ["角色管理", "m4"], ["权限管理", "m4"], ["公用数据授权管理", "m4"], ["品牌 / 门店定制权限开通", "m4"], ["授权有效期与撤销管理", "m4"], ["登录与会话安全", "m11"], ["登录日志", "m7"], ["操作审计日志", "m7"], ["数据导出审计", null], ["AI 调用审计", null], ["配置版本管理", "m7"], ["系统参数设置", "m11"], ["业务字典管理", null], ["定时任务管理", null], ["系统运行监控", null], ["数据库备份与恢复", null]]}];
   var ITEMS = [
     { name: '集团总营业额（元）', page: '首页', val: '34,102,300.00', raw: '34,102,300.00', src: '原表口径', st: 'sync', period: '2026-12-01 起', derived: false },
     { name: '集团门店数', page: '首页', val: '57', raw: '57', src: '原表口径', st: 'sync', period: '2026-12-01 起', derived: false },
@@ -534,6 +520,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
   var TPL = { draft: false, on: {} };
   TREE.forEach(function (p) { p.cards.forEach(function (c) { TPL.on[p.page + '|' + c.name] = true; c.fields.forEach(function (f) { TPL.on[p.page + '|' + c.name + '|' + f] = true; }); }); });
   var pubVer = 'v1.5';
+  var pubTime = '2026-12-24 15:40';
   var editRuleId = null, editItemIdx = -1, trialRuleId = null, editCfgIdx = -1;
 
   function lvlOf(rule) {
@@ -722,6 +709,19 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     }).join('');
   }
   var BTREE_DONE = false;
+  function renderNav() {
+    var html = '';
+    NAV.forEach(function (g, gi) {
+      html += '<div class="nav-group' + (gi > 0 ? ' collapsed' : '') + '"><div class="nav-ghead">' + g.g + '<i></i></div>';
+      g.items.forEach(function (it, ii) {
+        if (it[1]) html += '<div class="nav-item sub' + (ii === 0 && g.g === '工作台' ? ' active' : '') + '" data-mod="' + it[1] + '"><span class="tt">' + it[0] + '</span></div>';
+        else html += '<div class="nav-item sub nogo"><span class="tt">' + it[0] + '</span></div>';
+      });
+      html += '</div>';
+    });
+    document.getElementById('navTree').innerHTML = html;
+  }
+
   function fillTplTargets() {
     if (BTREE_DONE) return;
     BTREE_DONE = true;
@@ -748,7 +748,8 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     });
   }
 
-  function renderAll() { renderOv(); renderOrg(); renderSync(); renderDs(); renderPerm(); renderTpl(); renderRules(); renderGran(); renderMetricMap(); renderAI(); renderRpt(); renderDuty(); renderVerAudit(); fillTplTargets(); renderSettings(); }
+  function renderAll() { renderNav(); renderOv(); renderOrg(); renderSync(); renderDs(); renderPerm(); renderTpl(); renderRules(); renderGran(); renderMetricMap(); renderAI(); renderRpt(); renderDuty(); renderVerAudit(); fillTplTargets(); renderSettings(); renderFoot(); }
+  function renderFoot() { var vr = document.getElementById('pubVer'); var vt = document.getElementById('pubTime'); if (vr) vr.textContent = pubVer; if (vt) vt.textContent = pubTime; }
 
   document.getElementById('setSave').addEventListener('click', function () {
     var np = document.getElementById('setPeriod').value.trim();
@@ -866,21 +867,24 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
   }
   function publish(v) {
     pubVer = v;
-    document.getElementById('pubVer').textContent = v;
+    pubTime = stamp();
+    renderFoot();
     ITEMS.forEach(function (i) { if (i.st === 'pend') i.st = 'sync'; });
     AUDIT.unshift({ t: stamp(), acct: '集团管理员', obj: '预警规则库', act: '下发', detail: '下发版本 ' + v + '，大屏只读消费' });
   }
 
-  document.querySelectorAll('.nav-item').forEach(function (n) {
-    n.addEventListener('click', function () {
-      document.querySelectorAll('.nav-item').forEach(function (x) { x.classList.remove('active'); });
-      document.querySelectorAll('.mod').forEach(function (x) { x.classList.remove('active'); });
-      n.classList.add('active');
-      document.getElementById(n.getAttribute('data-mod')).classList.add('active');
-    });
-  });
   document.addEventListener('click', function (e) {
     var t = e.target;
+    var ng = t.closest ? t.closest('.nav-item.nogo') : null;
+    if (ng) { toast('该功能属后续版本交付范围'); return; }
+    var nv = t.closest ? t.closest('.nav-item[data-mod]') : null;
+    if (nv) {
+      document.querySelectorAll('.nav-item').forEach(function (x) { x.classList.remove('active'); });
+      document.querySelectorAll('.mod').forEach(function (x) { x.classList.remove('active'); });
+      nv.classList.add('active');
+      document.getElementById(nv.getAttribute('data-mod')).classList.add('active');
+      return;
+    }
     var gh = t.closest ? t.closest('.nav-ghead') : null;
     if (gh) { gh.parentElement.classList.toggle('collapsed'); return; }
     var go = t.closest ? t.closest('[data-go]') : null;
