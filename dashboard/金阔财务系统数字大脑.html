@@ -990,6 +990,24 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .ap-send .send-dots em:nth-of-type(3) { animation-delay:.3s; }
 .ap-lock { padding:9px 14px 12px; font-size:11px; color:#ffd88a; border-top:1px solid rgba(255,216,138,.2); }
 @media (max-width:620px){ .assistant-fab { right:16px; bottom:16px; } .assistant-pop { right:16px; bottom:72px; } }
+
+/* 模块卡预警徽标与触发行（阈值由管理后台规则库下发，此处为前端消费层） */
+.np-card-h { position:relative; flex-wrap:wrap; }
+.np-mod-badge { display:inline-flex; align-items:center; gap:6px; height:22px; padding:0 10px; margin-left:auto; border-radius:11px; font-size:11px; font-weight:700; letter-spacing:.5px; flex:0 0 auto; }
+.np-mod-badge::before { content:''; width:7px; height:7px; border-radius:50%; }
+.np-mod-badge.ok { color:#8fd7ab; background:rgba(46,204,113,.10); border:1px solid rgba(46,204,113,.30); }
+.np-mod-badge.ok::before { background:#2ecc71; box-shadow:0 0 8px rgba(46,204,113,.7); }
+.np-mod-badge.yellow { color:#ffd88a; background:rgba(255,193,7,.12); border:1px solid rgba(255,193,7,.35); }
+.np-mod-badge.yellow::before { background:#ffc107; box-shadow:0 0 8px rgba(255,193,7,.7); }
+.np-mod-badge.red { color:#ff9d9d; background:rgba(255,71,87,.14); border:1px solid rgba(255,71,87,.40); }
+.np-mod-badge.red::before { background:#ff4757; box-shadow:0 0 10px rgba(255,71,87,.80); animation:np-mod-pulse 1.6s infinite; }
+@keyframes np-mod-pulse { 0%,100% { opacity:1; } 50% { opacity:.35; } }
+.np-mod-warn { display:flex; align-items:center; gap:10px; margin:10px 0 2px; padding:9px 12px; border-radius:8px; font-size:12px; border:1px solid; flex-wrap:wrap; }
+.np-mod-warn.red { color:#ffb3b3; background:rgba(255,71,87,.10); border-color:rgba(255,71,87,.32); }
+.np-mod-warn.yellow { color:#ffe2a8; background:rgba(255,193,7,.08); border-color:rgba(255,193,7,.28); }
+.np-mod-warn em { font-style:normal; font-weight:700; flex:0 0 auto; }
+.np-mod-warn b { flex:0 0 auto; color:#fff; }
+.np-mod-warn span { margin-left:auto; color:rgba(213,234,248,.62); font-size:11px; }
 </style>
 </head>
 <body>
@@ -3059,6 +3077,52 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     drawList(); drawDetail();
   }
 
+  /* ===== 模块卡预警：规则与阈值配置在管理后台，前端只消费触发结果 ===== */
+  var MOD_WARN = {
+    bar: {
+      '酒水结构与毛利': { level:'red', rule:'毛利率低于 50%', now:'当前毛利率 46.2%', act:'价盘与赠饮结构排查' },
+      '时段与台位效率': { level:'yellow', rule:'周五六台位利用率低于 70%', now:'周五利用率 66.4%', act:'卡座最低消费与开场时段复核' }
+    },
+    live: {
+      '票务与到场': { level:'yellow', rule:'核销到场率低于 85%', now:'核销到场率 81.6%', act:'退票与核销口径复核' },
+      '分场次成本与贡献': { level:'red', rule:'单场成本超出预算 100%', now:'本周最高超预算 108%', act:'嘉宾艺人费录入预算版本核查' }
+    },
+    folk: {
+      '经营总览与收入结构': { level:'yellow', rule:'目标达成率低于 90%', now:'本月达成率 87.5%', act:'形态确认后按月复核' }
+    },
+    dining: {
+      '成本、损耗与保本': { level:'yellow', rule:'食材损耗率高于 3.2%', now:'本周损耗率 3.6%', act:'生鲜验收与损耗口径复核' }
+    },
+    market: {
+      '库存与周转': { level:'red', rule:'库存周转天数高于 60 天', now:'当前周转 64 天', act:'生鲜订货量与促销清货复核' }
+    },
+    finance: {
+      '预算执行与筹建预算': { level:'yellow', rule:'时间进度落后预算执行 5 个点以上', now:'当前落后 6.3 个点', act:'月度费用投向与节奏调整' }
+    }
+  };
+  function applyModWarn(scopeEl, pageKey) {
+    var conf = MOD_WARN[pageKey] || {};
+    var cards = scopeEl.querySelectorAll('.np-card');
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      var h = c.querySelector('.np-card-h');
+      var h3 = c.querySelector('.np-card-h h3');
+      if (!h || !h3 || c.dataset.modWarned) continue;
+      var s = conf[h3.textContent.trim()] || null;
+      c.dataset.modWarned = '1';
+      var b = document.createElement('span');
+      b.className = 'np-mod-badge ' + (s ? s.level : 'ok');
+      b.textContent = s ? (s.level === 'red' ? '红色预警' : '黄色预警') : '正常';
+      h.appendChild(b);
+      if (s) {
+        var w = document.createElement('div');
+        w.className = 'np-mod-warn ' + s.level;
+        w.innerHTML = '<em>' + s.rule + '</em><b>' + s.now + '</b><span>分析动作：' + s.act + '</span>';
+        h.insertAdjacentElement('afterend', w);
+      }
+    }
+  }
+
   /* ===== 路由、热区与清理 ===== */
   var renderers = { bar: renderBar, live: renderLive, folk: renderFolk, dining: renderDining, market: renderMarket, rank: renderRank, finance: renderFinance, ai: renderAI, alerts: renderAlerts };
   var pageTitles = { bar: '酒吧业务驾驶舱', live: 'Live House 场次经营', folk: '民谣业务驾驶舱', dining: '餐酒业务驾驶舱', market: '超市经营驾驶舱', rank: '集团经营分析', finance: '集团财务中心', ai: '金阔助手', alerts: '集团预警中心' };
@@ -3067,7 +3131,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     if (!renderers[key]) return;
     var prevKey = activeKey;
     activeKey = key;
-    try { renderers[key](); applyScope(key); } catch (e) {
+    try { renderers[key](); applyScope(key); applyModWarn(root, key); } catch (e) {
       activeKey = prevKey; root.innerHTML = '<div class="np-wrap"><div class="np-card"><h2 class="np-alert-title">这个页面暂时无法打开</h2><p class="np-note">请检查浏览器控制台中的脚本错误。</p></div></div>'; if (window.console && console.error) console.error(e); return; }
     if (app) app.classList.add('nine-open');
     root.classList.add('open'); root.setAttribute('aria-hidden', 'false');
