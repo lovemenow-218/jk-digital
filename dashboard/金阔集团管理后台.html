@@ -17,6 +17,13 @@ aside { width:208px; flex:0 0 208px; border-right:1px solid #e5e6eb; background:
 .nav-item { display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:6px; cursor:pointer; color:#4e5969; font-size:12.5px; margin-bottom:2px; border:none; user-select:none; }
 .nav-item:hover { background:#f2f3f5; color:#1f2329; }
 .nav-item.active { background:#e8efff; color:var(--ac); font-weight:600; }
+.nav-group { margin-bottom:2px; }
+.nav-ghead { display:flex; align-items:center; justify-content:space-between; padding:8px 10px 5px; font-size:10.5px; color:#86909c; letter-spacing:1px; cursor:pointer; user-select:none; border-radius:6px; }
+.nav-ghead:hover { color:#4e5969; }
+.nav-ghead i { width:6px; height:6px; border-right:1.5px solid #86909c; border-bottom:1.5px solid #86909c; transform:rotate(-45deg); transition:.15s; margin-top:-3px; }
+.nav-group.collapsed .nav-ghead i { transform:rotate(45deg); margin-top:2px; }
+.nav-group.collapsed .nav-item.sub { display:none; }
+.nav-item.sub { padding-left:24px; }
 .side-foot { margin-top:14px; padding:10px; border-top:1px solid #f2f3f5; font-size:10px; color:#8f959e; line-height:1.7; }
 .side-foot b { color:#1f2329; }
 main { flex:1; min-width:0; padding:14px 20px 30px; }
@@ -77,6 +84,7 @@ tr:hover td { background:#f5f8ff; }
 .btn:hover { background:#2860e1; }
 .btn.ghost { border-color:#d0d3d9; background:#fff; color:#4e5969; }
 .btn.ghost:hover { border-color:var(--ac); color:var(--ac); background:#fff; }
+input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-size:12px; color:#1f2329; width:180px; }
 .switch { position:relative; width:30px; height:16px; display:inline-block; vertical-align:middle; }
 .switch input { opacity:0; width:0; height:0; }
 .switch i { position:absolute; inset:0; border-radius:9px; background:#d0d3d9; transition:.18s; cursor:pointer; }
@@ -123,14 +131,30 @@ tr:hover td { background:#f5f8ff; }
   <div class="logo"><b>金阔数字大屏</b><small>管理后台 / 内容与规则中枢</small></div>
   <div class="nav-item active" data-mod="m1"><span class="tt">集团总览</span></div>
   <div class="nav-item" data-mod="m2"><span class="tt">组织与门店</span></div>
-  <div class="nav-item" data-mod="m3"><span class="tt">数据同步与台账</span></div>
-  <div class="nav-item" data-mod="m4"><span class="tt">权限与角色模板</span></div>
-  <div class="nav-item" data-mod="m5"><span class="tt">预警规则中心</span></div>
-  <div class="nav-item" data-mod="m8"><span class="tt">指标与科目映射</span></div>
-  <div class="nav-item" data-mod="m9"><span class="tt">AI 配置</span></div>
-  <div class="nav-item" data-mod="m10"><span class="tt">报告管理</span></div>
-  <div class="nav-item" data-mod="m6"><span class="tt">通知与值班</span></div>
-  <div class="nav-item" data-mod="m7"><span class="tt">版本与审计</span></div>
+  <div class="nav-group">
+    <div class="nav-ghead">数据与指标<i></i></div>
+    <div class="nav-item sub" data-mod="m3"><span class="tt">数据同步与台账</span></div>
+    <div class="nav-item sub" data-mod="m8"><span class="tt">指标与科目映射</span></div>
+  </div>
+  <div class="nav-group">
+    <div class="nav-ghead">权限与安全<i></i></div>
+    <div class="nav-item sub" data-mod="m4"><span class="tt">权限与角色模板</span></div>
+    <div class="nav-item sub" data-mod="m11"><span class="tt">系统设置</span></div>
+  </div>
+  <div class="nav-group">
+    <div class="nav-ghead">经营预警<i></i></div>
+    <div class="nav-item sub" data-mod="m5"><span class="tt">预警规则中心</span></div>
+    <div class="nav-item sub" data-mod="m6"><span class="tt">通知与值班</span></div>
+  </div>
+  <div class="nav-group">
+    <div class="nav-ghead">AI 与报告<i></i></div>
+    <div class="nav-item sub" data-mod="m9"><span class="tt">AI 配置</span></div>
+    <div class="nav-item sub" data-mod="m10"><span class="tt">报告管理</span></div>
+  </div>
+  <div class="nav-group">
+    <div class="nav-ghead">系统运维<i></i></div>
+    <div class="nav-item sub" data-mod="m7"><span class="tt">版本与审计</span></div>
+  </div>
   <div class="side-foot">下发版本 <b id="pubVer">v1.5</b><br>最近下发 <b>2026-12-24 15:40</b></div>
 </aside>
 <main>
@@ -168,7 +192,17 @@ tr:hover td { background:#f5f8ff; }
   <!-- 03 数据同步与台账 -->
   <section class="mod" id="m3">
     <div class="mod-head"><h2>数据同步与台账</h2><span class="sub">原财务系统只读拉取，人工修正仅保存在本地校正层，派生指标不直接修改</span></div>
+    <div class="kpis">
+      <div class="kpi-c"><span>数据源</span><b class="blue">3 个</b></div>
+      <div class="kpi-c"><span>连接状态</span><b class="g">全部在线</b></div>
+      <div class="kpi-c"><span>今日拉取</span><b class="blue">48 次</b></div>
+      <div class="kpi-c"><span>今日入表</span><b class="blue">12,640 条</b></div>
+      <div class="kpi-c"><span>失败任务</span><b class="y">1 条</b></div>
+      <div class="kpi-c"><span>平均延迟</span><b class="g">4 分钟</b></div>
+    </div>
+    <div class="panel"><h3>数据源管理</h3><table><thead><tr><th>数据源</th><th>类型</th><th>接入方式</th><th>同步范围</th><th>拉取频率</th><th>状态</th><th>最近心跳</th></tr></thead><tbody id="srcBody"></tbody></table></div>
     <div class="panel"><h3>同步监控</h3><table><thead><tr><th>同步任务</th><th>方式</th><th>状态</th><th>最后成功</th><th>游标 / 进度</th><th>操作</th></tr></thead><tbody id="syncBody"></tbody></table></div>
+    <div class="panel"><h3>失败与补同步</h3><table><thead><tr><th>时间</th><th>任务</th><th class="n">影响范围</th><th>失败原因</th><th>重试次数</th><th>操作</th></tr></thead><tbody id="failBody"></tbody></table></div>
     <div class="kpis">
       <div class="kpi-c"><span>台账数据项</span><b id="dsTotal" class="blue"></b></div>
       <div class="kpi-c"><span>基础数据（可校正）</span><b id="dsBase" class="blue"></b></div>
@@ -189,7 +223,7 @@ tr:hover td { background:#f5f8ff; }
       <div class="panel"><h3>账号列表</h3><table><thead><tr><th>账号</th><th>角色</th><th>数据范围</th><th>操作</th></tr></thead><tbody id="acctBody"></tbody></table></div>
       <div class="panel"><h3>定制开通记录</h3><table><thead><tr><th>账号</th><th>开通项</th><th>有效期至</th><th>审批人</th></tr></thead><tbody id="grantBody"></tbody></table></div>
     </div>
-    <div class="panel"><h3>角色版式模板配置<span class="act"><span class="pill draft-badge" id="tplDraft">草稿未发布</span><select id="tplTarget" style="border:1px solid #d0d3d9;border-radius:6px;color:#1f2329;background:#fff;padding:4px 8px;font-size:11.5px"><option>老板（默认模板）</option><option>品牌（示例：梦田）</option><option>门店（示例：群众青年泉州店）</option></select><button class="btn ghost" id="tplReset" style="padding:4px 12px;font-size:11px">恢复默认</button><button class="btn" id="tplSave" style="padding:4px 12px;font-size:11px">保存草稿</button><button class="btn" id="tplPublish" style="padding:4px 12px;font-size:11px">发布</button></span></h3>
+    <div class="panel"><h3>角色版式模板配置<span class="act"><span class="pill draft-badge" id="tplDraft">草稿未发布</span><select id="tplTarget" style="border:1px solid #d0d3d9;border-radius:6px;color:#1f2329;background:#fff;padding:4px 8px;font-size:11.5px"><option>老板（默认模板）</option></select><button class="btn ghost" id="tplReset" style="padding:4px 12px;font-size:11px">恢复默认</button><button class="btn" id="tplSave" style="padding:4px 12px;font-size:11px">保存草稿</button><button class="btn" id="tplPublish" style="padding:4px 12px;font-size:11px">发布</button></span></h3>
       <div class="tpl-wrap">
         <div class="tpl-tree" id="tplTree"></div>
         <div class="tpl-preview"><div class="pv-head"><b id="pvTitle">老板（默认模板）预览</b><span class="mini">卡片为固定规格档位，显隐变化不改变卡片尺寸</span></div><div class="pv-grid" id="pvGrid"></div></div>
@@ -264,6 +298,26 @@ tr:hover td { background:#f5f8ff; }
       <div class="panel"><h3>口径修订版本</h3><ul class="tl" id="verBody"></ul></div>
       <div class="panel"><h3>操作审计</h3><table><thead><tr><th>时间</th><th>账号</th><th>对象</th><th>动作</th><th>明细</th></tr></thead><tbody id="auditBody"></tbody></table></div>
     </div>
+    <div class="panel" style="margin-top:12px"><h3>登录日志</h3><table><thead><tr><th>时间</th><th>账号</th><th>终端</th><th>结果</th><th>备注</th></tr></thead><tbody id="loginBody"></tbody></table></div>
+  </section>
+
+  <section class="mod" id="m11">
+    <div class="mod-head"><h2>系统设置</h2><span class="sub">基础参数与安全配置，保存后写入操作审计</span></div>
+    <div class="panel"><h3>基础参数<span class="act"><button class="btn" id="setSave" style="padding:4px 12px;font-size:11px">保存设置</button></span></h3>
+      <table><thead><tr><th>参数</th><th>当前值</th><th>说明</th></tr></thead><tbody>
+        <tr><td>统计周期</td><td><input class="inp" id="setPeriod" value="每月 1 日 0 点起"></td><td class="mini">报表与预算按自然月切分，跨月任务顺延</td></tr>
+        <tr><td>周定义</td><td><input class="inp" id="setWeek" value="周一为一周起点"></td><td class="mini">周报、周日均时段与跑马灯周期按此汇总</td></tr>
+        <tr><td>金额显示单位</td><td><input class="inp" id="setUnit" value="元（千分位，保留两位）"></td><td class="mini">页面金额统一格式，折算卡片在页内注明</td></tr>
+        <tr><td>数据时区</td><td><input class="inp" id="setTz" value="UTC+8"></td><td class="mini">同步任务与当日口径按此时区取数</td></tr>
+      </tbody></table></div>
+    <div class="panel" style="margin-top:12px"><h3>安全配置</h3>
+      <table><thead><tr><th>配置</th><th>当前值</th><th>说明</th></tr></thead><tbody>
+        <tr><td>密码最短位数</td><td><input class="inp" id="setPwd" value="8"></td><td class="mini">含字母与数字组合</td></tr>
+        <tr><td>会话空闲超时</td><td><input class="inp" id="setIdle" value="30 分钟"></td><td class="mini">超时后需重新登录</td></tr>
+        <tr><td>登录失败锁定</td><td><input class="inp" id="setLock" value="5 次"></td><td class="mini">连续失败达到次数后锁定 10 分钟</td></tr>
+        <tr><td>敏感操作双人复核</td><td><label class="switch"><input type="checkbox" id="setDual" checked><i></i></label></td><td class="mini">规则下发、权限开通需第二账号确认</td></tr>
+        <tr><td>异地登录提醒</td><td><label class="switch"><input type="checkbox" id="setGeo" checked><i></i></label></td><td class="mini">新设备或异地 IP 登录推送通知</td></tr>
+      </tbody></table></div>
   </section>
 </main>
 
@@ -298,6 +352,23 @@ tr:hover td { background:#f5f8ff; }
     { task: '历史补同步', way: 'API 按日期区间', st: 'ok', last: '12-18', cur: '12-18 缺口 42 条已补齐', act: '补同步' },
     { task: '夜间对账', way: '汇总核对', st: 'ok', last: '12-24 02:00', cur: '差异 0 条', act: '' }
   ];
+  var SRC = [
+    { name: '原财务系统（业务库）', type: 'MySQL', way: 'API 只读', scope: '营业额、门店、品牌主数据', freq: '每 30 分钟', st: 'ok', hb: '12-24 09:00' },
+    { name: '会员储值系统', type: 'MySQL', way: 'API 只读', scope: '储值余额、充值与消耗流水', freq: '每小时', st: 'ok', hb: '12-24 09:00' },
+    { name: '票务平台', type: 'HTTPS 接口', way: 'API 只读', scope: '演出排期、票款结算', freq: '每 2 小时', st: 'warn', hb: '12-24 07:00' }
+  ];
+  var FAIL = [
+    { t: '12-24 06:00', task: '票务平台排期拉取', scope: '12-23 全部场次', why: '接口返回 502，对方服务重启中', try: '3', act: '重跑' },
+    { t: '12-23 14:30', task: '门店主数据增量', scope: '新增门店 1 家', why: '编码重复，已人工确认后入表', try: '2', act: '查看' }
+  ];
+  var LOGINS = [
+    { t: '12-24 08:32', acct: '集团管理员', term: 'Mac / Chrome', ok: 1, note: '常规登录' },
+    { t: '12-24 08:30', acct: '财务分析', term: 'Mac / Chrome', ok: 1, note: '常规登录' },
+    { t: '12-23 21:14', acct: '库存主管', term: 'Windows / Edge', ok: 1, note: '新设备首次登录，已推送提醒' },
+    { t: '12-23 18:47', acct: '店长（群众青年泉州店）', term: 'iPhone / Safari', ok: 0, note: '密码错误 1 次' },
+    { t: '12-23 09:05', acct: '集团管理员', term: 'Mac / Chrome', ok: 1, note: '常规登录' }
+  ];
+  var SET = { period: '每月 1 日 0 点起', week: '周一为一周起点', unit: '元（千分位，保留两位）', tz: 'UTC+8', pwd: '8', idle: '30 分钟', lock: '5 次' };
   var ORG = [
     { name: '酒吧', brands: 6, stores: 33, rev: '19,402,300.00', avg: '587,948.48' },
     { name: 'live house', brands: 2, stores: 5, rev: '4,440,000.00', avg: '888,000.00' },
@@ -305,6 +376,7 @@ tr:hover td { background:#f5f8ff; }
     { name: '餐酒', brands: 3, stores: 4, rev: '3,050,000.00', avg: '762,500.00' },
     { name: '超市', brands: 3, stores: 9, rev: '2,930,000.00', avg: '325,555.56' }
   ];
+  var BTREE = [{"biz": "酒吧", "brands": [{"name": "癸卯兔", "stores": ["群众青年（泉州店）", "群众青年（福州店）", "群众青年（宁波店）", "群众青年（郑州店）", "三横一竖（福州店）", "群众青年（南京店）", "福州第谷", "赤红（福州店）", "群众青年（南昌店）", "群众青年（海口店）", "第三极（福州店）", "群众青年（太原店）", "群众青年（济南店）", "第三极（龙山店）"]}, {"name": "uday", "stores": ["UDCD2（成都）", "UDNJ（南京）", "UDCQ（重庆）", "UDWH（武汉）", "UDTJ（天津）", "UDHF（合肥）", "UDCS（长沙）", "UDGWD（西安）"]}, {"name": "辰色", "stores": ["青春九厂（合肥店）", "青春九厂（泉州店）", "辰色酒馆（西安钟楼店）", "辰色酒馆（成都339店）", "青春九厂（厦门店）"]}, {"name": "其他", "stores": ["彼岸码头", "南京乔威尔", "啦蹦（建瓯店）", "G（福州店）"]}, {"name": "梦星南", "stores": ["洲（贵阳二店）"]}, {"name": "佩齐", "stores": ["佩齐（贵阳店）"]}]}, {"biz": "live house", "brands": [{"name": "梦田", "stores": ["梦田（成都店）", "梦田（贵阳二店）", "梦田（成都二店）", "梦田（佛山店）"]}, {"name": "叁两声", "stores": ["叁两声（厦门店）"]}]}, {"biz": "民谣", "brands": [{"name": "民谣", "stores": ["拾叁唐 liveshow（太古仓店）", "民谣流域（珠海店）", "拾叁唐 Livehouse（深圳南山店）", "民谣流域城烧烤酒店（长安店）", "拾叁唐 Livehouse（深圳南山店）美食", "拾叁唐 Live Show（花城汇店）"]}]}, {"biz": "餐酒", "brands": [{"name": "民谣集", "stores": ["民谣集（佛山店）", "民谣集（江苏盐城店）"]}, {"name": "破歌", "stores": ["破歌餐饮"]}, {"name": "崔小六", "stores": ["幺哥泸州菜"]}]}, {"biz": "超市", "brands": [{"name": "邻里优选", "stores": ["邻里优选（泉州鲤城店）", "邻里优选（福州鼓楼店）", "邻里优选（福州仓山店）", "邻里优选（厦门思明店）"]}, {"name": "鲜选便利", "stores": ["鲜选便利（佛山禅城店）", "鲜选便利（成都武侯店）", "鲜选便利（成都高新店）"]}, {"name": "优品集市", "stores": ["优品集市（广州天河店）", "优品集市（深圳南山店）"]}]}];
   var ITEMS = [
     { name: '集团总营业额（元）', page: '首页', val: '34,102,300.00', raw: '34,102,300.00', src: '原表口径', st: 'sync', period: '2026-12-01 起', derived: false },
     { name: '集团门店数', page: '首页', val: '57', raw: '57', src: '原表口径', st: 'sync', period: '2026-12-01 起', derived: false },
@@ -485,6 +557,14 @@ tr:hover td { background:#f5f8ff; }
     }).join('');
   }
   function renderSync() {
+    document.getElementById('srcBody').innerHTML = SRC.map(function (r) {
+      var st = r.st === 'ok' ? '<span class="lvl ok">在线</span>' : '<span class="pill warn">心跳延迟</span>';
+      return '<tr><td><b>' + r.name + '</b></td><td>' + r.type + '</td><td>' + r.way + '</td><td class="mini">' + r.scope + '</td><td>' + r.freq + '</td><td>' + st + '</td><td class="mini">' + r.hb + '</td></tr>';
+    }).join('');
+    document.getElementById('failBody').innerHTML = FAIL.map(function (f, i) {
+      var act = f.act === '重跑' ? '<span class="row-act" data-fail="' + i + '">' + f.act + '</span>' : '<span class="row-act" data-fail="' + i + '">' + f.act + '</span>';
+      return '<tr><td>' + f.t + '</td><td>' + f.task + '</td><td class="mini">' + f.scope + '</td><td class="mini">' + f.why + '</td><td class="n">' + f.try + '</td><td>' + act + '</td></tr>';
+    }).join('');
     document.getElementById('syncBody').innerHTML = SYNC.map(function (s, i) {
       var st = s.st === 'ok' ? '<span class="lvl ok">正常</span>' : '<span class="pill err">异常</span>';
       return '<tr><td>' + s.task + '</td><td>' + s.way + '</td><td>' + st + '</td><td>' + s.last + '</td><td class="mini">' + s.cur + '</td><td>' + (s.act ? '<span class="row-act" data-sync="' + i + '">' + s.act + '</span>' : '—') + '</td></tr>';
@@ -609,6 +689,19 @@ tr:hover td { background:#f5f8ff; }
     document.getElementById('auditBody').innerHTML = AUDIT.map(function (a) {
       return '<tr><td>' + a.t + '</td><td>' + a.acct + '</td><td>' + a.obj + '</td><td>' + a.act + '</td><td class="mini">' + a.detail + '</td></tr>';
     }).join('');
+    document.getElementById('loginBody').innerHTML = LOGINS.map(function (l) {
+      return '<tr><td>' + l.t + '</td><td>' + l.acct + '</td><td>' + l.term + '</td><td>' + (l.ok ? '<span class="pill" style="background:#e8f7ee;color:#2ea121">成功</span>' : '<span class="pill" style="background:#feeecd;color:#a86d00">失败</span>') + '</td><td class="mini">' + l.note + '</td></tr>';
+    }).join('');
+  }
+
+  function renderSettings() {
+    document.getElementById('setPeriod').value = SET.period;
+    document.getElementById('setWeek').value = SET.week;
+    document.getElementById('setUnit').value = SET.unit;
+    document.getElementById('setTz').value = SET.tz;
+    document.getElementById('setPwd').value = SET.pwd;
+    document.getElementById('setIdle').value = SET.idle;
+    document.getElementById('setLock').value = SET.lock;
   }
   function renderOv() {
     var red = RULES.filter(function (r) { return r.on && lvlOf(r) === 'red'; }).length;
@@ -628,7 +721,50 @@ tr:hover td { background:#f5f8ff; }
       return '<tr><td>' + t.txt + '</td><td>' + t.mod + '</td><td><span class="pill' + (t.st === '待续期' || t.st === '冲突' || t.st === '待确认' ? ' warn' : '') + '">' + t.st + '</span></td><td><span class="row-act" data-go="' + t.go + '">前往</span></td></tr>';
     }).join('');
   }
-  function renderAll() { renderOv(); renderOrg(); renderSync(); renderDs(); renderPerm(); renderTpl(); renderRules(); renderGran(); renderMetricMap(); renderAI(); renderRpt(); renderDuty(); renderVerAudit(); }
+  var BTREE_DONE = false;
+  function fillTplTargets() {
+    if (BTREE_DONE) return;
+    BTREE_DONE = true;
+    var sel = document.getElementById('tplTarget');
+    BTREE.forEach(function (biz) {
+      var og = document.createElement('optgroup');
+      og.label = biz.biz + '品牌';
+      biz.brands.forEach(function (b) {
+        var o = document.createElement('option');
+        o.textContent = '品牌 ' + b.name;
+        og.appendChild(o);
+      });
+      sel.appendChild(og);
+      og = document.createElement('optgroup');
+      og.label = biz.biz + '门店';
+      biz.brands.forEach(function (b) {
+        b.stores.forEach(function (st) {
+          var o = document.createElement('option');
+          o.textContent = '门店 ' + st;
+          og.appendChild(o);
+        });
+      });
+      sel.appendChild(og);
+    });
+  }
+
+  function renderAll() { renderOv(); renderOrg(); renderSync(); renderDs(); renderPerm(); renderTpl(); renderRules(); renderGran(); renderMetricMap(); renderAI(); renderRpt(); renderDuty(); renderVerAudit(); fillTplTargets(); renderSettings(); }
+
+  document.getElementById('setSave').addEventListener('click', function () {
+    var np = document.getElementById('setPeriod').value.trim();
+    if (!np) { toast('统计周期不能为空'); return; }
+    var nw = document.getElementById('setWeek').value.trim();
+    var nu = document.getElementById('setUnit').value.trim();
+    var nt = document.getElementById('setTz').value.trim();
+    if (!nw || !nu || !nt) { toast('基础参数各项不能为空'); return; }
+    SET.period = np; SET.week = nw; SET.unit = nu;
+    SET.pwd = document.getElementById('setPwd').value.trim();
+    SET.idle = document.getElementById('setIdle').value.trim();
+    SET.lock = document.getElementById('setLock').value.trim();
+    AUDIT.unshift({ t: stamp(), acct: '集团管理员', obj: '系统设置', act: '保存', detail: '基础参数与安全配置更新并生效' });
+    renderVerAudit();
+    toast('系统设置已保存并生效');
+  });
 
   function openModal(title, fieldsHtml, hideSave) {
     document.getElementById('mTitle').textContent = title;
@@ -745,6 +881,8 @@ tr:hover td { background:#f5f8ff; }
   });
   document.addEventListener('click', function (e) {
     var t = e.target;
+    var gh = t.closest ? t.closest('.nav-ghead') : null;
+    if (gh) { gh.parentElement.classList.toggle('collapsed'); return; }
     var go = t.closest ? t.closest('[data-go]') : null;
     if (go) { document.querySelector('.nav-item[data-mod="' + go.getAttribute('data-go') + '"]').click(); return; }
     var er = t.closest ? t.closest('[data-edit-rule]') : null;
