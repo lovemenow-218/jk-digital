@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>金阔集团管理后台</title>
+<style>
+:root { --ac:#00e5ff; --ac-rgb:0,229,255; --red:#ff4757; --orange:#ff8a3c; --yellow:#ffc107; --green:#2ecc71; --bg:#030d22; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:radial-gradient(1100px 500px at 75% -8%,rgba(0,90,180,.28),transparent 60%),radial-gradient(900px 420px at 8% 108%,rgba(0,60,140,.22),transparent 55%),var(--bg); color:#d5eaf8; min-height:100vh; display:flex; }
+a { color:#39c8ff; }
+::-webkit-scrollbar { width:8px; height:8px; } ::-webkit-scrollbar-thumb { background:rgba(0,229,255,.25); border-radius:4px; } ::-webkit-scrollbar-track { background:transparent; }
+aside { width:198px; flex:0 0 198px; border-right:1px solid rgba(0,229,255,.18); background:rgba(4,16,38,.9); padding:14px 10px 16px; position:sticky; top:0; height:100vh; overflow-y:auto; }
+.logo { padding:6px 8px 14px; border-bottom:1px solid rgba(0,229,255,.15); margin-bottom:12px; }
+.logo b { display:block; font-size:16px; color:#edfaff; letter-spacing:1px; }
+.logo small { display:block; margin-top:3px; font-size:10px; color:#6f9cc0; letter-spacing:.5px; }
+.nav-item { display:flex; align-items:center; gap:8px; padding:9px 10px; border-radius:8px; cursor:pointer; color:#9db9d3; font-size:12.5px; margin-bottom:4px; border:1px solid transparent; user-select:none; }
+.nav-item:hover { background:rgba(0,229,255,.07); color:#d7ecfa; }
+.nav-item.active { background:linear-gradient(90deg,rgba(0,229,255,.16),rgba(0,229,255,.05)); border-color:rgba(0,229,255,.4); color:#fff; }
+.nav-item .no { font-size:10px; color:var(--ac); font-weight:700; width:18px; }
+.nav-item.active .no { text-shadow:0 0 10px rgba(var(--ac-rgb),.8); }
+.side-foot { margin-top:14px; padding:10px; border-top:1px solid rgba(0,229,255,.12); font-size:10px; color:#6f9cc0; line-height:1.7; }
+.side-foot b { color:#9fd8ee; }
+main { flex:1; min-width:0; padding:14px 18px 26px; }
+.topbar { display:flex; align-items:center; gap:14px; padding:10px 14px; border:1px solid rgba(0,229,255,.22); border-radius:10px; background:rgba(6,20,46,.92); margin-bottom:14px; }
+.topbar h1 { font-size:16px; color:#fff; letter-spacing:1.5px; }
+.topbar .sep { flex:1; }
+.topbar .who { font-size:11px; color:#8fb6d4; }
+.topbar .who b { color:#7dffef; font-size:12px; margin-right:8px; }
+.tb-btn { padding:6px 13px; border-radius:7px; border:1px solid rgba(0,229,255,.45); background:rgba(0,229,255,.1); color:#aeeaff; font-size:12px; cursor:pointer; text-decoration:none; }
+.tb-btn:hover { background:rgba(0,229,255,.2); }
+.mod { display:none; }
+.mod.active { display:block; animation:fade .22s ease; }
+@keyframes fade { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+.mod-head { display:flex; align-items:baseline; gap:12px; margin:4px 0 12px; }
+.mod-head h2 { font-size:17px; color:#fff; letter-spacing:1px; }
+.mod-head .sub { font-size:11px; color:#7ca6c8; }
+.kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:14px; }
+.kpi-c { padding:12px 14px; border:1px solid rgba(0,229,255,.25); border-radius:10px; background:linear-gradient(155deg,rgba(8,29,63,.96),rgba(6,20,45,.92)); }
+.kpi-c span { font-size:11px; color:#82afce; display:block; }
+.kpi-c b { display:block; margin-top:4px; font-size:22px; color:#7dffef; font-variant-numeric:tabular-nums; }
+.kpi-c b.r { color:var(--red); } .kpi-c b.o { color:var(--orange); } .kpi-c b.y { color:var(--yellow); } .kpi-c b.blue { color:#bfe6ff; }
+.panel { border:1px solid rgba(0,229,255,.2); border-radius:10px; background:rgba(6,20,46,.88); padding:13px 15px; margin-bottom:13px; }
+.panel > h3 { font-size:13.5px; color:#eaf7ff; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+.panel > h3::before { content:''; width:3px; height:13px; background:var(--ac); border-radius:2px; box-shadow:0 0 8px rgba(var(--ac-rgb),.7); }
+.panel > h3 .act { margin-left:auto; font-size:11px; color:#9fd8ee; display:flex; gap:8px; align-items:center; }
+table { width:100%; border-collapse:collapse; font-size:12px; }
+th { text-align:left; color:#6f9cc0; font-weight:500; padding:7px 8px; border-bottom:1px solid rgba(0,229,255,.2); white-space:nowrap; }
+td { padding:8px; border-bottom:1px solid rgba(0,229,255,.08); color:#cfe6f7; white-space:nowrap; }
+td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+tr:hover td { background:rgba(0,229,255,.045); }
+.lvl { display:inline-block; padding:2px 9px; border-radius:10px; font-size:11px; font-weight:600; }
+.lvl.red { color:#ff8a95; background:rgba(255,71,87,.14); border:1px solid rgba(255,71,87,.5); }
+.lvl.orange { color:#ffb184; background:rgba(255,138,60,.13); border:1px solid rgba(255,138,60,.5); }
+.lvl.yellow { color:#ffd76e; background:rgba(255,193,7,.12); border:1px solid rgba(255,193,7,.45); }
+.lvl.ok { color:#7ce8a4; background:rgba(46,204,113,.12); border:1px solid rgba(46,204,113,.4); }
+.lvl.blue { color:#8fd7ff; background:rgba(0,229,255,.1); border:1px solid rgba(0,229,255,.4); }
+.row-act { color:#39c8ff; cursor:pointer; font-size:11.5px; }
+.row-act:hover { text-decoration:underline; }
+.mini { font-size:10.5px; color:#7ca6c8; }
+.pill { display:inline-block; padding:2px 8px; border-radius:9px; font-size:10.5px; border:1px solid rgba(0,229,255,.35); color:#9fd8ee; background:rgba(0,229,255,.07); }
+.pill.warn { border-color:rgba(255,193,7,.5); color:#ffd76e; background:rgba(255,193,7,.08); }
+.pill.err { border-color:rgba(255,71,87,.5); color:#ff8a95; background:rgba(255,71,87,.08); }
+.mask { position:fixed; inset:0; background:rgba(1,7,20,.72); backdrop-filter:blur(3px); display:none; align-items:center; justify-content:center; z-index:60; }
+.mask.show { display:flex; }
+.modal { width:min(580px,92vw); max-height:86vh; overflow-y:auto; border:1px solid rgba(0,229,255,.5); border-radius:12px; background:linear-gradient(165deg,#071c3f,#050f28); box-shadow:0 18px 60px rgba(0,0,0,.55),0 0 34px rgba(var(--ac-rgb),.14); padding:18px 20px; }
+.modal h4 { font-size:15px; color:#fff; margin-bottom:14px; display:flex; align-items:center; }
+.modal h4 .x { margin-left:auto; cursor:pointer; color:#8fb6d4; font-size:16px; padding:2px 7px; border-radius:6px; }
+.modal h4 .x:hover { background:rgba(255,71,87,.2); color:#ff8a95; }
+.fgrid { display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; }
+.frow { display:flex; flex-direction:column; gap:4px; }
+.frow.full { grid-column:1/-1; }
+.frow label { font-size:11px; color:#82afce; }
+.frow input, .frow select, .frow textarea { background:rgba(3,12,30,.85); border:1px solid rgba(0,229,255,.3); border-radius:7px; color:#eaf7ff; padding:7px 9px; font-size:12.5px; outline:none; font-family:inherit; }
+.frow input:focus, .frow select:focus, .frow textarea:focus { border-color:var(--ac); box-shadow:0 0 10px rgba(var(--ac-rgb),.2); }
+.frow input:disabled { color:#6f9cc0; background:rgba(3,12,30,.5); }
+.mfoot { display:flex; gap:10px; margin-top:16px; justify-content:flex-end; }
+.btn { padding:8px 18px; border-radius:8px; border:1px solid rgba(0,229,255,.45); background:rgba(0,229,255,.12); color:#aeeaff; font-size:12.5px; cursor:pointer; }
+.btn:hover { background:rgba(0,229,255,.22); }
+.btn.ghost { border-color:rgba(143,182,212,.3); background:transparent; color:#8fb6d4; }
+.switch { position:relative; width:30px; height:16px; display:inline-block; vertical-align:middle; }
+.switch input { opacity:0; width:0; height:0; }
+.switch i { position:absolute; inset:0; border-radius:9px; background:rgba(111,156,192,.3); transition:.18s; cursor:pointer; }
+.switch i::before { content:''; position:absolute; width:12px; height:12px; border-radius:50%; left:2px; top:2px; background:#9db9d3; transition:.18s; }
+.switch input:checked + i { background:rgba(0,229,255,.4); }
+.switch input:checked + i::before { transform:translateX(14px); background:var(--ac); box-shadow:0 0 8px rgba(var(--ac-rgb),.8); }
+.toast { position:fixed; right:18px; bottom:18px; padding:10px 16px; border-radius:9px; background:rgba(6,26,58,.96); border:1px solid rgba(0,229,255,.55); color:#aeeaff; font-size:12.5px; z-index:80; display:none; box-shadow:0 8px 30px rgba(0,0,0,.4); max-width:420px; }
+.toast.show { display:block; animation:fade .2s ease; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+.grid2 .panel { margin-bottom:0; }
+.tl { list-style:none; }
+.tl li { position:relative; padding:0 0 12px 18px; font-size:12px; color:#cfe6f7; }
+.tl li::before { content:''; position:absolute; left:4px; top:6px; width:6px; height:6px; border-radius:50%; background:var(--ac); box-shadow:0 0 8px rgba(var(--ac-rgb),.8); }
+.tl li::after { content:''; position:absolute; left:6.5px; top:14px; bottom:0; width:1px; background:rgba(0,229,255,.18); }
+.tl li:last-child::after { display:none; }
+.tl li small { display:block; color:#7ca6c8; font-size:10.5px; margin-top:2px; }
+/* 角色模板配置 */
+.tpl-wrap { display:grid; grid-template-columns:290px 1fr; gap:13px; align-items:start; }
+.tpl-tree { border:1px solid rgba(0,229,255,.2); border-radius:10px; background:rgba(4,16,38,.8); padding:10px 12px; max-height:430px; overflow-y:auto; }
+.tpl-page { font-size:12px; color:#eaf7ff; margin:8px 0 4px; display:flex; align-items:center; gap:7px; }
+.tpl-page:first-child { margin-top:0; }
+.tpl-page .sw mini, .tpl-card { font-size:11.5px; color:#a9c8e0; margin:3px 0 3px 20px; display:flex; align-items:center; gap:7px; }
+.tpl-field { font-size:10.5px; color:#6f9cc0; margin:2px 0 2px 40px; display:flex; align-items:center; gap:7px; }
+.tpl-preview { border:1px solid rgba(0,229,255,.2); border-radius:10px; background:linear-gradient(155deg,rgba(6,22,50,.9),rgba(4,12,30,.85)); padding:12px; min-height:430px; }
+.tpl-preview .pv-head { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.tpl-preview .pv-head b { font-size:13px; color:#fff; }
+.pv-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:9px; }
+.pv-card { border:1px solid rgba(0,229,255,.3); border-radius:8px; background:rgba(8,29,63,.85); padding:10px 11px; grid-column:span 2; min-height:64px; position:relative; }
+.pv-card.small { grid-column:span 1; }
+.pv-card.wide { grid-column:span 4; }
+.pv-card.big { grid-column:span 2; grid-row:span 2; min-height:132px; }
+.pv-card b { font-size:12px; color:#eaf7ff; display:block; }
+.pv-card span { display:block; margin-top:4px; font-size:16px; color:#7dffef; font-variant-numeric:tabular-nums; }
+.pv-card .spec { position:absolute; right:9px; top:8px; font-size:9px; color:#6f9cc0; }
+.pv-card.removed { opacity:.28; border-style:dashed; }
+.draft-badge { display:none; }
+.draft-badge.on { display:inline-block; }
+@media (max-width:1200px){ .tpl-wrap { grid-template-columns:1fr; } .pv-grid { grid-template-columns:repeat(2,1fr); } .pv-card.wide { grid-column:span 2; } }
+@media (max-width:900px){ .grid2 { grid-template-columns:1fr; } aside { width:64px; flex-basis:64px; } .nav-item span.tt, .logo small, .side-foot { display:none; } .nav-item { justify-content:center; } }
+</style>
+</head>
+<body>
+<aside>
+  <div class="logo"><b>金阔集团</b><small>管理后台 / 内容与规则中枢</small></div>
+  <div class="nav-item active" data-mod="m1"><span class="no">01</span><span class="tt">集团总览</span></div>
+  <div class="nav-item" data-mod="m2"><span class="no">02</span><span class="tt">组织与门店</span></div>
+  <div class="nav-item" data-mod="m3"><span class="no">03</span><span class="tt">数据同步与台账</span></div>
+  <div class="nav-item" data-mod="m4"><span class="no">04</span><span class="tt">权限与角色模板</span></div>
+  <div class="nav-item" data-mod="m5"><span class="no">05</span><span class="tt">预警规则中心</span></div>
+  <div class="nav-item" data-mod="m8"><span class="no">06</span><span class="tt">指标与科目映射</span></div>
+  <div class="nav-item" data-mod="m9"><span class="no">07</span><span class="tt">AI 配置</span></div>
+  <div class="nav-item" data-mod="m10"><span class="no">08</span><span class="tt">报告管理</span></div>
+  <div class="nav-item" data-mod="m6"><span class="no">09</span><span class="tt">通知与值班</span></div>
+  <div class="nav-item" data-mod="m7"><span class="no">10</span><span class="tt">版本与审计</span></div>
+  <div class="side-foot">下发版本 <b id="pubVer">v1.5</b><br>最近下发 <b>2026-12-24 15:40</b></div>
+</aside>
+<main>
+  <div class="topbar">
+    <h1>金阔集团管理后台</h1>
+    <span class="sep"></span>
+    <span class="who"><b>集团管理员</b>角色：老板（全集团数据）</span>
+    <a class="tb-btn" href="金阔财务系统数字大脑.html">打开大屏</a>
+  </div>
+
+  <!-- 01 集团总览 -->
+  <section class="mod active" id="m1">
+    <div class="mod-head"><h2>集团总览</h2><span class="sub">规则、数据与账号的当日运行状态</span></div>
+    <div class="kpis" id="ovKpis"></div>
+    <div class="grid2">
+      <div class="panel"><h3>待办事项</h3><table><thead><tr><th>事项</th><th>所属模块</th><th>状态</th><th>操作</th></tr></thead><tbody id="todoBody"></tbody></table></div>
+      <div class="panel"><h3>模块入口</h3><table><thead><tr><th>模块</th><th>职责</th><th>操作</th></tr></thead><tbody>
+        <tr><td>03 数据同步与台账</td><td>同步监控、全量数据列表、授权字段人工校正与冲突确认</td><td><span class="row-act" data-go="m3">进入</span></td></tr>
+        <tr><td>04 权限与角色模板</td><td>三级数据权限、账号定制开通与角色版式模板预览发布</td><td><span class="row-act" data-go="m4">进入</span></td></tr>
+        <tr><td>05 预警规则中心</td><td>规则模板、绑定覆盖、历史试算与阈值下发</td><td><span class="row-act" data-go="m5">进入</span></td></tr>
+        <tr><td>06 指标与科目映射</td><td>指标口径定义与源财务系统科目映射</td><td><span class="row-act" data-go="m8">进入</span></td></tr>
+        <tr><td>07 AI 配置</td><td>问答与分析范围、模型路由与执行守则</td><td><span class="row-act" data-go="m9">进入</span></td></tr>
+        <tr><td>08 报告管理</td><td>日报、周报、月报模板与生成排程</td><td><span class="row-act" data-go="m10">进入</span></td></tr>
+      </tbody></table></div>
+    </div>
+  </section>
+
+  <!-- 02 组织与门店 -->
+  <section class="mod" id="m2">
+    <div class="mod-head"><h2>组织与门店</h2><span class="sub">五大业务 <b id="m2Sum" style="color:#7dffef"></b></span></div>
+    <div class="panel"><h3>业务与品牌规模</h3><table><thead><tr><th>业务</th><th class="n">品牌数</th><th class="n">门店数</th><th class="n">营业额（元）</th><th class="n">品牌平均（元）</th></tr></thead><tbody id="orgBody"></tbody></table></div>
+    <div class="panel"><h3>门店数据权限归属</h3><table><thead><tr><th>业务</th><th>品牌归属</th><th class="n">门店数</th><th>可见角色</th><th>公用数据</th></tr></thead><tbody id="orgPermBody"></tbody></table></div>
+  </section>
+
+  <!-- 03 数据同步与台账 -->
+  <section class="mod" id="m3">
+    <div class="mod-head"><h2>数据同步与台账</h2><span class="sub">原财务系统只读拉取，人工修正仅保存在本地校正层，派生指标不直接修改</span></div>
+    <div class="panel"><h3>同步监控</h3><table><thead><tr><th>同步任务</th><th>方式</th><th>状态</th><th>最后成功</th><th>游标 / 进度</th><th>操作</th></tr></thead><tbody id="syncBody"></tbody></table></div>
+    <div class="kpis">
+      <div class="kpi-c"><span>台账数据项</span><b id="dsTotal" class="blue"></b></div>
+      <div class="kpi-c"><span>基础数据（可校正）</span><b id="dsBase" class="blue"></b></div>
+      <div class="kpi-c"><span>派生指标（只读）</span><b id="dsDerived" class="blue"></b></div>
+      <div class="kpi-c"><span>待下发修正</span><b id="dsPend">0</b></div>
+      <div class="kpi-c"><span>冲突待确认</span><b id="dsConflict" class="y">0</b></div>
+    </div>
+    <div class="panel"><h3>大屏数据台账<span class="act"><button class="btn" id="dsPublish" style="padding:4px 12px;font-size:11px">下发并重算</button><span class="mini">基础数据点击「编辑」进入人工校正，派生指标只读</span></span></h3>
+      <table><thead><tr><th>数据项</th><th>所属页面</th><th>类型</th><th class="n">原始值</th><th class="n">当前大屏值</th><th>来源</th><th>生效期间</th><th>状态</th><th>操作</th></tr></thead><tbody id="dsBody"></tbody></table></div>
+    <div class="panel"><h3>校正与冲突记录</h3><table><thead><tr><th>时间</th><th>数据项</th><th class="n">原值</th><th class="n">修改值</th><th>原因</th><th>操作人</th><th>版本</th><th>状态</th><th>操作</th></tr></thead><tbody id="dsLogBody"></tbody></table></div>
+  </section>
+
+  <!-- 04 权限与角色模板 -->
+  <section class="mod" id="m4">
+    <div class="mod-head"><h2>权限与角色模板</h2><span class="sub">老板全量，品牌本品牌及下属门店加公用数据，门店本门店加公用数据</span></div>
+    <div class="panel"><h3>角色数据权限矩阵</h3><table><thead><tr><th>数据域</th><th>老板</th><th>品牌</th><th>门店</th></tr></thead><tbody id="permBody"></tbody></table></div>
+    <div class="grid2">
+      <div class="panel"><h3>账号列表</h3><table><thead><tr><th>账号</th><th>角色</th><th>数据范围</th><th>操作</th></tr></thead><tbody id="acctBody"></tbody></table></div>
+      <div class="panel"><h3>定制开通记录</h3><table><thead><tr><th>账号</th><th>开通项</th><th>有效期至</th><th>审批人</th></tr></thead><tbody id="grantBody"></tbody></table></div>
+    </div>
+    <div class="panel"><h3>角色版式模板配置<span class="act"><span class="pill draft-badge" id="tplDraft">草稿未发布</span><select id="tplTarget" style="background:rgba(3,12,30,.85);border:1px solid rgba(0,229,255,.3);border-radius:7px;color:#eaf7ff;padding:4px 8px;font-size:11.5px"><option>老板（默认模板）</option><option>品牌（示例：梦田）</option><option>门店（示例：群众青年泉州店）</option></select><button class="btn ghost" id="tplReset" style="padding:4px 12px;font-size:11px">恢复默认</button><button class="btn" id="tplSave" style="padding:4px 12px;font-size:11px">保存草稿</button><button class="btn" id="tplPublish" style="padding:4px 12px;font-size:11px">发布</button></span></h3>
+      <div class="tpl-wrap">
+        <div class="tpl-tree" id="tplTree"></div>
+        <div class="tpl-preview"><div class="pv-head"><b id="pvTitle">老板（默认模板）预览</b><span class="mini">卡片为固定规格档位，显隐变化不改变卡片尺寸</span></div><div class="pv-grid" id="pvGrid"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 预警规则中心 -->
+  <section class="mod" id="m5">
+    <div class="mod-head"><h2>预警规则中心</h2><span class="sub">规则模板绑定指标、组织范围、时间窗口与阈值，页面卡片字段按绑定覆盖，大屏只读消费下发结果</span></div>
+    <div class="kpis">
+      <div class="kpi-c"><span>启用规则</span><b id="rlOn" class="blue"></b></div>
+      <div class="kpi-c"><span>红色触发</span><b id="rlRed" class="r"></b></div>
+      <div class="kpi-c"><span>橙色触发</span><b id="rlOrange" class="o"></b></div>
+      <div class="kpi-c"><span>黄色触发</span><b id="rlYellow" class="y"></b></div>
+    </div>
+    <div class="panel"><h3>规则库<span class="act"><span class="mini">当前下发 <b id="rlPub" style="color:#7dffef"></b> / 保存后自动重新下发</span></span></h3>
+      <table><thead><tr><th>编号</th><th>规则名称</th><th>监测对象</th><th>比较方式</th><th>时间窗口</th><th class="n">阈值（黄 / 橙 / 红）</th><th class="n">当前值</th><th>级别</th><th>绑定</th><th>责任岗</th><th>响应时限</th><th>版本</th><th class="n">近30天触发</th><th>状态</th><th>操作</th></tr></thead><tbody id="rlBody"></tbody></table></div>
+    <div class="panel"><h3>大屏展示粒度控制<span class="act"><span class="mini">按页面控制页面徽标、卡片徽标与字段高亮</span></span></h3>
+      <table><thead><tr><th>页面</th><th>页面徽标</th><th>卡片徽标</th><th>字段高亮</th></tr></thead><tbody id="granBody"></tbody></table></div>
+    <div class="panel"><h3>近期触发明细</h3><table><thead><tr><th>触发时间</th><th>规则</th><th>对象</th><th class="n">触发值</th><th>级别</th><th>状态</th><th>责任岗</th></tr></thead><tbody id="rlFireBody"></tbody></table></div>
+  </section>
+
+  <!-- 06 指标与科目映射 -->
+  <section class="mod" id="m8">
+    <div class="mod-head"><h2>指标与科目映射</h2><span class="sub">统一指标口径定义与原财务系统科目映射，修订留版本</span></div>
+    <div class="panel"><h3>指标口径</h3><table><thead><tr><th>指标</th><th>口径定义</th><th>计算方式</th><th>来源</th><th>状态</th></tr></thead><tbody id="metricBody"></tbody></table></div>
+    <div class="panel"><h3>科目映射</h3><table><thead><tr><th>源系统科目</th><th>科目名称</th><th>本系统指标</th><th>方向</th><th>状态</th></tr></thead><tbody id="mapBody"></tbody></table></div>
+  </section>
+
+  <!-- 07 AI 配置 -->
+  <section class="mod" id="m9">
+    <div class="mod-head"><h2>AI 配置</h2><span class="sub">问答与分析范围对齐账号权限，由后端校验</span></div>
+    <div class="grid2">
+      <div class="panel"><h3>模型与路由</h3><table><thead><tr><th>配置项</th><th>当前值</th><th>操作</th></tr></thead><tbody id="aiCfgBody"></tbody></table></div>
+      <div class="panel"><h3>执行守则</h3><ul class="tl">
+        <li>回答限定在账号权限范围内的数据与指标口径<small>越权数据不进入问答上下文</small></li>
+        <li>数字与结论逐条回链来源页面与指标口径<small>无来源支撑的结论不输出</small></li>
+        <li>结论供经营参考，重大事项以人工复核为准<small>预警处置与资金动作不自动执行</small></li>
+        <li>问答记录与引用数据纳入审计留痕<small>按账号与时间可回查</small></li>
+        <li>模型与路由变更需审批后生效<small>生效后写入版本与审计</small></li>
+      </ul></div>
+    </div>
+    <div class="panel"><h3>分析范围</h3><table><thead><tr><th>页面</th><th>纳入问答</th><th>纳入日报分析</th><th>数据权限</th></tr></thead><tbody id="aiScopeBody"></tbody></table></div>
+  </section>
+
+  <!-- 08 报告管理 -->
+  <section class="mod" id="m10">
+    <div class="mod-head"><h2>报告管理</h2><span class="sub">日报、周报、月报模板与生成排程，数字回链来源页面</span></div>
+    <div class="panel"><h3>报告模板<span class="act"><button class="btn" id="rptGen" style="padding:4px 12px;font-size:11px">立即生成日报</button></span></h3>
+      <table><thead><tr><th>报告</th><th>生成时间</th><th>接收对象</th><th>包含内容</th><th>状态</th></tr></thead><tbody id="rptTplBody"></tbody></table></div>
+    <div class="panel"><h3>历史报告</h3><table><thead><tr><th>日期</th><th>类型</th><th>标题</th><th>生成状态</th><th>操作</th></tr></thead><tbody id="rptLogBody"></tbody></table></div>
+  </section>
+
+  <!-- 09 通知与值班 -->
+  <section class="mod" id="m6">
+    <div class="mod-head"><h2>通知与值班</h2><span class="sub">红橙黄分级响应与当周值班安排</span></div>
+    <div class="grid2">
+      <div class="panel"><h3>分级响应与时限</h3><table><thead><tr><th>级别</th><th>响应时限</th><th>跟进方式</th><th>通知渠道</th></tr></thead><tbody>
+        <tr><td><span class="lvl red">红色</span></td><td>2 小时内响应</td><td>责任人当场处置</td><td>短信 + 企业微信 + 电话</td></tr>
+        <tr><td><span class="lvl orange">橙色</span></td><td>当日处置</td><td>责任人当日闭环</td><td>企业微信 + 邮件</td></tr>
+        <tr><td><span class="lvl yellow">黄色</span></td><td>周会跟进</td><td>周会通报与复盘</td><td>邮件 + 周报</td></tr>
+      </tbody></table></div>
+      <div class="panel"><h3>当周值班表</h3><table><thead><tr><th>日期</th><th>时段</th><th>值班人</th><th>升级路径</th></tr></thead><tbody id="dutyBody"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- 10 版本与审计 -->
+  <section class="mod" id="m7">
+    <div class="mod-head"><h2>版本与审计</h2><span class="sub">口径修订版本与后台操作留痕</span></div>
+    <div class="grid2">
+      <div class="panel"><h3>口径修订版本</h3><ul class="tl" id="verBody"></ul></div>
+      <div class="panel"><h3>操作审计</h3><table><thead><tr><th>时间</th><th>账号</th><th>对象</th><th>动作</th><th>明细</th></tr></thead><tbody id="auditBody"></tbody></table></div>
+    </div>
+  </section>
+</main>
+
+<div class="mask" id="mask"><div class="modal"><h4><span id="mTitle"></span><span class="x" data-close>✕</span></h4><div class="fgrid" id="mBody"></div><div class="mfoot"><button class="btn ghost" data-close>取消</button><button class="btn" id="mSave">保存</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var PAGES = ['首页', '酒吧', 'live house', '民谣', '餐酒', '超市', '经营分析', '财务中心', '预警中心'];
+  var CMP = ['低于阈值', '高于阈值', '环比下降超过', '同比下降超过', '预算偏差超过', '连续下降超过'];
+  var WINS = ['当日', '当周', '当月', '滚动 7 天', '滚动 13 周'];
+  var RULES = [
+    { id: 'R01', name: '酒吧毛利率低于 50%', scope: '酒吧 / 酒水结构与毛利', target: '业务线（酒吧）', cmp: '低于阈值', win: '当日', dir: 'low', y: 55, o: 52, r: 50, now: 46.2, unit: '%', bind: '通用模板', owner: '陈琳', sla: '2 小时', ver: 'v1.4', hits: 12, on: true },
+    { id: 'R02', name: '酒吧周五六台位利用率低于 70%', scope: '酒吧 / 时段与台位', target: '业务线（酒吧）', cmp: '低于阈值', win: '当日', dir: 'low', y: 70, o: 65, r: 60, now: 66.4, unit: '%', bind: '页面覆盖（酒吧）', owner: '值班经理', sla: '周会跟进', ver: 'v1.2', hits: 7, on: true },
+    { id: 'R03', name: 'live house 核销到场率低于 85%', scope: 'live house / 票务与核销', target: '业务线（live house）', cmp: '低于阈值', win: '当日', dir: 'low', y: 85, o: 80, r: 75, now: 81.6, unit: '%', bind: '通用模板', owner: '票务运营', sla: '周会跟进', ver: 'v1.1', hits: 5, on: true },
+    { id: 'R04', name: 'live house 单场成本超出预算 100%', scope: 'live house / 分场成本', target: '门店（场次）', cmp: '预算偏差超过', win: '当日', dir: 'high', y: 90, o: 95, r: 100, now: 108, unit: '%', bind: '通用模板', owner: '场次主办', sla: '2 小时', ver: 'v1.3', hits: 3, on: true },
+    { id: 'R05', name: '民谣确认场次达成率低于 90%', scope: '民谣 / 确认问题清单', target: '业务线（民谣）', cmp: '低于阈值', win: '当周', dir: 'low', y: 90, o: 85, r: 80, now: 87.5, unit: '%', bind: '通用模板', owner: '排期主管', sla: '周会跟进', ver: 'v1.0', hits: 4, on: true },
+    { id: 'R06', name: '餐酒损耗率高于 3.2%', scope: '餐酒 / 成本损耗与保本', target: '门店（餐酒）', cmp: '高于阈值', win: '当月', dir: 'high', y: 2.8, o: 3.2, r: 4.0, now: 3.6, unit: '%', bind: '通用模板', owner: '后厨主管', sla: '当日处置', ver: 'v1.2', hits: 6, on: true },
+    { id: 'R07', name: '超市库存周转天数高于 60 天', scope: '超市 / 库存与周转', target: '业务线（超市）', cmp: '高于阈值', win: '滚动 7 天', dir: 'high', y: 55, o: 58, r: 60, now: 64, unit: ' 天', bind: '通用模板', owner: '库存主管', sla: '2 小时', ver: 'v1.5', hits: 9, on: true },
+    { id: 'R08', name: '财务预算落后 5 个点以上', scope: '财务中心 / 预算执行', target: '集团', cmp: '低于阈值', win: '当月', dir: 'high', y: 5, o: 8, r: 12, now: 6.3, unit: ' 点', bind: '通用模板', owner: '财务分析', sla: '周会跟进', ver: 'v1.1', hits: 8, on: true }
+  ];
+  var FIRES = [
+    { t: '12-24 15:20', rule: 'R07 超市库存周转', obj: '超市', val: '64 天', lv: 'red', st: '待接单', who: '库存主管' },
+    { t: '12-24 09:35', rule: 'R01 酒吧毛利率', obj: '群众青年（泉州店）', val: '44.1%', lv: 'red', st: '处理中', who: '陈琳' },
+    { t: '12-24 08:10', rule: 'R06 餐酒损耗率', obj: '民谣集（佛山店）', val: '3.6%', lv: 'orange', st: '处理中', who: '后厨主管' },
+    { t: '12-23 21:40', rule: 'R02 台位利用率', obj: '山丘鲤（天津店）', val: '66.4%', lv: 'yellow', st: '周会跟进', who: '值班经理' },
+    { t: '12-23 10:05', rule: 'R08 预算落后', obj: '集团', val: '6.3 点', lv: 'yellow', st: '周会跟进', who: '财务分析' }
+  ];
+  var SYNC = [
+    { task: '原财务系统定时拉取', way: 'API 每 30 分钟', st: 'ok', last: '12-24 09:00', cur: '游标 2026-12-24 09:00', act: '重跑' },
+    { task: '变更通知', way: 'Webhook', st: 'ok', last: '12-24 08:57', cur: '最近触发 08:57，提前拉取一次', act: '' },
+    { task: '历史补同步', way: 'API 按日期区间', st: 'ok', last: '12-18', cur: '12-18 缺口 42 条已补齐', act: '补同步' },
+    { task: '夜间对账', way: '汇总核对', st: 'ok', last: '12-24 02:00', cur: '差异 0 条', act: '' }
+  ];
+  var ORG = [
+    { name: '酒吧', brands: 6, stores: 33, rev: '19,402,300.00', avg: '587,948.48' },
+    { name: 'live house', brands: 2, stores: 5, rev: '4,440,000.00', avg: '888,000.00' },
+    { name: '民谣', brands: 1, stores: 6, rev: '4,280,000.00', avg: '713,333.33' },
+    { name: '餐酒', brands: 3, stores: 4, rev: '3,050,000.00', avg: '762,500.00' },
+    { name: '超市', brands: 3, stores: 9, rev: '2,930,000.00', avg: '325,555.56' }
+  ];
+  var ITEMS = [
+    { name: '集团总营业额（元）', page: '首页', val: '34,102,300.00', raw: '34,102,300.00', src: '原表口径', st: 'sync', period: '2026-12-01 起', derived: false },
+    { name: '集团门店数', page: '首页', val: '57', raw: '57', src: '原表口径', st: 'sync', period: '2026-12-01 起', derived: false },
+    { name: '集团品牌数', page: '首页', val: '15', raw: '15', src: '原表口径', st: 'sync', period: '2026-12-01 起', derived: false },
+    { name: '酒吧营业额（元）', page: '酒吧', val: '19,402,300.00', raw: '19,402,300.00', src: '原表口径', st: 'sync', period: '2026-12-01 起', derived: false },
+    { name: 'live house 营业额（元）', page: 'live house', val: '4,440,000.00', raw: '4,440,000.00', src: '原表口径', st: 'sync', period: '2026-12-01 起', derived: false },
+    { name: '民谣营业额（元）', page: '民谣', val: '4,280,000.00', raw: '4,280,000.00', src: '原表口径', st: 'sync', period: '2026-12-01 起', derived: false },
+    { name: '餐酒营业额（元）', page: '餐酒', val: '3,050,000.00', raw: '3,050,000.00', src: '原表口径', st: 'sync', period: '2026-12-01 起', derived: false },
+    { name: '超市营业额（元）', page: '超市', val: '2,930,000.00', raw: '2,930,000.00', src: '原表口径', st: 'sync', period: '2026-12-01 起', derived: false },
+    { name: '酒吧毛利率', page: '酒吧', val: '46.2%', raw: '48.9%', src: '本地校正', st: 'sync', period: '2026-12-22 起', derived: false },
+    { name: '超市库存周转天数', page: '超市', val: '64 天', raw: '61 天', src: '本地校正', st: 'sync', period: '2026-12-20 起', derived: false },
+    { name: '餐酒损耗率', page: '餐酒', val: '3.6%', raw: '3.1%', src: '本地校正', st: 'sync', period: '2026-12-18 起', derived: false },
+    { name: '财务预算落后点数', page: '财务中心', val: '6.3 点', raw: '6.3 点', src: '原表口径', st: 'sync', period: '2026-12 月', derived: false },
+    { name: '品牌平均营业额（元）', page: '首页', val: '603,545.00', raw: '—', src: '派生指标', st: 'sync', period: '随基础数据重算', derived: true },
+    { name: '营业额环比', page: '首页', val: '+2.4%', raw: '—', src: '派生指标', st: 'sync', period: '随基础数据重算', derived: true },
+    { name: '经营利润率', page: '财务中心', val: '19.0%', raw: '—', src: '派生指标', st: 'sync', period: '随基础数据重算', derived: true }
+  ];
+  var DLOG = [
+    { t: '12-22 14:05', item: '酒吧毛利率', from: '48.9%', to: '46.2%', why: '酒水成本口径并入调拨出库', who: '财务分析', ver: 'v1.4', st: '生效' },
+    { t: '12-20 09:30', item: '超市库存周转天数', from: '61 天', to: '64 天', why: '期末盘点补录生鲜损耗', who: '库存主管', ver: 'v1.5', st: '生效' },
+    { t: '12-18 16:20', item: '餐酒损耗率', from: '3.1%', to: '3.6%', why: '报损单并入当期汇总', who: '后厨主管', ver: 'v1.2', st: '生效' },
+    { t: '12-23 10:12', item: 'live house 营业额（元）', from: '4,440,000.00', to: '4,432,180.00', why: '源系统重新出数，与本地校正不一致', who: '同步服务', ver: 'v1.5', st: '冲突待确认', conflict: true }
+  ];
+  var PERM = [
+    { dom: '经营数据', boss: '全集团', brand: '本品牌及下属门店', store: '本门店' },
+    { dom: '财务数据', boss: '全集团', brand: '本品牌及下属门店', store: '本门店汇总' },
+    { dom: '会员与储值', boss: '全集团', brand: '本品牌', store: '本门店' },
+    { dom: '库存数据', boss: '全集团', brand: '本品牌及下属门店', store: '本门店' },
+    { dom: '预警处置', boss: '全部规则', brand: '本品牌相关规则', store: '本门店相关规则' },
+    { dom: '公用数据', boss: '可看', brand: '可看', store: '可看' }
+  ];
+  var ACCTS = [
+    { name: '集团管理员', role: '老板', scope: '全集团' },
+    { name: '财务分析', role: '老板', scope: '全集团' },
+    { name: '品牌运营（癸卯兔）', role: '品牌', scope: '癸卯兔及下属门店 + 公用数据' },
+    { name: '品牌运营（梦田）', role: '品牌', scope: '梦田及下属门店 + 公用数据' },
+    { name: '店长（群众青年泉州店）', role: '门店', scope: '本门店 + 公用数据' },
+    { name: '店长（邻里优选泉州鲤城店）', role: '门店', scope: '本门店 + 公用数据' }
+  ];
+  var GRANTS = [
+    { acct: '店长（群众青年泉州店）', item: '本品牌其他门店营业额（只读）', until: '2026-12-31', by: '集团管理员' }
+  ];
+  var GRAN = PAGES.map(function (p) { return { page: p, pageBadge: true, cardBadge: true, fieldHi: true }; });
+  var DUTY = [
+    { d: '12-24', t: '09:00 - 18:00', who: '陈琳', esc: '升级至集团管理员' },
+    { d: '12-24', t: '18:00 - 24:00', who: '王磊', esc: '升级至陈琳' },
+    { d: '12-25', t: '09:00 - 18:00', who: '周倩', esc: '升级至集团管理员' },
+    { d: '12-26', t: '09:00 - 18:00', who: '王磊', esc: '升级至集团管理员' }
+  ];
+  var VERS = [
+    { v: 'v1.5', d: '2026-12-24 15:40', txt: '库存周转红线 60 天确认下发，新增首页预警联动计数', who: '集团管理员' },
+    { v: 'v1.4', d: '2026-12-22 14:05', txt: '酒吧毛利率黄线 55、橙线 52、红线 50，酒水成本口径并入调拨出库', who: '财务分析' },
+    { v: 'v1.3', d: '2026-12-20 09:30', txt: '单场成本超预算红线 100%，超线场次直接进入红色通道', who: '场次主办' },
+    { v: 'v1.2', d: '2026-12-18 16:20', txt: '餐酒损耗橙线 3.2 报损单口径并档', who: '后厨主管' }
+  ];
+  var AUDIT = [
+    { t: '12-24 15:40', acct: '集团管理员', obj: '预警规则库', act: '下发', detail: '下发版本 v1.5，8 条规则全部生效' },
+    { t: '12-24 11:02', acct: '集团管理员', obj: '权限与账号', act: '定制开通', detail: '店长（群众青年泉州店）开通本品牌营业额只读至 12-31' },
+    { t: '12-22 14:05', acct: '财务分析', obj: 'R01 酒吧毛利率', act: '阈值修订', detail: '黄 55 / 橙 52 / 红 50，版本 v1.4' }
+  ];
+  var TODO = [
+    { txt: 'R07 超市库存周转 64 天红色触发，待库存主管接单', mod: '05 预警规则中心', st: '处理中', go: 'm5' },
+    { txt: '6606 财务费用科目映射待确认口径', mod: '06 指标与科目映射', st: '待确认', go: 'm8' },
+    { txt: '店长（群众青年泉州店）定制开通 12-31 到期', mod: '04 权限与角色模板', st: '待续期', go: 'm4' },
+    { txt: 'live house 营业额源系统与本地校正冲突待确认', mod: '03 数据同步与台账', st: '冲突', go: 'm3' }
+  ];
+  var METRICS = [
+    { name: '营业额', def: '门店日常营业流水汇总，单位元', calc: 'SUM(营业明细.金额)', src: '原财务系统直取', st: '启用' },
+    { name: '经营利润', def: '收入减成本费用后的经营口径利润', calc: '营业额 - 营业成本 - 费用', src: '本地加工', st: '启用' },
+    { name: '毛利率', def: '毛利除以营业额，百分比', calc: '(营业额 - 营业成本) / 营业额', src: '本地加工', st: '启用' },
+    { name: '储值余额', def: '会员卡未核销余额，不计入收入', calc: 'SUM(会员卡余额)', src: '原财务系统直取', st: '启用' },
+    { name: '预算达成率', def: '实际经营结果与预算的比值', calc: '实际值 / 预算值', src: '本地加工', st: '启用' },
+    { name: '库存周转天数', def: '期末库存金额除以日均营业成本', calc: '期末库存 / 日均成本', src: '本地加工', st: '启用' }
+  ];
+  var MAPS = [
+    { code: '6001', name: '主营业务收入', metric: '营业额', dir: '贷', st: '已映射' },
+    { code: '6401', name: '主营业务成本', metric: '营业成本', dir: '借', st: '已映射' },
+    { code: '6602', name: '销售费用', metric: '营销费用', dir: '借', st: '已映射' },
+    { code: '6603', name: '管理费用', metric: '管理费用', dir: '借', st: '已映射' },
+    { code: '2241', name: '其他应付款（会员储值）', metric: '储值余额', dir: '贷', st: '已映射' },
+    { code: '6606', name: '财务费用', metric: '资金成本', dir: '借', st: '待确认' }
+  ];
+  var AI_CFG = [
+    { item: '分析模型', val: '金阔经营分析（内部路由）' },
+    { item: '问答模型', val: '金阔经营分析（内部路由）' },
+    { item: '单次问答超时', val: '120 秒' },
+    { item: '问答记录留存', val: '90 天' }
+  ];
+  var AI_SCOPE = [
+    { page: '首页', qa: true, daily: true, perm: '按账号数据范围' },
+    { page: '酒吧', qa: true, daily: true, perm: '按账号数据范围' },
+    { page: 'live house', qa: true, daily: true, perm: '按账号数据范围' },
+    { page: '民谣', qa: true, daily: true, perm: '按账号数据范围' },
+    { page: '餐酒', qa: true, daily: true, perm: '按账号数据范围' },
+    { page: '超市', qa: true, daily: true, perm: '按账号数据范围' },
+    { page: '经营分析', qa: true, daily: false, perm: '按账号数据范围' },
+    { page: '财务中心', qa: true, daily: true, perm: '按账号数据范围' },
+    { page: '预警中心', qa: true, daily: true, perm: '按账号数据范围' }
+  ];
+  var RPT_TPL = [
+    { name: '经营日报', time: '每日 07:30', to: '集团管理员、各业务负责人', inc: '经营概览、预警闭环、昨日异动', st: '启用' },
+    { name: '经营周报', time: '每周一 08:30', to: '集团管理员、财务分析', inc: '周经营复盘、预算执行、下周关注', st: '启用' },
+    { name: '经营月报', time: '每月 1 日 09:00', to: '老板、集团管理员', inc: '月度同比环比、成本率与预算差异、门店 TOP 与 BOTTOM、预警闭环率、下月行动', st: '启用' }
+  ];
+  var RPT_LOG = [
+    { d: '12-24', type: '日报', title: '12 月 24 日经营日报', st: '已生成' },
+    { d: '12-23', type: '日报', title: '12 月 23 日经营日报', st: '已生成' },
+    { d: '12-18', type: '周报', title: '第 51 周经营周报', st: '已生成' }
+  ];
+  var TREE = [
+    { page: '首页', cards: [
+      { name: '集团 KPI 行', spec: 'wide', fields: ['营业额', '品牌平均营业额', '门店数'] },
+      { name: '五大业务经营矩阵', spec: 'wide', fields: ['各业务营业额', '较昨日'] },
+      { name: '财务经营预警', spec: 'big', fields: ['红色数量', '橙色数量', '黄色数量'] },
+      { name: '全国门店地图', spec: 'big', fields: ['门店分布'] }
+    ] },
+    { page: '酒吧', cards: [
+      { name: '酒水结构与毛利', spec: '', fields: ['毛利率', '品类占比'] },
+      { name: '会员与储值', spec: '', fields: ['储值余额'] },
+      { name: '时段与台位', spec: '', fields: ['台位利用率'] },
+      { name: '门店经营对比', spec: 'wide', fields: ['门店营业额'] }
+    ] },
+    { page: 'live house', cards: [
+      { name: '排期日历', spec: 'wide', fields: ['场次状态'] },
+      { name: '票务与核销', spec: '', fields: ['核销到场率'] },
+      { name: '分场成本', spec: '', fields: ['成本超出比'] }
+    ] },
+    { page: '民谣', cards: [
+      { name: '经营总览', spec: '', fields: ['收入结构'] },
+      { name: '确认问题清单', spec: 'wide', fields: ['场次达成率'] }
+    ] },
+    { page: '餐酒', cards: [
+      { name: '菜单矩阵与出品', spec: 'wide', fields: ['出餐时长'] },
+      { name: '成本损耗与保本', spec: '', fields: ['损耗率'] }
+    ] },
+    { page: '超市', cards: [
+      { name: '品类结构与毛利', spec: '', fields: ['综合毛利率'] },
+      { name: '库存与周转', spec: 'big', fields: ['周转天数', '滞销库存'] },
+      { name: '促销、会员与渠道', spec: 'wide', fields: ['会员客单'] }
+    ] },
+    { page: '经营分析', cards: [
+      { name: '经营排行', spec: 'wide', fields: ['营业额榜单'] },
+      { name: '自定义综合榜', spec: '', fields: ['自定义指标'] }
+    ] },
+    { page: '财务中心', cards: [
+      { name: '利润构成', spec: 'wide', fields: ['经营利润'] },
+      { name: '预算执行', spec: '', fields: ['达成率'] },
+      { name: '资金与现金流', spec: '', fields: ['现金短债覆盖'] }
+    ] },
+    { page: '预警中心', cards: [
+      { name: '预警列表', spec: 'wide', fields: ['级别', '责任岗'] },
+      { name: '响应闭环', spec: '', fields: ['闭环率'] }
+    ] }
+  ];
+  var TPL = { draft: false, on: {} };
+  TREE.forEach(function (p) { p.cards.forEach(function (c) { TPL.on[p.page + '|' + c.name] = true; c.fields.forEach(function (f) { TPL.on[p.page + '|' + c.name + '|' + f] = true; }); }); });
+  var pubVer = 'v1.5';
+  var editRuleId = null, editItemIdx = -1, trialRuleId = null, editCfgIdx = -1;
+
+  function lvlOf(rule) {
+    if (!rule.on) return 'off';
+    var v = rule.now;
+    if (rule.dir === 'low') return v <= rule.r ? 'red' : (v <= rule.o ? 'orange' : (v <= rule.y ? 'yellow' : 'ok'));
+    return v >= rule.r ? 'red' : (v >= rule.o ? 'orange' : (v >= rule.y ? 'yellow' : 'ok'));
+  }
+  var LBL = { red: '红色', orange: '橙色', yellow: '黄色', ok: '正常' };
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function toast(msg) { var t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('show'); }, 2400); }
+  function stamp() { var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }; return p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+
+  function renderOrg() {
+    document.getElementById('m2Sum').textContent = '15 个品牌 / 57 家门店 / 总营业额 34,102,300.00 元';
+    document.getElementById('orgBody').innerHTML = ORG.map(function (r) {
+      return '<tr><td><b>' + r.name + '</b></td><td class="n">' + r.brands + '</td><td class="n">' + r.stores + '</td><td class="n">' + r.rev + '</td><td class="n">' + r.avg + '</td></tr>';
+    }).join('');
+    document.getElementById('orgPermBody').innerHTML = ORG.map(function (r) {
+      return '<tr><td>' + r.name + '</td><td>' + r.brands + ' 个品牌</td><td class="n">' + r.stores + '</td><td>老板全量；品牌角色限本品牌及下属门店；门店角色限本门店</td><td>行业基准与集团通用口径</td></tr>';
+    }).join('');
+  }
+  function renderSync() {
+    document.getElementById('syncBody').innerHTML = SYNC.map(function (s, i) {
+      var st = s.st === 'ok' ? '<span class="lvl ok">正常</span>' : '<span class="pill err">异常</span>';
+      return '<tr><td>' + s.task + '</td><td>' + s.way + '</td><td>' + st + '</td><td>' + s.last + '</td><td class="mini">' + s.cur + '</td><td>' + (s.act ? '<span class="row-act" data-sync="' + i + '">' + s.act + '</span>' : '—') + '</td></tr>';
+    }).join('');
+  }
+  function renderDs() {
+    document.getElementById('dsTotal').textContent = ITEMS.length;
+    document.getElementById('dsBase').textContent = ITEMS.filter(function (i) { return !i.derived; }).length;
+    document.getElementById('dsDerived').textContent = ITEMS.filter(function (i) { return i.derived; }).length;
+    document.getElementById('dsPend').textContent = ITEMS.filter(function (i) { return i.st === 'pend'; }).length;
+    document.getElementById('dsConflict').textContent = DLOG.filter(function (d) { return d.conflict && d.st !== '已确认'; }).length;
+    document.getElementById('dsBody').innerHTML = ITEMS.map(function (i, idx) {
+      var stHtml = i.st === 'pend' ? '<span class="pill warn">待下发</span>' : '<span class="pill">已同步</span>';
+      var typeHtml = i.derived ? '<span class="pill">派生</span>' : '<span class="lvl blue">基础</span>';
+      var op = i.derived ? '<span class="mini">只读</span>' : '<span class="row-act" data-edit-item="' + idx + '">编辑</span>';
+      return '<tr><td>' + i.name + '</td><td>' + i.page + '</td><td>' + typeHtml + '</td><td class="n">' + i.raw + '</td><td class="n"><b>' + i.val + '</b></td><td>' + i.src + '</td><td class="mini">' + i.period + '</td><td>' + stHtml + '</td><td>' + op + '</td></tr>';
+    }).join('');
+    document.getElementById('dsLogBody').innerHTML = DLOG.map(function (r, ri) {
+      var stHtml = r.st === '冲突待确认' ? '<span class="pill warn">冲突待确认</span>' : '<span class="pill">生效</span>';
+      var op = r.conflict && r.st === '冲突待确认' ? '<span class="row-act" data-resolve="' + ri + '">确认</span>' : '—';
+      return '<tr><td>' + r.t + '</td><td>' + r.item + '</td><td class="n">' + r.from + '</td><td class="n">' + r.to + '</td><td class="mini">' + r.why + '</td><td>' + r.who + '</td><td>' + r.ver + '</td><td>' + stHtml + '</td><td>' + op + '</td></tr>';
+    }).join('');
+  }
+  function renderPerm() {
+    document.getElementById('permBody').innerHTML = PERM.map(function (p) {
+      return '<tr><td>' + p.dom + '</td><td>' + p.boss + '</td><td>' + p.brand + '</td><td>' + p.store + '</td></tr>';
+    }).join('');
+    document.getElementById('acctBody').innerHTML = ACCTS.map(function (a) {
+      return '<tr><td>' + a.name + '</td><td><span class="lvl blue">' + a.role + '</span></td><td>' + a.scope + '</td><td><span class="row-act" data-acct="' + esc(a.name) + '">调整</span></td></tr>';
+    }).join('');
+    document.getElementById('grantBody').innerHTML = GRANTS.map(function (g) {
+      return '<tr><td>' + g.acct + '</td><td>' + g.item + '</td><td>' + g.until + '</td><td>' + g.by + '</td></tr>';
+    }).join('');
+  }
+  function renderTpl() {
+    var target = document.getElementById('tplTarget').value;
+    document.getElementById('pvTitle').textContent = target + ' 预览';
+    document.getElementById('tplDraft').classList.toggle('on', TPL.draft);
+    var treeHtml = '';
+    TREE.forEach(function (p, pi) {
+      treeHtml += '<div class="tpl-page"><label class="switch"><input type="checkbox" data-tpl="page" data-i="' + pi + '"' + (TPL.on[p.page + '|' + p.cards[0].name] ? ' checked' : '') + '><i></i></label><b>' + p.page + '</b></div>';
+      p.cards.forEach(function (c, ci) {
+        var ck = p.page + '|' + c.name;
+        treeHtml += '<div class="tpl-card"><label class="switch"><input type="checkbox" data-tpl="card" data-i="' + pi + '" data-j="' + ci + '"' + (TPL.on[ck] ? ' checked' : '') + '><i></i></label>' + c.name + '</div>';
+        c.fields.forEach(function (f, fi) {
+          treeHtml += '<div class="tpl-field"><label class="switch"><input type="checkbox" data-tpl="field" data-i="' + pi + '" data-j="' + ci + '" data-k="' + fi + '"' + (TPL.on[ck + '|' + f] ? ' checked' : '') + '><i></i></label>' + f + '</div>';
+        });
+      });
+    });
+    document.getElementById('tplTree').innerHTML = treeHtml;
+    var pv = '';
+    TREE.forEach(function (p, pi) {
+      var pageOn = p.cards.some(function (c) { return TPL.on[p.page + '|' + c.name]; });
+      if (!pageOn) return;
+      p.cards.forEach(function (c, ci) {
+        var on = TPL.on[p.page + '|' + c.name];
+        var fieldCount = c.fields.filter(function (f) { return TPL.on[p.page + '|' + c.name + '|' + f]; }).length;
+        pv += '<div class="pv-card ' + c.spec + (on ? '' : ' removed') + '"><b>' + c.name + '</b><span>' + (fieldCount ? fieldCount + ' 项数据' : '整卡无权') + '</span><i class="spec">' + (c.spec === 'wide' ? '整行卡' : c.spec === 'big' ? '大卡' : c.spec === 'small' ? '小卡' : '横卡') + '</i></div>';
+      });
+    });
+    document.getElementById('pvGrid').innerHTML = pv;
+  }
+  function renderRules() {
+    var red = 0, orange = 0, yellow = 0, on = 0;
+    document.getElementById('rlBody').innerHTML = RULES.map(function (r) {
+      var lv = lvlOf(r);
+      if (r.on) { on++; if (lv === 'red') red++; else if (lv === 'orange') orange++; else if (lv === 'yellow') yellow++; }
+      var lvHtml = r.on ? '<span class="lvl ' + lv + '">' + LBL[lv] + '</span>' : '<span class="pill">停用</span>';
+      var onHtml = '<label class="switch"><input type="checkbox" data-toggle="' + r.id + '"' + (r.on ? ' checked' : '') + '><i></i></label>';
+      var bindHtml = r.bind === '通用模板' ? '<span class="pill">通用</span>' : '<span class="pill warn">覆盖</span>';
+      return '<tr><td>' + r.id + '</td><td>' + r.name + '</td><td class="mini">' + r.target + '</td><td>' + r.cmp + '</td><td>' + r.win + '</td><td class="n">' + r.y + ' / ' + r.o + ' / ' + r.r + r.unit + '</td><td class="n"><b>' + r.now + r.unit + '</b></td><td>' + lvHtml + '</td><td>' + bindHtml + '</td><td>' + r.owner + '</td><td>' + r.sla + '</td><td>' + r.ver + '</td><td class="n">' + r.hits + '</td><td>' + onHtml + '</td><td><span class="row-act" data-edit-rule="' + r.id + '">编辑</span> <span class="row-act" data-trial="' + r.id + '">试算</span></td></tr>';
+    }).join('');
+    document.getElementById('rlOn').textContent = on;
+    document.getElementById('rlRed').textContent = red;
+    document.getElementById('rlOrange').textContent = orange;
+    document.getElementById('rlYellow').textContent = yellow;
+    document.getElementById('rlPub').textContent = pubVer;
+    document.getElementById('rlFireBody').innerHTML = FIRES.map(function (f) {
+      return '<tr><td>' + f.t + '</td><td>' + f.rule + '</td><td>' + f.obj + '</td><td class="n">' + f.val + '</td><td><span class="lvl ' + f.lv + '">' + LBL[f.lv] + '</span></td><td>' + f.st + '</td><td>' + f.who + '</td></tr>';
+    }).join('');
+  }
+  function renderGran() {
+    document.getElementById('granBody').innerHTML = GRAN.map(function (g, i) {
+      function sw(key) { return '<label class="switch"><input type="checkbox" data-gran="' + i + '" data-key="' + key + '"' + (g[key] ? ' checked' : '') + '><i></i></label>'; }
+      return '<tr><td>' + g.page + '</td><td>' + sw('pageBadge') + '</td><td>' + sw('cardBadge') + '</td><td>' + sw('fieldHi') + '</td></tr>';
+    }).join('');
+  }
+  function renderMetricMap() {
+    document.getElementById('metricBody').innerHTML = METRICS.map(function (m) {
+      return '<tr><td><b>' + m.name + '</b></td><td class="mini">' + m.def + '</td><td>' + m.calc + '</td><td>' + m.src + '</td><td><span class="pill' + (m.st === '启用' ? '' : ' warn') + '">' + m.st + '</span></td></tr>';
+    }).join('');
+    document.getElementById('mapBody').innerHTML = MAPS.map(function (m, i) {
+      return '<tr><td>' + m.code + '</td><td>' + m.name + '</td><td>' + m.metric + '</td><td>' + m.dir + '</td><td><span class="pill' + (m.st === '待确认' ? ' warn' : '') + '">' + m.st + '</span>' + (m.st === '待确认' ? ' <span class="row-act" data-mapok="' + i + '">确认</span>' : '') + '</td></tr>';
+    }).join('');
+  }
+  function renderAI() {
+    document.getElementById('aiCfgBody').innerHTML = AI_CFG.map(function (c, i) {
+      return '<tr><td>' + c.item + '</td><td>' + c.val + '</td><td><span class="row-act" data-aicfg="' + i + '">编辑</span></td></tr>';
+    }).join('');
+    document.getElementById('aiScopeBody').innerHTML = AI_SCOPE.map(function (s, i) {
+      function sw(key, lab) { return '<label class="switch"><input type="checkbox" data-ai="' + i + '" data-key="' + key + '"' + (s[key] ? ' checked' : '') + '><i></i></label>'; }
+      return '<tr><td>' + s.page + '</td><td>' + sw('qa') + '</td><td>' + sw('daily') + '</td><td class="mini">' + s.perm + '</td></tr>';
+    }).join('');
+  }
+  function renderRpt() {
+    document.getElementById('rptTplBody').innerHTML = RPT_TPL.map(function (r) {
+      return '<tr><td><b>' + r.name + '</b></td><td>' + r.time + '</td><td class="mini">' + r.to + '</td><td class="mini">' + r.inc + '</td><td><span class="pill">启用</span></td></tr>';
+    }).join('');
+    document.getElementById('rptLogBody').innerHTML = RPT_LOG.map(function (r) {
+      return '<tr><td>' + r.d + '</td><td>' + r.type + '</td><td>' + r.title + '</td><td><span class="pill">' + r.st + '</span></td><td><span class="row-act" data-rptview="' + esc(r.title) + '">查看</span></td></tr>';
+    }).join('');
+  }
+  function renderDuty() {
+    document.getElementById('dutyBody').innerHTML = DUTY.map(function (d) {
+      return '<tr><td>' + d.d + '</td><td>' + d.t + '</td><td>' + d.who + '</td><td>' + d.esc + '</td></tr>';
+    }).join('');
+  }
+  function renderVerAudit() {
+    document.getElementById('verBody').innerHTML = VERS.map(function (v) {
+      return '<li><b>' + v.v + '</b> ' + v.txt + '<small>' + v.d + ' / ' + v.who + '</small></li>';
+    }).join('');
+    document.getElementById('auditBody').innerHTML = AUDIT.map(function (a) {
+      return '<tr><td>' + a.t + '</td><td>' + a.acct + '</td><td>' + a.obj + '</td><td>' + a.act + '</td><td class="mini">' + a.detail + '</td></tr>';
+    }).join('');
+  }
+  function renderOv() {
+    var red = RULES.filter(function (r) { return r.on && lvlOf(r) === 'red'; }).length;
+    var orange = RULES.filter(function (r) { return r.on && lvlOf(r) === 'orange'; }).length;
+    var yellow = RULES.filter(function (r) { return r.on && lvlOf(r) === 'yellow'; }).length;
+    var pend = ITEMS.filter(function (i) { return i.st === 'pend'; }).length;
+    var conflict = DLOG.filter(function (d) { return d.conflict && d.st !== '已确认'; }).length;
+    document.getElementById('ovKpis').innerHTML =
+      '<div class="kpi-c"><span>启用规则</span><b class="blue">' + RULES.filter(function (r) { return r.on; }).length + '</b></div>' +
+      '<div class="kpi-c"><span>红色触发</span><b class="r">' + red + '</b></div>' +
+      '<div class="kpi-c"><span>橙色触发</span><b class="o">' + orange + '</b></div>' +
+      '<div class="kpi-c"><span>黄色触发</span><b class="y">' + yellow + '</b></div>' +
+      '<div class="kpi-c"><span>待下发修正</span><b class="' + (pend ? 'o' : 'blue') + '">' + pend + '</b></div>' +
+      '<div class="kpi-c"><span>冲突待确认</span><b class="' + (conflict ? 'y' : 'blue') + '">' + conflict + '</b></div>' +
+      '<div class="kpi-c"><span>账号数</span><b class="blue">' + ACCTS.length + '</b></div>';
+    document.getElementById('todoBody').innerHTML = TODO.map(function (t) {
+      return '<tr><td>' + t.txt + '</td><td>' + t.mod + '</td><td><span class="pill' + (t.st === '待续期' || t.st === '冲突' || t.st === '待确认' ? ' warn' : '') + '">' + t.st + '</span></td><td><span class="row-act" data-go="' + t.go + '">前往</span></td></tr>';
+    }).join('');
+  }
+  function renderAll() { renderOv(); renderOrg(); renderSync(); renderDs(); renderPerm(); renderTpl(); renderRules(); renderGran(); renderMetricMap(); renderAI(); renderRpt(); renderDuty(); renderVerAudit(); }
+
+  function openModal(title, fieldsHtml, hideSave) {
+    document.getElementById('mTitle').textContent = title;
+    document.getElementById('mBody').innerHTML = fieldsHtml;
+    document.getElementById('mSave').style.display = hideSave ? 'none' : '';
+    document.getElementById('mask').classList.add('show');
+  }
+  function closeModal() { document.getElementById('mask').classList.remove('show'); editRuleId = null; editItemIdx = -1; trialRuleId = null; editCfgIdx = -1; }
+  function frow(label, inner, full) { return '<div class="frow' + (full ? ' full' : '') + '"><label>' + label + '</label>' + inner + '</div>'; }
+  function fin(id, val, dis) { return '<input id="' + id + '" value="' + esc(val) + '"' + (dis ? ' disabled' : '') + '>'; }
+
+  function openRuleEdit(id) {
+    var r = RULES.filter(function (x) { return x.id === id; })[0];
+    if (!r) return;
+    editRuleId = id;
+    function opts(list, cur) { return '<select id="__">' + list.map(function (x) { return '<option' + (x === cur ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select>'; }
+    openModal('预警规则编辑 ' + r.id,
+      frow('规则名称', fin('fName', r.name), true) +
+      frow('适用范围', fin('fScope', r.scope)) +
+      frow('监测对象', opts(['集团', '业务线（酒吧）', '业务线（live house）', '业务线（民谣）', '业务线（餐酒）', '业务线（超市）', '品牌', '门店（场次）'], r.target).replace('id="__"', 'id="fTarget"')) +
+      frow('比较方式', opts(CMP, r.cmp).replace('id="__"', 'id="fCmp"')) +
+      frow('时间窗口', opts(WINS, r.win).replace('id="__"', 'id="fWin"')) +
+      frow('绑定与覆盖', opts(['通用模板', '页面覆盖（酒吧）', '页面覆盖（live house）', '页面覆盖（超市）'], r.bind).replace('id="__"', 'id="fBind"')) +
+      frow('当前值', fin('fNow', r.now + r.unit, true)) +
+      frow('黄线（进黄）', fin('fY', r.y)) +
+      frow('橙线（进橙）', fin('fO', r.o)) +
+      frow('红线（进红）', fin('fR', r.r)) +
+      frow('责任岗', fin('fOwner', r.owner)) +
+      frow('响应时限', '<select id="fSla"><option' + (r.sla === '2 小时' ? ' selected' : '') + '>2 小时</option><option' + (r.sla === '当日处置' ? ' selected' : '') + '>当日处置</option><option' + (r.sla === '周会跟进' ? ' selected' : '') + '>周会跟进</option></select>'));
+  }
+  function openTrial(id) {
+    var r = RULES.filter(function (x) { return x.id === id; })[0];
+    if (!r) return;
+    trialRuleId = id;
+    var redN = Math.ceil(r.hits * 0.2), orangeN = Math.ceil(r.hits * 0.3), yellowN = Math.max(r.hits - redN - orangeN, 0);
+    openModal('历史试算 ' + r.id,
+      frow('试算区间', fin('tWin', '近 30 天（滚动）', true)) +
+      frow('预计触发合计', fin('tAll', r.hits + ' 条', true)) +
+      frow('其中红色', fin('tRed', redN + ' 条', true)) +
+      frow('其中橙色', fin('tOrange', orangeN + ' 条', true)) +
+      frow('其中黄色', fin('tYellow', yellowN + ' 条', true)) +
+      frow('影响页面', fin('tPage', r.scope.split(' / ')[0], true)) +
+      frow('影响卡片', fin('tCard', r.scope.split(' / ')[1] || '全卡片', true)) +
+      frow('涉及责任岗', fin('tWho', r.owner, true)), true);
+  }
+  function openItemEdit(idx) {
+    var i = ITEMS[idx];
+    if (!i || i.derived) return;
+    editItemIdx = idx;
+    openModal('大屏数据人工校正 ' + i.name,
+      frow('原始同步值', fin('fOld', i.raw, true)) +
+      frow('当前大屏值', fin('fCur', i.val, true)) +
+      frow('校正后数值', '<input id="fNew" placeholder="输入生效数值">') +
+      frow('生效期间', '<input id="fPeriod" placeholder="如 2026-12-01 起" value="' + esc(i.period) + '">') +
+      frow('校正原因', '<input id="fWhy" placeholder="填写校正原因，计入校正记录">') +
+      frow('操作人', fin('fWho', '集团管理员'), true));
+  }
+
+  function saveRule() {
+    var r = RULES.filter(function (x) { return x.id === editRuleId; })[0];
+    if (!r) return;
+    function num(id, old) { var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? old : v; }
+    var y = num('fY', r.y), o = num('fO', r.o), rr = num('fR', r.r);
+    if (!((y > o && o > rr) || (y < o && o < rr))) { toast('三条阈值需按同一方向排列，黄线、橙线、红线不得交叉'); return; }
+    r.name = document.getElementById('fName').value.trim() || r.name;
+    r.scope = document.getElementById('fScope').value.trim() || r.scope;
+    r.target = document.getElementById('fTarget').value;
+    r.cmp = document.getElementById('fCmp').value;
+    r.win = document.getElementById('fWin').value;
+    r.bind = document.getElementById('fBind').value;
+    r.y = y; r.o = o; r.r = rr;
+    r.owner = document.getElementById('fOwner').value.trim() || r.owner;
+    r.sla = document.getElementById('fSla').value;
+    var seg = r.ver.slice(1).split('.');
+    seg[1] = +seg[1] + 1;
+    r.ver = 'v' + seg.join('.');
+    var lv = LBL[lvlOf(r)];
+    AUDIT.unshift({ t: stamp(), acct: '集团管理员', obj: r.id + ' ' + r.name, act: '规则修订', detail: r.cmp + ' / ' + r.win + '，黄 ' + r.y + ' / 橙 ' + r.o + ' / 红 ' + r.r + '，版本 ' + r.ver });
+    VERS.unshift({ v: r.ver, d: stamp(), txt: r.id + ' ' + r.name + ' 规则修订：' + r.cmp + '，黄 ' + r.y + '、橙 ' + r.o + '、红 ' + r.r, who: '集团管理员' });
+    publish(r.ver);
+    closeModal(); renderAll();
+    toast(r.id + ' 已保存并下发，当前级别：' + lv);
+  }
+  function saveItem() {
+    var i = ITEMS[editItemIdx];
+    if (!i) return;
+    var nv = document.getElementById('fNew').value.trim();
+    if (!nv) { toast('校正后数值不能为空'); return; }
+    var why = document.getElementById('fWhy').value.trim();
+    if (!why) { toast('校正原因不能为空'); return; }
+    var who = document.getElementById('fWho').value.trim() || '集团管理员';
+    var period = document.getElementById('fPeriod').value.trim() || i.period;
+    DLOG.unshift({ t: stamp(), item: i.name, from: i.raw, to: nv, why: why, who: who, ver: pubVer, st: '生效' });
+    i.raw = i.raw === '—' ? i.val : i.raw;
+    i.val = nv; i.src = '本地校正'; i.st = 'pend'; i.period = period;
+    AUDIT.unshift({ t: stamp(), acct: who, obj: i.name, act: '人工校正', detail: '原值 ' + i.raw + '，校正为 ' + nv + '，原因：' + why });
+    closeModal(); renderAll();
+    toast(i.name + ' 校正已记录，下发后大屏统一重算');
+  }
+  function publish(v) {
+    pubVer = v;
+    document.getElementById('pubVer').textContent = v;
+    ITEMS.forEach(function (i) { if (i.st === 'pend') i.st = 'sync'; });
+    AUDIT.unshift({ t: stamp(), acct: '集团管理员', obj: '预警规则库', act: '下发', detail: '下发版本 ' + v + '，大屏只读消费' });
+  }
+
+  document.querySelectorAll('.nav-item').forEach(function (n) {
+    n.addEventListener('click', function () {
+      document.querySelectorAll('.nav-item').forEach(function (x) { x.classList.remove('active'); });
+      document.querySelectorAll('.mod').forEach(function (x) { x.classList.remove('active'); });
+      n.classList.add('active');
+      document.getElementById(n.getAttribute('data-mod')).classList.add('active');
+    });
+  });
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var go = t.closest ? t.closest('[data-go]') : null;
+    if (go) { document.querySelector('.nav-item[data-mod="' + go.getAttribute('data-go') + '"]').click(); return; }
+    var er = t.closest ? t.closest('[data-edit-rule]') : null;
+    if (er) { openRuleEdit(er.getAttribute('data-edit-rule')); return; }
+    var tr = t.closest ? t.closest('[data-trial]') : null;
+    if (tr) { openTrial(tr.getAttribute('data-trial')); return; }
+    var ei = t.closest ? t.closest('[data-edit-item]') : null;
+    if (ei) { openItemEdit(+ei.getAttribute('data-edit-item')); return; }
+    var rs = t.closest ? t.closest('[data-resolve]') : null;
+    if (rs) {
+      var d = DLOG[+rs.getAttribute('data-resolve')];
+      d.st = '已确认';
+      AUDIT.unshift({ t: stamp(), acct: '集团管理员', obj: d.item, act: '冲突确认', detail: '保留双方记录，以源系统重新出数为生效值' });
+      renderAll();
+      toast('冲突已确认，双方记录均保留，以源系统为准');
+      return;
+    }
+    var tg = t.closest ? t.closest('[data-toggle]') : null;
+    if (tg) {
+      var r = RULES.filter(function (x) { return x.id === tg.getAttribute('data-toggle'); })[0];
+      r.on = tg.checked;
+      AUDIT.unshift({ t: stamp(), acct: '集团管理员', obj: r.id + ' ' + r.name, act: r.on ? '启用' : '停用', detail: '规则状态变更' });
+      renderAll();
+      toast(r.id + (r.on ? ' 已启用并下发' : ' 已停用并下发'));
+      return;
+    }
+    var gr = t.closest ? t.closest('[data-gran]') : null;
+    if (gr) {
+      var g = GRAN[+gr.getAttribute('data-gran')];
+      g[gr.getAttribute('data-key')] = gr.checked;
+      toast(g.page + ' 展示粒度已更新，下次下发生效');
+      return;
+    }
+    var tp = t.closest ? t.closest('[data-tpl]') : null;
+    if (tp) {
+      var kind = tp.getAttribute('data-tpl'), pi = +tp.getAttribute('data-i'), ci = +(tp.getAttribute('data-j') || 0), fi = +(tp.getAttribute('data-k') || -1);
+      var page = TREE[pi];
+      if (kind === 'page') {
+        var anyOn = tp.checked;
+        page.cards.forEach(function (c, cj) {
+          TPL.on[page.page + '|' + c.name] = anyOn;
+          c.fields.forEach(function (f) { TPL.on[page.page + '|' + c.name + '|' + f] = anyOn; });
+        });
+      } else if (kind === 'card') {
+        TPL.on[page.page + '|' + page.cards[ci].name] = tp.checked;
+        if (!tp.checked) page.cards[ci].fields.forEach(function (f) { TPL.on[page.page + '|' + page.cards[ci].name + '|' + f] = false; });
+      } else {
+        TPL.on[page.page + '|' + page.cards[ci].name + '|' + page.cards[ci].fields[fi]] = tp.checked;
+      }
+      TPL.draft = true;
+      renderTpl();
+      toast(page.page + ' 模板预览已更新，保存草稿后发布生效');
+      return;
+    }
+    var ac = t.closest ? t.closest('[data-acct]') : null;
+    if (ac) { toast('账号调整请联系集团管理员审批后生效'); return; }
+    var mk = t.closest ? t.closest('[data-mapok]') : null;
+    if (mk) {
+      MAPS[+mk.getAttribute('data-mapok')].st = '已映射';
+      AUDIT.unshift({ t: stamp(), acct: '集团管理员', obj: '科目映射 6606 财务费用', act: '映射确认', detail: '映射至资金成本指标' });
+      renderAll();
+      toast('科目映射已确认并写入审计');
+      return;
+    }
+    var acf = t.closest ? t.closest('[data-aicfg]') : null;
+    if (acf) {
+      editCfgIdx = +acf.getAttribute('data-aicfg');
+      var c = AI_CFG[editCfgIdx];
+      openModal('AI 配置编辑 ' + c.item, frow('当前值', fin('aiVal', c.val)) + frow('修改说明', '<input id="aiWhy" placeholder="填写变更原因，写入审计">'));
+      return;
+    }
+    var rv = t.closest ? t.closest('[data-rptview]') : null;
+    if (rv) { toast(rv.getAttribute('data-rptview') + ' 将在新窗口打开报告全文'); return; }
+    if (t.closest && t.closest('[data-close]')) { closeModal(); return; }
+  });
+  document.getElementById('mSave').addEventListener('click', function () {
+    if (editRuleId) { saveRule(); return; }
+    if (editItemIdx >= 0) { saveItem(); return; }
+    if (editCfgIdx >= 0) {
+      var av = document.getElementById('aiVal');
+      var c = AI_CFG[editCfgIdx];
+      var nv = av.value.trim();
+      if (!nv) { toast('配置值不能为空'); return; }
+      var why = document.getElementById('aiWhy').value.trim() || '配置调整';
+      AUDIT.unshift({ t: stamp(), acct: '集团管理员', obj: 'AI 配置 ' + c.item, act: '配置变更', detail: c.val + ' 调整为 ' + nv + '，' + why });
+      c.val = nv;
+      editCfgIdx = -1;
+      renderAI(); renderVerAudit();
+      toast('AI 配置已更新并写入审计');
+      closeModal();
+      return;
+    }
+  });
+  document.getElementById('mask').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
+  document.getElementById('dsPublish').addEventListener('click', function () {
+    var pend = ITEMS.filter(function (i) { return i.st === 'pend'; }).length;
+    publish(pubVer);
+    renderAll();
+    toast(pend ? '已下发 ' + pend + ' 条校正，大屏统一重算完成' : '当前无待下发修正，版本 ' + pubVer + ' 已重发');
+  });
+  document.getElementById('tplSave').addEventListener('click', function () {
+    TPL.draft = true;
+    renderTpl();
+    AUDIT.unshift({ t: stamp(), acct: '集团管理员', obj: document.getElementById('tplTarget').value, act: '保存模板草稿', detail: '显隐调整已存草稿，未发布' });
+    renderVerAudit();
+    toast('模板草稿已保存，发布后更新大屏');
+  });
+  document.getElementById('tplPublish').addEventListener('click', function () {
+    var seg = pubVer.slice(1).split('.');
+    seg[1] = +seg[1] + 1;
+    var nv = 'v' + seg.join('.');
+    publish(nv);
+    TPL.draft = false;
+    renderTpl(); renderVerAudit();
+    toast('角色模板已发布，下发版本 ' + nv);
+  });
+  document.getElementById('tplReset').addEventListener('click', function () {
+    TREE.forEach(function (p) { p.cards.forEach(function (c) { TPL.on[p.page + '|' + c.name] = true; c.fields.forEach(function (f) { TPL.on[p.page + '|' + c.name + '|' + f] = true; }); }); });
+    TPL.draft = true;
+    renderTpl();
+    toast('已恢复默认模板，发布后生效');
+  });
+  document.getElementById('tplTarget').addEventListener('change', renderTpl);
+  document.getElementById('rptGen').addEventListener('click', function () {
+    var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    RPT_LOG.unshift({ d: p(d.getMonth() + 1) + '-' + p(d.getDate()), type: '日报', title: p(d.getMonth() + 1) + ' 月 ' + p(d.getDate()) + ' 日经营日报', st: '已生成' });
+    AUDIT.unshift({ t: stamp(), acct: '集团管理员', obj: '经营日报', act: '手动生成', detail: '按日报模板生成并推送接收对象' });
+    renderAll();
+    toast('日报已生成并推送');
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
