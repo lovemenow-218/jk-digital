@@ -2,6 +2,7 @@
 
 ## 协作约定
 - 用户每发一次指令，先把最新对话记录、指令清单和记忆推送到 GitHub 仓库 lovemenow-218/jk-digital（读本项目会话 jsonl 导出 conversations/对话记录.md，更新 memory/指令清单.md、memory/MEMORY.md、memory/日期.md，提交推送）
+- **原话归档硬性要求（2026-12-24 用户明确要求并再次要求写入记忆）**：每次上传或归档对话，必须保留用户提问与助手原话回答逐字原文，不能只写摘要、概括或结论；同步更新 `conversations/对话记录.md`、当前 DSH 会话原始事件日志与索引，并更新 `memory/指令清单.md`、本文件与当日日志后提交推送。后续任何会话、任何归档都照此执行。
 - 对话文件：conversations/ 下要有三份——对话记录.md（原话版：用户提问与助手回答逐字保留，不只记摘要）、原始会话记录.jsonl（WorkBuddy 旧会话）、dsh-sessions/（DSH 各会话原始事件日志，含当前会话）；旧工作区迁移来的 旧会话-原始日志.jsonl 也放 conversations/。每次指令后一起推送。
 - 任务中断后续做：先读 memory/指令清单.md 和 conversations/对话记录.md，逐条核对用户指令哪些已完成、哪些未完成，没完成的接着做；本机会话 jsonl 在 ~/.workbuddy/projects/Users-jk-WorkBuddy-spaces-2026_12_16_15-28-43/ 下
 - Word 文档入库（2026-12-23 起）：GitHub 不能直接预览 .doc/.docx；遇到 Word 文档存仓库时，原件不删，同名同时存 PDF（在线预览）+ Markdown（阅读检索，图片放 docs/assets/ 相对引用），三种文件一起入库
