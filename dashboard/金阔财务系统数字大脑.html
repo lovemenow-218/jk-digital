@@ -1005,6 +1005,17 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-mod-warn { display:flex; align-items:center; gap:10px; margin:10px 0 2px; padding:9px 12px; border-radius:8px; font-size:12px; border:1px solid; flex-wrap:wrap; }
 .np-mod-warn.red { color:#ffb3b3; background:rgba(255,71,87,.10); border-color:rgba(255,71,87,.32); }
 .np-mod-warn.yellow { color:#ffe2a8; background:rgba(255,193,7,.08); border-color:rgba(255,193,7,.28); }
+.np-mod-badge.orange { color:#ffc39b; background:rgba(255,138,60,.14); border:1px solid rgba(255,138,60,.40); }
+.np-mod-badge.orange::before { background:#ff8a3c; box-shadow:0 0 9px rgba(255,138,60,.75); }
+.np-mod-badge.yellow, .np-mod-badge.orange, .np-mod-badge.red { cursor:pointer; transition:filter .2s; }
+.np-mod-badge.yellow:hover, .np-mod-badge.orange:hover, .np-mod-badge.red:hover { filter:brightness(1.15); }
+.np-mod-warn.orange { color:#ffc39b; background:rgba(255,138,60,.09); border-color:rgba(255,138,60,.30); }
+.np-mod-warn { cursor:pointer; }
+.np-mod-warn:hover { filter:brightness(1.1); }
+.alert-item.level-warn { border-left-color:#ffc107; background:rgba(255,193,7,.08); }
+.alert-item.level-warn b { color:#f6e2b6; }
+.np-mod-flash { animation:np-mod-flash 2.6s ease; }
+@keyframes np-mod-flash { 0%,100% { box-shadow:0 0 0 rgba(0,229,255,0); } 12%,72% { box-shadow:0 0 0 2px rgba(0,229,255,.55), 0 0 28px rgba(0,229,255,.32); } }
 .np-mod-warn em { font-style:normal; font-weight:700; flex:0 0 auto; }
 .np-mod-warn b { flex:0 0 auto; color:#fff; }
 .np-mod-warn span { margin-left:auto; color:rgba(213,234,248,.62); font-size:11px; }
@@ -1089,11 +1100,11 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
       <div class="risk-block panel">
         <h3>财务经营预警</h3>
         <div class="risk-body risk-flex">
-          <div class="risk-counts risk-counts-vert"><div class="risk-count"><b>03</b><span>高风险</span></div><div class="risk-count mid"><b>07</b><span>中风险</span></div><div class="risk-count wait"><b>12</b><span>待处理</span></div></div>
+          <div class="risk-counts risk-counts-vert"><div class="risk-count"><b id="rcRed">06</b><span>红色</span></div><div class="risk-count mid"><b id="rcOrange">08</b><span>橙色</span></div><div class="risk-count wait"><b id="rcYellow">16</b><span>黄色</span></div></div>
           <div class="risk-alert-list"><div class="alert-item" data-alert="营收异常"><b>营收异常</b><span>酒吧 / 群众青年（泉州店） / 周环比下降 18.4%</span></div>
           <div class="alert-item level-mid" data-alert="费用超预算"><b>费用超预算</b><span>live house / 梦田（成都店） / 演出成本超预算 12.6%</span></div>
           <div class="alert-item level-mid" data-alert="利润异常"><b>利润异常</b><span>餐酒 / 民谣集（佛山店） / 食材损耗率偏高</span></div>
-          <div class="alert-item level-info" data-alert="会员储值异常"><b>会员储值异常</b><span>酒吧 / 癸卯兔 / 储值余额波动异常</span></div>
+          <div class="alert-item level-warn" data-alert="会员储值异常"><b>会员储值异常</b><span>酒吧 / 癸卯兔 / 储值余额波动异常</span></div>
         </div>
         </div>
       </div>
@@ -1223,6 +1234,25 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
     openModal('bizMask');
   };
   document.addEventListener('click', function(e){
+    var wb = e.target.closest && e.target.closest('.np-mod-badge:not(.ok), .np-mod-warn');
+    if (wb) {
+      var cardEl = wb.closest('.np-card');
+      var h3el = cardEl ? cardEl.querySelector('.np-card-h h3') : null;
+      var cs = (h3el && window.dsbWarnCase) ? window.dsbWarnCase(h3el.textContent.trim()) : null;
+      if (cs) {
+        document.getElementById('alertModalTitle').textContent = cs.pageName + ' ' + cs.card + ' 预警详情';
+        document.getElementById('alertModalBody').innerHTML = ''+
+          '<div class="ov-grid"><div class="ov-cell"><span>触发规则</span><b>'+cs.rule+'</b></div><div class="ov-cell"><span>当前值</span><b>'+cs.now+'</b></div><div class="ov-cell"><span>所在位置</span><b>'+cs.pageName+' / '+cs.card+'</b></div><div class="ov-cell"><span>处置入口</span><b>集团预警中心</b></div></div>'+
+          '<div class="tab-content" style="margin-top:12px"><b>分析动作</b><br>'+cs.act+'<br><br><b>闭环路径</b><br><span class="warn">在集团预警中心接单处置，规则阈值由管理后台规则库统一下发。</span></div>'+
+          '<div style="margin-top:10px"><a href="javascript:void(0)" id="dsbGoAlerts" style="color:#00e5ff">前往预警中心处置 →</a></div>';
+        openModal('alertMask');
+        var goA = document.getElementById('dsbGoAlerts');
+        if (goA) goA.addEventListener('click', function(){ closeModal('alertMask'); if (window.dsbJumpCard) window.dsbJumpCard('alerts', null); });
+      }
+      return;
+    }
+    var rhit = e.target.closest && e.target.closest('.alert-item[data-rule-hit]');
+    if (rhit && window.dsbJumpCard) { window.dsbJumpCard(rhit.getAttribute('data-page'), rhit.getAttribute('data-card')); return; }
     var item = e.target.closest && e.target.closest('.alert-item');
     if(!item) return;
     {
@@ -2097,19 +2127,45 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         counts.forEach(function(o){ o.classList.remove('active'); o.setAttribute('aria-pressed','false'); });
         c.classList.add('active');
         c.setAttribute('aria-pressed','true');
+        var rulesAll = (window.dsbRuleCases && window.dsbRuleCases()) || [];
+        var firings = rulesAll.filter(function(w){ return w.level === LV[lv]; }).map(function(w){
+          var cls = w.level === 'orange' ? ' level-mid' : (w.level === 'yellow' ? ' level-warn' : '');
+          return '<div class="alert-item' + cls + ' rule-hit" data-rule-hit data-page="' + esc(w.page) + '" data-card="' + esc(w.card) + '"><b>' + esc(w.rule) + '（触发中）</b><span>' + esc(w.label + ' / ' + w.card + ' / ' + w.now) + '</span></div>';
+        });
         var rows = (window.NP_ALERT_ROWS || []).filter(function(r){ return r[1] === LV[lv]; });
         var track = list.querySelector('.risk-alert-track');
         if(track) track.remove();
         list.classList.add('static');
-        list.innerHTML = rows.map(function(r){
+        list.innerHTML = firings.concat(rows.map(function(r){
           var cls = r[1] === 'orange' ? ' level-mid' : (r[1] === 'yellow' ? ' level-info' : '');
           return '<div class="alert-item' + cls + '" data-alert-title="' + esc(r[2]) + '" data-entity="' + esc(r[4]) + '" data-desc="' + esc(r[13]) + '" data-status="' + esc(r[12]) + '" data-diag="责任岗 ' + esc(r[10]) + '；响应时限 ' + esc(r[11]) + '；触发规则 ' + esc(r[15]) + '"><b>' + esc(r[2]) + '（' + esc(r[0]) + '）</b><span>' + esc(r[5]) + ' / ' + esc(r[4]) + ' / ' + esc(r[7]) + '</span></div>';
-        }).join('') || '<div class="alert-item level-info"><b>该级别暂无预警</b><span>再次点击计数卡可返回全部列表</span></div>';
+        })).join('') || '<div class="alert-item level-info"><b>该级别暂无预警</b><span>再次点击计数卡可返回全部列表</span></div>';
       });
     });
   }
-  setupAlertFilter();
-  setupAlertMarquee();
+  function injectRuleCases() {
+    var list = document.querySelector('.risk-alert-list');
+    if (!list || list.dataset.ruleInit) return;
+    list.dataset.ruleInit = '1';
+    var rules = (window.dsbRuleCases && window.dsbRuleCases()) || [];
+    if (!rules.length) return;
+    var frag = rules.map(function (w) {
+      var cls = w.level === 'orange' ? ' level-mid' : (w.level === 'yellow' ? ' level-warn' : '');
+      return '<div class="alert-item' + cls + ' rule-hit" data-rule-hit data-page="' + w.page + '" data-card="' + w.card + '"><b>' + w.rule + '</b><span>' + w.label + ' / ' + w.card + ' / ' + w.now + '</span></div>';
+    }).join('');
+    list.insertAdjacentHTML('afterbegin', frag);
+    var reg = (window.NP_ALERT_ROWS || []).filter(function (r) { return r[12] !== '已关闭'; });
+    var n = { red: 0, orange: 0, yellow: 0 };
+    rules.forEach(function (w) { n[w.level]++; });
+    reg.forEach(function (r) { n[r[1]]++; });
+    var setc = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = (v < 10 ? '0' : '') + v; };
+    setc('rcRed', n.red); setc('rcOrange', n.orange); setc('rcYellow', n.yellow);
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    injectRuleCases();
+    setupAlertFilter();
+    setupAlertMarquee();
+  });
   window.addEventListener('resize', function() {
     computeFit();
     applyView(ZOOM.cur || 1);
@@ -3091,7 +3147,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '经营总览与收入结构': { level:'yellow', rule:'目标达成率低于 90%', now:'本月达成率 87.5%', act:'形态确认后按月复核' }
     },
     dining: {
-      '成本、损耗与保本': { level:'yellow', rule:'食材损耗率高于 3.2%', now:'本周损耗率 3.6%', act:'生鲜验收与损耗口径复核' }
+      '成本、损耗与保本': { level:'orange', rule:'食材损耗率高于 3.2%', now:'本周损耗率 3.6%', act:'生鲜验收与损耗口径复核' }
     },
     market: {
       '库存与周转': { level:'red', rule:'库存周转天数高于 60 天', now:'当前周转 64 天', act:'生鲜订货量与促销清货复核' }
@@ -3112,7 +3168,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       c.dataset.modWarned = '1';
       var b = document.createElement('span');
       b.className = 'np-mod-badge ' + (s ? s.level : 'ok');
-      b.textContent = s ? (s.level === 'red' ? '红色预警' : '黄色预警') : '正常';
+      b.textContent = s ? (s.level === 'red' ? '红色预警' : (s.level === 'orange' ? '橙色预警' : '黄色预警')) : '正常';
       h.appendChild(b);
       if (s) {
         var w = document.createElement('div');
@@ -3205,6 +3261,36 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   });
   var brand = document.querySelector('.brand-title');
   if (brand) { brand.id = 'brandHome'; brand.setAttribute('role', 'button'); brand.setAttribute('tabindex', '0'); brand.title = '回到原方案7总览'; brand.addEventListener('click', goHome); }
+  /* ===== 首页预警联动与卡片跳转 ===== */
+  var RULE_PAGE_LABEL = { bar:'酒吧', live:'live house', folk:'民谣', dining:'餐酒', market:'超市', finance:'财务中心' };
+  window.dsbRuleCases = function () {
+    var out = [];
+    Object.keys(MOD_WARN).forEach(function (pk) {
+      Object.keys(MOD_WARN[pk]).forEach(function (ct) {
+        var w = MOD_WARN[pk][ct];
+        out.push({ page: pk, label: RULE_PAGE_LABEL[pk], card: ct, level: w.level, rule: w.rule, now: w.now, act: w.act });
+      });
+    });
+    return out;
+  };
+  window.dsbWarnCase = function (cardTitle) {
+    var conf = MOD_WARN[activeKey] || {};
+    var w = conf[cardTitle];
+    if (!w) return null;
+    return { pageName: RULE_PAGE_LABEL[activeKey] || pageTitles[activeKey] || '', card: cardTitle, level: w.level, rule: w.rule, now: w.now, act: w.act };
+  };
+  window.dsbJumpCard = function (pageKey, cardTitle) {
+    openPage(pageKey);
+    if (!cardTitle) return;
+    var target = null;
+    root.querySelectorAll('.np-card-h h3').forEach(function (h) {
+      if (!target && h.textContent.trim() === cardTitle) target = h.closest('.np-card');
+    });
+    if (!target) return;
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    target.classList.add('np-mod-flash');
+    setTimeout(function () { target.classList.remove('np-mod-flash'); }, 2600);
+  };
   window.openNinePage = openPage;
 })();
 
