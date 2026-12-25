@@ -771,6 +771,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-loss-row span { color:#a8cbdc; white-space:nowrap; }
 .np-loss-row b { color:#e8f8ff; text-align:right; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
 .np-loss-row .np-track { height:6px; }
+  .np-finance .np-loss-row { grid-template-columns:126px minmax(0,1fr) max-content; }
 .np-time-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
 .np-time-card { padding:9px 10px; border:1px solid rgba(var(--ac-rgb),.14); border-radius:6px; background:rgba(var(--ac-rgb),.035); }
 .np-time-card h4 { margin:0; color:#e4f6ff; font-size:12px; font-weight:600; }
@@ -2282,6 +2283,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     }
     renderDonut();
     renderBar();
+    try { window.dispatchEvent(new Event('dsb-sale')); } catch (e) {}
   }
 
   // 新增销售入账：金额口径同方案二（品牌营业额 x (0.0015 + 随机 x 0.004)，四舍五入到分），同时驱动地图点位、销售弹窗、订单卡与指标卡
@@ -2953,6 +2955,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   }
 
   /* ===== 集团 02 财务中心 ===== */
+  var finTab = 'rev';
   function renderFinance() {
     var ICON = {
       rev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>',
@@ -3045,7 +3048,9 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '</div></div>' + roadmap(['P1 管理口径与会计口径桥接表', 'P1 门店 / 业务成本责任中心', 'P1 商品毛利基线与核价清单', 'P1 现金流预测情景联动', '审计追踪与调整版本']);
     root.innerHTML = '<div class="np-wrap np np-finance">' + body + '</div>';
     var tabs = root.querySelectorAll('.np-fin-tab');
-    tabs.forEach(function (t) { t.addEventListener('click', function () { var k = t.getAttribute('data-fin'); tabs.forEach(function (x) { x.classList.toggle('on', x === t); }); root.querySelectorAll('.np-fin-sec').forEach(function (sec) { sec.classList.toggle('on', sec.getAttribute('data-finsec') === k); }); root.scrollTop = 0; }); });
+    root.querySelectorAll('.np-fin-sec').forEach(function (sec) { sec.classList.toggle('on', sec.getAttribute('data-finsec') === finTab); });
+    tabs.forEach(function (t) { t.addEventListener('click', function () { var k = t.getAttribute('data-fin'); finTab = k; tabs.forEach(function (x) { x.classList.toggle('on', x === t); }); root.querySelectorAll('.np-fin-sec').forEach(function (sec) { sec.classList.toggle('on', sec.getAttribute('data-finsec') === k); }); root.scrollTop = 0; }); });
+    tabs.forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-fin') === finTab); });
   }
 
   /* ===== 集团 03 金阔助手 ===== */
@@ -3258,6 +3263,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   function openPage(key, keepScroll) {
     if (!renderers[key]) return;
     var prevKey = activeKey;
+    if (key === 'finance' && prevKey !== 'finance') finTab = 'rev';
     activeKey = key;
     try { renderers[key](); applyScope(key); applyModWarn(root, key); } catch (e) {
       activeKey = prevKey; root.innerHTML = '<div class="np-wrap"><div class="np-card"><h2 class="np-alert-title">这个页面暂时无法打开</h2><p class="np-note">请检查浏览器控制台中的脚本错误。</p></div></div>'; if (window.console && console.error) console.error(e); return; }
@@ -3274,6 +3280,12 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     document.querySelectorAll('.nine-tab[data-page]').forEach(function (t) { t.classList.remove('active'); t.removeAttribute('aria-current'); });
     activeKey = null; document.title = originalTitle; root.scrollTop = 0;
   }
+  window.addEventListener('dsb-sale', function () {
+    if (activeKey !== 'finance' || finTab !== 'rev') return;
+    var keepScroll = root.scrollTop;
+    openPage('finance', true);
+    root.scrollTop = keepScroll;
+  });
   document.addEventListener('click', function (e) {
     if (!e.target.closest || !e.target.closest('.np-scope')) closePicker();
     var tb = e.target.closest && e.target.closest('.np-tbtn[data-range]');
