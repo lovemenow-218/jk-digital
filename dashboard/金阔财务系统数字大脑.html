@@ -812,6 +812,10 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-progress-line { display:grid; grid-template-columns:76px 1fr 48px; gap:8px; align-items:center; font-size:10.7px; }
 .np-progress-line span { color:#b3d3e5; } .np-progress-line b { text-align:right; color:#e5f8ff; font-weight:600; font-variant-numeric:tabular-nums; }
 .np-progress-line .np-track { height:6px; border-radius:3px; }
+.np-fin-sec[data-finsec="rev"] .np-progress-line { grid-template-columns:76px minmax(0,1fr) max-content; }
+.np-fin-sec[data-finsec="rev"] .np-progress-line b { white-space:nowrap; }
+.np-fin-sec[data-finsec="rev"] { padding-right:60px; }
+.np-fin-sec[data-finsec="rev"] .np-total-row td { border-top:1px solid rgba(var(--ac-rgb),.36); background:rgba(var(--ac-rgb),.05); color:#eafaff; font-weight:600; }
 .np-check-list { display:flex; flex-direction:column; gap:6px; margin-top:2px; }
 .np-check-line { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:10.6px; padding:5px 0; border-bottom:1px dashed rgba(var(--ac-rgb),.1); }
 .np-check-line:last-child { border-bottom:0; }
@@ -2989,10 +2993,34 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var budgetHTML = budget.map(function (b) { return '<div class="np-progress-line"><span>' + b[0] + '</span><span class="np-track"><i class="np-fill ' + b[3] + '" style="width:' + b[1] + '%"></i></span><b>' + b[1] + '%</b></div>'; }).join('');
     var cash = [1380, 1320, 1265, 1210, 1150, 1080, 1030, 985, 940, 905, 880, 870, 864];
     var allBrands = [], allStores = [];
-    DATA_REF.regions.forEach(function (r) { var bizSum = 0; r.brands.forEach(function (b) { var rev = parseNum(b.revenue); bizSum += rev; allBrands.push({ name: b.name, biz: r.name, stores: b.storeCount || (b.stores ? b.stores.length : 0), rev: rev, revText: b.revenue }); (b.stores || []).forEach(function (st) { allStores.push({ name: st.name, city: st.city, brand: b.name, biz: r.name, rev: parseNum(st.revenue), revText: st.revenue }); }); }); r._sum = bizSum; });
+    DATA_REF.regions.forEach(function (r) {
+      var bizSum = 0;
+      r.brands.forEach(function (b) {
+        var rev = parseNum(b.revenue); bizSum += rev;
+        allBrands.push({ name: b.name, biz: r.name, stores: b.storeCount || (b.stores ? b.stores.length : 0), rev: rev });
+        (b.stores || []).forEach(function (st) { allStores.push({ name: st.name, city: st.city, brand: b.name, biz: r.name, rev: parseNum(st.revenue) }); });
+      });
+      r._sum = bizSum;
+    });
     var totalRev = allBrands.reduce(function (a, b) { return a + b.rev; }, 0);
-    var bizRev = DATA_REF.regions.map(function (r) { return [r.name, totalRev ? Math.round(r._sum / totalRev * 1000) / 10 : 0]; }).sort(function (a, b) { return b[1] - a[1]; });
-    var bizRevHTML = bizRev.map(function (b) { return '<div class="np-progress-line"><span>' + b[0] + '</span><span class="np-track"><i class="np-fill" style="width:' + (b[1] * 1.6) + '%"></i></span><b>' + b[1] + '%</b></div>'; }).join('');
+    var sortedBrands = allBrands.slice().sort(function (a, b) { return b.rev - a.rev; });
+    var sortedStores = allStores.slice().sort(function (a, b) { return b.rev - a.rev; });
+    function revPct(v) { return totalRev ? (v / totalRev * 100).toFixed(1) + '%' : '0.0%'; }
+    var bizRev = DATA_REF.regions.map(function (r) { return { name: r.name, rev: r._sum, share: totalRev ? r._sum / totalRev * 100 : 0 }; }).sort(function (a, b) { return b.rev - a.rev; });
+    var bizRevHTML = bizRev.map(function (b) { return '<div class="np-progress-line"><span>' + b.name + '</span><span class="np-track"><i class="np-fill" style="width:' + Math.min(100, b.share * 1.6).toFixed(1) + '%"></i></span><b>¥' + nf(b.rev / 10000, 2) + '万 · ' + b.share.toFixed(1) + '%</b></div>'; }).join('');
+    var top5Rev = sortedStores.slice(0, 5).reduce(function (a, s) { return a + s.rev; }, 0);
+    var top10Rev = sortedStores.slice(0, 10).reduce(function (a, s) { return a + s.rev; }, 0);
+    var top5BrandRev = sortedBrands.slice(0, 5).reduce(function (a, b) { return a + b.rev; }, 0);
+    var top10BrandRev = sortedBrands.slice(0, 10).reduce(function (a, b) { return a + b.rev; }, 0);
+    var topBrand = sortedBrands[0] || { name: '--', rev: 0 };
+    var bottomBrand = sortedBrands[sortedBrands.length - 1] || { name: '--', rev: 0 };
+    var avgStoreRev = allStores.length ? totalRev / allStores.length : 0;
+    var avgBrandRev = allBrands.length ? totalRev / allBrands.length : 0;
+    var topStore = sortedStores[0] || { name: '--', rev: 0 };
+    var bottomStore = sortedStores[sortedStores.length - 1] || { name: '--', rev: 0 };
+    var brandStoreTotal = sortedBrands.reduce(function (a, b) { return a + b.stores; }, 0);
+    var brandRowsHTML = sortedBrands.map(function (b, i) { var avg = b.stores ? b.rev / b.stores : 0; return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(b.name) + '</b></td><td>' + esc(b.biz) + '</td><td class="n">' + b.stores + '</td><td class="n">¥' + formatMoney(b.rev) + '</td><td class="n">' + revPct(b.rev) + '</td><td class="n">¥' + formatMoney(avg) + '</td></tr>'; }).join('');
+    var storeRowsHTML = sortedStores.map(function (st, i) { return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(st.name) + '</b></td><td>' + esc(st.brand) + '</td><td>' + esc(st.biz) + '</td><td>' + esc(st.city) + '</td><td class="n">¥' + formatMoney(st.rev) + '</td><td class="n">' + revPct(st.rev) + '</td></tr>'; }).join('');
     var costRate = [['酒吧', 41.2], ['live house', 46.8], ['民谣', 43.5], ['餐酒', 48.1], ['超市', 52.6]];
     var costRateHTML = costRate.map(function (b) { return '<div class="np-progress-line"><span>' + b[0] + '</span><span class="np-track"><i class="np-fill ' + (b[1] > 50 ? 'warn' : '') + '" style="width:' + b[1] * 1.7 + '%"></i></span><b>' + b[1] + '%</b></div>'; }).join('');
     var goods = [
@@ -3008,15 +3036,35 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       tabsHTML +
       '<div class="np-fin-sec on" data-finsec="rev">' +
       '<div class="np-layout">' +
-      card('s7', '收入总览与业务贡献', '营业收入 / 月度汇总', '营业额为原表口径', '<div class="np-facts"><div class="np-fact acc"><span>营业收入</span><b>¥' + formatMoney(finTotalRev) + '</b></div><div class="np-fact"><span>门店</span><b>57 家</b></div><div class="np-fact"><span>品牌</span><b>15 个</b></div><div class="np-fact"><span>汇总期间</span><b>按营业月</b></div></div><div class="np-kicker np-mt12">业务贡献（按原表营业额占比）</div><div class="np-progress-list np-mt6">' + bizRevHTML + '</div><div class="np-callout">储值卡收款不确认收入（待履约义务）；平台票款按结算单确认。客流、客单与同店增长口径确认后补充，不在当前口径内推算。</div>') +
-      card('s5', '门店收入集中度', '营业收入 / 原表口径', '集中度', '<div class="np-facts"><div class="np-fact"><span>TOP5 门店收入占比</span><b>31.2%</b></div><div class="np-fact"><span>第一贡献</span><b>酒吧 56.9%</b></div><div class="np-fact warn"><span>营收异常门店</span><b>群众青年（泉州店）</b></div><div class="np-fact bad"><span>周营业额环比</span><b>-18.4%</b></div></div><div class="np-callout warn">泉州店营收异常已触发红色预警并进入处置，先核查渠道、活动与汇总口径，再定位经营原因。</div>') +
+      card('s7', '营业收入总览', '', '', '<div class="np-facts">' +
+        '<div class="np-fact acc"><span>营业收入</span><b>¥' + formatMoney(finTotalRev) + '</b></div>' +
+        '<div class="np-fact"><span>单店平均营业收入</span><b>¥' + nf(avgStoreRev / 10000, 1) + '万</b></div>' +
+        '<div class="np-fact"><span>品牌平均营业收入</span><b>¥' + nf(avgBrandRev / 10000, 1) + '万</b></div>' +
+        '<div class="np-fact"><span>门店</span><b>' + allStores.length + ' 家</b></div>' +
+        '<div class="np-fact"><span>品牌</span><b>' + allBrands.length + ' 个</b></div>' +
+        '<div class="np-fact"><span>统计周期</span><b>本月</b></div>' +
+        '</div><div class="np-kicker np-mt12">业务收入构成</div><div class="np-progress-list np-mt6">' + bizRevHTML + '</div>') +
+      card('s5', '收入集中度', '', '', '<div class="np-kicker">门店收入集中度</div><div class="np-facts two np-mt6">' +
+        '<div class="np-fact"><span>TOP5 门店收入占比</span><b>' + revPct(top5Rev) + '</b></div>' +
+        '<div class="np-fact"><span>TOP10 门店收入占比</span><b>' + revPct(top10Rev) + '</b></div>' +
+        '<div class="np-fact"><span>收入最高门店</span><b>' + esc(topStore.name) + '</b><small>¥' + formatMoney(topStore.rev) + ' · ' + revPct(topStore.rev) + '</small></div>' +
+        '<div class="np-fact"><span>收入最低门店</span><b>' + esc(bottomStore.name) + '</b><small>¥' + formatMoney(bottomStore.rev) + ' · ' + revPct(bottomStore.rev) + '</small></div>' +
+        '</div><div class="np-kicker np-mt12">品牌收入集中度</div><div class="np-facts two np-mt6">' +
+        '<div class="np-fact"><span>TOP5 品牌收入占比</span><b>' + revPct(top5BrandRev) + '</b></div>' +
+        '<div class="np-fact"><span>TOP10 品牌收入占比</span><b>' + revPct(top10BrandRev) + '</b></div>' +
+        '<div class="np-fact"><span>收入最高品牌</span><b>' + esc(topBrand.name) + '</b><small>¥' + formatMoney(topBrand.rev) + ' · ' + revPct(topBrand.rev) + '</small></div>' +
+        '<div class="np-fact"><span>收入最低品牌</span><b>' + esc(bottomBrand.name) + '</b><small>¥' + formatMoney(bottomBrand.rev) + ' · ' + revPct(bottomBrand.rev) + '</small></div>' +
+        '</div>') +
       '</div>' +
       '<div class="np-layout">' +
-      card('s7', '集团品牌营业收入明细', '营业收入 / 品牌明细', '原表口径共 ' + allBrands.length + ' 个品牌', (function () { var rows = allBrands.slice().sort(function (a, b) { return b.rev - a.rev; }).map(function (b) { return '<tr><td><b>' + esc(b.name) + '</b></td><td>' + b.biz + '</td><td class="n">' + b.stores + '</td><td class="n">¥' + b.revText + '</td><td class="n">' + (totalRev ? (Math.round(b.rev / totalRev * 1000) / 10).toFixed(1) : '0.0') + '%</td></tr>'; }).join(''); return '<div class="np-table-scroll"><table><thead><tr><th>品牌</th><th>业务</th><th class="n">门店数</th><th class="n">营业额（原表）</th><th class="n">占比</th></tr></thead><tbody>' + rows + '</tbody></table></div>'; })() + '<div class="np-callout">占比按原表营业额合计 ¥' + nf(totalRev / 10000, 2) + '万 计算；品牌合计与集团营业收入一致。</div>') +
+      card('s12', '所有品牌营业收入', '', '', '<div class="np-table-scroll"><table><thead><tr><th>排名</th><th>品牌</th><th>业务</th><th class="n">门店数</th><th class="n">营业收入</th><th class="n">收入占比</th><th class="n">店均营业收入</th></tr></thead><tbody>' + brandRowsHTML +
+        '<tr class="np-total-row"><td colspan="3"><b>合计</b></td><td class="n"><b>' + brandStoreTotal + '</b></td><td class="n"><b>¥' + formatMoney(totalRev) + '</b></td><td class="n"><b>100.0%</b></td><td class="n"><b>¥' + formatMoney(avgStoreRev) + '</b></td></tr>' +
+        '</tbody></table></div>') +
       '</div>' +
       '<div class="np-layout">' +
-      card('s5', '门店营业额 TOP8', '营业收入 / 原表口径', '全部 ' + allStores.length + ' 家门店', (function () { var top = allStores.slice().sort(function (a, b) { return b.rev - a.rev; }).slice(0, 8); var rows = top.map(function (st, i) { return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(st.name) + '</b><small style="display:block;color:#7098b5;font-size:9px">' + esc(st.brand) + ' / ' + esc(st.city) + '</small></td><td>' + st.biz + '</td><td class="n">¥' + st.revText + '</td><td class="n">' + (totalRev ? (Math.round(st.rev / totalRev * 1000) / 10).toFixed(1) : '0.0') + '%</td></tr>'; }).join(''); return '<div class="np-table-scroll"><table><thead><tr><th>#</th><th>门店 / 品牌 / 城市</th><th>业务</th><th class="n">营业额（原表）</th><th class="n">占比</th></tr></thead><tbody>' + rows + '</tbody></table></div>'; })()) +
-      card('s4', '门店营业额 BOTTOM5', '营业收入 / 原表口径', '待关注门店', (function () { var bot = allStores.slice().sort(function (a, b) { return a.rev - b.rev; }).slice(0, 5); var rows = bot.map(function (st) { return '<tr><td><b>' + esc(st.name) + '</b><small style="display:block;color:#7098b5;font-size:9px">' + esc(st.brand) + ' / ' + esc(st.city) + '</small></td><td>' + st.biz + '</td><td class="n">¥' + st.revText + '</td></tr>'; }).join(''); return '<div class="np-table-scroll"><table><thead><tr><th>门店 / 品牌 / 城市</th><th>业务</th><th class="n">营业额（原表）</th></tr></thead><tbody>' + rows + '</tbody></table></div><div class="np-callout warn">末位门店逐家核查营业天数、口径归属与真实经营状态后再定处置。</div>'; })()) +
+      card('s12', '所有门店营业收入', '', '', '<div class="np-table-scroll"><table><thead><tr><th>排名</th><th>门店</th><th>品牌</th><th>业务</th><th>城市</th><th class="n">营业收入</th><th class="n">收入占比</th></tr></thead><tbody>' + storeRowsHTML +
+        '<tr class="np-total-row"><td colspan="5"><b>合计</b></td><td class="n"><b>¥' + formatMoney(totalRev) + '</b></td><td class="n"><b>100.0%</b></td></tr>' +
+        '</tbody></table></div>') +
       '</div>' +
       '</div>' +
       '<div class="np-fin-sec" data-finsec="cost">' +
@@ -3238,6 +3286,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var cards = scopeEl.querySelectorAll('.np-card');
     for (var i = 0; i < cards.length; i++) {
       var c = cards[i];
+      if (pageKey === 'finance' && c.closest('.np-fin-sec[data-finsec="rev"]')) continue;
       var h = c.querySelector('.np-card-h');
       var h3 = c.querySelector('.np-card-h h3');
       if (!h || !h3 || c.dataset.modWarned) continue;
