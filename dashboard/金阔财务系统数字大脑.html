@@ -817,7 +817,6 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-fin-sec[data-finsec="rev"] .np-card-h { align-items:center; }
 .np-fin-sec[data-finsec="rev"] .np-table-scroll th:last-child, .np-fin-sec[data-finsec="rev"] .np-table-scroll td:last-child { padding-right:58px; }
 .np-finance .fin-filter { display:inline-flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:6px; white-space:normal; }
-.np-finance .fin-filter-label { color:#7ea7c5; font-size:10.5px; margin-right:2px; }
 .np-finance .fin-filter-btn { appearance:none; font-family:inherit; font-size:10.5px; font-weight:600; line-height:1.45; padding:3px 10px; border:1px solid rgba(var(--ac-rgb),.24); border-radius:999px; background:rgba(var(--ac-rgb),.045); color:#9bc4de; cursor:pointer; white-space:nowrap; transition:background .16s,border-color .16s,color .16s; }
 .np-finance .fin-filter-btn:hover { color:#eafaff; border-color:rgba(var(--ac-rgb),.55); }
 .np-finance .fin-filter-btn.on { color:var(--ac); border-color:rgba(var(--ac-rgb),.72); background:rgba(var(--ac-rgb),.15); font-weight:700; box-shadow:0 0 10px rgba(var(--ac-rgb),.12); }
@@ -3028,7 +3027,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var bottomStore = sortedStores[sortedStores.length - 1] || { name: '--', rev: 0 };
     var FIN_BIZ_TABS = [['all', '全部类型'], ['酒吧', '酒吧'], ['live house', 'live house'], ['民谣', '民谣'], ['餐酒', '餐酒'], ['超市', '超市']];
     function finFilterHTML(listKey, selected, ariaLabel) {
-      return '<div class="fin-filter" role="group" aria-label="' + ariaLabel + '"><span class="fin-filter-label">业务类型</span>' + FIN_BIZ_TABS.map(function (t) {
+      return '<div class="fin-filter" role="group" aria-label="' + ariaLabel + '">' + FIN_BIZ_TABS.map(function (t) {
         var on = selected === t[0];
         return '<button type="button" class="fin-filter-btn' + (on ? ' on' : '') + '" data-fin-list="' + listKey + '" data-fin-biz="' + t[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + t[1] + '</button>';
       }).join('') + '</div>';
