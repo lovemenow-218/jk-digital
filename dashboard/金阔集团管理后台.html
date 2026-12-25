@@ -150,6 +150,8 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
 .draft-badge.on { display:inline-block; }
 @media (max-width:1200px){ .tpl-wrap { grid-template-columns:1fr; } .pv-grid { grid-template-columns:repeat(2,1fr); } .pv-card.wide { grid-column:span 2; } }
 @media (max-width:900px){ .grid2 { grid-template-columns:1fr; } aside { width:64px; flex-basis:64px; } .nav-item span.tt, .logo small, .side-foot { display:none; } .nav-item { justify-content:center; } }
+  .tb-badge { display:inline-block; min-width:16px; height:16px; line-height:16px; border-radius:8px; background:#e5484d; color:#fff; font-size:11px; text-align:center; margin-left:4px; }
+  .tb-select { height:32px; border:1px solid #d8dee6; border-radius:6px; padding:0 8px; background:#fff; color:#1f2733; font-size:13px; }
 </style>
 </head>
 <body>
@@ -162,13 +164,16 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
   <div class="topbar">
     <span class="crumb" id="pgCrumb">工作台 / 工作台总览</span><h1 id="pgTitle">金阔数字大屏管理后台</h1>
     <span class="sep"></span>
-    <span class="who"><b>集团管理员</b>角色：老板（全集团数据）</span>
+    <span class="mini" id="tbUpd">数据更新 12-24 09:00</span>
+    <select class="tb-select" id="tbScope"><option>集团</option><option>品牌：群众青年</option><option>门店：群众青年（泉州店）</option></select>
+    <button class="tb-btn" id="tbNotice">通知<b class="tb-badge" id="tbBadge">3</b></button>
+    <button class="tb-btn" id="tbHelp">帮助</button>
     <a class="tb-btn" href="金阔财务系统数字大脑.html">打开大屏</a>
   </div>
 
   <!-- 01 集团总览 -->
   <section class="mod active" id="m1">
-    <div class="mod-head"><h2>集团总览</h2><span class="sub">规则、数据与账号的当日运行状态</span></div>
+    <div class="mod-head"><h2>工作台总览</h2><span class="sub">规则、数据与账号的当日运行状态</span></div>
     <div class="kpis" id="ovKpis"></div>
     <div class="grid2">
       <div class="panel"><h3>待办事项</h3><table><thead><tr><th>事项</th><th>所属模块</th><th>状态</th><th>操作</th></tr></thead><tbody id="todoBody"></tbody></table></div>
@@ -185,14 +190,14 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
 
   <!-- 02 组织与门店 -->
   <section class="mod" id="m2">
-    <div class="mod-head"><h2>组织与门店</h2><span class="sub">五大业务 <b id="m2Sum"></b></span></div>
+    <div class="mod-head"><h2>集团组织架构</h2><span class="sub">五大业务 <b id="m2Sum"></b></span></div>
     <div class="panel"><h3>业务与品牌规模</h3><table><thead><tr><th>业务</th><th class="n">品牌数</th><th class="n">门店数</th><th class="n">营业额（元）</th><th class="n">品牌平均（元）</th></tr></thead><tbody id="orgBody"></tbody></table></div>
     <div class="panel"><h3>门店数据权限归属</h3><table><thead><tr><th>业务</th><th>品牌归属</th><th class="n">门店数</th><th>可见角色</th><th>公用数据</th></tr></thead><tbody id="orgPermBody"></tbody></table></div>
   </section>
 
   <!-- 03 数据同步与台账 -->
   <section class="mod" id="m3">
-    <div class="mod-head"><h2>数据同步与台账</h2><span class="sub">原财务系统只读拉取，人工修正仅保存在本地校正层，派生指标不直接修改</span></div>
+    <div class="mod-head"><h2>同步监控</h2><span class="sub">原财务系统只读拉取，人工修正仅保存在本地校正层，派生指标不直接修改</span></div>
     <div class="kpis">
       <div class="kpi-c"><span>数据源</span><b class="blue">3 个</b></div>
       <div class="kpi-c"><span>连接状态</span><b class="g">全部在线</b></div>
@@ -218,7 +223,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
 
   <!-- 04 权限与角色模板 -->
   <section class="mod" id="m4">
-    <div class="mod-head"><h2>权限与角色模板</h2><span class="sub">老板全量，品牌本品牌及下属门店加公用数据，门店本门店加公用数据</span></div>
+    <div class="mod-head"><h2>角色展示模板编辑器</h2><span class="sub">老板全量，品牌本品牌及下属门店加公用数据，门店本门店加公用数据</span></div>
     <div class="panel"><h3>角色数据权限矩阵</h3><table><thead><tr><th>数据域</th><th>老板</th><th>品牌</th><th>门店</th></tr></thead><tbody id="permBody"></tbody></table></div>
     <div class="grid2">
       <div class="panel"><h3>账号列表</h3><table><thead><tr><th>账号</th><th>角色</th><th>数据范围</th><th>操作</th></tr></thead><tbody id="acctBody"></tbody></table></div>
@@ -234,7 +239,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
 
   <!-- 05 预警规则中心 -->
   <section class="mod" id="m5">
-    <div class="mod-head"><h2>预警规则中心</h2><span class="sub">规则模板绑定指标、组织范围、时间窗口与阈值，页面卡片字段按绑定覆盖，大屏只读消费下发结果</span></div>
+    <div class="mod-head"><h2>预警规则库</h2><span class="sub">规则模板绑定指标、组织范围、时间窗口与阈值，页面卡片字段按绑定覆盖，大屏只读消费下发结果</span></div>
     <div class="kpis">
       <div class="kpi-c"><span>启用规则</span><b id="rlOn" class="blue"></b></div>
       <div class="kpi-c"><span>红色触发</span><b id="rlRed" class="r"></b></div>
@@ -250,14 +255,26 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
 
   <!-- 06 指标与科目映射 -->
   <section class="mod" id="m8">
-    <div class="mod-head"><h2>指标与科目映射</h2><span class="sub">统一指标口径定义与原财务系统科目映射，修订留版本</span></div>
+    <div class="mod-head"><h2>指标定义与计算口径</h2><span class="sub">统一指标口径定义与原财务系统科目映射，修订留版本</span></div>
     <div class="panel"><h3>指标口径</h3><table><thead><tr><th>指标</th><th>口径定义</th><th>计算方式</th><th>来源</th><th>状态</th></tr></thead><tbody id="metricBody"></tbody></table></div>
     <div class="panel"><h3>科目映射</h3><table><thead><tr><th>源系统科目</th><th>科目名称</th><th>本系统指标</th><th>方向</th><th>状态</th></tr></thead><tbody id="mapBody"></tbody></table></div>
   </section>
 
   <!-- 07 AI 配置 -->
   <section class="mod" id="m9">
-    <div class="mod-head"><h2>AI 配置</h2><span class="sub">问答与分析范围对齐账号权限，由后端校验</span></div>
+    <div class="mod-head"><h2>AI 服务商配置</h2><span class="sub">问答与分析范围对齐账号权限，由后端校验</span></div>
+    <div class="panel"><h3>服务商与 API 接入<span class="act"><button class="btn" id="aiProvAdd" style="padding:4px 12px;font-size:11px">新增服务商</button></span></h3>
+      <table><thead><tr><th>服务商</th><th>API 地址</th><th>认证方式</th><th>密钥</th><th>可用模型</th><th>连接状态</th><th>限流</th><th>操作</th></tr></thead><tbody id="aiProvBody"></tbody></table>
+      <div id="aiProvForm" style="display:none;margin-top:10px;border-top:1px dashed #d8dfe8;padding-top:10px">
+        <table><tbody>
+          <tr><td style="width:90px">服务商名称</td><td><input class="inp" id="pfName" style="width:200px"></td><td style="width:80px">API 地址</td><td><input class="inp" id="pfUrl" style="width:300px" placeholder="https://api.example.com/v1"></td></tr>
+          <tr><td>认证方式</td><td><select class="inp" id="pfAuth" style="width:150px"><option>Bearer Token</option><option>API Key Header</option></select></td><td>API 密钥</td><td><input class="inp" id="pfKey" type="password" style="width:300px" placeholder="新服务商必填；编辑时留空保持不变，后端加密存储"></td></tr>
+          <tr><td>可用模型</td><td><input class="inp" id="pfModels" style="width:300px" placeholder="逗号分隔，如 deepseek-chat,deepseek-reasoner"></td><td>调用区域</td><td><select class="inp" id="pfRegion" style="width:150px"><option>国内</option><option>国际</option></select></td></tr>
+          <tr><td>超时（毫秒）</td><td><input class="inp" id="pfTimeout" style="width:120px" value="60000"></td><td>限流（次/分钟）</td><td><input class="inp" id="pfLimit" style="width:120px" value="60"></td></tr>
+        </tbody></table>
+        <div style="margin-top:8px"><button class="btn" id="pfSave" style="padding:4px 12px;font-size:11px">保存并写入审计</button> <button class="btn" id="pfCancel" style="padding:4px 12px;font-size:11px;background:#eef1f5;color:#3a4456">取消</button></div>
+      </div>
+    </div>
     <div class="grid2">
       <div class="panel"><h3>模型与路由</h3><table><thead><tr><th>配置项</th><th>当前值</th><th>操作</th></tr></thead><tbody id="aiCfgBody"></tbody></table></div>
       <div class="panel"><h3>执行守则</h3><ul class="tl">
@@ -273,7 +290,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
 
   <!-- 08 报告管理 -->
   <section class="mod" id="m10">
-    <div class="mod-head"><h2>报告管理</h2><span class="sub">日报、周报、月报模板与生成排程，数字回链来源页面</span></div>
+    <div class="mod-head"><h2>报告模板</h2><span class="sub">日报、周报、月报模板与生成排程，数字回链来源页面</span></div>
     <div class="panel"><h3>报告模板<span class="act"><button class="btn" id="rptGen" style="padding:4px 12px;font-size:11px">立即生成日报</button></span></h3>
       <table><thead><tr><th>报告</th><th>生成时间</th><th>接收对象</th><th>包含内容</th><th>状态</th></tr></thead><tbody id="rptTplBody"></tbody></table></div>
     <div class="panel"><h3>历史报告</h3><table><thead><tr><th>日期</th><th>类型</th><th>标题</th><th>生成状态</th><th>操作</th></tr></thead><tbody id="rptLogBody"></tbody></table></div>
@@ -281,7 +298,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
 
   <!-- 09 通知与值班 -->
   <section class="mod" id="m6">
-    <div class="mod-head"><h2>通知与值班</h2><span class="sub">红橙黄分级响应与当周值班安排</span></div>
+    <div class="mod-head"><h2>通知渠道配置</h2><span class="sub">站内、邮件等通知渠道接入与发送测试，凭据脱敏</span></div>
     <div class="grid2">
       <div class="panel"><h3>分级响应与时限</h3><table><thead><tr><th>级别</th><th>响应时限</th><th>跟进方式</th><th>通知渠道</th></tr></thead><tbody>
         <tr><td><span class="lvl red">红色</span></td><td>2 小时内响应</td><td>责任人当场处置</td><td>短信 + 企业微信 + 电话</td></tr>
@@ -294,7 +311,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
 
   <!-- 10 版本与审计 -->
   <section class="mod" id="m7">
-    <div class="mod-head"><h2>版本与审计</h2><span class="sub">口径修订版本与后台操作留痕</span></div>
+    <div class="mod-head"><h2>模板发布与版本回滚</h2><span class="sub">模板发布留审计，版本可回滚，发布动作二次确认</span></div>
     <div class="grid2">
       <div class="panel"><h3>口径修订版本</h3><ul class="tl" id="verBody"></ul></div>
       <div class="panel"><h3>操作审计</h3><table><thead><tr><th>时间</th><th>账号</th><th>对象</th><th>动作</th><th>明细</th></tr></thead><tbody id="auditBody"></tbody></table></div>
@@ -303,7 +320,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
   </section>
 
   <section class="mod" id="m11">
-    <div class="mod-head"><h2>系统设置</h2><span class="sub">基础参数与安全配置，保存后写入操作审计</span></div>
+    <div class="mod-head"><h2>系统参数与业务字典</h2><span class="sub">基础参数与安全配置，保存后写入操作审计</span></div>
     <div class="panel"><h3>基础参数<span class="act"><button class="btn" id="setSave" style="padding:4px 12px;font-size:11px">保存设置</button></span></h3>
       <table><thead><tr><th>参数</th><th>当前值</th><th>说明</th></tr></thead><tbody>
         <tr><td>统计周期</td><td><input class="inp" id="setPeriod" value="每月 1 日 0 点起"></td><td class="mini">报表与预算按自然月切分，跨月任务顺延</td></tr>
@@ -370,7 +387,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     { t: '12-23 18:47', acct: '店长（群众青年泉州店）', term: 'iPhone / Safari', ok: 0, note: '密码错误 1 次' },
     { t: '12-23 09:05', acct: '集团管理员', term: 'Mac / Chrome', ok: 1, note: '常规登录' }
   ];
-  var SET = { period: '每月 1 日 0 点起', week: '周一为一周起点', unit: '元（千分位，保留两位）', tz: 'UTC+8', pwd: '8', idle: '30 分钟', lock: '5 次' };
+  var SET = { period: '每月 1 日 0 点起', week: '周一为一周起点', unit: '元（千分位，保留两位）', tz: 'UTC+8', pwd: '8', idle: '30 分钟', lock: '5 次', dual: true, geo: true };
   var ORG = [
     { name: '酒吧', brands: 6, stores: 33, rev: '19,402,300.00', avg: '587,948.48' },
     { name: 'live house', brands: 2, stores: 5, rev: '4,440,000.00', avg: '888,000.00' },
@@ -536,8 +553,9 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
       { name: '响应闭环', spec: '', fields: ['闭环率'] }
     ] }
   ];
-  var TPL = { draft: false, on: {} };
-  TREE.forEach(function (p) { p.cards.forEach(function (c) { TPL.on[p.page + '|' + c.name] = true; c.fields.forEach(function (f) { TPL.on[p.page + '|' + c.name + '|' + f] = true; }); }); });
+  var TPL = { draft: false }; var TPL0 = {}; var TPL_STORE = {};
+  TREE.forEach(function (p) { p.cards.forEach(function (c) { TPL0[p.page + '|' + c.name] = true; c.fields.forEach(function (f) { TPL0[p.page + '|' + c.name + '|' + f] = true; }); }); });
+  function tplOn() { var t = (document.getElementById('tplTarget') || { value: '老板版' }).value || '老板版'; if (!TPL_STORE[t]) TPL_STORE[t] = JSON.parse(JSON.stringify(TPL0)); return TPL_STORE[t]; }
   var pubVer = 'v1.5';
   var pubTime = '2026-12-24 15:40';
   var editRuleId = null, editItemIdx = -1, trialRuleId = null, editCfgIdx = -1;
@@ -548,7 +566,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     if (rule.dir === 'low') return v <= rule.r ? 'red' : (v <= rule.o ? 'orange' : (v <= rule.y ? 'yellow' : 'ok'));
     return v >= rule.r ? 'red' : (v >= rule.o ? 'orange' : (v >= rule.y ? 'yellow' : 'ok'));
   }
-  var LBL = { red: '红色', orange: '橙色', yellow: '黄色', ok: '正常' };
+  var LBL = { red: '红色', orange: '橙色', yellow: '黄色', ok: '正常', off: '停用' };
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function toast(msg) { var t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('show'); }, 2400); }
   function stamp() { var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }; return p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
@@ -611,23 +629,23 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     document.getElementById('tplDraft').classList.toggle('on', TPL.draft);
     var treeHtml = '';
     TREE.forEach(function (p, pi) {
-      treeHtml += '<div class="tpl-page"><label class="switch"><input type="checkbox" data-tpl="page" data-i="' + pi + '"' + (TPL.on[p.page + '|' + p.cards[0].name] ? ' checked' : '') + '><i></i></label><b>' + p.page + '</b></div>';
+      treeHtml += '<div class="tpl-page"><label class="switch"><input type="checkbox" data-tpl="page" data-i="' + pi + '"' + (tplOn()[p.page + '|' + p.cards[0].name] ? ' checked' : '') + '><i></i></label><b>' + p.page + '</b></div>';
       p.cards.forEach(function (c, ci) {
         var ck = p.page + '|' + c.name;
-        treeHtml += '<div class="tpl-card"><label class="switch"><input type="checkbox" data-tpl="card" data-i="' + pi + '" data-j="' + ci + '"' + (TPL.on[ck] ? ' checked' : '') + '><i></i></label>' + c.name + '</div>';
+        treeHtml += '<div class="tpl-card"><label class="switch"><input type="checkbox" data-tpl="card" data-i="' + pi + '" data-j="' + ci + '"' + (tplOn()[ck] ? ' checked' : '') + '><i></i></label>' + c.name + '</div>';
         c.fields.forEach(function (f, fi) {
-          treeHtml += '<div class="tpl-field"><label class="switch"><input type="checkbox" data-tpl="field" data-i="' + pi + '" data-j="' + ci + '" data-k="' + fi + '"' + (TPL.on[ck + '|' + f] ? ' checked' : '') + '><i></i></label>' + f + '</div>';
+          treeHtml += '<div class="tpl-field"><label class="switch"><input type="checkbox" data-tpl="field" data-i="' + pi + '" data-j="' + ci + '" data-k="' + fi + '"' + (tplOn()[ck + '|' + f] ? ' checked' : '') + '><i></i></label>' + f + '</div>';
         });
       });
     });
     document.getElementById('tplTree').innerHTML = treeHtml;
     var pv = '';
     TREE.forEach(function (p, pi) {
-      var pageOn = p.cards.some(function (c) { return TPL.on[p.page + '|' + c.name]; });
+      var pageOn = p.cards.some(function (c) { return tplOn()[p.page + '|' + c.name]; });
       if (!pageOn) return;
       p.cards.forEach(function (c, ci) {
-        var on = TPL.on[p.page + '|' + c.name];
-        var fieldCount = c.fields.filter(function (f) { return TPL.on[p.page + '|' + c.name + '|' + f]; }).length;
+        var on = tplOn()[p.page + '|' + c.name];
+        var fieldCount = c.fields.filter(function (f) { return tplOn()[p.page + '|' + c.name + '|' + f]; }).length;
         pv += '<div class="pv-card ' + c.spec + (on ? '' : ' removed') + '"><b>' + c.name + '</b><span>' + (fieldCount ? fieldCount + ' 项数据' : '整卡无权') + '</span><i class="spec">' + (c.spec === 'wide' ? '整行卡' : c.spec === 'big' ? '大卡' : c.spec === 'small' ? '小卡' : '横卡') + '</i></div>';
       });
     });
@@ -667,6 +685,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     }).join('');
   }
   function renderAI() {
+    renderAIProv();
     document.getElementById('aiCfgBody').innerHTML = AI_CFG.map(function (c, i) {
       return '<tr><td>' + c.item + '</td><td>' + c.val + '</td><td><span class="row-act" data-aicfg="' + i + '">编辑</span></td></tr>';
     }).join('');
@@ -708,6 +727,8 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     document.getElementById('setPwd').value = SET.pwd;
     document.getElementById('setIdle').value = SET.idle;
     document.getElementById('setLock').value = SET.lock;
+    document.getElementById('setDual').checked = SET.dual !== false;
+    document.getElementById('setGeo').checked = SET.geo !== false;
   }
   function renderOv() {
     var red = RULES.filter(function (r) { return r.on && lvlOf(r) === 'red'; }).length;
@@ -731,9 +752,10 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
   function renderNav() {
     var html = '';
     NAV.forEach(function (g, gi) {
-      html += '<div class="nav-group' + (gi > 0 ? ' collapsed' : '') + '"><div class="nav-ghead">' + escH(g.g) + '<i></i></div>';
-      g.items.forEach(function (it, ii) {
-        html += '<div class="nav-item sub' + (gi === 0 && ii === 0 ? ' active' : '') + '" data-pg="' + it.pg + '"><span class="tt">' + escH(it.t) + '</span></div>';
+      var hasCur = g.items.some(function (it) { return it.pg === CURPG; });
+      html += '<div class="nav-group' + (gi > 0 && !hasCur ? ' collapsed' : '') + '"><div class="nav-ghead">' + escH(g.g) + '<i></i></div>';
+      g.items.forEach(function (it) {
+        html += '<div class="nav-item sub' + (it.pg === CURPG ? ' active' : '') + '" data-pg="' + it.pg + '"><span class="tt">' + escH(it.t) + '</span></div>';
       });
       html += '</div>';
     });
@@ -766,6 +788,82 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     });
   }
 
+  var AIPROV = [
+    { name: 'DeepSeek', url: 'https://api.deepseek.com/v1', auth: 'Bearer Token', key: 'sk-****9d2a', models: 'deepseek-chat、deepseek-reasoner', region: '国内', st: 1, ms: 462, limit: 60 },
+    { name: '通义千问', url: 'https://dashscope.aliyuncs.com/compatible-mode/v1', auth: 'Bearer Token', key: 'sk-****e58c', models: 'qwen-max、qwen-plus', region: '国内', st: 1, ms: 538, limit: 60 },
+    { name: '智谱 GLM', url: 'https://open.bigmodel.cn/api/paas/v4', auth: 'Bearer Token', key: 'key-****f0b7', models: 'glm-4-plus、glm-4-flash', region: '国内', st: 2, ms: 0, limit: 30 },
+    { name: '本地兼容中转', url: 'http://10.0.8.66:8000/v1', auth: 'API Key Header', key: 'sk-****11c4', models: 'qwen2.5-72b-instruct', region: '国内', st: 0, ms: 0, limit: 120 }
+  ];
+  var provEdit = -1;
+  function nowT() { var d = new Date(); var z = function (x) { return (x < 10 ? '0' : '') + x; }; return z(d.getMonth() + 1) + '-' + z(d.getDate()) + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()); }
+  function maskKey(k) { return k.slice(0, 3) + '****' + k.slice(-4); }
+  function renderAIProv() {
+    document.getElementById('aiProvBody').innerHTML = AIPROV.map(function (p, i) {
+      var st = p.st === 1 ? '<span class="pill" style="background:#e8f7ee;color:#2ea121">连接正常 · ' + p.ms + 'ms</span>' : p.st === 2 ? '<span class="pill" style="background:#eef4ff;color:#2563eb">待验证</span>' : '<span class="pill" style="background:#f2f4f7;color:#8a94a6">已停用</span>';
+      return '<tr><td><b>' + p.name + '</b></td><td class="mini">' + p.url + '</td><td>' + p.auth + '</td><td>' + p.key + '</td><td class="mini">' + p.models + '</td><td>' + st + '</td><td>' + p.limit + ' 次/分</td><td><button class="btn" data-aitest="' + i + '" style="padding:3px 10px;font-size:11px">测试连接</button> <button class="btn" data-aiedit="' + i + '" style="padding:3px 10px;font-size:11px;background:#eef1f5;color:#3a4456">编辑</button> <button class="btn" data-aitoggle="' + i + '" style="padding:3px 10px;font-size:11px;background:#eef1f5;color:#3a4456">' + (p.st === 0 ? '启用' : '停用') + '</button></td></tr>';
+    }).join('');
+  }
+  function openProvForm(i) {
+    provEdit = i;
+    var p = i >= 0 ? AIPROV[i] : { name: '', url: '', auth: 'Bearer Token', models: '', region: '国内' };
+    document.getElementById('pfName').value = p.name;
+    document.getElementById('pfUrl').value = p.url;
+    document.getElementById('pfAuth').value = p.auth;
+    document.getElementById('pfKey').value = '';
+    document.getElementById('pfKey').placeholder = i >= 0 ? '已配置（' + p.key + '）；留空保持不变' : '新服务商必填，保存后脱敏展示';
+    document.getElementById('pfModels').value = p.models;
+    document.getElementById('pfRegion').value = p.region;
+    document.getElementById('aiProvForm').style.display = '';
+  }
+  function saveProv() {
+    var name = document.getElementById('pfName').value.trim();
+    var url = document.getElementById('pfUrl').value.trim();
+    var key = document.getElementById('pfKey').value.trim();
+    var models = document.getElementById('pfModels').value.trim().replace(/\s*,\s*/g, '、');
+    if (!name) { toast('服务商名称不能为空'); return; }
+    if (!/^https?:\/\//.test(url)) { toast('API 地址需以 http 或 https 开头'); return; }
+    if (provEdit < 0 && !key) { toast('新服务商需填写 API 密钥'); return; }
+    var rec = provEdit >= 0 ? AIPROV[provEdit] : { st: 2, ms: 0 };
+    rec.name = name; rec.url = url;
+    rec.auth = document.getElementById('pfAuth').value;
+    if (key) rec.key = maskKey(key);
+    rec.models = models || '待配置';
+    rec.region = document.getElementById('pfRegion').value;
+    rec.limit = parseInt(document.getElementById('pfLimit').value, 10) || 60;
+    if (provEdit < 0) AIPROV.push(rec);
+    AUDIT.push({ t: nowT(), acct: '集团管理员', obj: 'AI 服务商 / ' + name, act: provEdit >= 0 ? '配置变更' : '新增服务商', detail: 'API 地址 ' + url + '；密钥脱敏存储' + (key ? '，已轮换' : '，未变更') });
+    renderAIProv(); renderVerAudit();
+    document.getElementById('aiProvForm').style.display = 'none';
+    toast(provEdit >= 0 ? name + ' 配置已保存，变更写入操作审计' : name + ' 已新增，保存后可执行连接测试');
+    provEdit = -1;
+  }
+  document.getElementById('aiProvBody').addEventListener('click', function (e) {
+    var t = e.target.closest('button'); if (!t) return;
+    if (t.hasAttribute('data-aitest')) {
+      var i = +t.getAttribute('data-aitest'); var p = AIPROV[i];
+      if (p.st === 0) { toast('服务已停用，先启用再测试连接'); return; }
+      p.st = 2; renderAIProv();
+      setTimeout(function () {
+        p.st = 1; p.ms = 380 + (i * 67) % 240;
+        renderAIProv();
+        toast(p.name + ' 连接测试通过，延迟 ' + p.ms + ' 毫秒');
+        AUDIT.push({ t: nowT(), acct: '集团管理员', obj: 'AI 服务商 / ' + p.name, act: '连接测试', detail: '接口连通，延迟 ' + p.ms + 'ms；密钥脱敏校验通过' });
+        renderVerAudit();
+      }, 600);
+    } else if (t.hasAttribute('data-aiedit')) {
+      openProvForm(+t.getAttribute('data-aiedit'));
+    } else if (t.hasAttribute('data-aitoggle')) {
+      var j = +t.getAttribute('data-aitoggle'); var q = AIPROV[j];
+      q.st = q.st === 0 ? 2 : 0;
+      AUDIT.push({ t: nowT(), acct: '集团管理员', obj: 'AI 服务商 / ' + q.name, act: q.st === 0 ? '停用' : '启用', detail: '路由状态切换，变更写入操作审计' });
+      renderAIProv(); renderVerAudit();
+      toast(q.name + (q.st === 0 ? ' 已停用' : ' 已启用，待验证连接后进入路由'));
+    }
+  });
+  document.getElementById('aiProvAdd').addEventListener('click', function () { openProvForm(-1); });
+  document.getElementById('pfSave').addEventListener('click', saveProv);
+  document.getElementById('pfCancel').addEventListener('click', function () { document.getElementById('aiProvForm').style.display = 'none'; provEdit = -1; });
+
   function renderAll() { renderNav(); renderOv(); renderOrg(); renderSync(); renderDs(); renderPerm(); renderTpl(); renderRules(); renderGran(); renderMetricMap(); renderAI(); renderRpt(); renderDuty(); renderVerAudit(); fillTplTargets(); renderSettings(); renderFoot(); }
   function renderFoot() { var vr = document.getElementById('pubVer'); var vt = document.getElementById('pubTime'); if (vr) vr.textContent = pubVer; if (vt) vt.textContent = pubTime; }
 
@@ -776,10 +874,12 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     var nu = document.getElementById('setUnit').value.trim();
     var nt = document.getElementById('setTz').value.trim();
     if (!nw || !nu || !nt) { toast('基础参数各项不能为空'); return; }
-    SET.period = np; SET.week = nw; SET.unit = nu;
+    SET.period = np; SET.week = nw; SET.unit = nu; SET.tz = nt;
     SET.pwd = document.getElementById('setPwd').value.trim();
     SET.idle = document.getElementById('setIdle').value.trim();
     SET.lock = document.getElementById('setLock').value.trim();
+    SET.dual = document.getElementById('setDual').checked;
+    SET.geo = document.getElementById('setGeo').checked;
     AUDIT.unshift({ t: stamp(), acct: '集团管理员', obj: '系统设置', act: '保存', detail: '基础参数与安全配置更新并生效' });
     renderVerAudit();
     toast('系统设置已保存并生效');
@@ -803,7 +903,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     openModal('预警规则编辑 ' + r.id,
       frow('规则名称', fin('fName', r.name), true) +
       frow('适用范围', fin('fScope', r.scope)) +
-      frow('监测对象', opts(['集团', '业务线（酒吧）', '业务线（live house）', '业务线（民谣）', '业务线（餐酒）', '业务线（超市）', '品牌', '门店（场次）'], r.target).replace('id="__"', 'id="fTarget"')) +
+      frow('监测对象', opts(['集团', '业务线（酒吧）', '业务线（live house）', '业务线（民谣）', '业务线（餐酒）', '业务线（超市）', '品牌', '门店（场次）', '门店（餐酒）'], r.target).replace('id="__"', 'id="fTarget"')) +
       frow('比较方式', opts(CMP, r.cmp).replace('id="__"', 'id="fCmp"')) +
       frow('时间窗口', opts(WINS, r.win).replace('id="__"', 'id="fWin"')) +
       frow('绑定与覆盖', opts(['通用模板', '页面覆盖（酒吧）', '页面覆盖（live house）', '页面覆盖（超市）'], r.bind).replace('id="__"', 'id="fBind"')) +
@@ -852,6 +952,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     r.scope = document.getElementById('fScope').value.trim() || r.scope;
     r.target = document.getElementById('fTarget').value;
     r.cmp = document.getElementById('fCmp').value;
+    r.dir = (r.cmp === '低于阈值' || r.cmp === '环比下降超过' || r.cmp === '同比下降超过' || r.cmp === '连续下降超过') ? 'low' : 'high';
     r.win = document.getElementById('fWin').value;
     r.bind = document.getElementById('fBind').value;
     r.y = y; r.o = o; r.r = rr;
@@ -863,9 +964,8 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     var lv = LBL[lvlOf(r)];
     AUDIT.unshift({ t: stamp(), acct: '集团管理员', obj: r.id + ' ' + r.name, act: '规则修订', detail: r.cmp + ' / ' + r.win + '，黄 ' + r.y + ' / 橙 ' + r.o + ' / 红 ' + r.r + '，版本 ' + r.ver });
     VERS.unshift({ v: r.ver, d: stamp(), txt: r.id + ' ' + r.name + ' 规则修订：' + r.cmp + '，黄 ' + r.y + '、橙 ' + r.o + '、红 ' + r.r, who: '集团管理员' });
-    publish(r.ver);
     closeModal(); renderAll();
-    toast(r.id + ' 已保存并下发，当前级别：' + lv);
+    toast(r.id + ' 已保存并记录版本 ' + r.ver + (lv === '停用' ? '，规则停用中不参与实时评估' : '，当前级别：' + lv));
   }
   function saveItem() {
     var i = ITEMS[editItemIdx];
@@ -898,7 +998,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     var gh = t.closest ? t.closest('.nav-ghead') : null;
     if (gh) { gh.parentElement.classList.toggle('collapsed'); return; }
     var go = t.closest ? t.closest('[data-go]') : null;
-    if (go) { showPage(MOD2PG[go.getAttribute('data-go')]); return; }
+    if (go) { showPage(M2PG[go.getAttribute('data-go')]); return; }
     var er = t.closest ? t.closest('[data-edit-rule]') : null;
     if (er) { openRuleEdit(er.getAttribute('data-edit-rule')); return; }
     var tr = t.closest ? t.closest('[data-trial]') : null;
@@ -912,6 +1012,29 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
       AUDIT.unshift({ t: stamp(), acct: '集团管理员', obj: d.item, act: '冲突确认', detail: '保留双方记录，以源系统重新出数为生效值' });
       renderAll();
       toast('冲突已确认，双方记录均保留，以源系统为准');
+      return;
+    }
+    var fl = t.closest ? t.closest('[data-fail]') : null;
+    if (fl) {
+      var ff = FAIL[+fl.getAttribute('data-fail')];
+      if (ff) {
+        if (fl.textContent === '重跑') {
+          ff.try = String(+ff.try + 1);
+          AUDIT.unshift({ t: stamp(), acct: '集团管理员', obj: ff.task, act: '失败任务重跑', detail: '第 ' + ff.try + ' 次重试已排队' });
+          renderAll();
+          toast(ff.task + ' 已重新排队，第 ' + ff.try + ' 次重试');
+        } else {
+          toast(ff.task + '：' + ff.why + '（范围 ' + ff.scope + '，已重试 ' + ff.try + ' 次）');
+        }
+      }
+      return;
+    }
+    var sy = t.closest ? t.closest('[data-sync]') : null;
+    if (sy) {
+      var ss = SYNC[+sy.getAttribute('data-sync')];
+      AUDIT.unshift({ t: stamp(), acct: '集团管理员', obj: ss.task, act: '手动补同步', detail: '任务已加入队列，完成后在大屏统一重算' });
+      renderAll();
+      toast(ss.task + ' 补同步已加入队列，完成后在大屏统一重算');
       return;
     }
     var tg = t.closest ? t.closest('[data-toggle]') : null;
@@ -937,14 +1060,14 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
       if (kind === 'page') {
         var anyOn = tp.checked;
         page.cards.forEach(function (c, cj) {
-          TPL.on[page.page + '|' + c.name] = anyOn;
-          c.fields.forEach(function (f) { TPL.on[page.page + '|' + c.name + '|' + f] = anyOn; });
+          tplOn()[page.page + '|' + c.name] = anyOn;
+          c.fields.forEach(function (f) { tplOn()[page.page + '|' + c.name + '|' + f] = anyOn; });
         });
       } else if (kind === 'card') {
-        TPL.on[page.page + '|' + page.cards[ci].name] = tp.checked;
-        if (!tp.checked) page.cards[ci].fields.forEach(function (f) { TPL.on[page.page + '|' + page.cards[ci].name + '|' + f] = false; });
+        tplOn()[page.page + '|' + page.cards[ci].name] = tp.checked;
+        if (!tp.checked) page.cards[ci].fields.forEach(function (f) { tplOn()[page.page + '|' + page.cards[ci].name + '|' + f] = false; });
       } else {
-        TPL.on[page.page + '|' + page.cards[ci].name + '|' + page.cards[ci].fields[fi]] = tp.checked;
+        tplOn()[page.page + '|' + page.cards[ci].name + '|' + page.cards[ci].fields[fi]] = tp.checked;
       }
       TPL.draft = true;
       renderTpl();
@@ -972,6 +1095,20 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     if (rv) { toast(rv.getAttribute('data-rptview') + ' 将在新窗口打开报告全文'); return; }
     if (t.closest && t.closest('[data-close]')) { closeModal(); return; }
   });
+  document.addEventListener('change', function (e) {
+    var sw = e.target.closest ? e.target.closest('[data-ai]') : null;
+    if (!sw) return;
+    var a = AI_SCOPE[+sw.getAttribute('data-ai')];
+    if (!a) return;
+    var key = sw.getAttribute('data-key');
+    a[key] = sw.checked;
+    AUDIT.unshift({ t: stamp(), acct: '集团管理员', obj: a.page, act: 'AI 分析范围更新', detail: (key === 'qa' ? '问答纳入' : '日报纳入') + '切换为 ' + (sw.checked ? '开放' : '关闭') });
+    renderVerAudit();
+    toast(a.page + (key === 'qa' ? ' 问答' : ' 日报分析') + (sw.checked ? ' 已开放，保存后下发生效' : ' 已关闭，保存后下发生效'));
+  });
+  document.getElementById('tbNotice').addEventListener('click', function () { document.getElementById('tbBadge').style.display = 'none'; toast('未读通知 3 条：待处理预警 2、同步失败 1，可到对应模块处理'); });
+  document.getElementById('tbHelp').addEventListener('click', function () { toast('帮助中心待接入，各页规则与口径说明见页内说明'); });
+  document.getElementById('tbScope').addEventListener('change', function () { toast('组织范围已切换到 ' + this.value + '，卡片与数据按该范围过滤展示'); });
   document.getElementById('mSave').addEventListener('click', function () {
     if (editRuleId) { saveRule(); return; }
     if (editItemIdx >= 0) { saveItem(); return; }
@@ -1014,7 +1151,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     toast('角色模板已发布，下发版本 ' + nv);
   });
   document.getElementById('tplReset').addEventListener('click', function () {
-    TREE.forEach(function (p) { p.cards.forEach(function (c) { TPL.on[p.page + '|' + c.name] = true; c.fields.forEach(function (f) { TPL.on[p.page + '|' + c.name + '|' + f] = true; }); }); });
+    TREE.forEach(function (p) { p.cards.forEach(function (c) { tplOn()[p.page + '|' + c.name] = true; c.fields.forEach(function (f) { tplOn()[p.page + '|' + c.name + '|' + f] = true; }); }); });
     TPL.draft = true;
     renderTpl();
     toast('已恢复默认模板，发布后生效');
@@ -1030,6 +1167,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
 
   var PG2MOD = {"p1_1":"m1","p2_1":"m2","p4_5":"m3","p7_6":"m4","p6_2":"m5","p10_1":"m6","p7_8":"m7","p5_3":"m8","p8_1":"m9","p9_2":"m10","p11_9":"m11"};
   var MOD2PG = {"p1_1":"m1","p2_1":"m2","p4_5":"m3","p7_6":"m4","p6_2":"m5","p10_1":"m6","p7_8":"m7","p5_3":"m8","p8_1":"m9","p9_2":"m10","p11_9":"m11"};
+  var M2PG = {}; Object.keys(MOD2PG).forEach(function (k) { M2PG[MOD2PG[k]] = k; });
   var CURPG = 'p1_1';
   function escH(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function storeRows() { var o = []; BTREE.forEach(function (b) { b.brands.forEach(function (br) { br.stores.forEach(function (s) { o.push([s, b.biz, br.name, '营业中', '已同步']); }); }); }); return o; }
@@ -1063,18 +1201,18 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     1: { kpi: [['待处理预警', String(FIRES.length), 'r'], ['同步失败', String(FAIL.length), 'o'], ['待确认冲突', '1', 'y'], ['待发布配置', '1', 'y']], cols: ['事项', '所属模块', '状态', '优先级', '负责人'], rows: function () { return todoRows(); }, tools: ['新增待办'] },
     2: { kpi: [['业务板块', '5 个'], ['品牌', '15 个'], ['门店', '57 家'], ['映射待确认', '1', 'y']], cols: ['名称', '类型', '归属', '状态', '备注'], rows: function () { return rot(brandRows(), CURPG); }, tools: ['新增', '导出'] },
     3: { kpi: [['统一模块', '8 个'], ['适用业态', '4 类'], ['独立模型', '超市'], ['待确认口径', '2', 'y']], cols: ['配置项', '当前值', '适用范围', '状态', '版本'], rows: function () { return rot([['模块适用状态', '酒吧 / live house / 民谣 / 餐酒 统一启用', '四类业态', '已生效', pubVer], ['模块字段映射', '按业态与门店维护适用状态', '业态 / 品牌 / 门店', '已生效', pubVer], ['指标口径', '统一口径，变更需记录版本', '全集团', '已生效', pubVer], ['预警阈值', '统一跳转预警中心维护', '预警中心', '—', '—'], ['财务口径', '统一在财务中心维护', '财务中心', '—', '—']], CURPG); }, tools: ['保存'] },
-    4: { kpi: [['数据源', SRC.length + ' 个'], ['同步任务', String(SYNC.length)], ['失败任务', String(FAIL.length), 'o'], ['台账指标', String(ITEMS.length)]], cols: ['名称', '类型', '范围', '状态', '更新'], rows: function () { return rot(srcRows(), CURPG); }, tools: ['新增', '刷新'] },
+    4: { kpi: [['数据源', SRC.length + ' 个'], ['同步任务', String(SYNC.length)], ['失败任务', String(FAIL.length), 'o'], ['台账指标', String(ITEMS.length)]], cols: ['名称', '类型', '接入方式', '范围', '频率', '状态', '健康检查'], rows: function () { return rot(srcRows(), CURPG); }, tools: ['新增', '刷新'] },
     5: { kpi: [['启用指标', String(METRICS.length)], ['科目映射', String(MAPS.length)], ['待确认科目', '1', 'y'], ['口径版本', pubVer]], cols: ['名称', '口径', '计算', '状态', '备注'], rows: function () { return rot(metricRows(), CURPG); }, tools: ['导出'] },
     6: { kpi: [['规则', String(RULES.length)], ['当前触发', String(FIRES.length), 'r'], ['本月闭环', '16'], ['待接单', '2', 'o']], cols: ['对象', '内容', '状态', '负责人', '备注'], rows: function () { return rot(fireRows().map(function (f) { return [f[0] + ' ' + f[1], f[2] + ' ' + f[3], f[5], f[6], f[4]]; }), CURPG); }, tools: ['新增规则'] },
     7: { kpi: [['页面', String(TREE.length)], ['卡片', '25 个'], ['展示模板', '3 套'], ['当前版本', pubVer]], cols: ['对象', '内容', '范围', '状态', '版本'], rows: function () { return rot(treeRows(), CURPG); }, tools: ['保存草稿'] },
-    8: { kpi: [['路由模型', '2 个'], ['开放页面', String(AI_SCOPE.length)], ['调用留存', '90 天'], ['失败任务', '0']], cols: ['配置项', '当前值', '范围', '状态', '备注'], rows: function () { return rot(aiCfgRows(), CURPG); }, tools: ['新增'] },
+    8: { kpi: [['路由模型', '2 个'], ['开放页面', String(AI_SCOPE.length)], ['调用留存', '90 天'], ['失败任务', '0']], cols: ['配置项', '当前值', '执行方式', '状态'], rows: function () { return rot(aiCfgRows(), CURPG); }, tools: ['新增'] },
     9: { kpi: [['模板', String(RPT_TPL.length)], ['本月已生成', String(RPT_LOG.length)], ['待分发', '0'], ['口径版本', pubVer]], cols: ['名称', '周期', '接收', '状态', '备注'], rows: function () { return rot(rptTplRows(), CURPG); }, tools: ['新增模板'] },
     10: { kpi: [['通知渠道', '3 个'], ['分级策略', '3 档'], ['本周值班', String(DUTY.length)], ['发送失败', '0']], cols: ['对象', '时段', '负责人', '升级规则', '状态'], rows: function () { return rot(dutyRows(), CURPG); }, tools: ['新增'] },
     11: { kpi: [['账号', String(ACCTS.length)], ['角色', '3 类'], ['授权中', String(GRANTS.length)], ['今日登录', String(LOGINS.length)]], cols: ['名称', '类型', '范围', '状态', '备注'], rows: function () { return rot(acctRows(), CURPG); }, tools: ['新增用户'] }
   };
   var GOVR = {
     p1_2: { kpi: [['我的待办', String(TODO.length)], ['全部待办', String(TODO.length + FIRES.length)], ['今日新增', '2'], ['已逾期', '0']], cols: ['任务', '来源模块', '状态', '优先级', '负责人'], rows: function () { return todoRows().concat(fireRows().map(function (f) { return [f[1] + ' 触发于 ' + f[2], '预警处置', f[5], f[4] === '红色' ? '高' : '中', f[6]]; })); }, tools: ['分派', '导出'] },
-    p1_3: { kpi: [['数据源正常', String(SRC.filter(function (s) { return s.st === 'ok'; }).length) + ' / ' + SRC.length], ['失败任务', String(FAIL.length), 'o'], ['最近同步', '12-24 09:00'], ['对账差异', '0']], cols: ['任务', '方式', '最近执行', '说明', '状态', '操作'], rows: function () { return syncRows().concat(failRows().map(function (f) { return [f[1], '重试', f[0], f[3], '失败', f[5]]; })); }, tools: ['刷新'] },
+    p1_3: { kpi: [['数据源正常', String(SRC.filter(function (s) { return s.st === 'ok'; }).length) + ' / ' + SRC.length], ['失败任务', String(FAIL.length), 'o'], ['最近同步', '12-24 09:00'], ['对账差异', '0']], cols: ['任务', '方式', '最近执行', '说明', '状态'], rows: function () { return syncRows().map(function (r) { return r.slice(0, 5); }).concat(failRows().map(function (f) { return [f[1], '重试', f[0], f[3], '失败']; })); }, tools: ['刷新'] },
     p2_2: { kpi: [['业务类型', '5 个'], ['统一模块', '8 个'], ['品牌', '15 个'], ['门店', '57 家']], cols: ['业务类型', '品牌数', '门店数', '状态', '经营模型'], rows: function () { return bizRows(); }, tools: ['编辑说明'] },
     p2_3: { kpi: [['品牌', '15 个'], ['待匹配映射', '1', 'y'], ['停用', '0'], ['编码版本', pubVer]], cols: ['品牌', '所属业务', '门店数', '状态', '备注'], rows: function () { return brandRows(); }, tools: ['新增品牌', '导出'] },
     p2_4: { kpi: [['大区', '5 个'], ['覆盖门店', '57 家'], ['区域负责人', '待确认', 'y'], ['变更记录', String(DLOG.length)]], cols: ['大区', '覆盖省份', '覆盖门店', '状态', '负责人'], rows: function () { return [['华东大区', '上海、杭州、南京、宁波', '14 家门店', '正常', '待确认'], ['华南大区', '广州、深圳、佛山、厦门、福州', '17 家门店', '正常', '待确认'], ['西南大区', '成都、重庆、贵阳', '12 家门店', '正常', '待确认'], ['华中大区', '武汉、长沙、合肥、南昌', '9 家门店', '正常', '待确认'], ['华北大区', '北京、天津、济南、郑州、太原', '5 家门店', '正常', '待确认']]; }, tools: ['新增区域'] },
@@ -1099,8 +1237,8 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     p6_7: { kpi: [['本月触发', '24'], ['闭环率', '83%'], ['平均响应', '1.6 小时'], ['待复盘', '2', 'y']], cols: ['复盘主题', '期间', '触发数', '闭环数', '结论'], rows: function () { return [['超市库存周转超标', '12 月', '9 次', '7 次', '生鲜订货量与促销清货复核'], ['酒吧毛利率下滑', '12 月', '12 次', '10 次', '价盘与赠饮结构排查'], ['单场成本超预算', '12 月', '3 次', '3 次', '演出预算前置审核']]; }, tools: ['新增复盘'] },
     p8_4: { kpi: [['开放页面', String(AI_SCOPE.length)], ['数据范围', '按账号授权'], ['知识库', '指标口径优先'], ['越权防护', '后端校验']], cols: ['页面', '问答', '日报', '权限'], rows: function () { return aiScopeRows(); }, tools: ['保存'] },
     p8_7: { kpi: [['今日调用', '3 次'], ['拒绝', '1 次', 'o'], ['留存', '90 天'], ['成本统计', '待接入', 'y']], cols: ['时间', '账号', '页面', '类型', '状态'], rows: function () { return [['12-24 09:10', '集团管理员', '工作台', '日报生成', '成功'], ['12-24 08:45', '财务分析', '财务中心', '经营分析', '成功'], ['12-23 21:02', '库存主管', '预警中心', '预警解释', '成功'], ['12-23 18:50', '店长（群众青年泉州店）', '本店', '问答', '拒绝（超出授权范围）'], ['Token 用量', '—', '—', '统计', '待接入']]; }, tools: ['导出'] },
-    p9_4: { kpi: [['本月生成', String(RPT_LOG.length)], ['定时', String(RPT_TPL.length) + ' 模板'], ['手动', '1'], ['失败', '0']], cols: ['日期', '类型', '报告', '状态', '操作'], rows: function () { return rptLogRows(); }, tools: ['立即生成'] },
-    p11_5: { kpi: [['密码长度', SET.pwd + ' 位'], ['空闲超时', SET.idle], ['失败锁定', SET.lock + ' 次'], ['双人复核', '开启']], cols: ['安全项', '当前配置', '说明', '状态'], rows: function () { return [['密码最小长度', SET.pwd + ' 位', '登录口令强度', '已生效'], ['会话空闲超时', SET.idle, '超时自动退出', '已生效'], ['登录失败锁定', SET.lock + ' 次', '连续失败锁定账号', '已生效'], ['敏感操作双人复核', '开启', '规则下发、权限开通需第二账号确认', '已生效'], ['会话并发', '单账号单会话', '后端强制校验', '已生效']]; }, tools: ['保存'] },
+    p9_4: { kpi: [['本月生成', String(RPT_LOG.length)], ['定时', String(RPT_TPL.length) + ' 模板'], ['手动', '1'], ['失败', '0']], cols: ['日期', '类型', '报告', '状态'], rows: function () { return rptLogRows().map(function (r) { return r.slice(0, 4); }); }, tools: ['立即生成'] },
+    p11_5: { kpi: [['密码长度', SET.pwd + ' 位'], ['空闲超时', SET.idle], ['失败锁定', SET.lock + ' 次'], ['双人复核', '开启']], cols: ['安全项', '当前配置', '说明', '状态'], rows: function () { return [['密码最小长度', SET.pwd + ' 位', '登录口令强度', '已生效'], ['会话空闲超时', SET.idle, '超时自动退出', '已生效'], ['登录失败锁定', SET.lock + ' 次', '连续失败锁定账号', '已生效'], ['敏感操作双人复核', SET.dual ? '开启' : '关闭', '规则下发、权限开通需第二账号确认', '已生效'], ['会话并发', '单账号单会话', '后端强制校验', '已生效']]; }, tools: ['保存'] },
     p11_6: { kpi: [['今日登录', String(LOGINS.length)], ['失败', String(LOGINS.filter(function (l) { return !l.ok; }).length), 'r'], ['新设备', '1', 'y'], ['留存', '90 天']], cols: ['时间', '账号', '终端', '结果', '说明'], rows: function () { return loginRows(); }, tools: ['导出'] },
     p11_7: { kpi: [['今日操作', String(AUDIT.length)], ['高风险动作', '2'], ['留存', '90 天'], ['审计导出', '需权限']], cols: ['时间', '操作人', '对象', '动作', '说明'], rows: function () { return auditRows(); }, tools: ['导出'] },
     p11_8: { kpi: [['当前版本', pubVer], ['版本记录', String(VERS.length)], ['可回滚', '是'], ['回滚审计', '留痕']], cols: ['版本', '时间', '内容', '操作人'], rows: function () { return versRows(); }, tools: ['回滚'] },
@@ -1118,6 +1256,15 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     var stOpts = [];
     if (sp.stIdx !== null && sp.stIdx !== undefined && sp.stIdx >= 0) {
       rows.forEach(function (r) { var s = r[sp.stIdx]; if (s && stOpts.indexOf(s) < 0) stOpts.push(s); });
+    }
+    if (!stOpts.length) {
+      var si = -1;
+      sp.cols.forEach(function (c, i) { if (si < 0 && /状态|级别|结果|风险|健康/.test(c)) si = i; });
+      if (si >= 0) {
+        var seen = [];
+        rows.forEach(function (r) { var s = r[si]; if (s && String(s).length <= 6 && seen.indexOf(s) < 0 && seen.length < 5) seen.push(s); });
+        if (seen.length >= 1 && seen.length <= 4) stOpts = seen;
+      }
     }
     var html = '<div class="mod-head"><h2>' + escH(d.t) + '</h2><span class="sub">' + escH(d.intro || (d.g + '下的独立功能页')) + '</span></div>';
     if (sp.kpi) {
