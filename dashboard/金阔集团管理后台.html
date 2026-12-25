@@ -23,15 +23,12 @@ aside { width:208px; flex:0 0 208px; border-right:1px solid #e5e6eb; background:
 .nav-ghead i { width:7px; height:7px; border-right:1.6px solid #b0b6bf; border-bottom:1.6px solid #b0b6bf; transform:rotate(-45deg); transition:.15s; margin-top:-3px; }
 .nav-group.collapsed .nav-ghead i { transform:rotate(45deg); margin-top:2px; }
 .nav-group.collapsed .nav-item.sub { display:none; }
-  .nav-group.collapsed .nav-subhead { display:none; }
 .nav-item.sub { padding-left:26px; }
 .nav-item.sub::before { content:''; position:absolute; left:15px; top:4px; bottom:4px; width:1px; background:#e5e6eb; }
 .nav-item.sub.active::before { left:10px; top:5px; bottom:5px; width:3px; background:var(--ac); border-radius:2px; }
 .nav-item.sub.nogo::before { display:none; }
 .nav-item.sub.nogo { color:#b8bfc9; }
 .nav-item.sub.nogo:hover { background:transparent; color:#b8bfc9; }
-  .nav-subhead { padding:7px 10px 3px 26px; color:#9aa1aa; font-size:10.5px; letter-spacing:.3px; }
-  .nav-subhead:not(:first-child) { margin-top:4px; border-top:1px solid #f0f1f3; }
   .sub-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 13px; }
   .sub-tab { border:1px solid #e5e6eb; border-radius:6px; background:#fff; padding:7px 12px; color:#4e5969; font-size:12px; cursor:pointer; }
   .sub-tab:hover { border-color:#9bbcff; color:var(--ac); }
@@ -764,9 +761,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
         return pgMatch && (!it.business || it.business === CURBUSINESS);
       });
       html += '<div class="nav-group' + (gi > 0 && !hasCur ? ' collapsed' : '') + '" data-group="' + escH(g.g) + '"><div class="nav-ghead">' + escH(g.g) + '<i></i></div>';
-      var lastSection = '';
       g.items.forEach(function (it) {
-        if (it.section && it.section !== lastSection) { html += '<div class="nav-subhead">' + escH(it.section) + '</div>'; lastSection = it.section; }
         var pgMatch = it.pg === CURPG || (it.tabs || []).indexOf(CURPG) >= 0;
         var active = g.g === CURGROUP && pgMatch && (!it.business || it.business === CURBUSINESS);
         html += '<div class="nav-item sub' + (active ? ' active' : '') + '" data-pg="' + it.pg + '" data-business="' + escH(it.business || '') + '"><span class="tt">' + escH(it.t) + '</span></div>';
