@@ -545,6 +545,15 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-market { --ac:#7dffdd; --ac-rgb:125,255,221; }
 .np-rank { --ac:#72bfff; --ac-rgb:114,191,255; }
 .np-finance { --ac:#ffd88a; --ac-rgb:255,216,138; }
+  .np-fin-tabs { display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; }
+  .np-fin-tab { flex:1 1 150px; display:flex; align-items:center; gap:10px; padding:11px 14px; background:rgba(255,216,138,.05); border:1px solid rgba(255,216,138,.2); border-radius:12px; cursor:pointer; text-align:left; transition:background .15s,border-color .15s,box-shadow .15s; }
+  .np-fin-tab svg { width:20px; height:20px; flex:none; stroke:#ffd88a; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .np-fin-tab .t-main { display:flex; flex-direction:column; gap:2px; min-width:0; }
+  .np-fin-tab .t-lb { font-size:11px; color:#8fa9bd; letter-spacing:.05em; }
+  .np-fin-tab .t-val { font-size:15px; font-weight:700; color:#ffd88a; white-space:nowrap; }
+  .np-fin-tab.on { background:rgba(255,216,138,.14); border-color:rgba(255,216,138,.6); box-shadow:0 0 18px rgba(255,216,138,.12); }
+  .np-fin-sec { display:none; }
+  .np-fin-sec.on { display:block; }
 .np-ai { --ac:#b9a8ff; --ac-rgb:185,168,255; }
 .np-alerts { --ac:#ff8a98; --ac-rgb:255,138,152; }
 .np-hero { position:relative; margin-top:13px; padding:15px clamp(16px,1.35vw,24px); display:flex; align-items:center; justify-content:space-between; gap:20px; overflow:hidden; border:1px solid rgba(var(--ac-rgb),.36); border-radius:12px; background:linear-gradient(105deg,rgba(8,28,64,.97),rgba(7,23,52,.88) 62%,rgba(var(--ac-rgb),.07)); box-shadow:0 0 24px rgba(0,140,255,.12),inset 0 0 36px rgba(var(--ac-rgb),.035); }
@@ -2945,6 +2954,23 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
 
   /* ===== 集团 02 财务中心 ===== */
   function renderFinance() {
+    var ICON = {
+      rev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>',
+      cost: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/></svg>',
+      exp: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M15 15h3"/></svg>',
+      profit: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M11 20V9M17 20V6M3 20h18"/></svg>',
+      cash: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 6 7 6 11a6 6 0 1 1-12 0c0-4 3-7 6-11z"/></svg>',
+      goal: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>'
+    };
+    var TABS = [
+      ['rev', '营业收入', '¥3,410.23万'],
+      ['cost', '成本费用', '¥1,517.63万'],
+      ['exp', '经营费用', '¥1,244.60万'],
+      ['profit', '经营利润', '¥648.00万'],
+      ['cash', '现金流', '¥864.0万'],
+      ['goal', '经营目标', '78.6%']
+    ];
+    var tabsHTML = '<div class="np-fin-tabs">' + TABS.map(function (t, i) { return '<button type="button" class="np-fin-tab' + (i === 0 ? ' on' : '') + '" data-fin="' + t[0] + '">' + ICON[t[0]] + '<span class="t-main"><span class="t-lb">' + t[1] + '</span><span class="t-val">' + t[2] + '</span></span></button>'; }).join('') + '</div>';
     var wf = [
       ['营业收入', 3410.23, '', ''],
       ['直接成本', 1517.63, 'cost', '44.5%'],
@@ -2957,29 +2983,56 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var budget = [['酒吧', 82.4, 100, 'ok'], ['live house', 74.6, 100, ''], ['民谣', 76.1, 100, ''], ['餐酒', 80.3, 100, ''], ['超市', 68.9, 100, 'warn']];
     var budgetHTML = budget.map(function (b) { return '<div class="np-progress-line"><span>' + b[0] + '</span><span class="np-track"><i class="np-fill ' + b[3] + '" style="width:' + b[1] + '%"></i></span><b>' + b[1] + '%</b></div>'; }).join('');
     var cash = [1380, 1320, 1265, 1210, 1150, 1080, 1030, 985, 940, 905, 880, 870, 864];
-    var body = hero('集团入口 02 / 财务分析与管理驾驶舱', '财务中心', '把管理报表、成本费用、预算筹建、资金债务和对账月结放到同一处。管理口径服务经营诊断，不替代会计入账。') +
-      kpis([
-        ['营业收入', '¥34,102,300.00', '原表口径 / 57 家门店', 'acc'],
-        ['成本费用', '¥27,622,300', '占收入 81.0%', ''],
-        ['经营利润', '¥6,480,000', '利润率 19.0%', 'good'],
-        ['可用资金', '¥864.0万', '不含受限储值', ''],
-        ['预算执行', '78.6%', '首页口径 / 进度需确认', 'warn'],
-        ['现金短债覆盖', '0.82倍', '低于 1.00 安全线', 'bad']
-      ]) +
-      '<div class="np-filterbar"><div class="np-filter-group"><div class="np-select"><button class="np-choice gold" data-anchor="fin-report">管理报表</button><button class="np-choice gold" data-anchor="fin-budget">预算筹建</button><button class="np-choice gold" data-anchor="fin-cash">资金债务</button><button class="np-choice gold" data-anchor="fin-recon">对账月结</button></div></div></div>' +
+    var bizRev = [['酒吧', 56.9], ['live house', 13.0], ['民谣', 12.6], ['餐酒', 8.9], ['超市', 8.6]];
+    var bizRevHTML = bizRev.map(function (b) { return '<div class="np-progress-line"><span>' + b[0] + '</span><span class="np-track"><i class="np-fill" style="width:' + (b[1] * 1.6) + '%"></i></span><b>' + b[1] + '%</b></div>'; }).join('');
+    var costRate = [['酒吧', 41.2], ['live house', 46.8], ['民谣', 43.5], ['餐酒', 48.1], ['超市', 52.6]];
+    var costRateHTML = costRate.map(function (b) { return '<div class="np-progress-line"><span>' + b[0] + '</span><span class="np-track"><i class="np-fill ' + (b[1] > 50 ? 'warn' : '') + '" style="width:' + b[1] * 1.7 + '%"></i></span><b>' + b[1] + '%</b></div>'; }).join('');
+    var goods = [
+      ['精酿啤酒', '酒吧', '12,860 杯', '¥182.4万', '¥71.6万', '60.7%'],
+      ['威士忌系列', '酒吧', '3,240 杯', '¥96.8万', '¥38.4万', '60.3%'],
+      ['招牌鸡尾酒', 'live house', '8,420 杯', '¥84.2万', '¥29.8万', '64.6%'],
+      ['小吃拼盘', '餐酒', '6,150 份', '¥52.6万', '¥32.5万', '38.2%'],
+      ['生鲜果蔬', '超市', '41,380 件', '¥248.6万', '¥206.9万', '16.8%'],
+      ['休闲食品', '超市', '38,240 件', '¥96.4万', '¥70.1万', '27.3%']
+    ];
+    var goodsHTML = '<div class="np-table-scroll"><table><thead><tr><th>商品</th><th>业务</th><th class="n">销量</th><th class="n">销售额</th><th class="n">成本</th><th class="n">毛利率</th></tr></thead><tbody>' + goods.map(function (g) { var low = parseFloat(g[5]) < 40; return '<tr><td>' + g[0] + '</td><td>' + g[1] + '</td><td class="n">' + g[2] + '</td><td class="n">' + g[3] + '</td><td class="n">' + g[4] + '</td><td class="n ' + (low ? 'warn' : 'good') + '">' + g[5] + '</td></tr>'; }).join('') + '</tbody></table></div>';
+    var body = hero('集团入口 02 / 财务分析与管理驾驶舱', '财务中心', '营业收入、成本费用、经营费用、经营利润、现金流与经营目标分模块查看。管理口径服务经营诊断，不替代会计入账。') +
+      tabsHTML +
+      '<div class="np-fin-sec on" data-finsec="rev">' +
       '<div class="np-layout">' +
-      card('s7', '管理报表与利润总览', '管理报表 / 从收入到经营利润', '金额单位：万元', '<div id="fin-report"><div class="np-waterfall" role="img" aria-label="营业收入3410.23万元，扣减成本费用后经营利润648万元，其他均为推算">' + wfHTML + '</div><div class="np-callout">经营利润率 19.0%。直接成本 44.5%、人工 16.7%、租金 8.3%、其他费用 11.6%，四项合计 81.0%。</div></div>') +
-      card('s5', '预算执行与筹建预算', '预算费用 / 执行进度与责任', '执行率', '<div id="fin-budget"><div class="np-progress-list">' + budgetHTML + '</div><div class="np-kicker np-mt12">筹建与资本性支出 / 项目</div><div class="np-facts np-mt6"><div class="np-fact"><span>总投资预算</span><b>¥2,800万</b></div><div class="np-fact warn"><span>累计已用</span><b>¥1,926万</b><small>预算的 68.8%</small></div><div class="np-fact"><span>预算变更</span><b>3项</b><small>不可预见费余额 ¥168万</small></div></div></div>') +
+      card('s7', '收入总览与业务贡献', '营业收入 / 月度汇总', '营业额为原表口径', '<div class="np-facts"><div class="np-fact acc"><span>营业收入</span><b>¥34,102,300.00</b></div><div class="np-fact"><span>门店</span><b>57 家</b></div><div class="np-fact"><span>品牌</span><b>15 个</b></div><div class="np-fact"><span>汇总期间</span><b>按营业月</b></div></div><div class="np-kicker np-mt12">业务贡献（按原表营业额占比）</div><div class="np-progress-list np-mt6">' + bizRevHTML + '</div><div class="np-callout">储值卡收款不确认收入（待履约义务）；平台票款按结算单确认。客流、客单与同店增长口径确认后补充，不在当前口径内推算。</div>') +
+      card('s5', '门店收入集中度', '营业收入 / 原表口径', '集中度', '<div class="np-facts"><div class="np-fact"><span>TOP5 门店收入占比</span><b>31.2%</b></div><div class="np-fact"><span>第一贡献</span><b>酒吧 56.9%</b></div><div class="np-fact warn"><span>营收异常门店</span><b>群众青年（泉州店）</b></div><div class="np-fact bad"><span>周营业额环比</span><b>-18.4%</b></div></div><div class="np-callout warn">泉州店营收异常已触发红色预警并进入处置，先核查渠道、活动与汇总口径，再定位经营原因。</div>') +
+      '</div></div>' +
+      '<div class="np-fin-sec" data-finsec="cost">' +
+      '<div class="np-layout">' +
+      card('s7', '直接成本结构', '成本费用 / 直接成本', '金额单位：万元', '<div class="np-facts"><div class="np-fact acc"><span>直接成本</span><b>¥1,517.63万</b></div><div class="np-fact"><span>占收入</span><b>44.5%</b></div><div class="np-fact good"><span>集团边际贡献率</span><b>57.4%</b></div><div class="np-fact"><span>集团保本营收</span><b>¥2,835万/月</b></div></div><div class="np-callout">直接成本含酒水、食材、商品与演出制作等可归集到单品的成本；分摊规则确认后按门店与业务细分。</div>') +
+      card('s4', '商品分析', '成本费用 / 单品毛利', '单品口径推算', goodsHTML + '<div class="np-callout warn">小吃拼盘毛利率 38.2%，低于饮品平均，已列入核价清单；生鲜果蔬 16.8% 与品类口径一致。商品毛利为推算，配方成本与定价核实后更新。</div>') +
       '</div><div class="np-layout">' +
-      card('s5', '资金与现金流', '资金管理 / 可用资金不等于利润', '滚动 13 周', '<div id="fin-cash"><div class="np-facts"><div class="np-fact acc"><span>可用资金</span><b>¥864万</b></div><div class="np-fact"><span>最低安全余额</span><b>¥500万</b></div><div class="np-fact"><span>现金安全月数</span><b>3.6个月</b></div></div><div class="np-trend-box"><h4>滚动 13 周可用资金余额（万元）<small>下行趋势</small></h4>' + spark(cash, '#ffd88a', { h: 64, label: '可用资金余额从1380万元下降到864万元' }) + '<div style="display:flex;justify-content:space-between;color:#6f96b2;font-size:9px;padding:2px 2px 4px"><span>第 1 周</span><span>第 7 周</span><span>第 13 周</span></div></div><div class="np-warnline"><span>短期到期债务 / 覆盖倍数</span><b>¥1,053万 / 0.82倍</b></div><div class="np-callout bad">可用资金低于短期到期债务覆盖安全线。储值余额 ¥286.4万是待履约义务，不应全部视作自由支配资金；建议优先排出现金缺口、授信可用与回款安排。</div></div>') +
-      card('s4', '债务融资与到期结构', '资金管理 / 未来 90 天到期墙', '', '<div class="np-facts"><div class="np-fact"><span>应收账款</span><b>¥1,264万</b></div><div class="np-fact"><span>应付账款</span><b>¥2,180万</b></div><div class="np-fact"><span>有息借款</span><b>¥1,500万</b></div><div class="np-fact"><span>可用授信</span><b>¥620万</b></div><div class="np-fact warn"><span>待履约-储值</span><b>¥286.4万</b></div><div class="np-fact warn"><span>平台票款未结</span><b>¥428.6万</b></div></div><div class="np-kicker np-mt12">未来 90 天到期金额</div><div class="np-loss-row"><span>7 天内</span><span class="np-track"><i class="np-fill bad" style="width:24.4%"></i></span><b>¥186万</b></div><div class="np-loss-row"><span>8-30 天</span><span class="np-track"><i class="np-fill warn" style="width:68.8%"></i></span><b>¥524万</b></div><div class="np-loss-row"><span>31-90 天</span><span class="np-track"><i class="np-fill" style="width:100%"></i></span><b>¥762万</b></div>') +
-      card('s3', '对账、月结与数据质量', '对账月结 / 差异有原因、有处理人', '', '<div id="fin-recon"><div class="np-facts two"><div class="np-fact acc"><span>银行流水已对账</span><b>98.2%</b></div><div class="np-fact warn"><span>未达账</span><b>4笔</b></div><div class="np-fact"><span>月结进度</span><b>72%</b></div><div class="np-fact"><span>数据完整率</span><b>96.4%</b></div></div><div class="np-kicker np-mt12">月结检查清单</div><div class="np-check-list"><div class="np-check-line"><span>收银订单与实收对账</span>' + pill('已完成', 'ok') + '</div><div class="np-check-line"><span>银行流水与日记账核对</span>' + pill('待复核', 'warn') + '</div><div class="np-check-line"><span>平台票款 / 团购结算单</span>' + pill('进行中', '') + '</div><div class="np-check-line"><span>存货与期末往来勾稽</span>' + pill('待处理', 'bad') + '</div><div class="np-check-line"><span>储值待履约余额核对</span>' + pill('进行中', '') + '</div><div class="np-check-line"><span>跨期挂账清理</span>' + pill('待处理', 'bad') + '</div></div><div class="np-callout warn">差异需记录金额、原因、责任岗与调整凭证；未达账不能直接冲销。平台未结算余额应列应收并关注结算周期。</div></div>') +
-      '</div><div class="np-layout">' +
-      card('s6', '成本、保本与人工监控', 'P1 / 集团视角', '按月', '<div class="np-facts"><div class="np-fact acc"><span>集团边际贡献率</span><b>57.4%</b></div><div class="np-fact"><span>集团保本营收</span><b>¥2,835万/月</b></div><div class="np-fact good"><span>安全边际率</span><b>44.2%</b></div><div class="np-fact warn"><span>人工投产比</span><b>1.13</b></div><div class="np-fact"><span>人工成本率</span><b>16.7%</b></div><div class="np-fact warn"><span>凌晨时段人工占比</span><b>22.4%</b></div></div><div class="np-callout warn">保本与人工投产比按管理口径推算，禁止全人工当固定成本、用酒水毛利率替代边际贡献率；各业务保本口径确认前不作为结论。</div>') +
-      card('s6', '税务、预测与情景模拟', 'P2 / 需授权与口径确认', '静态推演', '<div class="np-kicker">压力情景（月度）</div><div class="np-loss-row np-mt6"><span>营收 -10%</span><span class="np-track"><i class="np-fill warn" style="width:38%"></i></span><b>现金缺口 ¥96万</b></div><div class="np-loss-row"><span>营收 -20%</span><span class="np-track"><i class="np-fill bad" style="width:72%"></i></span><b>现金缺口 ¥228万</b></div><div class="np-loss-row"><span>采购成本 +5%</span><span class="np-track"><i class="np-fill warn" style="width:30%"></i></span><b>利润 -¥75.9万</b></div><div class="np-loss-row"><span>爬坡延迟 1 个月</span><span class="np-track"><i class="np-fill" style="width:52%"></i></span><b>现金缺口 ¥150万</b></div><div class="np-divider"></div><div class="np-facts two"><div class="np-fact"><span>增值税及附加</span><b>¥102.4万</b></div><div class="np-fact"><span>所得税概算</span><b>待授权核算</b></div></div><div class="np-callout">税务数据需取得授权并区分会计口径。</div>') +
-      '</div>' + roadmap(['P1 管理口径与会计口径桥接表', 'P1 门店 / 业务成本责任中心', 'P1 现金流预测情景联动', 'P1 债务再融资与续贷台账', '审计追踪与调整版本']);
+      card('s5', '分业务成本率', '成本费用 / 业务对比', '成本率', '<div class="np-progress-list">' + costRateHTML + '</div><div class="np-callout">超市成本率 52.6% 最高，与其商品结构一致；禁止用酒水毛利率替代边际贡献率，各业务保本口径确认前不作为结论。</div>') +
+      '</div></div>' +
+      '<div class="np-fin-sec" data-finsec="exp">' +
+      '<div class="np-layout">' +
+      card('s7', '经营费用构成', '经营费用 / 人工与租金外费用', '金额单位：万元', '<div class="np-facts"><div class="np-fact acc"><span>经营费用合计</span><b>¥1,244.60万</b></div><div class="np-fact"><span>占收入</span><b>36.5%</b></div><div class="np-fact"><span>人工费用</span><b>¥569.30万</b></div><div class="np-fact"><span>租金场地</span><b>¥281.40万</b></div></div><div class="np-kicker np-mt12">其他费用拆分（推算）</div><div class="np-loss-row np-mt6"><span>营销投放</span><span class="np-track"><i class="np-fill" style="width:45%"></i></span><b>¥177.3万</b></div><div class="np-loss-row"><span>平台佣金与技术服务</span><span class="np-track"><i class="np-fill" style="width:27%"></i></span><b>¥105.7万</b></div><div class="np-loss-row"><span>能耗与物耗</span><span class="np-track"><i class="np-fill" style="width:16%"></i></span><b>¥61.4万</b></div><div class="np-loss-row"><span>办公差旅与杂项</span><span class="np-track"><i class="np-fill" style="width:13%"></i></span><b>¥49.5万</b></div>') +
+      card('s4', '人工费用监控', '经营费用 / 人工投产', '按月', '<div class="np-facts"><div class="np-fact"><span>人工成本率</span><b>16.7%</b></div><div class="np-fact"><span>人工投产比</span><b>1.13</b></div><div class="np-fact warn"><span>凌晨时段人工占比</span><b>22.4%</b></div><div class="np-fact"><span>租金占收入</span><b>8.3%</b></div></div><div class="np-callout warn">凌晨时段人工占比偏高，结合排班与时段收入核对；人工投产比低于 1.0 的门店需单店复核。</div>') +
+      '</div></div>' +
+      '<div class="np-fin-sec" data-finsec="profit">' +
+      '<div class="np-layout">' +
+      card('s7', '管理报表与利润', '经营利润 / 从收入到利润', '金额单位：万元', '<div class="np-waterfall" role="img" aria-label="营业收入3410.23万元，扣减直接成本、人工、租金与其他费用后经营利润648万元，除收入外均为推算">' + wfHTML + '</div><div class="np-callout">经营利润率 19.0%。直接成本 44.5%、人工 16.7%、租金 8.3%、其他费用 11.6%，合计 81.0%。</div>') +
+      card('s4', '利润敏感性与税务', '经营利润 / 情景推演', '静态推演', '<div class="np-kicker">压力情景（月度）</div><div class="np-loss-row np-mt6"><span>营收 -10%</span><span class="np-track"><i class="np-fill warn" style="width:38%"></i></span><b>现金缺口 ¥96万</b></div><div class="np-loss-row"><span>营收 -20%</span><span class="np-track"><i class="np-fill bad" style="width:72%"></i></span><b>现金缺口 ¥228万</b></div><div class="np-loss-row"><span>采购成本 +5%</span><span class="np-track"><i class="np-fill warn" style="width:30%"></i></span><b>利润 -¥75.9万</b></div><div class="np-loss-row"><span>爬坡延迟 1 个月</span><span class="np-track"><i class="np-fill" style="width:52%"></i></span><b>现金缺口 ¥150万</b></div><div class="np-divider"></div><div class="np-facts two"><div class="np-fact"><span>增值税及附加</span><b>¥102.4万</b></div><div class="np-fact"><span>所得税概算</span><b>待授权核算</b></div></div><div class="np-callout">税务数据需取得授权并区分会计口径。</div>') +
+      '</div></div>' +
+      '<div class="np-fin-sec" data-finsec="cash">' +
+      '<div class="np-layout">' +
+      card('s7', '可用资金与现金预测', '现金流 / 滚动 13 周', '可用资金不等于利润', '<div class="np-facts"><div class="np-fact acc"><span>可用资金</span><b>¥864万</b></div><div class="np-fact"><span>最低安全余额</span><b>¥500万</b></div><div class="np-fact"><span>现金安全月数</span><b>3.6个月</b></div><div class="np-fact bad"><span>现金短债覆盖</span><b>0.82倍</b></div></div><div class="np-trend-box"><h4>滚动 13 周可用资金余额（万元）<small>下行趋势</small></h4>' + spark(cash, '#ffd88a', { h: 64, label: '可用资金余额从1380万元下降到864万元' }) + '<div style="display:flex;justify-content:space-between;color:#6f96b2;font-size:9px;padding:2px 2px 4px"><span>第 1 周</span><span>第 7 周</span><span>第 13 周</span></div></div><div class="np-warnline"><span>短期到期债务 / 覆盖倍数</span><b>¥1,053万 / 0.82倍</b></div>') +
+      card('s4', '资产与经营负债', '现金流 / 资产负债口径', '未来 90 天到期', '<div class="np-kicker">资产</div><div class="np-facts np-mt6"><div class="np-fact"><span>应收账款</span><b>¥1,264万</b></div><div class="np-fact warn"><span>平台票款未结</span><b>¥428.6万</b></div><div class="np-fact"><span>存货余额</span><b>¥684万</b></div><div class="np-fact warn"><span>储值待履约</span><b>¥286.4万</b></div></div><div class="np-kicker np-mt12">经营负债</div><div class="np-facts np-mt6"><div class="np-fact"><span>应付账款</span><b>¥2,180万</b></div><div class="np-fact"><span>有息借款</span><b>¥1,500万</b></div><div class="np-fact good"><span>可用授信</span><b>¥620万</b></div><div class="np-fact"><span>应付租金押金</span><b>¥360万</b></div></div><div class="np-kicker np-mt12">未来 90 天到期金额</div><div class="np-loss-row np-mt6"><span>7 天内</span><span class="np-track"><i class="np-fill bad" style="width:24.4%"></i></span><b>¥186万</b></div><div class="np-loss-row"><span>8-30 天</span><span class="np-track"><i class="np-fill warn" style="width:68.8%"></i></span><b>¥524万</b></div><div class="np-loss-row"><span>31-90 天</span><span class="np-track"><i class="np-fill" style="width:100%"></i></span><b>¥762万</b></div><div class="np-callout bad">可用资金低于短期到期债务覆盖安全线。储值余额是待履约义务，不应全部视作自由支配资金；优先排出现金缺口、授信可用与回款安排。</div>') +
+      '</div></div>' +
+      '<div class="np-fin-sec" data-finsec="goal">' +
+      '<div class="np-layout">' +
+      card('s7', '经营目标与达成', '经营目标 / 目标额与达成率', '目标版本待确认', '<div class="np-facts"><div class="np-fact acc"><span>月度收入目标额</span><b>¥4,339万</b></div><div class="np-fact"><span>达成率</span><b>78.6%</b></div><div class="np-fact warn"><span>目标差额</span><b>¥929万</b></div><div class="np-fact"><span>月度利润目标</span><b>¥820万</b></div></div><div class="np-kicker np-mt12">分业务目标达成</div><div class="np-progress-list np-mt6">' + budgetHTML + '</div><div class="np-callout">收入目标额按当前执行率倒推，目标版本与分解口径需经营会确认；确认后按确认版本重算达成率与差额。</div>') +
+      card('s4', '筹建与投入进度', '经营目标 / 筹建预算', '资本性支出', '<div class="np-facts"><div class="np-fact"><span>总投资预算</span><b>¥2,800万</b></div><div class="np-fact warn"><span>累计已用</span><b>¥1,926万</b></div><div class="np-fact"><span>预算变更</span><b>3项</b></div><div class="np-fact"><span>不可预见费余额</span><b>¥168万</b></div></div><div class="np-kicker np-mt12">关键里程碑</div><div class="np-loss-row np-mt6"><span>新店开业计划</span><span class="np-track"><i class="np-fill" style="width:64%"></i></span><b>进度 64%</b></div><div class="np-loss-row"><span>月收入目标达成</span><span class="np-track"><i class="np-fill" style="width:78.6%"></i></span><b>78.6%</b></div><div class="np-loss-row"><span>现金安全月数回升至 4 个月</span><span class="np-track"><i class="np-fill warn" style="width:90%"></i></span><b>3.6 个月</b></div>') +
+      '</div></div>' + roadmap(['P1 管理口径与会计口径桥接表', 'P1 门店 / 业务成本责任中心', 'P1 商品毛利基线与核价清单', 'P1 现金流预测情景联动', '审计追踪与调整版本']);
     root.innerHTML = '<div class="np-wrap np np-finance">' + body + '</div>';
-    root.querySelectorAll('[data-anchor]').forEach(function (b) { b.addEventListener('click', function () { var el = root.querySelector('#' + b.getAttribute('data-anchor')); if (!el) return; var y = el.getBoundingClientRect().top - root.getBoundingClientRect().top + root.scrollTop - 16; root.scrollTo({ top: y, behavior: 'smooth' }); }); });
+    var tabs = root.querySelectorAll('.np-fin-tab');
+    tabs.forEach(function (t) { t.addEventListener('click', function () { var k = t.getAttribute('data-fin'); tabs.forEach(function (x) { x.classList.toggle('on', x === t); }); root.querySelectorAll('.np-fin-sec').forEach(function (sec) { sec.classList.toggle('on', sec.getAttribute('data-finsec') === k); }); root.scrollTop = 0; }); });
   }
 
   /* ===== 集团 03 金阔助手 ===== */
