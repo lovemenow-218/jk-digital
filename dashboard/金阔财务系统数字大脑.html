@@ -850,6 +850,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
   .np-finance .fin-goal-lv.lv-biz { color:#ffe6b0; border-color:rgba(var(--ac-rgb),.5); background:rgba(var(--ac-rgb),.12); }
   .np-finance .fin-goal-lv.lv-brand { color:#bfe7ff; border-color:rgba(120,200,255,.36); background:rgba(120,200,255,.08); }
   .np-finance .fin-goal-lv.lv-store { color:#9cc7e0; border-color:rgba(140,190,220,.25); background:rgba(140,190,220,.05); font-weight:500; }
+  .np-finance .fin-goal-tree th:last-child, .np-finance .fin-goal-tree td:last-child { padding-right:58px; }
   .np-finance .fin-goal-caret { appearance:none; display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; margin-right:2px; padding:0; border:1px solid transparent; border-radius:4px; background:transparent; color:#9fc5dd; font-family:inherit; font-size:10px; line-height:1; cursor:pointer; vertical-align:middle; transition:transform .15s,color .15s,border-color .15s,background .15s; }
   .np-finance .fin-goal-caret:hover { color:#fff3cf; border-color:rgba(var(--ac-rgb),.42); background:rgba(var(--ac-rgb),.09); }
   .np-finance .fin-goal-caret:focus-visible { outline:1px solid var(--ac); outline-offset:1px; }
@@ -3122,6 +3123,52 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   var finTab = 'rev';
   var finBrandBiz = 'all', finStoreBiz = 'all', finProductBiz = 'all', finProductStore = 'all';
   var finProductCat = 'all', finProductSearch = '', finProductSort = 'sales_desc';
+  /* 经营目标：固定目标版本（单位 0.01 万元）；基准营收取页面加载时的原表数据，后续销售入账只改变实际达成 */
+  var FIN_GOAL_TOTAL_UNITS = 433900; /* 月度收入目标 4,339.00 万元 */
+  var FIN_GOAL_PROFIT_WAN = 820.00;
+  var FIN_GOAL_BIZ_RATE = { '酒吧': 82.4, 'live house': 74.6, '民谣': 76.1, '餐酒': 80.3, '超市': 68.9 };
+  var FIN_GOAL_BASE = DATA_REF.regions.map(function (r) {
+    return { name: r.name, revenue: r.brands.reduce(function (a, b) { return a + parseNum(b.revenue); }, 0), brands: r.brands.map(function (b) {
+      return { name: b.name, revenue: parseNum(b.revenue), stores: (b.stores || []).map(function (st) { return { name: st.name, revenue: parseNum(st.revenue) }; }) };
+    }) };
+  });
+  var FIN_GOAL_TREE_CACHE = null;
+  function finGoalAlloc(totalUnits, weights) {
+    var n = weights.length, sum = 0, i;
+    for (i = 0; i < n; i++) sum += weights[i];
+    if (!n || !(sum > 0) || !(totalUnits > 0)) return weights.map(function () { return 0; });
+    var raw = weights.map(function (w) { return totalUnits * w / sum; });
+    var out = raw.map(function (x) { return Math.floor(x); });
+    var left = totalUnits - out.reduce(function (a, b) { return a + b; }, 0);
+    var order = raw.map(function (x, idx) { return idx; }).sort(function (a, b) { return (raw[b] - out[b]) - (raw[a] - out[a]) || a - b; });
+    for (i = 0; i < left; i++) out[order[i % order.length]]++;
+    return out;
+  }
+  function finGoalTree() {
+    if (FIN_GOAL_TREE_CACHE) return FIN_GOAL_TREE_CACHE;
+    var base = FIN_GOAL_BASE;
+    var bizWeights = base.map(function (b) { return b.revenue / ((FIN_GOAL_BIZ_RATE[b.name] || 80) / 100); });
+    var bizUnits = finGoalAlloc(FIN_GOAL_TOTAL_UNITS, bizWeights);
+    var bizShares = finGoalAlloc(1000, bizUnits);
+    var root = { name: '集团合计', target: FIN_GOAL_TOTAL_UNITS, share: 1000, children: [] };
+    base.forEach(function (b, bi) {
+      var node = { name: b.name, target: bizUnits[bi], share: bizShares[bi], children: [] };
+      var brandTargets = finGoalAlloc(node.target, b.brands.map(function (x) { return x.revenue; }));
+      var brandShares = finGoalAlloc(1000, brandTargets);
+      b.brands.forEach(function (g, gi) {
+        var gnode = { name: g.name, target: brandTargets[gi], share: brandShares[gi], children: [] };
+        var storeTargets = finGoalAlloc(gnode.target, g.stores.map(function (x) { return x.revenue; }));
+        var storeShares = finGoalAlloc(1000, storeTargets);
+        g.stores.forEach(function (st, si) {
+          gnode.children.push({ name: st.name, target: storeTargets[si], share: storeShares[si], children: [] });
+        });
+        node.children.push(gnode);
+      });
+      root.children.push(node);
+    });
+    FIN_GOAL_TREE_CACHE = root;
+    return root;
+  }
   /* 商品分析原型样例：商品名称 / 业务 / 品类 / 规格 / 销量 / 销售额(万元) / 成本(万元) */
   var FIN_PRODUCTS = [
     ['精酿啤酒·IPA', '酒吧', '酒水', '500ml/杯', '1,286 杯', 28.60, 10.90],
@@ -3182,13 +3229,16 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var finCostRate = finRevWan ? finCostTotal / finRevWan * 100 : 0;
     var finCostProfitRate = finCostTotal ? finProfit / finCostTotal * 100 : 0;
     var finBreakeven = finContributionRate ? finOpExpense / (finContributionRate / 100) : 0;
+    var finGoal = finGoalTree();
+    var finGoalActualRoot = Math.round(finTotalRev / 100);
+    var finGoalAch = finGoal.target ? finGoalActualRoot / finGoal.target * 100 : 0;
     var TABS = [
       ['rev', '营业收入', '¥' + nf(finRevWan, 2) + '万'],
       ['cost', '成本费用', '¥' + nf(finCostTotal, 2) + '万'],
       ['exp', '经营费用', '¥1,244.60万'],
       ['profit', '经营利润', '¥' + nf(finProfit, 2) + '万'],
       ['cash', '现金流', '¥864.0万'],
-      ['goal', '经营目标', '78.6%']
+      ['goal', '经营目标', finGoalAch.toFixed(1) + '%']
     ];
     var tabsHTML = '<div class="np-fin-tabs">' + TABS.map(function (t, i) { return '<button type="button" class="np-fin-tab' + (i === 0 ? ' on' : '') + '" data-fin="' + t[0] + '">' + ICON[t[0]] + '<span class="t-main"><span class="t-lb">' + t[1] + '</span><span class="t-val">' + t[2] + '</span></span></button>'; }).join('') + '</div>';
     var wf = [
@@ -3200,8 +3250,59 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       ['经营利润', finProfit, 'profit', (finProfit / finRevWan * 100).toFixed(1) + '%']
     ];
     var wfHTML = wf.map(function (w) { var h = Math.max(4, w[1] / finRevWan * 128); return '<div class="np-wf-col ' + w[2] + '"><span class="val">' + (w[0] === '经营利润' ? '¥' : '') + nf(w[1], 2) + '万</span><span class="bar" style="height:' + h.toFixed(1) + 'px"></span><span class="lb">' + w[0] + (w[3] ? '<br>' + w[3] : '') + '</span></div>'; }).join('');
-    var budget = [['酒吧', 82.4, 100, 'ok'], ['live house', 74.6, 100, ''], ['民谣', 76.1, 100, ''], ['餐酒', 80.3, 100, ''], ['超市', 68.9, 100, 'warn']];
-    var budgetHTML = budget.map(function (b) { return '<div class="np-progress-line"><span>' + b[0] + '</span><span class="np-track"><i class="np-fill ' + b[3] + '" style="width:' + b[1] + '%"></i></span><b>' + b[1] + '%</b></div>'; }).join('');
+    /* 经营目标分解：目标额固定，实际达成按当前营业收入逐级汇总到集团 */
+    var goalActual = { root: finGoalActualRoot, biz: [], brand: [], store: [] };
+    (function () {
+      var regions = DATA_REF.regions;
+      var bizUnits = finGoalAlloc(finGoalActualRoot, regions.map(function (r) { return r.brands.reduce(function (a, b) { return a + parseNum(b.revenue); }, 0); }));
+      regions.forEach(function (r, ri) {
+        goalActual.biz[ri] = bizUnits[ri];
+        goalActual.brand[ri] = [];
+        goalActual.store[ri] = [];
+        var brandUnits = finGoalAlloc(bizUnits[ri], r.brands.map(function (b) { return parseNum(b.revenue); }));
+        r.brands.forEach(function (b, bi) {
+          goalActual.brand[ri][bi] = brandUnits[bi];
+          goalActual.store[ri][bi] = finGoalAlloc(brandUnits[bi], (b.stores || []).map(function (st) { return parseNum(st.revenue); }));
+        });
+      });
+    })();
+    function goalRowHTML(level, name, nodeId, parentId, targetUnits, actualUnits, shareTenths, hasChildren) {
+      var LVL = ['集团', '业务', '品牌', '门店'];
+      var LVLCLS = ['group', 'biz', 'brand', 'store'];
+      var ach = targetUnits ? actualUnits / targetUnits * 100 : 0;
+      var gap = targetUnits - actualUnits;
+      var gapTxt = gap > 0 ? '¥' + nf(gap / 100, 2) + '万' : (gap < 0 ? '-¥' + nf(-gap / 100, 2) + '万' : '¥0.00万');
+      var achCls = ach >= 100 ? ' good' : (ach < 70 ? ' warn' : '');
+      var gapCls = gap < 0 ? ' good' : '';
+      var caret = hasChildren
+        ? '<button type="button" class="fin-goal-caret" data-goal-toggle="' + nodeId + '" aria-expanded="true" aria-label="展开或收起' + esc(name) + '">▾</button>'
+        : '<span class="fin-goal-caret leaf" aria-hidden="true">▾</span>';
+      return '<tr class="fin-goal-row fin-goal-row-' + LVLCLS[level] + '" data-goal-node="' + nodeId + '" data-goal-parent="' + parentId + '">' +
+        '<td><span class="fin-goal-lv lv-' + LVLCLS[level] + '">' + LVL[level] + '</span></td>' +
+        '<td style="padding-left:' + (7 + level * 20) + 'px">' + caret + '<span class="fin-goal-node">' + esc(name) + '</span></td>' +
+        '<td class="n fin-goal-target">¥' + nf(targetUnits / 100, 2) + '万</td>' +
+        '<td class="n">' + (shareTenths / 10).toFixed(1) + '%</td>' +
+        '<td class="n">¥' + nf(actualUnits / 100, 2) + '万</td>' +
+        '<td class="n fin-goal-ach' + achCls + '">' + ach.toFixed(1) + '%</td>' +
+        '<td class="n fin-goal-gap' + gapCls + '">' + gapTxt + '</td></tr>';
+    }
+    var goalRowsHTML = goalRowHTML(0, finGoal.name, 'g0', '', finGoal.target, finGoalActualRoot, finGoal.share, finGoal.children.length > 0);
+    finGoal.children.forEach(function (biz, bi) {
+      var bizId = 'g0-b' + bi;
+      goalRowsHTML += goalRowHTML(1, biz.name, bizId, 'g0', biz.target, goalActual.biz[bi], biz.share, biz.children.length > 0);
+      biz.children.forEach(function (brand, gi) {
+        var brandId = bizId + '-g' + gi;
+        goalRowsHTML += goalRowHTML(2, brand.name, brandId, bizId, brand.target, goalActual.brand[bi][gi], brand.share, brand.children.length > 0);
+        brand.children.forEach(function (store, si) {
+          goalRowsHTML += goalRowHTML(3, store.name, brandId + '-s' + si, brandId, store.target, goalActual.store[bi][gi][si], store.share, false);
+        });
+      });
+    });
+    var goalBrandCount = finGoal.children.reduce(function (a, b) { return a + b.children.length; }, 0);
+    var goalStoreCount = finGoal.children.reduce(function (a, b) { return a + b.children.reduce(function (x, g) { return x + g.children.length; }, 0); }, 0);
+    var goalGapWan = (finGoal.target - finGoalActualRoot) / 100;
+    var goalGapText = goalGapWan >= 0 ? '¥' + nf(goalGapWan, 2) + '万' : '超目标 ¥' + nf(-goalGapWan, 2) + '万';
+    var goalGapFactCls = goalGapWan >= 0 ? 'warn' : 'good';
     var cash = [1380, 1320, 1265, 1210, 1150, 1080, 1030, 985, 940, 905, 880, 870, 864];
     var allBrands = [], allStores = [];
     DATA_REF.regions.forEach(function (r) {
@@ -3543,9 +3644,20 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '</div></div>' +
       '<div class="np-fin-sec" data-finsec="goal">' +
       '<div class="np-layout">' +
-      card('s7', '经营目标与达成', '经营目标 / 目标额与达成率', '目标版本待确认', '<div class="np-facts two"><div class="np-fact acc"><span>月度收入目标额</span><b>¥4,339万</b></div><div class="np-fact"><span>达成率</span><b>78.6%</b></div><div class="np-fact warn"><span>目标差额</span><b>¥' + nf(4339 - finRevWan, 2) + '万</b></div><div class="np-fact"><span>月度利润目标</span><b>¥820万</b></div></div><div class="np-kicker np-mt12">分业务目标达成</div><div class="np-progress-list np-mt6">' + budgetHTML + '</div><div class="np-callout">收入目标额按当前执行率倒推，目标版本与分解口径需经营会确认；确认后按确认版本重算达成率与差额。</div>') +
-      card('s5', '筹建与投入进度', '经营目标 / 筹建预算', '资本性支出', '<div class="np-facts two"><div class="np-fact"><span>总投资预算</span><b>¥2,800万</b></div><div class="np-fact warn"><span>累计已用</span><b>¥1,926万</b></div><div class="np-fact"><span>预算变更</span><b>3项</b></div><div class="np-fact"><span>不可预见费余额</span><b>¥168万</b></div></div><div class="np-kicker np-mt12">关键里程碑</div><div class="np-loss-row np-mt6"><span>新店开业计划</span><span class="np-track"><i class="np-fill" style="width:64%"></i></span><b>进度 64%</b></div><div class="np-loss-row"><span>月收入目标达成</span><span class="np-track"><i class="np-fill" style="width:78.6%"></i></span><b>78.6%</b></div><div class="np-loss-row"><span>现金安全月数回升至 4 个月</span><span class="np-track"><i class="np-fill warn" style="width:90%"></i></span><b>3.6 个月</b></div>') +
-      '</div></div>' + roadmap(['P1 商品主数据与门店 SKU 明细接入', 'P1 成本预算与责任中心口径确认', 'P1 固定 / 变动成本标签', 'P1 采购价 / 损耗 / 盘点台账', 'P1 预警阈值与审计追踪']);
+      card('s7', '经营目标与达成', '经营目标 / 目标额与达成率', '目标版本待确认', '<div class="np-facts two">' +
+        '<div class="np-fact acc"><span>月度收入目标额</span><b>¥' + nf(finGoal.target / 100, 2) + '万</b></div>' +
+        '<div class="np-fact"><span>月度利润目标</span><b>¥' + nf(FIN_GOAL_PROFIT_WAN, 2) + '万</b></div>' +
+        '<div class="np-fact"><span>本月营业收入</span><b>¥' + nf(finGoalActualRoot / 100, 2) + '万</b></div>' +
+        '<div class="np-fact"><span>收入目标达成率</span><b>' + finGoalAch.toFixed(1) + '%</b></div>' +
+        '<div class="np-fact ' + goalGapFactCls + '"><span>收入目标差额</span><b>' + goalGapText + '</b></div>' +
+        '<div class="np-fact"><span>目标覆盖</span><b>' + finGoal.children.length + ' 个业务 / ' + goalBrandCount + ' 个品牌 / ' + goalStoreCount + ' 家门店</b></div>' +
+        '</div><div class="np-callout">集团月度收入目标按业务目标权重分摊到各业务，再按品牌、门店营业收入占比逐级分解；各层级目标合计与上级一致。目标权重与版本为原型倒推口径，待经营会确认。</div>') +
+      card('s5', '筹建与投入进度', '经营目标 / 筹建预算', '资本性支出', '<div class="np-facts two"><div class="np-fact"><span>总投资预算</span><b>¥2,800万</b></div><div class="np-fact warn"><span>累计已用</span><b>¥1,926万</b></div><div class="np-fact"><span>预算变更</span><b>3项</b></div><div class="np-fact"><span>不可预见费余额</span><b>¥168万</b></div></div><div class="np-kicker np-mt12">关键里程碑</div><div class="np-loss-row np-mt6"><span>新店开业计划</span><span class="np-track"><i class="np-fill" style="width:64%"></i></span><b>进度 64%</b></div><div class="np-loss-row"><span>月收入目标达成</span><span class="np-track"><i class="np-fill" style="width:' + Math.min(100, finGoalAch).toFixed(1) + '%"></i></span><b>' + finGoalAch.toFixed(1) + '%</b></div><div class="np-loss-row"><span>现金安全月数回升至 4 个月</span><span class="np-track"><i class="np-fill warn" style="width:90%"></i></span><b>3.6 个月</b></div>') +
+      '</div>' +
+      '<div class="np-layout">' +
+      card('s12', '经营目标分解', '经营目标 / 总目标到业务、品牌、门店', '<div class="fin-goal-tools"><button type="button" class="fin-goal-btn" data-goal-action="expand">全部展开</button><button type="button" class="fin-goal-btn" data-goal-action="collapse">全部收起</button></div>', '<div class="np-table-scroll"><table class="fin-goal-tree" aria-label="经营目标分解表"><thead><tr><th>层级</th><th>目标项</th><th class="n">目标额</th><th class="n">占上级目标</th><th class="n">本月营业收入</th><th class="n">达成率</th><th class="n">目标差额</th></tr></thead><tbody>' + goalRowsHTML + '</tbody></table></div><div class="np-callout">目标分解规则：集团月度收入目标 ¥' + nf(finGoal.target / 100, 2) + '万 按业务目标权重分为 ' + finGoal.children.length + ' 个业务目标；各业务目标按品牌营业收入占比分到 ' + goalBrandCount + ' 个品牌，各品牌目标再按门店营业收入占比分到 ' + goalStoreCount + ' 家门店。目标额为固定值，本月营业收入为当月累计，达成率 = 本月营业收入 ÷ 目标额；同组尾差计入占比最大项目，目标与实际在各层级合计一致。</div>') +
+      '</div>' +
+      '</div>' + roadmap(['P1 商品主数据与门店 SKU 明细接入', 'P1 成本预算与责任中心口径确认', 'P1 固定 / 变动成本标签', 'P1 采购价 / 损耗 / 盘点台账', 'P1 预警阈值与审计追踪']);
     root.innerHTML = '<div class="np-wrap np np-finance">' + body + '</div>';
     var tabs = root.querySelectorAll('.np-fin-tab');
     root.querySelectorAll('.np-fin-sec').forEach(function (sec) { sec.classList.toggle('on', sec.getAttribute('data-finsec') === finTab); });
@@ -3631,6 +3743,38 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       link.href = url; link.download = productExportName; link.style.display = 'none';
       document.body.appendChild(link); link.click(); document.body.removeChild(link);
       setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    });
+    var goalRows = Array.prototype.slice.call(root.querySelectorAll('.fin-goal-tree tbody tr[data-goal-node]'));
+    var goalById = {};
+    goalRows.forEach(function (tr) { goalById[tr.getAttribute('data-goal-node')] = tr; });
+    var goalCollapsed = {};
+    function goalApplyTree() {
+      goalRows.forEach(function (tr) {
+        var hidden = false, p = tr.getAttribute('data-goal-parent');
+        while (p) {
+          if (goalCollapsed[p]) { hidden = true; break; }
+          p = goalById[p] ? goalById[p].getAttribute('data-goal-parent') : '';
+        }
+        tr.hidden = hidden;
+        var btn = tr.querySelector('.fin-goal-caret[data-goal-toggle]');
+        if (btn) btn.setAttribute('aria-expanded', goalCollapsed[tr.getAttribute('data-goal-node')] ? 'false' : 'true');
+      });
+    }
+    root.querySelectorAll('.fin-goal-caret[data-goal-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-goal-toggle');
+        goalCollapsed[id] = !goalCollapsed[id];
+        goalApplyTree();
+      });
+    });
+    root.querySelectorAll('[data-goal-action]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        goalCollapsed = {};
+        if (btn.getAttribute('data-goal-action') === 'collapse') {
+          goalRows.forEach(function (tr) { if (tr.querySelector('.fin-goal-caret[data-goal-toggle]')) goalCollapsed[tr.getAttribute('data-goal-node')] = true; });
+        }
+        goalApplyTree();
+      });
     });
   }
 
