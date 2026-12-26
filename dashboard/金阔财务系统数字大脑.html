@@ -1141,6 +1141,16 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .ap-send .send-dots em:nth-of-type(3) { animation-delay:.3s; }
 .ap-lock { padding:9px 14px 12px; font-size:11px; color:#ffd88a; border-top:1px solid rgba(255,216,138,.2); }
 @media (max-width:620px){ .assistant-fab { right:16px; bottom:16px; } .assistant-pop { right:16px; bottom:72px; } }
+/* ===== 回顶悬浮按钮 ===== */
+.backtop-fab { position:fixed; right:23px; bottom:84px; z-index:89; width:46px; height:46px; padding:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; border-radius:50%; border:1px solid rgba(255,216,138,.5); background:linear-gradient(155deg,rgba(12,36,72,.96),rgba(6,20,44,.96)); color:#ffe6ad; font-family:inherit; cursor:pointer; box-shadow:0 8px 24px rgba(0,10,30,.45),0 0 16px rgba(255,216,138,.12); opacity:0; visibility:hidden; pointer-events:none; transform:translateY(8px); transition:opacity .2s,transform .2s,visibility .2s,border-color .2s,background .2s,color .2s; }
+.backtop-fab.show { opacity:1; visibility:visible; pointer-events:auto; transform:translateY(0); }
+.backtop-fab.show:hover { border-color:#ffe7ad; background:linear-gradient(155deg,rgba(255,216,138,.22),rgba(8,27,60,.96)); color:#fff3cf; transform:translateY(-2px); box-shadow:0 10px 26px rgba(0,10,30,.5),0 0 20px rgba(255,216,138,.22); }
+.backtop-fab:active { transform:translateY(0); }
+.backtop-fab:focus-visible { outline:2px solid #ffd88a; outline-offset:3px; }
+.backtop-fab svg { width:16px; height:16px; display:block; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.backtop-fab span { display:block; font-size:9px; line-height:1; letter-spacing:.5px; }
+@media (max-width:620px){ .backtop-fab { right:17px; bottom:76px; width:44px; height:44px; } }
+@media (prefers-reduced-motion: reduce){ .backtop-fab { transition:none; } }
 
 /* 模块卡预警徽标与触发行（阈值由管理后台规则库下发，此处为前端消费层） */
 .np-card-h { position:relative; flex-wrap:wrap; }
@@ -4494,6 +4504,46 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     if (!pop.classList.contains('open')) return;
     refresh(curKey()); renderChips();
   }).observe(document.getElementById('ninePage'), { childList: true });
+})();
+</script>
+<button type="button" class="backtop-fab" id="backTopBtn" aria-label="回到顶部" title="回到顶部" aria-hidden="true" tabindex="-1">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6"/><path d="M6 12l6-6 6 6"/></svg>
+  <span>顶部</span>
+</button>
+<script>
+(function () {
+  'use strict';
+  var page = document.getElementById('ninePage'), btn = document.getElementById('backTopBtn');
+  if (!page || !btn) return;
+  var ticking = false;
+  function canScroll() { return page.classList.contains('open') && (page.scrollHeight - page.clientHeight) > 80; }
+  function update() {
+    ticking = false;
+    var show = canScroll() && page.scrollTop > 120;
+    btn.classList.toggle('show', show);
+    btn.setAttribute('aria-hidden', show ? 'false' : 'true');
+    btn.tabIndex = show ? 0 : -1;
+  }
+  function schedule() { if (ticking) return; ticking = true; requestAnimationFrame(update); }
+  page.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  btn.addEventListener('click', function () {
+    var reduce = false;
+    try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+    if (typeof page.scrollTo === 'function') page.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    else page.scrollTop = 0;
+    update();
+  });
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('.nine-tab[data-page], .np-fin-tab') : null;
+    if (t) setTimeout(schedule, 60);
+  });
+  if (window.MutationObserver) new MutationObserver(function () { schedule(); }).observe(page, { childList: true, subtree: true });
+  if (typeof window.openNinePage === 'function') {
+    var orig = window.openNinePage;
+    window.openNinePage = function () { var r = orig.apply(this, arguments); schedule(); return r; };
+  }
+  update();
 })();
 </script>
 </body>
