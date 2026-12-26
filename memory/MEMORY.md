@@ -175,3 +175,7 @@ HTML 当前结构：11 个一级目录、89 个二级导航挂载项、32 个页
 - 品牌表列：排名、品牌、业务、门店数、目标额、目标占比、本月营业收入、达成率、目标差额；门店表列：排名、门店、品牌、业务、城市、目标额、目标占比、本月营业收入、达成率、目标差额；分业务表列：业务、目标额、目标占比、本月营业收入、收入占比、达成率、目标差额。品牌/门店默认按目标额降序，筛选后排名 1–N 连续重排，合计、占比与说明按筛选范围重算；两筛选独立状态 `finGoalBrandBiz` / `finGoalStoreBiz`，财务中心内切标签保持、离开重置。合计行同 np-total-row、末列 58px 避让悬浮助手。
 - 目标口径沿用固定目标版本：集团 4,339.00万 → 业务 2,366.47 / 598.17 / 565.24 / 381.73 / 427.39 万 → 15 品牌（业务目标×品牌营收占比）→ 57 门店（品牌目标×门店营收占比），尾差计入占比最大项，各级合计精确到 0.01 万一致；销售入账只改实际与达成率。原 #129 的记忆仅代表历史版本，现行为 #131 平铺明细。
 - 回归：`_tools/fin_goal_hierarchy.mjs` 129/129；`fin_regression.mjs` 37/37（goal 期望更新为 5 张卡）；`fin_filters_alignment.mjs` 87/87；`fin_cost_product_analysis.mjs` 221/221；`fin_cash_split.mjs` 40/40。四宽度 2560/1920/1600/1366 卡片对齐、无越界/无溢出/无裁切、0 报错。截图 `_tools/goal_flat_1600_top.png`、`goal_flat_1600_biz.png`、`goal_flat_1600_brand.png`、`goal_flat_1600_store.png` 等。
+
+## 2026-12-26 指令#132 全局回顶部按钮与上传核查
+- 新增全局回顶悬浮按钮（`93c4c80`）：`#backTopBtn.backtop-fab` 固定右下角 right 23 / bottom 84（≤620px：17 / 76），46px 圆形金色 ↑+「顶部」，z-index 89 位于助手按钮上方不重叠；默认隐藏，`#ninePage.open` 且 maxScroll>80、scrollTop>120 时显示；点击平滑回顶并自动隐藏，支持 scroll/resize/页与财务标签切换/openNinePage 包装/MutationObserver；九个入口和财务中心长页生效，短页不显示，回顶保持当前页/标签/筛选。验证 `_tools/fin_backtop.mjs` 49/49，目标 129/129、利润 137/137、汇总 37/37、对齐 87/87、成本 221/221、现金流 40/40 全过，0 报错。
+- 用户核对今天/昨天对话记忆与代码上传：已确认 `memory/2026-12-25.md`、`memory/2026-12-26.md`、`memory/MEMORY.md`、`memory/指令清单.md`、`conversations/对话记录.md`（用户/助手原话，12-25 与 12-26 各轮，另昨天专题对话）及 dashboard/docs/api 均在 GitHub main，Pages 最新；本轮归档提交推送后按用户「完成后关机」要求延迟关机。
