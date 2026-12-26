@@ -953,6 +953,30 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
   .fin-monitor-grid { grid-template-columns:1fr; }
   .fin-saving-row { grid-template-columns:minmax(104px,1.2fr) minmax(54px,1fr) max-content; }
 }
+  /* 经营利润页：利润去向、保本敏感性与利润贡献 */
+  .np-finance .np-mix-bar { display:flex; height:24px; margin-top:10px; border-radius:6px; overflow:hidden; gap:2px; background:rgba(125,170,206,.1); }
+  .np-finance .np-mix-bar i { display:block; height:100%; min-width:2px; border-radius:2px; }
+  .np-finance .np-mix-legend { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px 18px; margin-top:11px; }
+  .np-finance .np-mix-item { display:flex; align-items:center; gap:7px; min-width:0; font-size:10.8px; color:#a8cbdc; line-height:1.5; }
+  .np-finance .np-mix-item i { flex:none; width:8px; height:8px; border-radius:2px; }
+  .np-finance .np-mix-item span { white-space:nowrap; }
+  .np-finance .np-mix-item b { margin-left:auto; color:#e8f8ff; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .np-finance .np-mix-item:last-child { grid-column:1 / -1; padding-top:6px; border-top:1px dashed rgba(var(--ac-rgb),.16); }
+  .np-finance .np-mix-item:last-child span, .np-finance .np-mix-item:last-child b { color:#7dffef; }
+  .np-fin-sec[data-finsec="profit"] .np-card-h { align-items:center; }
+  .np-fin-sec[data-finsec="profit"] .np-tagline { padding-top:0; white-space:normal; }
+  .np-fin-sec[data-finsec="profit"] .np-total-row td { border-top:1px solid rgba(var(--ac-rgb),.36); background:rgba(var(--ac-rgb),.05); color:#eafaff; font-weight:600; }
+  .np-fin-sec[data-finsec="profit"] .np-table-scroll th:last-child, .np-fin-sec[data-finsec="profit"] .np-table-scroll td:last-child { padding-right:58px; }
+  .np-finance .np-chain { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr); align-items:stretch; gap:4px; margin-top:12px; }
+  .np-finance .np-chain-item { min-width:0; padding:7px 6px; border:1px solid rgba(var(--ac-rgb),.13); border-radius:6px; background:rgba(var(--ac-rgb),.035); text-align:center; }
+  .np-finance .np-chain-item span { display:block; color:#7ea7c5; font-size:9.6px; line-height:1.4; white-space:nowrap; }
+  .np-finance .np-chain-item b { display:block; margin-top:2px; color:#e6f7ff; font-size:12.5px; line-height:1.35; font-weight:650; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .np-finance .np-chain-item small { display:block; margin-top:1px; color:#7ea7c5; font-size:9.2px; line-height:1.4; white-space:nowrap; }
+  .np-finance .np-chain-item.cost b { color:#ffb48a; }
+  .np-finance .np-chain-item.good b { color:#7dffef; }
+  .np-finance .np-chain-item.acc b { color:var(--ac); }
+  .np-finance .np-chain-op { display:flex; align-items:center; justify-content:center; width:14px; color:#6f9bb9; font-size:13px; font-weight:600; }
+
 .np-fin-sec[data-finsec="rev"] .np-total-row td, .np-fin-sec[data-finsec="cost"] .np-total-row td { border-top:1px solid rgba(var(--ac-rgb),.36); background:rgba(var(--ac-rgb),.05); color:#eafaff; font-weight:600; }
 .np-check-list { display:flex; flex-direction:column; gap:6px; margin-top:2px; }
 .np-check-line { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:10.6px; padding:5px 0; border-bottom:1px dashed rgba(var(--ac-rgb),.1); }
@@ -3121,7 +3145,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
 
   /* ===== 集团 02 财务中心 ===== */
   var finTab = 'rev';
-  var finBrandBiz = 'all', finStoreBiz = 'all', finProductBiz = 'all', finProductStore = 'all';
+  var finBrandBiz = 'all', finStoreBiz = 'all', finProductBiz = 'all', finProductStore = 'all', finProfitBrandBiz = 'all', finProfitStoreBiz = 'all';
   var finProductCat = 'all', finProductSearch = '', finProductSort = 'sales_desc';
   /* 经营目标：固定目标版本（单位 0.01 万元）；基准营收取页面加载时的原表数据，后续销售入账只改变实际达成 */
   var FIN_GOAL_TOTAL_UNITS = 433900; /* 月度收入目标 4,339.00 万元 */
@@ -3249,7 +3273,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       ['其他费用', 393.90, 'cost', (393.90 / finRevWan * 100).toFixed(1) + '%'],
       ['经营利润', finProfit, 'profit', (finProfit / finRevWan * 100).toFixed(1) + '%']
     ];
-    var wfHTML = wf.map(function (w) { var h = Math.max(4, w[1] / finRevWan * 128); return '<div class="np-wf-col ' + w[2] + '"><span class="val">' + (w[0] === '经营利润' ? '¥' : '') + nf(w[1], 2) + '万</span><span class="bar" style="height:' + h.toFixed(1) + 'px"></span><span class="lb">' + w[0] + (w[3] ? '<br>' + w[3] : '') + '</span></div>'; }).join('');
+    var wfHTML = wf.map(function (w) { var h = Math.max(4, w[1] / finRevWan * 166); return '<div class="np-wf-col ' + w[2] + '"><span class="val">' + (w[0] === '经营利润' ? '¥' : '') + nf(w[1], 2) + '万</span><span class="bar" style="height:' + h.toFixed(1) + 'px"></span><span class="lb">' + w[0] + (w[3] ? '<br>' + w[3] : '') + '</span></div>'; }).join('');
     /* 经营目标分解：目标额固定，实际达成按当前营业收入逐级汇总到集团 */
     var goalActual = { root: finGoalActualRoot, biz: [], brand: [], store: [] };
     (function () {
@@ -3544,6 +3568,131 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       });
     }
     var productFiltersHTML = '<div class="fin-product-filters">' + finFilterHTML('product', finProductBiz, '商品分析业务类型筛选') + '<label class="fin-store-picker"><span>门店</span><select class="fin-store-select" aria-label="商品分析门店筛选">' + productStoreOptions + '</select></label></div>';
+    /* ===== 经营利润页（管理口径） ===== */
+    var finProfitRate = finRevWan ? finProfit / finRevWan * 100 : 0;
+    var finOpExpenseRate = finRevWan ? finOpExpense / finRevWan * 100 : 0;
+    var finSafetyMargin = round2(finRevWan - finBreakeven);
+    var finSafetyMarginRate = finRevWan ? (finRevWan - finBreakeven) / finRevWan * 100 : 0;
+    var finLeverage = finProfit > 0 ? finContribution / finProfit : 0;
+    var FIN_PROFIT_TARGET = 820;
+    var finTargetRate = FIN_PROFIT_TARGET ? finProfit / FIN_PROFIT_TARGET * 100 : 0;
+    var finTargetGap = round2(FIN_PROFIT_TARGET - finProfit);
+    var finGapRev = finTargetGap > 0 && finContributionRate > 0 ? finTargetGap / (finContributionRate / 100) : 0;
+    var profitMix = [
+      { name: '直接成本', amt: finDirectCost, color: '#e08a66' },
+      { name: '人工费用', amt: 569.30, color: '#f0b35e' },
+      { name: '租金场地', amt: 281.40, color: '#c9a36b' },
+      { name: '其他费用', amt: 393.90, color: '#8ea0bd' },
+      { name: '经营利润', amt: finProfit, color: '#7dffef' }
+    ];
+    var profitMixParts = profitMix.map(function (m) { var share = finRevWan ? m.amt / finRevWan * 100 : 0; return { name: m.name, color: m.color, share: share }; });
+    var profitMixBarHTML = '<div class="np-mix-bar" role="img" aria-label="每 100 元营业收入构成：' + profitMixParts.map(function (m) { return m.name + ' ¥' + m.share.toFixed(2); }).join('、') + '">' + profitMixParts.map(function (m) { return '<i style="width:' + Math.max(0, m.share).toFixed(2) + '%;background:' + m.color + '"></i>'; }).join('') + '</div>';
+    var profitMixLegendHTML = profitMixParts.map(function (m) { return '<div class="np-mix-item"><i style="background:' + m.color + '"></i><span>' + m.name + '</span><b>¥' + m.share.toFixed(2) + '</b></div>'; }).join('');
+    var profitMixTop2Amt = finDirectCost + 569.30;
+    var profitMixTop2Share = finRevWan ? profitMixTop2Amt / finRevWan * 100 : 0;
+    var profitMixHTML = profitMixBarHTML + '<div class="np-mix-legend">' + profitMixLegendHTML + '</div>' +
+      '<div class="np-callout">每 100 元营业收入中，直接成本与人工费用合计 ¥' + profitMixTop2Share.toFixed(2) + '，占营业收入 ' + profitMixTop2Share.toFixed(1) + '%，是最大的两项扣减；扣除全部成本费用后，每 100 元营业收入留下经营利润 ¥' + (finRevWan ? finProfit / finRevWan * 100 : 0).toFixed(2) + '。</div>';
+    var profitGapSmall = finTargetGap > 0 ? (finGapRev > 0 ? '按边际贡献率需增营业收入 ¥' + nf(finGapRev, 2) + '万' : '') : '已完成月度利润目标';
+    var profitGapLabel = finTargetGap > 0 ? '目标缺口' : '目标超额';
+    var profitOverviewHTML = '<div class="np-facts">' +
+      '<div class="np-fact acc"><span>经营利润</span><b>¥' + nf(finProfit, 2) + '万</b></div>' +
+      '<div class="np-fact"><span>经营利润率</span><b>' + finProfitRate.toFixed(1) + '%</b><small>成本费用率 ' + finCostRate.toFixed(1) + '%</small></div>' +
+      '<div class="np-fact good"><span>边际贡献</span><b>¥' + nf(finContribution, 2) + '万</b><small>边际贡献率 ' + finContributionRate.toFixed(1) + '%</small></div>' +
+      '<div class="np-fact"><span>经营费用</span><b>¥' + nf(finOpExpense, 2) + '万</b><small>占营业收入 ' + finOpExpenseRate.toFixed(1) + '%</small></div>' +
+      '<div class="np-fact"><span>月度利润目标达成率</span><b>' + finTargetRate.toFixed(1) + '%</b><small>月度利润目标 ¥' + nf(FIN_PROFIT_TARGET, 2) + '万</small></div>' +
+      '<div class="np-fact' + (finTargetGap > 0 ? '' : ' good') + '"><span>' + profitGapLabel + '</span><b>¥' + nf(Math.abs(finTargetGap), 2) + '万</b><small>' + profitGapSmall + '</small></div>' +
+      '</div>' +
+      '<div class="np-callout">管理口径：经营利润 = 营业收入 − 直接成本 − 经营费用；未扣除所得税、营业外收支，不替代会计利润。目标达成按经营目标页月度利润目标 ¥' + nf(FIN_PROFIT_TARGET, 2) + '万测算，目标版本待确认。</div>';
+    function profitScenario(label, newProfit) {
+      var p = round2(newProfit);
+      var delta = round2(p - finProfit);
+      return { label: label, profit: p, delta: delta, pct: finProfit ? delta / Math.abs(finProfit) * 100 : 0 };
+    }
+    var profitScenarios = [
+      profitScenario('营收 +10%', finRevWan * 1.1 * (finContributionRate / 100) - finOpExpense),
+      profitScenario('营收 -10%', finRevWan * 0.9 * (finContributionRate / 100) - finOpExpense),
+      profitScenario('营收 -20%', finRevWan * 0.8 * (finContributionRate / 100) - finOpExpense),
+      profitScenario('直接成本 +5%', finProfit - finDirectCost * 0.05),
+      profitScenario('人工费用 +5%', finProfit - 569.30 * 0.05),
+      profitScenario('租金场地 +5%', finProfit - 281.40 * 0.05)
+    ];
+    var profitScenarioMax = Math.max.apply(null, profitScenarios.map(function (p) { return Math.abs(p.delta); })) || 1;
+    var profitScenarioHTML = profitScenarios.map(function (p) {
+      var cls = p.delta >= 0 ? 'ok' : (p.pct <= -10 ? 'bad' : 'warn');
+      var w = Math.max(1.5, Math.abs(p.delta) / profitScenarioMax * 100);
+      return '<div class="np-loss-row"><span>' + p.label + '</span><span class="np-track"><i class="np-fill ' + cls + '" style="width:' + w.toFixed(1) + '%"></i></span><b>¥' + nf(p.profit, 2) + '万 ' + (p.delta >= 0 ? '+' : '−') + Math.abs(p.pct).toFixed(1) + '%</b></div>';
+    }).join('');
+    var profitSensHTML = '<div class="np-facts two">' +
+      '<div class="np-fact"><span>保本营收</span><b>¥' + nf(finBreakeven, 2) + '万</b><small>经营费用 ÷ 边际贡献率</small></div>' +
+      '<div class="np-fact"><span>安全边际额</span><b>¥' + nf(finSafetyMargin, 2) + '万</b><small>营业收入 − 保本营收</small></div>' +
+      '<div class="np-fact good"><span>安全边际率</span><b>' + finSafetyMarginRate.toFixed(1) + '%</b><small>营业收入最大可降幅</small></div>' +
+      '<div class="np-fact"><span>经营杠杆系数</span><b>' + finLeverage.toFixed(2) + ' 倍</b><small>边际贡献 ÷ 经营利润</small></div>' +
+      '</div><div class="np-kicker np-mt12">单因素情景（经营利润，万元）</div>' + profitScenarioHTML +
+      '<div class="np-callout">静态测算假设：营收变动时直接成本同比例变动，经营费用保持不变；成本上涨按当前基数测算，未考虑税费与营业外收支。经营杠杆 ' + finLeverage.toFixed(2) + ' 倍，营收每下降 1%，经营利润约下降 ' + finLeverage.toFixed(1) + '%；营收降幅超过 ' + finSafetyMarginRate.toFixed(1) + '% 将跌破保本点。</div>';
+    var wfCallout = '经营利润率 ' + finProfitRate.toFixed(1) + '%。直接成本 ' + (finDirectCost / finRevWan * 100).toFixed(1) + '%、人工 ' + (569.30 / finRevWan * 100).toFixed(1) + '%、租金 ' + (281.40 / finRevWan * 100).toFixed(1) + '%、其他费用 ' + (393.90 / finRevWan * 100).toFixed(1) + '%，四项成本费用合计占收入 ' + finCostRate.toFixed(1) + '%。';
+    var wfAria = '营业收入' + nf(finRevWan, 2) + '万元，扣减直接成本' + nf(finDirectCost, 2) + '万元、人工费用569.30万元、租金场地281.40万元、其他费用393.90万元后，经营利润' + nf(finProfit, 2) + '万元；除营业收入外均为管理口径测算';
+    var profitChainHTML = '<div class="np-chain">' +
+      '<div class="np-chain-item"><span>营业收入</span><b>¥' + nf(finRevWan, 2) + '万</b><small>100.0%</small></div><div class="np-chain-op">−</div>' +
+      '<div class="np-chain-item cost"><span>直接成本</span><b>¥' + nf(finDirectCost, 2) + '万</b><small>' + (finDirectCost / finRevWan * 100).toFixed(1) + '%</small></div><div class="np-chain-op">=</div>' +
+      '<div class="np-chain-item good"><span>边际贡献</span><b>¥' + nf(finContribution, 2) + '万</b><small>' + finContributionRate.toFixed(1) + '%</small></div><div class="np-chain-op">−</div>' +
+      '<div class="np-chain-item cost"><span>经营费用</span><b>¥' + nf(finOpExpense, 2) + '万</b><small>' + finOpExpenseRate.toFixed(1) + '%</small></div><div class="np-chain-op">=</div>' +
+      '<div class="np-chain-item acc"><span>经营利润</span><b>¥' + nf(finProfit, 2) + '万</b><small>' + finProfitRate.toFixed(1) + '%</small></div>' +
+      '</div>';
+    var bizProfitTotal = round2(bizCostRows.reduce(function (a, b) { return a + b.profit; }, 0));
+    bizCostRows.forEach(function (b) {
+      b.revShare = finRevWan ? b.rev / finRevWan * 100 : 0;
+      b.cmRate = b.rev ? b.contribution / b.rev * 100 : 0;
+      b.profitShare = bizProfitTotal ? b.profit / bizProfitTotal * 100 : 0;
+    });
+    var bizProfitRowsHTML = bizCostRows.map(function (b) {
+      return '<tr><td><b>' + esc(b.name) + '</b></td><td class="n">¥' + nf(b.rev, 2) + '万</td><td class="n">' + b.revShare.toFixed(1) + '%</td><td class="n">¥' + nf(b.direct, 2) + '万</td><td class="n">¥' + nf(b.contribution, 2) + '万</td><td class="n">' + b.cmRate.toFixed(1) + '%</td><td class="n">¥' + nf(b.expense, 2) + '万</td><td class="n ' + (b.profit < 0 ? 'bad' : 'good') + '">¥' + nf(b.profit, 2) + '万</td><td class="n ' + (b.profitRate < 0 ? 'bad' : 'good') + '">' + b.profitRate.toFixed(1) + '%</td><td class="n">' + b.profitShare.toFixed(1) + '%</td></tr>';
+    }).join('');
+    var bizTopProfit = bizCostRows.slice().sort(function (a, b) { return b.profit - a.profit; })[0] || { name: '--', profitShare: 0, revShare: 0, profitRate: 0 };
+    var bizHighRate = bizCostRows.slice().sort(function (a, b) { return b.profitRate - a.profitRate; })[0] || { name: '--', profitRate: 0 };
+    var bizLowRate = bizCostRows.slice().sort(function (a, b) { return a.profitRate - b.profitRate; })[0] || { name: '--', profitRate: 0 };
+    var bizProfitCallout = '利润贡献最大的是' + esc(bizTopProfit.name) + '，占集团经营利润 ' + bizTopProfit.profitShare.toFixed(1) + '%（收入占比 ' + bizTopProfit.revShare.toFixed(1) + '%）；利润率最高为' + esc(bizHighRate.name) + ' ' + bizHighRate.profitRate.toFixed(1) + '%，最低为' + esc(bizLowRate.name) + ' ' + bizLowRate.profitRate.toFixed(1) + '%。经营费用按营业收入占比分摊到业务，经营利润为管理口径测算。';
+    var bizProfitByName = {};
+    bizCostRows.forEach(function (b) { bizProfitByName[b.name] = b; });
+    var profitBrands = [], profitStores = [];
+    DATA_REF.regions.forEach(function (r) {
+      var bizRow = bizProfitByName[r.name];
+      if (!bizRow) return;
+      var brandsOfBiz = allBrands.filter(function (b) { return b.biz === r.name; });
+      var allocBrand = 0;
+      brandsOfBiz.forEach(function (b, bi) {
+        var bRevWan = b.rev / 10000;
+        var bProfit = bi === brandsOfBiz.length - 1 ? round2(bizRow.profit - allocBrand) : round2(bizRow.profit * b.rev / r._sum);
+        if (bi !== brandsOfBiz.length - 1) allocBrand = round2(allocBrand + bProfit);
+        profitBrands.push({ name: b.name, biz: r.name, stores: b.stores, rev: bRevWan, profit: bProfit, rate: bizRow.profitRate });
+        var storesOfBrand = allStores.filter(function (st) { return st.biz === r.name && st.brand === b.name; });
+        var allocStore = 0;
+        storesOfBrand.forEach(function (st, si) {
+          var sRevWan = st.rev / 10000;
+          var sProfit = si === storesOfBrand.length - 1 ? round2(bProfit - allocStore) : round2(bProfit * st.rev / b.rev);
+          if (si !== storesOfBrand.length - 1) allocStore = round2(allocStore + sProfit);
+          profitStores.push({ name: st.name, city: st.city, brand: st.brand, biz: st.biz, rev: sRevWan, profit: sProfit, rate: bizRow.profitRate });
+        });
+      });
+    });
+    var profitBrandSorted = profitBrands.slice().sort(function (a, b) { return b.profit - a.profit || b.rev - a.rev; });
+    var profitStoreSorted = profitStores.slice().sort(function (a, b) { return b.profit - a.profit || b.rev - a.rev; });
+    var profitBrandList = finProfitBrandBiz === 'all' ? profitBrandSorted : profitBrandSorted.filter(function (b) { return b.biz === finProfitBrandBiz; });
+    var profitStoreList = finProfitStoreBiz === 'all' ? profitStoreSorted : profitStoreSorted.filter(function (s) { return s.biz === finProfitStoreBiz; });
+    var profitBrandTotal = round2(profitBrandList.reduce(function (a, b) { return a + b.profit; }, 0));
+    var profitBrandRevTotal = round2(profitBrandList.reduce(function (a, b) { return a + b.rev; }, 0));
+    var profitBrandStores = profitBrandList.reduce(function (a, b) { return a + b.stores; }, 0);
+    var profitStoreTotal = round2(profitStoreList.reduce(function (a, s) { return a + s.profit; }, 0));
+    var profitStoreRevTotal = round2(profitStoreList.reduce(function (a, s) { return a + s.rev; }, 0));
+    var profitBrandRowsHTML = profitBrandList.length ? profitBrandList.map(function (b, i) {
+      return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(b.name) + '</b></td><td>' + esc(b.biz) + '</td><td class="n">' + b.stores + '</td><td class="n">¥' + nf(b.rev, 2) + '万</td><td class="n">¥' + nf(b.profit, 2) + '万</td><td class="n">' + b.rate.toFixed(1) + '%</td><td class="n">' + (profitBrandTotal ? b.profit / profitBrandTotal * 100 : 0).toFixed(1) + '%</td></tr>';
+    }).join('') : '<tr><td colspan="8" style="text-align:center;color:#7ea7c5">该业务类型暂无品牌数据</td></tr>';
+    var profitStoreRowsHTML = profitStoreList.length ? profitStoreList.map(function (s, i) {
+      return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(s.name) + '</b></td><td>' + esc(s.brand) + '</td><td>' + esc(s.biz) + '</td><td>' + esc(s.city) + '</td><td class="n">¥' + nf(s.rev, 2) + '万</td><td class="n">¥' + nf(s.profit, 2) + '万</td><td class="n">' + s.rate.toFixed(1) + '%</td><td class="n">' + (profitStoreTotal ? s.profit / profitStoreTotal * 100 : 0).toFixed(1) + '%</td></tr>';
+    }).join('') : '<tr><td colspan="9" style="text-align:center;color:#7ea7c5">该业务类型暂无门店数据</td></tr>';
+    var profitBrandTop5Sum = round2(profitBrandList.slice(0, 5).reduce(function (a, b) { return a + b.profit; }, 0));
+    var profitBrandCallout = '当前范围 ' + profitBrandList.length + ' 个品牌，经营利润合计 ¥' + nf(profitBrandTotal, 2) + '万，占集团经营利润 ' + (finProfit ? (profitBrandTotal / finProfit * 100) : 0).toFixed(1) + '%' + (profitBrandList.length > 5 ? '；利润贡献前五品牌合计占本范围 ' + (profitBrandTotal ? (profitBrandTop5Sum / profitBrandTotal * 100) : 0).toFixed(1) + '%' : '') + '。品牌经营利润按所属业务经营利润率 × 品牌营业收入测算，各业务品牌合计与业务利润一致。';
+    var profitStoreTop10Sum = round2(profitStoreList.slice(0, 10).reduce(function (a, s) { return a + s.profit; }, 0));
+    var profitStoreCallout = '当前范围 ' + profitStoreList.length + ' 家门店，经营利润合计 ¥' + nf(profitStoreTotal, 2) + '万，占集团经营利润 ' + (finProfit ? (profitStoreTotal / finProfit * 100) : 0).toFixed(1) + '%' + (profitStoreList.length > 10 ? '；利润贡献前十门店合计占本范围 ' + (profitStoreTotal ? (profitStoreTop10Sum / profitStoreTotal * 100) : 0).toFixed(1) + '%' : '') + '。门店经营利润按所属业务经营利润率 × 门店营业收入测算，各店利润率与所属业务一致，仅反映利润贡献规模，不代表单店真实盈亏；接入门店级成本费用明细后按实际重算。';
     var body = hero('集团入口 02 / 财务分析与管理驾驶舱', '财务中心', '营业收入、成本费用、经营费用、经营利润、现金流与经营目标分模块查看。管理口径服务经营诊断，不替代会计入账。') +
       tabsHTML +
       '<div class="np-fin-sec on" data-finsec="rev">' +
@@ -3631,10 +3780,29 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       card('s7', '经营费用构成', '经营费用 / 人工与租金外费用', '金额单位：万元', '<div class="np-facts two"><div class="np-fact acc"><span>经营费用合计</span><b>¥1,244.60万</b></div><div class="np-fact"><span>占收入</span><b>36.5%</b></div><div class="np-fact"><span>人工费用</span><b>¥569.30万</b></div><div class="np-fact"><span>租金场地</span><b>¥281.40万</b></div></div><div class="np-kicker np-mt12">其他费用拆分（推算）</div><div class="np-loss-row np-mt6"><span>营销投放</span><span class="np-track"><i class="np-fill" style="width:45%"></i></span><b>¥177.3万</b></div><div class="np-loss-row"><span>平台佣金与技术服务</span><span class="np-track"><i class="np-fill" style="width:27%"></i></span><b>¥105.7万</b></div><div class="np-loss-row"><span>能耗与物耗</span><span class="np-track"><i class="np-fill" style="width:16%"></i></span><b>¥61.4万</b></div><div class="np-loss-row"><span>办公差旅与杂项</span><span class="np-track"><i class="np-fill" style="width:13%"></i></span><b>¥49.5万</b></div>') +
       card('s5', '人工费用监控', '经营费用 / 人工投产', '按月', '<div class="np-facts two"><div class="np-fact"><span>人工成本率</span><b>16.7%</b></div><div class="np-fact"><span>人工投产比</span><b>1.13</b></div><div class="np-fact warn"><span>凌晨时段人工占比</span><b>22.4%</b></div><div class="np-fact"><span>租金占收入</span><b>8.3%</b></div></div><div class="np-callout warn">凌晨时段人工占比偏高，结合排班与时段收入核对；人工投产比低于 1.0 的门店需单店复核。</div>') +
       '</div></div>' +
-      '<div class="np-fin-sec" data-finsec="profit">' +
+            '<div class="np-fin-sec" data-finsec="profit">' +
       '<div class="np-layout">' +
-      card('s7', '管理报表与利润', '经营利润 / 从收入到利润', '金额单位：万元', '<div class="np-waterfall" role="img" aria-label="营业收入3410.23万元，扣减直接成本、人工、租金与其他费用后经营利润648万元，除收入外均为推算">' + wfHTML + '</div><div class="np-callout">经营利润率 19.0%。直接成本 44.5%、人工 16.7%、租金 8.3%、其他费用 11.6%，合计 81.0%。</div>') +
-      card('s5', '利润敏感性与税务', '经营利润 / 情景推演', '静态推演', '<div class="np-kicker">压力情景（月度）</div><div class="np-loss-row np-mt6"><span>营收 -10%</span><span class="np-track"><i class="np-fill warn" style="width:38%"></i></span><b>现金缺口 ¥96万</b></div><div class="np-loss-row"><span>营收 -20%</span><span class="np-track"><i class="np-fill bad" style="width:72%"></i></span><b>现金缺口 ¥228万</b></div><div class="np-loss-row"><span>采购成本 +5%</span><span class="np-track"><i class="np-fill warn" style="width:30%"></i></span><b>利润 -¥75.9万</b></div><div class="np-loss-row"><span>爬坡延迟 1 个月</span><span class="np-track"><i class="np-fill" style="width:52%"></i></span><b>现金缺口 ¥150万</b></div><div class="np-divider"></div><div class="np-facts two"><div class="np-fact"><span>增值税及附加</span><b>¥102.4万</b></div><div class="np-fact"><span>所得税概算</span><b>待授权核算</b></div></div><div class="np-callout">税务数据需取得授权并区分会计口径。</div>') +
+      card('s7', '经营利润总览', '', '', profitOverviewHTML) +
+      card('s5', '每 100 元营业收入去哪了', '', '单位：元', profitMixHTML) +
+      '</div>' +
+      '<div class="np-layout">' +
+      card('s7', '从收入到利润', '', '金额单位：万元', '<div class="np-waterfall" role="img" aria-label="' + wfAria + '">' + wfHTML + '</div>' + profitChainHTML + '<div class="np-callout">' + wfCallout + '</div>') +
+      card('s5', '保本与利润敏感性', '', '静态测算', profitSensHTML) +
+      '</div>' +
+      '<div class="np-layout">' +
+      card('s12', '分业务利润贡献', '', '', '<div class="np-table-scroll"><table><thead><tr><th>业务</th><th class="n">营业收入</th><th class="n">收入占比</th><th class="n">直接成本</th><th class="n">边际贡献</th><th class="n">边际贡献率</th><th class="n">经营费用分摊</th><th class="n">经营利润</th><th class="n">利润率</th><th class="n">利润占比</th></tr></thead><tbody>' + bizProfitRowsHTML +
+        '<tr class="np-total-row"><td><b>合计</b></td><td class="n"><b>¥' + nf(finRevWan, 2) + '万</b></td><td class="n"><b>100.0%</b></td><td class="n"><b>¥' + nf(finDirectCost, 2) + '万</b></td><td class="n"><b>¥' + nf(finContribution, 2) + '万</b></td><td class="n"><b>' + finContributionRate.toFixed(1) + '%</b></td><td class="n"><b>¥' + nf(finOpExpense, 2) + '万</b></td><td class="n"><b>¥' + nf(finProfit, 2) + '万</b></td><td class="n"><b>' + finProfitRate.toFixed(1) + '%</b></td><td class="n"><b>100.0%</b></td></tr>' +
+        '</tbody></table></div><div class="np-callout">' + bizProfitCallout + '</div>') +
+      '</div>' +
+      '<div class="np-layout">' +
+      card('s12', '品牌利润贡献', '', finFilterHTML('pbrand', finProfitBrandBiz, '品牌利润业务类型筛选'), '<div class="np-table-scroll"><table><thead><tr><th>排名</th><th>品牌</th><th>业务</th><th class="n">门店数</th><th class="n">营业收入</th><th class="n">经营利润</th><th class="n">利润率</th><th class="n">利润占比</th></tr></thead><tbody>' + profitBrandRowsHTML +
+        '<tr class="np-total-row"><td colspan="3"><b>合计</b></td><td class="n"><b>' + profitBrandStores + '</b></td><td class="n"><b>¥' + nf(profitBrandRevTotal, 2) + '万</b></td><td class="n"><b>¥' + nf(profitBrandTotal, 2) + '万</b></td><td class="n"><b>' + (profitBrandRevTotal ? profitBrandTotal / profitBrandRevTotal * 100 : 0).toFixed(1) + '%</b></td><td class="n"><b>' + (profitBrandTotal ? '100.0%' : '0.0%') + '</b></td></tr>' +
+        '</tbody></table></div><div class="np-callout">' + profitBrandCallout + '</div>') +
+      '</div>' +
+      '<div class="np-layout">' +
+      card('s12', '门店利润贡献', '', finFilterHTML('pstore', finProfitStoreBiz, '门店利润业务类型筛选'), '<div class="np-table-scroll"><table><thead><tr><th>排名</th><th>门店</th><th>品牌</th><th>业务</th><th>城市</th><th class="n">营业收入</th><th class="n">经营利润</th><th class="n">利润率</th><th class="n">利润占比</th></tr></thead><tbody>' + profitStoreRowsHTML +
+        '<tr class="np-total-row"><td colspan="5"><b>合计</b></td><td class="n"><b>¥' + nf(profitStoreRevTotal, 2) + '万</b></td><td class="n"><b>¥' + nf(profitStoreTotal, 2) + '万</b></td><td class="n"><b>' + (profitStoreRevTotal ? profitStoreTotal / profitStoreRevTotal * 100 : 0).toFixed(1) + '%</b></td><td class="n"><b>' + (profitStoreTotal ? '100.0%' : '0.0%') + '</b></td></tr>' +
+        '</tbody></table></div><div class="np-callout">' + profitStoreCallout + '</div>') +
       '</div></div>' +
       '<div class="np-fin-sec" data-finsec="cash">' +
       '<div class="np-layout">' +
@@ -3668,6 +3836,8 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         var listKey = btn.getAttribute('data-fin-list'), biz = btn.getAttribute('data-fin-biz');
         if (listKey === 'brand') finBrandBiz = biz;
         else if (listKey === 'store') finStoreBiz = biz;
+        else if (listKey === 'pbrand') finProfitBrandBiz = biz;
+        else if (listKey === 'pstore') finProfitStoreBiz = biz;
         else if (listKey === 'product') {
           if (finProductBiz !== biz) {
             finProductBiz = biz;
@@ -3989,7 +4159,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   function openPage(key, keepScroll) {
     if (!renderers[key]) return;
     var prevKey = activeKey;
-    if (key === 'finance' && prevKey !== 'finance') { finTab = 'rev'; finBrandBiz = 'all'; finStoreBiz = 'all'; finProductBiz = 'all'; finProductStore = 'all'; finProductCat = 'all'; finProductSearch = ''; finProductSort = 'sales_desc'; }
+    if (key === 'finance' && prevKey !== 'finance') { finTab = 'rev'; finBrandBiz = 'all'; finStoreBiz = 'all'; finProductBiz = 'all'; finProductStore = 'all'; finProductCat = 'all'; finProductSearch = ''; finProductSort = 'sales_desc'; finProfitBrandBiz = 'all'; finProfitStoreBiz = 'all'; }
     activeKey = key;
     try { renderers[key](); applyScope(key); applyModWarn(root, key); } catch (e) {
       activeKey = prevKey; root.innerHTML = '<div class="np-wrap"><div class="np-card"><h2 class="np-alert-title">这个页面暂时无法打开</h2><p class="np-note">请检查浏览器控制台中的脚本错误。</p></div></div>'; if (window.console && console.error) console.error(e); return; }
@@ -4007,7 +4177,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     activeKey = null; document.title = originalTitle; root.scrollTop = 0;
   }
   window.addEventListener('dsb-sale', function () {
-    if (activeKey !== 'finance' || finTab !== 'rev') return;
+    if (activeKey !== 'finance' || (finTab !== 'rev' && finTab !== 'profit')) return;
     var keepScroll = root.scrollTop;
     openPage('finance', true);
     root.scrollTop = keepScroll;
