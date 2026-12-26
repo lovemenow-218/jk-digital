@@ -623,6 +623,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-callout strong { color:#f3fbff; font-weight:600; }
 .np-facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
 .np-facts.two { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.np-facts.four { grid-template-columns:repeat(4,minmax(0,1fr)); }
 .np-fact { min-width:0; padding:7px 9px; border:1px solid rgba(var(--ac-rgb),.1); border-radius:6px; background:rgba(var(--ac-rgb),.045); }
 .np-fact span { display:block; color:#7ea7c5; font-size:9.8px; line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .np-fact b { display:block; margin-top:3px; color:#e6f7ff; font-size:14px; line-height:1.35; font-weight:650; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -816,12 +817,16 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-fin-sec[data-finsec="rev"] .np-progress-line b { white-space:nowrap; }
 .np-fin-sec[data-finsec="rev"] .np-card-h { align-items:center; }
 .np-fin-sec[data-finsec="rev"] .np-table-scroll th:last-child, .np-fin-sec[data-finsec="rev"] .np-table-scroll td:last-child { padding-right:58px; }
+.np-fin-sec[data-finsec="cost"] .np-progress-line { grid-template-columns:86px minmax(0,1fr) max-content; }
+.np-fin-sec[data-finsec="cost"] .np-progress-line b { white-space:nowrap; }
+.np-fin-sec[data-finsec="cost"] .np-card-h { align-items:center; }
+.np-fin-sec[data-finsec="cost"] .np-tagline { padding-top:0; white-space:normal; }
 .np-finance .fin-filter { display:inline-flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:6px; white-space:normal; }
 .np-finance .fin-filter-btn { appearance:none; font-family:inherit; font-size:10.5px; font-weight:600; line-height:1.45; padding:3px 10px; border:1px solid rgba(var(--ac-rgb),.24); border-radius:999px; background:rgba(var(--ac-rgb),.045); color:#9bc4de; cursor:pointer; white-space:nowrap; transition:background .16s,border-color .16s,color .16s; }
 .np-finance .fin-filter-btn:hover { color:#eafaff; border-color:rgba(var(--ac-rgb),.55); }
 .np-finance .fin-filter-btn.on { color:var(--ac); border-color:rgba(var(--ac-rgb),.72); background:rgba(var(--ac-rgb),.15); font-weight:700; box-shadow:0 0 10px rgba(var(--ac-rgb),.12); }
 .np-finance .fin-filter-btn:focus-visible { outline:1px solid var(--ac); outline-offset:2px; }
-.np-fin-sec[data-finsec="rev"] .np-total-row td { border-top:1px solid rgba(var(--ac-rgb),.36); background:rgba(var(--ac-rgb),.05); color:#eafaff; font-weight:600; }
+.np-fin-sec[data-finsec="rev"] .np-total-row td, .np-fin-sec[data-finsec="cost"] .np-total-row td { border-top:1px solid rgba(var(--ac-rgb),.36); background:rgba(var(--ac-rgb),.05); color:#eafaff; font-weight:600; }
 .np-check-list { display:flex; flex-direction:column; gap:6px; margin-top:2px; }
 .np-check-line { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:10.6px; padding:5px 0; border-bottom:1px dashed rgba(var(--ac-rgb),.1); }
 .np-check-line:last-child { border-bottom:0; }
@@ -934,7 +939,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
   .np-alert-layout, .np-rank-layout { grid-template-columns:1fr; } .np-ai-layout { grid-template-columns:1fr; } .np-ai-right { grid-column:auto; } .np-ai-side { display:none; }
   .np-donut-wrap, .np-menu-flex, .np-matrix-flex { flex-wrap:wrap; } .np-matrix { flex-basis:100%; } .np-menu-list { flex-basis:100%; }
   .np-time-grid, .np-slot-grid, .np-response-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .np-slot-grid .np-slot { min-width:0; }
-  .np-show-detail { grid-template-columns:1fr; } .np-facts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .np-show-detail { grid-template-columns:1fr; } .np-facts, .np-facts.four { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .np-rank-row { grid-template-columns:24px minmax(120px,1fr) 96px 52px; } .np-rank-row .bar { display:none; }
   .head-tabs, .head-corp { position:static; transform:none; } .header-inner { flex-wrap:wrap; justify-content:center; row-gap:6px; height:auto; padding-bottom:8px; } header { flex:0 0 auto; min-height:0; } .side.date, .side.clock { display:none; }
   .np-alert-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -2966,7 +2971,50 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
 
   /* ===== 集团 02 财务中心 ===== */
   var finTab = 'rev';
-  var finBrandBiz = 'all', finStoreBiz = 'all';
+  var finBrandBiz = 'all', finStoreBiz = 'all', finProductBiz = 'all';
+  /* 商品分析原型样例：商品名称 / 业务 / 品类 / 规格 / 销量 / 销售额(万元) / 成本(万元) */
+  var FIN_PRODUCTS = [
+    ['精酿啤酒·IPA', '酒吧', '酒水', '500ml/杯', '1,286 杯', 28.60, 10.90],
+    ['精酿啤酒·小麦', '酒吧', '酒水', '500ml/杯', '980 杯', 20.40, 7.80],
+    ['单一麦芽威士忌', '酒吧', '酒水', '30ml/杯', '620 杯', 36.80, 13.90],
+    ['调和威士忌', '酒吧', '酒水', '30ml/杯', '780 杯', 24.60, 9.80],
+    ['金酒汤力', '酒吧', '酒水', '350ml/杯', '920 杯', 18.20, 6.30],
+    ['招牌酸酒', '酒吧', '酒水', '300ml/杯', '860 杯', 19.80, 6.90],
+    ['莫吉托', '酒吧', '酒水', '350ml/杯', '790 杯', 17.30, 6.20],
+    ['干红葡萄酒', '酒吧', '酒水', '750ml/瓶', '210 瓶', 22.60, 11.30],
+    ['香槟起泡酒', '酒吧', '酒水', '750ml/瓶', '95 瓶', 19.20, 9.60],
+    ['酒吧小食拼盘', '酒吧', '餐食', '320g/份', '540 份', 14.20, 8.20],
+    ['现场精酿扎啤', 'live house', '酒水', '500ml/杯', '680 杯', 15.80, 6.30],
+    ['嗨棒 Highball', 'live house', '酒水', '350ml/杯', '560 杯', 13.40, 4.80],
+    ['现场特调鸡尾酒', 'live house', '酒水', '300ml/杯', '460 杯', 12.80, 4.30],
+    ['瓶装饮用水', 'live house', '饮品', '550ml/瓶', '420 瓶', 0.84, 0.32],
+    ['爆米花', 'live house', '餐食', '180g/桶', '380 桶', 4.60, 2.40],
+    ['演出纪念 T 恤', 'live house', '周边', '标准款/件', '160 件', 12.80, 7.80],
+    ['演出纪念徽章', 'live house', '周边', '金属/个', '420 个', 5.04, 2.90],
+    ['民谣精酿·桂花', '民谣', '酒水', '500ml/杯', '610 杯', 16.20, 6.20],
+    ['民谣精酿·茉莉', '民谣', '酒水', '500ml/杯', '540 杯', 14.80, 5.80],
+    ['青梅酒', '民谣', '酒水', '250ml/杯', '490 杯', 13.20, 4.70],
+    ['热红酒', '民谣', '酒水', '300ml/杯', '320 杯', 11.40, 4.80],
+    ['民谣特调鸡尾酒', '民谣', '酒水', '300ml/杯', '370 杯', 11.80, 4.20],
+    ['坚果小食', '民谣', '餐食', '150g/份', '410 份', 7.20, 4.00],
+    ['驻唱纪念 CD', '民谣', '周边', '标准版/张', '90 张', 4.50, 2.60],
+    ['招牌烤鸡', '餐酒', '餐食', '半只/份', '510 份', 36.80, 21.50],
+    ['黑松露牛排', '餐酒', '餐食', '220g/份', '240 份', 43.20, 27.60],
+    ['海鲜意面', '餐酒', '餐食', '280g/份', '460 份', 26.40, 13.80],
+    ['凯撒沙拉', '餐酒', '餐食', '220g/份', '520 份', 15.60, 7.40],
+    ['餐酒小食拼盘', '餐酒', '餐食', '320g/份', '650 份', 25.20, 15.57],
+    ['餐酒特调·柑橘', '餐酒', '酒水', '350ml/杯', '730 杯', 23.40, 8.90],
+    ['餐酒特调·莓果', '餐酒', '酒水', '350ml/杯', '620 杯', 19.80, 7.60],
+    ['店选干红葡萄酒', '餐酒', '酒水', '750ml/瓶', '180 瓶', 23.40, 11.20],
+    ['生鲜果蔬组合', '超市', '生鲜', '500g/份', '4,620 份', 82.40, 68.60],
+    ['精品叶菜', '超市', '生鲜', '300g/份', '5,880 份', 53.20, 41.10],
+    ['进口牛肉', '超市', '生鲜', '500g/盒', '980 盒', 78.40, 58.60],
+    ['家庭装冰淇淋', '超市', '食品', '550g/盒', '2,040 盒', 40.80, 28.60],
+    ['休闲膨化零食', '超市', '食品', '120g/袋', '6,120 袋', 36.70, 24.50],
+    ['坚果礼盒', '超市', '食品', '750g/盒', '1,160 盒', 41.60, 26.80],
+    ['瓶装精酿啤酒', '超市', '酒水', '500ml/瓶', '5,420 瓶', 54.20, 32.50],
+    ['常温纯牛奶', '超市', '乳品', '250ml×12/箱', '2,860 箱', 68.60, 51.50]
+  ];
   function renderFinance() {
     var ICON = {
       rev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>',
@@ -2978,22 +3026,28 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     };
     var finTotalRev = (function () { var t = 0; DATA_REF.regions.forEach(function (r) { r.brands.forEach(function (b) { t += parseNum(b.revenue); }); }); return t; })();
     var finRevWan = finTotalRev / 10000;
+    var finDirectCost = 1517.63, finOpExpense = 1244.60, finCostTotal = round2(finDirectCost + finOpExpense);
+    var finProfit = round2(finRevWan - finCostTotal), finContribution = round2(finRevWan - finDirectCost);
+    var finContributionRate = finRevWan ? finContribution / finRevWan * 100 : 0;
+    var finCostRate = finRevWan ? finCostTotal / finRevWan * 100 : 0;
+    var finCostProfitRate = finCostTotal ? finProfit / finCostTotal * 100 : 0;
+    var finBreakeven = finContributionRate ? finOpExpense / (finContributionRate / 100) : 0;
     var TABS = [
       ['rev', '营业收入', '¥' + nf(finRevWan, 2) + '万'],
-      ['cost', '成本费用', '¥1,517.63万'],
+      ['cost', '成本费用', '¥' + nf(finCostTotal, 2) + '万'],
       ['exp', '经营费用', '¥1,244.60万'],
-      ['profit', '经营利润', '¥648.00万'],
+      ['profit', '经营利润', '¥' + nf(finProfit, 2) + '万'],
       ['cash', '现金流', '¥864.0万'],
       ['goal', '经营目标', '78.6%']
     ];
     var tabsHTML = '<div class="np-fin-tabs">' + TABS.map(function (t, i) { return '<button type="button" class="np-fin-tab' + (i === 0 ? ' on' : '') + '" data-fin="' + t[0] + '">' + ICON[t[0]] + '<span class="t-main"><span class="t-lb">' + t[1] + '</span><span class="t-val">' + t[2] + '</span></span></button>'; }).join('') + '</div>';
     var wf = [
       ['营业收入', finRevWan, '', ''],
-      ['直接成本', 1517.63, 'cost', '44.5%'],
-      ['人工费用', 569.30, 'cost', '16.7%'],
-      ['租金场地', 281.40, 'cost', '8.3%'],
-      ['其他费用', 393.90, 'cost', '11.6%'],
-      ['经营利润', 648.00, 'profit', '19.0%']
+      ['直接成本', finDirectCost, 'cost', (finDirectCost / finRevWan * 100).toFixed(1) + '%'],
+      ['人工费用', 569.30, 'cost', (569.30 / finRevWan * 100).toFixed(1) + '%'],
+      ['租金场地', 281.40, 'cost', (281.40 / finRevWan * 100).toFixed(1) + '%'],
+      ['其他费用', 393.90, 'cost', (393.90 / finRevWan * 100).toFixed(1) + '%'],
+      ['经营利润', finProfit, 'profit', (finProfit / finRevWan * 100).toFixed(1) + '%']
     ];
     var wfHTML = wf.map(function (w) { var h = Math.max(4, w[1] / finRevWan * 128); return '<div class="np-wf-col ' + w[2] + '"><span class="val">' + (w[0] === '经营利润' ? '¥' : '') + nf(w[1], 2) + '万</span><span class="bar" style="height:' + h.toFixed(1) + 'px"></span><span class="lb">' + w[0] + (w[3] ? '<br>' + w[3] : '') + '</span></div>'; }).join('');
     var budget = [['酒吧', 82.4, 100, 'ok'], ['live house', 74.6, 100, ''], ['民谣', 76.1, 100, ''], ['餐酒', 80.3, 100, ''], ['超市', 68.9, 100, 'warn']];
@@ -3041,17 +3095,48 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var brandListAvgStore = brandListStores ? brandListTotal / brandListStores : 0;
     var brandRowsHTML = brandList.length ? brandList.map(function (b, i) { var avg = b.stores ? b.rev / b.stores : 0; return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(b.name) + '</b></td><td>' + esc(b.biz) + '</td><td class="n">' + b.stores + '</td><td class="n">¥' + formatMoney(b.rev) + '</td><td class="n">' + listPct(b.rev, brandListTotal) + '</td><td class="n">¥' + formatMoney(avg) + '</td></tr>'; }).join('') : '<tr><td colspan="7" style="text-align:center;color:#7ea7c5">该业务类型暂无品牌数据</td></tr>';
     var storeRowsHTML = storeList.length ? storeList.map(function (st, i) { return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(st.name) + '</b></td><td>' + esc(st.brand) + '</td><td>' + esc(st.biz) + '</td><td>' + esc(st.city) + '</td><td class="n">¥' + formatMoney(st.rev) + '</td><td class="n">' + listPct(st.rev, storeListTotal) + '</td></tr>'; }).join('') : '<tr><td colspan="7" style="text-align:center;color:#7ea7c5">该业务类型暂无门店数据</td></tr>';
-    var costRate = [['酒吧', 41.2], ['live house', 46.8], ['民谣', 43.5], ['餐酒', 48.1], ['超市', 52.6]];
-    var costRateHTML = costRate.map(function (b) { return '<div class="np-progress-line"><span>' + b[0] + '</span><span class="np-track"><i class="np-fill ' + (b[1] > 50 ? 'warn' : '') + '" style="width:' + b[1] * 1.7 + '%"></i></span><b>' + b[1] + '%</b></div>'; }).join('');
-    var goods = [
-      ['精酿啤酒', '酒吧', '12,860 杯', '¥182.4万', '¥71.6万', '60.7%'],
-      ['威士忌系列', '酒吧', '3,240 杯', '¥96.8万', '¥38.4万', '60.3%'],
-      ['招牌鸡尾酒', 'live house', '8,420 杯', '¥84.2万', '¥29.8万', '64.6%'],
-      ['小吃拼盘', '餐酒', '6,150 份', '¥52.6万', '¥32.5万', '38.2%'],
-      ['生鲜果蔬', '超市', '41,380 件', '¥248.6万', '¥206.9万', '16.8%'],
-      ['休闲食品', '超市', '38,240 件', '¥96.4万', '¥70.1万', '27.3%']
-    ];
-    var goodsHTML = '<div class="np-table-scroll"><table><thead><tr><th>商品</th><th>业务</th><th class="n">销量</th><th class="n">销售额</th><th class="n">成本</th><th class="n">毛利率</th></tr></thead><tbody>' + goods.map(function (g) { var low = parseFloat(g[5]) < 40; return '<tr><td>' + g[0] + '</td><td>' + g[1] + '</td><td class="n">' + g[2] + '</td><td class="n">' + g[3] + '</td><td class="n">' + g[4] + '</td><td class="n ' + (low ? 'warn' : 'good') + '">' + g[5] + '</td></tr>'; }).join('') + '</tbody></table></div>';
+    var costMix = [['直接成本', finDirectCost], ['人工费用', 569.30], ['租金场地', 281.40], ['其他费用', 393.90]];
+    var costMixHTML = costMix.map(function (c) {
+      var share = finCostTotal ? c[1] / finCostTotal * 100 : 0;
+      return '<div class="np-progress-line"><span>' + c[0] + '</span><span class="np-track"><i class="np-fill" style="width:' + share.toFixed(1) + '%"></i></span><b>¥' + nf(c[1], 2) + '万 · ' + share.toFixed(1) + '%</b></div>';
+    }).join('');
+    var directParts = [['酒水成本', 520.86], ['食材成本', 466.42], ['商品成本', 296.75], ['演出制作', 141.62], ['其他直接成本', 91.98]];
+    var directPartsHTML = directParts.map(function (p) {
+      var share = finDirectCost ? p[1] / finDirectCost * 100 : 0;
+      return '<div class="np-progress-line"><span>' + p[0] + '</span><span class="np-track"><i class="np-fill" style="width:' + share.toFixed(1) + '%"></i></span><b>¥' + nf(p[1], 2) + '万 · ' + share.toFixed(1) + '%</b></div>';
+    }).join('');
+    var bizDirectMap = { '酒吧': 811.93, 'live house': 211.05, '民谣': 189.10, '餐酒': 149.01, '超市': 156.54 };
+    var bizCostRows = [], allocatedOpExpense = 0;
+    DATA_REF.regions.forEach(function (r, idx, arr) {
+      var bizRevWan = r._sum / 10000, bizDirect = bizDirectMap[r.name] || 0;
+      var bizOpExpense = idx === arr.length - 1 ? round2(finOpExpense - allocatedOpExpense) : round2(finOpExpense * bizRevWan / finRevWan);
+      if (idx !== arr.length - 1) allocatedOpExpense = round2(allocatedOpExpense + bizOpExpense);
+      var bizContribution = round2(bizRevWan - bizDirect), bizProfit = round2(bizRevWan - bizDirect - bizOpExpense);
+      bizCostRows.push({ name: r.name, rev: bizRevWan, direct: bizDirect, directRate: bizRevWan ? bizDirect / bizRevWan * 100 : 0, contribution: bizContribution, expense: bizOpExpense, profit: bizProfit, profitRate: bizRevWan ? bizProfit / bizRevWan * 100 : 0 });
+    });
+    var bizCostRowsHTML = bizCostRows.map(function (b) {
+      return '<tr><td><b>' + esc(b.name) + '</b></td><td class="n">¥' + nf(b.rev, 2) + '万</td><td class="n">¥' + nf(b.direct, 2) + '万</td><td class="n ' + (b.directRate > 50 ? 'warn' : '') + '">' + b.directRate.toFixed(1) + '%</td><td class="n">¥' + nf(b.contribution, 2) + '万</td><td class="n">¥' + nf(b.expense, 2) + '万</td><td class="n ' + (b.profit < 0 ? 'bad' : 'good') + '">¥' + nf(b.profit, 2) + '万</td><td class="n ' + (b.profitRate < 0 ? 'bad' : 'good') + '">' + b.profitRate.toFixed(1) + '%</td></tr>';
+    }).join('');
+    var costTrend = [79.2, 79.6, 80.1, 79.8, 80.4, 80.9, 80.6, 81.2, 80.9, 81.4, 81.1, Math.round(finCostRate * 10) / 10];
+    var costTrendAvg = costTrend.reduce(function (a, b) { return a + b; }, 0) / costTrend.length;
+    var costTrendDelta = costTrend[costTrend.length - 1] - costTrend[0];
+    var allProductRows = FIN_PRODUCTS.map(function (p) {
+      var sales = p[5], cost = p[6], profit = round2(sales - cost);
+      return { name: p[0], biz: p[1], cat: p[2], spec: p[3], qty: p[4], sales: sales, cost: cost, profit: profit, margin: sales ? profit / sales * 100 : 0 };
+    }).sort(function (a, b) { return b.sales - a.sales; });
+    var productList = finProductBiz === 'all' ? allProductRows : allProductRows.filter(function (g) { return g.biz === finProductBiz; });
+    var productSales = round2(productList.reduce(function (a, g) { return a + g.sales; }, 0));
+    var productCost = round2(productList.reduce(function (a, g) { return a + g.cost; }, 0));
+    var productProfit = round2(productSales - productCost);
+    var productMargin = productSales ? productProfit / productSales * 100 : 0;
+    var productRowsHTML = productList.length ? productList.map(function (g, i) {
+      var cls = g.margin < 25 ? 'bad' : (g.margin < 40 ? 'warn' : 'good');
+      return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(g.name) + '</b><small>' + esc(g.spec) + '</small></td><td>' + esc(g.biz) + '</td><td>' + esc(g.cat) + '</td><td class="n">' + esc(g.qty) + '</td><td class="n">¥' + nf(g.sales, 2) + '万</td><td class="n">¥' + nf(g.cost, 2) + '万</td><td class="n">¥' + nf(g.profit, 2) + '万</td><td class="n ' + cls + '">' + g.margin.toFixed(1) + '%</td></tr>';
+    }).join('') : '<tr><td colspan="9" style="text-align:center;color:#7ea7c5">该业务类型暂无商品数据</td></tr>';
+    var lowMarginRows = productList.filter(function (g) { return g.margin < 40; }).sort(function (a, b) { return a.margin - b.margin; });
+    var productCallout = lowMarginRows.length
+      ? '<div class="np-callout warn">当前筛选范围毛利率低于 40.0% 的商品共 ' + lowMarginRows.length + ' 个，最低为 ' + esc(lowMarginRows[0].name) + '（' + lowMarginRows[0].margin.toFixed(1) + '%）。列表为原型样例（共 ' + FIN_PRODUCTS.length + ' 个），销售额与成本为模拟数据，接入商品主数据后按全量展示。</div>'
+      : '<div class="np-callout">当前筛选范围商品毛利率均不低于 40.0%。列表为原型样例（共 ' + FIN_PRODUCTS.length + ' 个），销售额与成本为模拟数据，接入商品主数据后按全量展示。</div>';
     var body = hero('集团入口 02 / 财务分析与管理驾驶舱', '财务中心', '营业收入、成本费用、经营费用、经营利润、现金流与经营目标分模块查看。管理口径服务经营诊断，不替代会计入账。') +
       tabsHTML +
       '<div class="np-fin-sec on" data-finsec="rev">' +
@@ -3089,10 +3174,28 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '</div>' +
       '<div class="np-fin-sec" data-finsec="cost">' +
       '<div class="np-layout">' +
-      card('s7', '直接成本结构', '成本费用 / 直接成本', '金额单位：万元', '<div class="np-facts two"><div class="np-fact acc"><span>直接成本</span><b>¥1,517.63万</b></div><div class="np-fact"><span>占收入</span><b>44.5%</b></div><div class="np-fact good"><span>集团边际贡献率</span><b>57.4%</b></div><div class="np-fact"><span>集团保本营收</span><b>¥2,835万/月</b></div></div><div class="np-callout">直接成本含酒水、食材、商品与演出制作等可归集到单品的成本；分摊规则确认后按门店与业务细分。</div>') +
-      card('s5', '商品分析', '成本费用 / 单品毛利', '单品口径推算', goodsHTML + '<div class="np-callout warn">小吃拼盘毛利率 38.2%，低于饮品平均，已列入核价清单；生鲜果蔬 16.8% 与品类口径一致。商品毛利为推算，配方成本与定价核实后更新。</div>') +
+      card('s7', '成本费用总览', '', '', '<div class="np-facts four">' +
+        '<div class="np-fact acc"><span>成本费用总额</span><b>¥' + nf(finCostTotal, 2) + '万</b></div>' +
+        '<div class="np-fact"><span>成本费用率</span><b>' + finCostRate.toFixed(1) + '%</b></div>' +
+        '<div class="np-fact"><span>直接成本</span><b>¥' + nf(finDirectCost, 2) + '万</b><small>占收入 ' + (finDirectCost / finRevWan * 100).toFixed(1) + '%</small></div>' +
+        '<div class="np-fact"><span>经营费用</span><b>¥' + nf(finOpExpense, 2) + '万</b><small>占收入 ' + (finOpExpense / finRevWan * 100).toFixed(1) + '%</small></div>' +
+        '<div class="np-fact good"><span>边际贡献</span><b>¥' + nf(finContribution, 2) + '万</b><small>边际贡献率 ' + finContributionRate.toFixed(1) + '%</small></div>' +
+        '<div class="np-fact"><span>边际贡献率</span><b>' + finContributionRate.toFixed(1) + '%</b></div>' +
+        '<div class="np-fact good"><span>经营利润</span><b>¥' + nf(finProfit, 2) + '万</b><small>利润率 ' + (finProfit / finRevWan * 100).toFixed(1) + '%</small></div>' +
+        '<div class="np-fact"><span>成本费用利润率</span><b>' + finCostProfitRate.toFixed(1) + '%</b></div>' +
+        '</div><div class="np-callout">成本费用总额 = 直接成本 + 经营费用。按月度管理口径汇总，服务经营诊断，不替代会计入账。</div>') +
+      card('s5', '成本结构', '', '', '<div class="np-progress-list">' + costMixHTML + '</div><div class="np-callout">按成本费用总额口径，直接成本占 ' + (finDirectCost / finCostTotal * 100).toFixed(1) + '%，是最主要的成本项；经营费用占 ' + (finOpExpense / finCostTotal * 100).toFixed(1) + '%，其中人工费用 ¥569.30万，为经营费用中最大一项。</div>') +
       '</div><div class="np-layout">' +
-      card('s12', '分业务成本率', '成本费用 / 业务对比', '成本率', '<div class="np-progress-list">' + costRateHTML + '</div><div class="np-callout">超市成本率 52.6% 最高，与其商品结构一致；禁止用酒水毛利率替代边际贡献率，各业务保本口径确认前不作为结论。</div>') +
+      card('s7', '直接成本构成', '', '', '<div class="np-progress-list">' + directPartsHTML + '</div><div class="np-callout">边际贡献 ¥' + nf(finContribution, 2) + '万（' + finContributionRate.toFixed(1) + '%）；按当前月度费用测算，保本营收约 ¥' + nf(finBreakeven, 2) + '万。直接成本含酒水、食材、商品与演出制作等，跨业务分摊规则以财务确认为准。</div>') +
+      card('s5', '成本费用率趋势', '', '', '<div class="np-facts"><div class="np-fact"><span>本周成本费用率</span><b>' + costTrend[costTrend.length - 1].toFixed(1) + '%</b></div><div class="np-fact"><span>12 周均值</span><b>' + costTrendAvg.toFixed(1) + '%</b></div><div class="np-fact warn"><span>较期初变化</span><b>' + (costTrendDelta >= 0 ? '+' : '') + costTrendDelta.toFixed(1) + ' 个百分点</b></div></div><div class="np-trend-box"><h4>成本费用率（%）<small>近 12 周</small></h4>' + spark(costTrend, '#ffd88a', { h: 64, label: '近12周成本费用率从' + costTrend[0].toFixed(1) + '%变化至' + costTrend[costTrend.length - 1].toFixed(1) + '%' }) + '<div style="display:flex;justify-content:space-between;color:#6f96b2;font-size:9px;padding:2px 2px 4px"><span>第 1 周</span><span>第 6 周</span><span>第 12 周</span></div></div><div class="np-callout">趋势为原型示例走势，正式版按月度成本费用表更新；本周成本费用率 ' + finCostRate.toFixed(1) + '%。</div>') +
+      '</div><div class="np-layout">' +
+      card('s12', '分业务成本与利润', '', '', '<div class="np-table-scroll"><table><thead><tr><th>业务</th><th class="n">营业收入</th><th class="n">直接成本</th><th class="n">成本率</th><th class="n">边际贡献</th><th class="n">经营费用分摊</th><th class="n">经营利润</th><th class="n">利润率</th></tr></thead><tbody>' + bizCostRowsHTML +
+        '<tr class="np-total-row"><td><b>合计</b></td><td class="n"><b>¥' + nf(finRevWan, 2) + '万</b></td><td class="n"><b>¥' + nf(finDirectCost, 2) + '万</b></td><td class="n"><b>' + (finDirectCost / finRevWan * 100).toFixed(1) + '%</b></td><td class="n"><b>¥' + nf(finContribution, 2) + '万</b></td><td class="n"><b>¥' + nf(finOpExpense, 2) + '万</b></td><td class="n"><b>¥' + nf(finProfit, 2) + '万</b></td><td class="n"><b>' + (finProfit / finRevWan * 100).toFixed(1) + '%</b></td></tr>' +
+        '</tbody></table></div><div class="np-callout">经营费用按营业收入占比分摊到业务，用于横向对比；直接成本按各业务结构归集，责任中心口径确认后调整。</div>') +
+      '</div><div class="np-layout">' +
+      card('s12', '商品分析', '', finFilterHTML('product', finProductBiz, '商品分析业务类型筛选'), '<div class="np-table-scroll"><table><thead><tr><th>排名</th><th>商品</th><th>业务</th><th>品类</th><th class="n">销量</th><th class="n">销售额</th><th class="n">成本</th><th class="n">毛利</th><th class="n">毛利率</th></tr></thead><tbody>' + productRowsHTML +
+        '<tr class="np-total-row"><td colspan="4"><b>合计（' + productList.length + ' 个商品）</b></td><td class="n"><b>—</b></td><td class="n"><b>¥' + nf(productSales, 2) + '万</b></td><td class="n"><b>¥' + nf(productCost, 2) + '万</b></td><td class="n"><b>¥' + nf(productProfit, 2) + '万</b></td><td class="n"><b>' + productMargin.toFixed(1) + '%</b></td></tr>' +
+        '</tbody></table></div>' + productCallout) +
       '</div></div>' +
       '<div class="np-fin-sec" data-finsec="exp">' +
       '<div class="np-layout">' +
@@ -3122,7 +3225,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     root.querySelectorAll('.fin-filter-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var listKey = btn.getAttribute('data-fin-list'), biz = btn.getAttribute('data-fin-biz');
-        if (listKey === 'brand') finBrandBiz = biz; else if (listKey === 'store') finStoreBiz = biz;
+        if (listKey === 'brand') finBrandBiz = biz; else if (listKey === 'store') finStoreBiz = biz; else if (listKey === 'product') finProductBiz = biz;
         var keepScroll = root.scrollTop;
         openPage('finance', true);
         root.scrollTop = keepScroll;
@@ -3341,7 +3444,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   function openPage(key, keepScroll) {
     if (!renderers[key]) return;
     var prevKey = activeKey;
-    if (key === 'finance' && prevKey !== 'finance') { finTab = 'rev'; finBrandBiz = 'all'; finStoreBiz = 'all'; }
+    if (key === 'finance' && prevKey !== 'finance') { finTab = 'rev'; finBrandBiz = 'all'; finStoreBiz = 'all'; finProductBiz = 'all'; }
     activeKey = key;
     try { renderers[key](); applyScope(key); applyModWarn(root, key); } catch (e) {
       activeKey = prevKey; root.innerHTML = '<div class="np-wrap"><div class="np-card"><h2 class="np-alert-title">这个页面暂时无法打开</h2><p class="np-note">请检查浏览器控制台中的脚本错误。</p></div></div>'; if (window.console && console.error) console.error(e); return; }
