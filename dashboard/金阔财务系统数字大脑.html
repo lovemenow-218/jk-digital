@@ -826,6 +826,13 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-finance .fin-filter-btn:hover { color:#eafaff; border-color:rgba(var(--ac-rgb),.55); }
 .np-finance .fin-filter-btn.on { color:var(--ac); border-color:rgba(var(--ac-rgb),.72); background:rgba(var(--ac-rgb),.15); font-weight:700; box-shadow:0 0 10px rgba(var(--ac-rgb),.12); }
 .np-finance .fin-filter-btn:focus-visible { outline:1px solid var(--ac); outline-offset:2px; }
+.np-finance .fin-product-filters { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:6px 9px; }
+.np-finance .fin-store-picker { position:relative; display:inline-flex; align-items:center; gap:6px; color:#7da8c6; font-size:10px; font-weight:600; white-space:nowrap; }
+.np-finance .fin-store-picker::after { content:'▾'; position:absolute; right:9px; top:50%; transform:translateY(-50%); color:#8ab6d2; font-size:9px; pointer-events:none; }
+.np-finance .fin-store-select { appearance:none; -webkit-appearance:none; height:26px; max-width:220px; padding:0 24px 0 10px; border:1px solid rgba(var(--ac-rgb),.24); border-radius:999px; background:rgba(var(--ac-rgb),.045); color:#b6dbf1; font-family:inherit; font-size:10.5px; font-weight:600; line-height:24px; cursor:pointer; text-overflow:ellipsis; outline:none; transition:border-color .16s,color .16s,background .16s; }
+.np-finance .fin-store-select:hover { color:#eafaff; border-color:rgba(var(--ac-rgb),.55); }
+.np-finance .fin-store-select:focus-visible { border-color:var(--ac); outline:1px solid var(--ac); outline-offset:2px; }
+.np-finance .fin-store-select option, .np-finance .fin-store-select optgroup { color:#d7effc; background:#071a38; }
 .np-fin-sec[data-finsec="rev"] .np-total-row td, .np-fin-sec[data-finsec="cost"] .np-total-row td { border-top:1px solid rgba(var(--ac-rgb),.36); background:rgba(var(--ac-rgb),.05); color:#eafaff; font-weight:600; }
 .np-check-list { display:flex; flex-direction:column; gap:6px; margin-top:2px; }
 .np-check-line { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:10.6px; padding:5px 0; border-bottom:1px dashed rgba(var(--ac-rgb),.1); }
@@ -2971,7 +2978,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
 
   /* ===== 集团 02 财务中心 ===== */
   var finTab = 'rev';
-  var finBrandBiz = 'all', finStoreBiz = 'all', finProductBiz = 'all';
+  var finBrandBiz = 'all', finStoreBiz = 'all', finProductBiz = 'all', finProductStore = 'all';
   /* 商品分析原型样例：商品名称 / 业务 / 品类 / 规格 / 销量 / 销售额(万元) / 成本(万元) */
   var FIN_PRODUCTS = [
     ['精酿啤酒·IPA', '酒吧', '酒水', '500ml/杯', '1,286 杯', 28.60, 10.90],
@@ -3122,9 +3129,48 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var costTrendDelta = costTrend[costTrend.length - 1] - costTrend[0];
     var allProductRows = FIN_PRODUCTS.map(function (p) {
       var sales = p[5], cost = p[6], profit = round2(sales - cost);
-      return { name: p[0], biz: p[1], cat: p[2], spec: p[3], qty: p[4], sales: sales, cost: cost, profit: profit, margin: sales ? profit / sales * 100 : 0 };
+      return { name: p[0], biz: p[1], cat: p[2], spec: p[3], qty: p[4], qtyNum: parseFloat(String(p[4]).replace(/,/g, '')), qtyUnit: String(p[4]).replace(/^[\d,.\s]+/, ''), sales: sales, cost: cost, profit: profit, margin: sales ? profit / sales * 100 : 0 };
     }).sort(function (a, b) { return b.sales - a.sales; });
-    var productList = finProductBiz === 'all' ? allProductRows : allProductRows.filter(function (g) { return g.biz === finProductBiz; });
+    var productStoresByBiz = {}, productStoreRevByBiz = {};
+    allStores.forEach(function (st) {
+      if (!productStoresByBiz[st.biz]) { productStoresByBiz[st.biz] = []; productStoreRevByBiz[st.biz] = 0; }
+      productStoresByBiz[st.biz].push(st);
+      productStoreRevByBiz[st.biz] += st.rev;
+    });
+    Object.keys(productStoresByBiz).forEach(function (biz) {
+      productStoresByBiz[biz].sort(function (a, b) { return b.rev - a.rev; });
+    });
+    var productByStore = {};
+    allStores.forEach(function (st) { productByStore[st.name] = []; });
+    allProductRows.forEach(function (g) {
+      var bizStores = productStoresByBiz[g.biz] || [], bizRevTotal = productStoreRevByBiz[g.biz] || 0;
+      var allocSales = 0, allocCost = 0, allocQty = 0;
+      bizStores.forEach(function (st, idx) {
+        var sales, cost, qty, share = bizRevTotal ? st.rev / bizRevTotal : 0;
+        if (idx === bizStores.length - 1) {
+          sales = round2(g.sales - allocSales);
+          cost = round2(g.cost - allocCost);
+          qty = g.qtyNum - allocQty;
+        } else {
+          sales = round2(g.sales * share);
+          cost = round2(g.cost * share);
+          qty = Math.round(g.qtyNum * share);
+          allocSales = round2(allocSales + sales);
+          allocCost = round2(allocCost + cost);
+          allocQty += qty;
+        }
+        var storeProfit = round2(sales - cost);
+        productByStore[st.name].push({ name: g.name, biz: g.biz, cat: g.cat, spec: g.spec, qty: nf(qty, 0) + ' ' + g.qtyUnit, sales: sales, cost: cost, profit: storeProfit, margin: sales ? storeProfit / sales * 100 : 0 });
+      });
+    });
+    var productScopeStore = null;
+    if (finProductStore !== 'all') {
+      productScopeStore = allStores.filter(function (st) { return st.name === finProductStore; })[0] || null;
+      if (productScopeStore) finProductBiz = productScopeStore.biz; else finProductStore = 'all';
+    }
+    var productList = productScopeStore
+      ? productByStore[productScopeStore.name].slice().sort(function (a, b) { return b.sales - a.sales; })
+      : (finProductBiz === 'all' ? allProductRows : allProductRows.filter(function (g) { return g.biz === finProductBiz; }));
     var productSales = round2(productList.reduce(function (a, g) { return a + g.sales; }, 0));
     var productCost = round2(productList.reduce(function (a, g) { return a + g.cost; }, 0));
     var productProfit = round2(productSales - productCost);
@@ -3132,11 +3178,30 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var productRowsHTML = productList.length ? productList.map(function (g, i) {
       var cls = g.margin < 25 ? 'bad' : (g.margin < 40 ? 'warn' : 'good');
       return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(g.name) + '</b><small>' + esc(g.spec) + '</small></td><td>' + esc(g.biz) + '</td><td>' + esc(g.cat) + '</td><td class="n">' + esc(g.qty) + '</td><td class="n">¥' + nf(g.sales, 2) + '万</td><td class="n">¥' + nf(g.cost, 2) + '万</td><td class="n">¥' + nf(g.profit, 2) + '万</td><td class="n ' + cls + '">' + g.margin.toFixed(1) + '%</td></tr>';
-    }).join('') : '<tr><td colspan="9" style="text-align:center;color:#7ea7c5">该业务类型暂无商品数据</td></tr>';
+    }).join('') : '<tr><td colspan="9" style="text-align:center;color:#7ea7c5">' + (productScopeStore ? '该门店暂无商品数据' : '该业务类型暂无商品数据') + '</td></tr>';
     var lowMarginRows = productList.filter(function (g) { return g.margin < 40; }).sort(function (a, b) { return a.margin - b.margin; });
-    var productCallout = lowMarginRows.length
-      ? '<div class="np-callout warn">当前筛选范围毛利率低于 40.0% 的商品共 ' + lowMarginRows.length + ' 个，最低为 ' + esc(lowMarginRows[0].name) + '（' + lowMarginRows[0].margin.toFixed(1) + '%）。列表为原型样例（共 ' + FIN_PRODUCTS.length + ' 个），销售额与成本为模拟数据，接入商品主数据后按全量展示。</div>'
-      : '<div class="np-callout">当前筛选范围商品毛利率均不低于 40.0%。列表为原型样例（共 ' + FIN_PRODUCTS.length + ' 个），销售额与成本为模拟数据，接入商品主数据后按全量展示。</div>';
+    var lowMarginText = lowMarginRows.length
+      ? '当前筛选范围毛利率低于 40.0% 的商品共 ' + lowMarginRows.length + ' 个，最低为 ' + esc(lowMarginRows[0].name) + '（' + lowMarginRows[0].margin.toFixed(1) + '%）。'
+      : '当前筛选范围商品毛利率均不低于 40.0%。';
+    var productSourceNote = productScopeStore
+      ? '当前为 ' + esc(productScopeStore.biz) + ' · ' + esc(productScopeStore.name) + ' 的门店口径：按门店营业收入占比，将业务级商品样例分摊到门店，销量/销售额/成本均为模拟分摊值，接入门店商品明细后替换。'
+      : '列表为原型样例（全库 ' + FIN_PRODUCTS.length + ' 个商品，当前展示 ' + productList.length + ' 个），销售额与成本为模拟数据，接入商品主数据后按全量展示。';
+    var productCallout = '<div class="np-callout' + (lowMarginRows.length ? ' warn' : '') + '">' + lowMarginText + productSourceNote + '</div>';
+    var productStoreOptions = '<option value="all"' + (finProductStore === 'all' ? ' selected' : '') + '>' + (finProductBiz === 'all' ? '全部门店（' + allStores.length + ' 家）' : '全部门店（' + (productStoresByBiz[finProductBiz] || []).length + ' 家）') + '</option>';
+    if (finProductBiz === 'all') {
+      DATA_REF.regions.forEach(function (r) {
+        var stores = productStoresByBiz[r.name] || [];
+        if (!stores.length) return;
+        productStoreOptions += '<optgroup label="' + esc(r.name) + '">' + stores.map(function (st) {
+          return '<option value="' + esc(st.name) + '"' + (finProductStore === st.name ? ' selected' : '') + '>' + esc(st.name) + '</option>';
+        }).join('') + '</optgroup>';
+      });
+    } else {
+      (productStoresByBiz[finProductBiz] || []).forEach(function (st) {
+        productStoreOptions += '<option value="' + esc(st.name) + '"' + (finProductStore === st.name ? ' selected' : '') + '>' + esc(st.name) + '</option>';
+      });
+    }
+    var productFiltersHTML = '<div class="fin-product-filters">' + finFilterHTML('product', finProductBiz, '商品分析业务类型筛选') + '<label class="fin-store-picker"><span>门店</span><select class="fin-store-select" aria-label="商品分析门店筛选">' + productStoreOptions + '</select></label></div>';
     var body = hero('集团入口 02 / 财务分析与管理驾驶舱', '财务中心', '营业收入、成本费用、经营费用、经营利润、现金流与经营目标分模块查看。管理口径服务经营诊断，不替代会计入账。') +
       tabsHTML +
       '<div class="np-fin-sec on" data-finsec="rev">' +
@@ -3193,7 +3258,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         '<tr class="np-total-row"><td><b>合计</b></td><td class="n"><b>¥' + nf(finRevWan, 2) + '万</b></td><td class="n"><b>¥' + nf(finDirectCost, 2) + '万</b></td><td class="n"><b>' + (finDirectCost / finRevWan * 100).toFixed(1) + '%</b></td><td class="n"><b>¥' + nf(finContribution, 2) + '万</b></td><td class="n"><b>¥' + nf(finOpExpense, 2) + '万</b></td><td class="n"><b>¥' + nf(finProfit, 2) + '万</b></td><td class="n"><b>' + (finProfit / finRevWan * 100).toFixed(1) + '%</b></td></tr>' +
         '</tbody></table></div><div class="np-callout">经营费用按营业收入占比分摊到业务，用于横向对比；直接成本按各业务结构归集，责任中心口径确认后调整。</div>') +
       '</div><div class="np-layout">' +
-      card('s12', '商品分析', '', finFilterHTML('product', finProductBiz, '商品分析业务类型筛选'), '<div class="np-table-scroll"><table><thead><tr><th>排名</th><th>商品</th><th>业务</th><th>品类</th><th class="n">销量</th><th class="n">销售额</th><th class="n">成本</th><th class="n">毛利</th><th class="n">毛利率</th></tr></thead><tbody>' + productRowsHTML +
+      card('s12', '商品分析', '', productFiltersHTML, '<div class="np-table-scroll"><table><thead><tr><th>排名</th><th>商品</th><th>业务</th><th>品类</th><th class="n">销量</th><th class="n">销售额</th><th class="n">成本</th><th class="n">毛利</th><th class="n">毛利率</th></tr></thead><tbody>' + productRowsHTML +
         '<tr class="np-total-row"><td colspan="4"><b>合计（' + productList.length + ' 个商品）</b></td><td class="n"><b>—</b></td><td class="n"><b>¥' + nf(productSales, 2) + '万</b></td><td class="n"><b>¥' + nf(productCost, 2) + '万</b></td><td class="n"><b>¥' + nf(productProfit, 2) + '万</b></td><td class="n"><b>' + productMargin.toFixed(1) + '%</b></td></tr>' +
         '</tbody></table></div>' + productCallout) +
       '</div></div>' +
@@ -3225,11 +3290,34 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     root.querySelectorAll('.fin-filter-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var listKey = btn.getAttribute('data-fin-list'), biz = btn.getAttribute('data-fin-biz');
-        if (listKey === 'brand') finBrandBiz = biz; else if (listKey === 'store') finStoreBiz = biz; else if (listKey === 'product') finProductBiz = biz;
+        if (listKey === 'brand') finBrandBiz = biz;
+        else if (listKey === 'store') finStoreBiz = biz;
+        else if (listKey === 'product') {
+          if (finProductBiz !== biz) {
+            finProductBiz = biz;
+            if (finProductStore !== 'all') {
+              var currentStore = allStores.filter(function (st) { return st.name === finProductStore; })[0];
+              if (!currentStore || biz === 'all' || currentStore.biz !== biz) finProductStore = 'all';
+            }
+          }
+        }
         var keepScroll = root.scrollTop;
         openPage('finance', true);
         root.scrollTop = keepScroll;
       });
+    });
+    var productStoreSelect = root.querySelector('.fin-store-select');
+    if (productStoreSelect) productStoreSelect.addEventListener('change', function () {
+      var selected = productStoreSelect.value;
+      if (selected === 'all') finProductStore = 'all';
+      else {
+        var pickedStore = allStores.filter(function (st) { return st.name === selected; })[0];
+        if (pickedStore) { finProductStore = pickedStore.name; finProductBiz = pickedStore.biz; }
+        else finProductStore = 'all';
+      }
+      var keepScroll = root.scrollTop;
+      openPage('finance', true);
+      root.scrollTop = keepScroll;
     });
   }
 
@@ -3444,7 +3532,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   function openPage(key, keepScroll) {
     if (!renderers[key]) return;
     var prevKey = activeKey;
-    if (key === 'finance' && prevKey !== 'finance') { finTab = 'rev'; finBrandBiz = 'all'; finStoreBiz = 'all'; finProductBiz = 'all'; }
+    if (key === 'finance' && prevKey !== 'finance') { finTab = 'rev'; finBrandBiz = 'all'; finStoreBiz = 'all'; finProductBiz = 'all'; finProductStore = 'all'; }
     activeKey = key;
     try { renderers[key](); applyScope(key); applyModWarn(root, key); } catch (e) {
       activeKey = prevKey; root.innerHTML = '<div class="np-wrap"><div class="np-card"><h2 class="np-alert-title">这个页面暂时无法打开</h2><p class="np-note">请检查浏览器控制台中的脚本错误。</p></div></div>'; if (window.console && console.error) console.error(e); return; }
