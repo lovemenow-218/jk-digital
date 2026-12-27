@@ -989,6 +989,9 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-finance .np-callout { padding-right:72px; }
 .np-fin-sec[data-finsec="exp"] .np-table-scroll th:last-child, .np-fin-sec[data-finsec="exp"] .np-table-scroll td:last-child { padding-right:58px; }
 .np-fin-sec[data-finsec="exp"] .np-tagline { padding-top:0; white-space:normal; }
+.np-fin-sec[data-finsec="exp"] .fin-exp-table th, .np-fin-sec[data-finsec="exp"] .fin-exp-table td { padding-left:5px; padding-right:5px; font-size:10.9px; }
+.np-fin-sec[data-finsec="exp"] .fin-exp-table th { font-size:10.3px; }
+.np-fin-sec[data-finsec="exp"] .fin-exp-table td small { font-size:8.9px; }
 @media (max-width:900px) {
   .fin-brief { grid-template-columns:1fr; }
   .fin-aging-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -3229,7 +3232,8 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   var finTab = 'rev';
   var finBrandBiz = 'all', finStoreBiz = 'all', finProductBiz = 'all', finProductStore = 'all', finProfitBrandBiz = 'all', finProfitStoreBiz = 'all';
   var finProductCat = 'all', finProductSearch = '', finProductSort = 'sales_desc';
-  var finGoalBrandBiz = 'all', finGoalStoreBiz = 'all';
+    var finGoalBrandBiz = 'all', finGoalStoreBiz = 'all';
+    var finExpBrandBiz = 'all', finExpStoreBiz = 'all';
   /* 经营目标：固定目标版本（单位 0.01 万元）；基准营收取页面加载时的原表数据，后续销售入账只改变实际达成 */
   var FIN_GOAL_TOTAL_UNITS = 433900; /* 月度收入目标 4,339.00 万元 */
   var FIN_GOAL_PROFIT_WAN = 820.00;
@@ -3942,6 +3946,73 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var expStoreTableHTML = '<div class="np-table-scroll"><table><thead><tr><th>排名</th><th>门店</th><th>业务</th><th class="n">经营利润</th><th class="n">人工费用</th><th class="n">投产比</th></tr></thead><tbody>' + finStoreLaborRowsHTML + '</tbody></table></div>' +
       '<div class="np-callout warn">人工投产比 = 门店经营利润（按业务利润率测算）÷ 分摊人工费用（按营收与规模效率模拟）；当前模型下共 ' + finStoreLaborBelow1 + ' 家低于 1.00，仅列最低 6 家供单店复核，不代表真实门店盈亏。</div>';
 
+    /* ===== 经营费用：品牌、门店全量列表（与分业务同一分摊模型：人工/其他按营收、租金按门店数） ===== */
+    var finExpBrandAll = [], finExpStoreAll = [];
+    finExpenseBizRows.forEach(function (bizRow, bi) {
+      var liveRegion = DATA_REF.regions[bi];
+      if (!liveRegion) return;
+      var brandRows = liveRegion.brands || [];
+      var brandRevSum = brandRows.reduce(function (a, b) { return a + parseNum(b.revenue); }, 0);
+      var brandStoresSum = brandRows.reduce(function (a, b) { return a + (b.stores ? b.stores.length : (b.storeCount || 0)); }, 0);
+      var usedLabor = 0, usedRent = 0, usedOther = 0;
+      brandRows.forEach(function (b, gi) {
+        var lastBrand = gi === brandRows.length - 1;
+        var bRev = parseNum(b.revenue), bRevWan = bRev / 10000;
+        var bStores = b.stores ? b.stores.length : (b.storeCount || 0);
+        var bLabor = lastBrand ? round2(bizRow.labor - usedLabor) : round2(bizRow.labor * (brandRevSum ? bRev / brandRevSum : 0));
+        var bRent = lastBrand ? round2(bizRow.rent - usedRent) : round2(bizRow.rent * (brandStoresSum ? bStores / brandStoresSum : 0));
+        var bOther = lastBrand ? round2(bizRow.other - usedOther) : round2(bizRow.other * (brandRevSum ? bRev / brandRevSum : 0));
+        if (!lastBrand) { usedLabor = round2(usedLabor + bLabor); usedRent = round2(usedRent + bRent); usedOther = round2(usedOther + bOther); }
+        var bTotal = round2(bLabor + bRent + bOther);
+        var bRate = bRevWan ? bTotal / bRevWan * 100 : 0;
+        finExpBrandAll.push({ name: b.name, biz: bizRow.name, stores: bStores, rev: bRevWan, labor: bLabor, rent: bRent, other: bOther, total: bTotal, rate: bRate, diff: bRate - bizRow.rate });
+        var storeRows = b.stores || [];
+        var sRevSum = storeRows.reduce(function (a, st) { return a + parseNum(st.revenue); }, 0);
+        var sCount = storeRows.length || 1;
+        var sUsedLabor = 0, sUsedRent = 0, sUsedOther = 0;
+        storeRows.forEach(function (st, si) {
+          var lastStore = si === storeRows.length - 1;
+          var sRev = parseNum(st.revenue), sRevWan = sRev / 10000;
+          var sLabor = lastStore ? round2(bLabor - sUsedLabor) : round2(bLabor * (sRevSum ? sRev / sRevSum : 0));
+          var sRent = lastStore ? round2(bRent - sUsedRent) : round2(bRent / sCount);
+          var sOther = lastStore ? round2(bOther - sUsedOther) : round2(bOther * (sRevSum ? sRev / sRevSum : 0));
+          if (!lastStore) { sUsedLabor = round2(sUsedLabor + sLabor); sUsedRent = round2(sUsedRent + sRent); sUsedOther = round2(sUsedOther + sOther); }
+          var sTotal = round2(sLabor + sRent + sOther);
+          var sRate = sRevWan ? sTotal / sRevWan * 100 : 0;
+          finExpStoreAll.push({ name: st.name, brand: b.name, biz: bizRow.name, city: st.city || '', rev: sRevWan, labor: sLabor, rent: sRent, other: sOther, total: sTotal, rate: sRate, diff: sRate - bizRow.rate });
+        });
+      });
+    });
+    var finExpBrandSorted = finExpBrandAll.slice().sort(function (a, b) { return b.total - a.total || b.rev - a.rev; });
+    var finExpStoreSorted = finExpStoreAll.slice().sort(function (a, b) { return b.total - a.total || b.rev - a.rev; });
+    var finExpBrandList = finExpBrandBiz === 'all' ? finExpBrandSorted : finExpBrandSorted.filter(function (b) { return b.biz === finExpBrandBiz; });
+    var finExpStoreList = finExpStoreBiz === 'all' ? finExpStoreSorted : finExpStoreSorted.filter(function (s) { return s.biz === finExpStoreBiz; });
+    function finSumExp(list) {
+      var t = { stores: 0, rev: 0, labor: 0, rent: 0, other: 0, total: 0 };
+      list.forEach(function (x) { t.stores += x.stores || 0; t.rev += x.rev; t.labor += x.labor; t.rent += x.rent; t.other += x.other; t.total += x.total; });
+      t.rev = round2(t.rev); t.labor = round2(t.labor); t.rent = round2(t.rent); t.other = round2(t.other); t.total = round2(t.total);
+      t.rate = t.rev ? t.total / t.rev * 100 : 0;
+      return t;
+    }
+    var finExpBrandTotals = finSumExp(finExpBrandList);
+    var finExpStoreTotals = finSumExp(finExpStoreList);
+    var finExpBrandShare = finOpExpense ? finExpBrandTotals.total / finOpExpense * 100 : 0;
+    var finExpStoreShare = finOpExpense ? finExpStoreTotals.total / finOpExpense * 100 : 0;
+    var finExpBrandRowsHTML = finExpBrandList.length ? finExpBrandList.map(function (b, i) {
+      var rateCls = b.diff > 2 ? 'warn' : (b.diff <= -2 ? 'good' : '');
+      return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(b.name) + '</b></td><td>' + esc(b.biz) + '</td><td class="n">' + b.stores + '</td><td class="n">¥' + nf(b.rev, 2) + '万</td><td class="n fin-derived">¥' + nf(b.labor, 2) + '万</td><td class="n fin-derived">¥' + nf(b.rent, 2) + '万</td><td class="n fin-derived">¥' + nf(b.other, 2) + '万</td><td class="n">¥' + nf(b.total, 2) + '万</td><td class="n ' + rateCls + '">' + b.rate.toFixed(1) + '%<small>较业务 ' + (b.diff >= 0 ? '+' : '−') + Math.abs(b.diff).toFixed(1) + ' 点</small></td></tr>';
+    }).join('') : '<tr><td colspan="10" style="text-align:center;color:#7ea7c5">该业务类型暂无品牌数据</td></tr>';
+    var finExpBrandTableHTML = '<div class="np-table-scroll"><table class="fin-exp-table"><thead><tr><th>排名</th><th>品牌</th><th>业务</th><th class="n">门店数</th><th class="n">营业收入</th><th class="n fin-derived-th">人工费用</th><th class="n fin-derived-th">租金场地</th><th class="n fin-derived-th">其他费用</th><th class="n">经营费用合计</th><th class="n">费用率 / 较业务</th></tr></thead><tbody>' + finExpBrandRowsHTML +
+      '<tr class="np-total-row"><td colspan="3"><b>合计</b></td><td class="n"><b>' + finExpBrandTotals.stores + '</b></td><td class="n"><b>¥' + nf(finExpBrandTotals.rev, 2) + '万</b></td><td class="n"><b>¥' + nf(finExpBrandTotals.labor, 2) + '万</b></td><td class="n"><b>¥' + nf(finExpBrandTotals.rent, 2) + '万</b></td><td class="n"><b>¥' + nf(finExpBrandTotals.other, 2) + '万</b></td><td class="n"><b>¥' + nf(finExpBrandTotals.total, 2) + '万</b></td><td class="n"><b>' + finExpBrandTotals.rate.toFixed(1) + '%</b><small>整体费用率</small></td></tr></tbody></table></div>' +
+      '<div class="np-callout">当前范围 ' + finExpBrandList.length + ' 个品牌：经营费用合计 ¥' + nf(finExpBrandTotals.total, 2) + '万，占集团经营费用 ' + finExpBrandShare.toFixed(1) + '%。分摊与分业务同口径：人工费用与其他费用按品牌营业收入占比、租金场地按品牌门店数占比分摊，同组尾差计入末项。费用率标黄为高于所属业务均值 2 个点以上。原型测算，不代表真实责任中心决算。</div>';
+    var finExpStoreRowsHTML = finExpStoreList.length ? finExpStoreList.map(function (s, i) {
+      var rateCls = s.diff > 2 ? 'warn' : (s.diff <= -2 ? 'good' : '');
+      return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(s.name) + '</b></td><td>' + esc(s.brand) + '</td><td>' + esc(s.biz) + '</td><td>' + esc(s.city) + '</td><td class="n">¥' + nf(s.rev, 2) + '万</td><td class="n fin-derived">¥' + nf(s.labor, 2) + '万</td><td class="n fin-derived">¥' + nf(s.rent, 2) + '万</td><td class="n fin-derived">¥' + nf(s.other, 2) + '万</td><td class="n">¥' + nf(s.total, 2) + '万</td><td class="n ' + rateCls + '">' + s.rate.toFixed(1) + '%<small>较业务 ' + (s.diff >= 0 ? '+' : '−') + Math.abs(s.diff).toFixed(1) + ' 点</small></td></tr>';
+    }).join('') : '<tr><td colspan="11" style="text-align:center;color:#7ea7c5">该业务类型暂无门店数据</td></tr>';
+    var finExpStoreTableHTML = '<div class="np-table-scroll"><table class="fin-exp-table"><thead><tr><th>排名</th><th>门店</th><th>品牌</th><th>业务</th><th>城市</th><th class="n">营业收入</th><th class="n fin-derived-th">人工费用</th><th class="n fin-derived-th">租金场地</th><th class="n fin-derived-th">其他费用</th><th class="n">经营费用合计</th><th class="n">费用率 / 较业务</th></tr></thead><tbody>' + finExpStoreRowsHTML +
+      '<tr class="np-total-row"><td colspan="5"><b>合计</b></td><td class="n"><b>¥' + nf(finExpStoreTotals.rev, 2) + '万</b></td><td class="n"><b>¥' + nf(finExpStoreTotals.labor, 2) + '万</b></td><td class="n"><b>¥' + nf(finExpStoreTotals.rent, 2) + '万</b></td><td class="n"><b>¥' + nf(finExpStoreTotals.other, 2) + '万</b></td><td class="n"><b>¥' + nf(finExpStoreTotals.total, 2) + '万</b></td><td class="n"><b>' + finExpStoreTotals.rate.toFixed(1) + '%</b><small>整体费用率</small></td></tr></tbody></table></div>' +
+      '<div class="np-callout">当前范围 ' + finExpStoreList.length + ' 家门店：经营费用合计 ¥' + nf(finExpStoreTotals.total, 2) + '万，占集团经营费用 ' + finExpStoreShare.toFixed(1) + '%。门店人工费用与其他费用按营业收入占比分摊，租金场地在品牌内各店均分（单店租金样例模型）；同组尾差计入末项。费用率标黄为高于所属业务均值 2 个点以上；原型测算，不代表单店真实费用。</div>';
+
     /* ===== 现金流页：三张原模块保留 + 预测/到期/账龄与现金质量 ===== */
     var finMaturitySum = FIN_MATURITY_WALL.reduce(function (a, b) { return a + b; }, 0);
     var finMaturityOperating = round2(finMaturitySum - FIN_SHORT_DEBT);
@@ -4114,6 +4185,12 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '<div class="np-layout">' +
       card('s7', '分业务经营费用', '经营费用 / 业务与门店口径', pill('分摊测算', 'warn'), expBizTableHTML) +
       card('s5', '人工效率异常门店', '人工投产比 < 1.00 · 测算样例', pill('测算', 'warn'), expStoreTableHTML) +
+      '</div>' +
+      '<div class="np-layout">' +
+      card('s12', '品牌经营费用', '经营费用 / 品牌分摊口径', pill('原型分摊', 'warn') + finFilterHTML('expbrand', finExpBrandBiz, '品牌经营费用业务类型筛选'), finExpBrandTableHTML) +
+      '</div>' +
+      '<div class="np-layout">' +
+      card('s12', '门店经营费用', '经营费用 / 门店分摊口径', pill('原型分摊', 'warn') + finFilterHTML('expstore', finExpStoreBiz, '门店经营费用业务类型筛选'), finExpStoreTableHTML) +
       '</div></div>' +
             '<div class="np-fin-sec" data-finsec="profit">' +
       '<div class="np-layout">' +
@@ -4215,6 +4292,8 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         else if (listKey === 'pstore') finProfitStoreBiz = biz;
         else if (listKey === 'gbrand') finGoalBrandBiz = biz;
         else if (listKey === 'gstore') finGoalStoreBiz = biz;
+        else if (listKey === 'expbrand') finExpBrandBiz = biz;
+        else if (listKey === 'expstore') finExpStoreBiz = biz;
         else if (listKey === 'product') {
           if (finProductBiz !== biz) {
             finProductBiz = biz;
@@ -4504,7 +4583,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   function openPage(key, keepScroll) {
     if (!renderers[key]) return;
     var prevKey = activeKey;
-    if (key === 'finance' && prevKey !== 'finance') { finTab = 'rev'; finBrandBiz = 'all'; finStoreBiz = 'all'; finProductBiz = 'all'; finProductStore = 'all'; finProductCat = 'all'; finProductSearch = ''; finProductSort = 'sales_desc'; finProfitBrandBiz = 'all'; finProfitStoreBiz = 'all'; finGoalBrandBiz = 'all'; finGoalStoreBiz = 'all'; }
+    if (key === 'finance' && prevKey !== 'finance') { finTab = 'rev'; finBrandBiz = 'all'; finStoreBiz = 'all'; finProductBiz = 'all'; finProductStore = 'all'; finProductCat = 'all'; finProductSearch = ''; finProductSort = 'sales_desc'; finProfitBrandBiz = 'all'; finProfitStoreBiz = 'all'; finGoalBrandBiz = 'all'; finGoalStoreBiz = 'all'; finExpBrandBiz = 'all'; finExpStoreBiz = 'all'; }
     activeKey = key;
     try { renderers[key](); applyScope(key); applyModWarn(root, key); } catch (e) {
       activeKey = prevKey; root.innerHTML = '<div class="np-wrap"><div class="np-card"><h2 class="np-alert-title">这个页面暂时无法打开</h2><p class="np-note">请检查浏览器控制台中的脚本错误。</p></div></div>'; if (window.console && console.error) console.error(e); return; }
