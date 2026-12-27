@@ -1224,6 +1224,212 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-mod-warn em { font-style:normal; font-weight:700; flex:0 0 auto; }
 .np-mod-warn b { flex:0 0 auto; color:#fff; }
 .np-mod-warn span { margin-left:auto; color:rgba(213,234,248,.62); font-size:11px; }
+/* ===== 四业态统一八大经营模块（经营大屏） ===== */
+.np-op8 .op8-sample-bar { display:flex; align-items:flex-start; gap:8px; margin-top:9px; padding:7px 11px; border:1px dashed rgba(var(--ac-rgb),.28); border-radius:7px; background:rgba(5,21,47,.58); color:#8fb8d4; font-size:10.6px; line-height:1.6; }
+.np-op8 .op8-sample-bar > b { flex:0 0 auto; padding:0 7px; border:1px solid rgba(255,216,138,.34); border-radius:4px; background:rgba(69,48,15,.32); color:#ffe0a1; font-size:9.5px; line-height:19px; font-weight:600; letter-spacing:.3px; white-space:nowrap; }
+.np-op8 .np-kpis { margin-top:10px; }
+.np-op8 .op8-mod { margin-top:11px; padding:15px 18px 13px; scroll-margin-top:10px; }
+.np-op8 .op8-mod .np-card-h { align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:11px; }
+.op8-title { display:flex; align-items:center; gap:11px; min-width:0; }
+.op8-no { flex:0 0 auto; display:inline-flex; width:38px; height:38px; align-items:center; justify-content:center; border-radius:9px; background:linear-gradient(145deg,rgba(var(--ac-rgb),.20),rgba(var(--ac-rgb),.055)); border:1px solid rgba(var(--ac-rgb),.36); color:var(--ac); font-size:15px; font-weight:800; letter-spacing:.4px; box-shadow:inset 0 0 14px rgba(var(--ac-rgb),.06); font-variant-numeric:tabular-nums; }
+.op8-title .np-kicker { margin-bottom:3px; font-size:9.2px; letter-spacing:1.05px; }
+.np-op8 .op8-title h3 { font-size:clamp(16px,1.15vw,19px); line-height:1.25; letter-spacing:.85px; }
+.op8-head-meta { margin-left:auto; display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:6px; }
+.op8-tag { display:inline-flex; align-items:center; height:22px; padding:0 8px; border:1px solid rgba(var(--ac-rgb),.24); border-radius:4px; color:#a5cfe8; background:rgba(var(--ac-rgb),.05); font-size:10px; white-space:nowrap; }
+.np-op8 .np-mod-badge { margin-left:2px; }
+.np-op8 .np-mod-warn { margin:-2px 0 11px; padding:8px 11px; font-size:11.4px; }
+.np-op8 .op8-action { display:flex; align-items:flex-start; gap:9px; margin-top:11px; padding-top:9px; border-top:1px dashed rgba(var(--ac-rgb),.16); color:#97bfd8; font-size:10.5px; line-height:1.6; }
+.op8-action > span { flex:0 0 auto; padding:1px 7px; border:1px solid rgba(var(--ac-rgb),.24); border-radius:4px; background:rgba(var(--ac-rgb),.10); color:var(--ac); font-size:9.5px; font-weight:700; letter-spacing:.4px; }
+.op8-action p { margin:0; }
+.op8-side { min-width:0; display:flex; flex-direction:column; gap:8px; }
+.op8-hero-facts, .op8-side-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+.op8-side .np-callout { margin-top:0; }
+.op8-facts-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+.op8-inline-facts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+.op8-inline-fact { min-width:0; padding:6px 8px; border:1px solid rgba(var(--ac-rgb),.1); border-radius:6px; background:rgba(var(--ac-rgb),.035); }
+.op8-inline-fact span { display:block; color:#7da7c4; font-size:9.3px; line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.op8-inline-fact b { display:block; margin-top:2px; color:#e3f7ff; font-size:12.5px; line-height:1.35; font-weight:650; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
+.op8-inline-fact b.good { color:#7dffef; } .op8-inline-fact b.warn { color:#ffd88a; } .op8-inline-fact b.bad { color:#ff8a98; }
+.op8-total-row td { background:rgba(var(--ac-rgb),.055); color:#eafaff; font-weight:600; border-top:1px solid rgba(var(--ac-rgb),.16); }
+.np-op8 .np-tag.sample { color:#ffe0a1; border-color:rgba(255,216,138,.4); background:rgba(69,48,15,.38); }
+
+/* 01 营收总览 */
+.op8-overview-grid { display:grid; grid-template-columns:minmax(248px,.95fr) minmax(320px,1.38fr) minmax(252px,.92fr); gap:14px; align-items:stretch; }
+.op8-ov-main { min-width:0; display:flex; flex-direction:column; gap:8px; padding:12px 14px; border:1px solid rgba(var(--ac-rgb),.18); border-radius:8px; background:linear-gradient(140deg,rgba(var(--ac-rgb),.085),rgba(var(--ac-rgb),.022)); }
+.op8-ov-label { display:flex; align-items:center; justify-content:space-between; gap:8px; color:#8bb7d3; font-size:10.5px; }
+.op8-ov-label .op8-tag { height:20px; color:#d9f3ff; border-color:rgba(var(--ac-rgb),.28); background:rgba(var(--ac-rgb),.08); }
+.op8-ov-big { color:var(--ac); font-size:clamp(23px,1.95vw,33px); line-height:1.14; font-weight:800; letter-spacing:.2px; white-space:nowrap; font-variant-numeric:tabular-nums; text-shadow:0 0 20px rgba(var(--ac-rgb),.16); }
+.op8-ov-badges { display:flex; flex-wrap:wrap; gap:6px; }
+.op8-ov-badge { display:inline-flex; align-items:center; min-height:20px; padding:0 7px; border-radius:4px; font-size:10px; white-space:nowrap; }
+.op8-ov-badge.up { color:#7dffef; border:1px solid rgba(125,255,239,.25); background:rgba(125,255,239,.07); }
+.op8-ov-badge.neutral { color:#9fc6df; border:1px solid rgba(var(--ac-rgb),.2); background:rgba(var(--ac-rgb),.045); max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+.op8-goal-box { padding-top:2px; }
+.op8-goal-line { display:flex; justify-content:space-between; align-items:center; gap:8px; color:#9fc6df; font-size:10.5px; }
+.op8-goal-line b { color:#e9faff; font-weight:650; font-variant-numeric:tabular-nums; }
+.op8-goal-line b em { font-style:normal; color:#ffd88a; font-weight:600; font-size:9.8px; }
+.op8-goal-box .np-track { height:6px; margin:5px 0 4px; border-radius:3px; }
+.op8-goal-sub { color:#7099b7; font-size:9.6px; line-height:1.5; }
+.op8-ov-periods { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-top:auto; }
+.op8-ov-period { min-width:0; padding:5px 6px; border:1px solid rgba(var(--ac-rgb),.1); border-radius:5px; background:rgba(var(--ac-rgb),.035); }
+.op8-ov-period span { display:block; color:#7ea7c5; font-size:9px; line-height:1.4; }
+.op8-ov-period b { display:block; margin-top:2px; color:#dff5ff; font-size:10.6px; line-height:1.35; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
+.op8-ov-chart { min-width:0; display:flex; flex-direction:column; padding:8px 9px 0; border:1px solid rgba(var(--ac-rgb),.14); border-radius:8px; background:rgba(4,18,41,.36); }
+.op8-chart-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; color:#7da8c6; font-size:10px; }
+.op8-chart-head > b { color:#c9e8f9; font-size:10.5px; font-weight:600; }
+.op8-legend { display:flex; flex-wrap:wrap; gap:10px; align-items:center; color:#7fa9c6; font-size:9.5px; }
+.op8-legend i { display:inline-block; width:14px; height:3px; margin-right:4px; border-radius:2px; vertical-align:middle; }
+.op8-chart { flex:1; display:flex; align-items:center; min-height:0; }
+.op8-chart svg { display:block; width:100%; height:auto; max-height:220px; }
+.op8-ov-side { min-width:0; display:flex; flex-direction:column; gap:8px; }
+.op8-decomp { padding:7px 9px; border-left:2px solid var(--ac); border-radius:0 5px 5px 0; background:rgba(var(--ac-rgb),.055); color:#a8cee3; font-size:10px; line-height:1.62; }
+.op8-decomp b { color:#e4f7ff; font-weight:600; }
+
+/* 02 商品营收 */
+.op8-mix-grid { display:grid; grid-template-columns:minmax(330px,.82fr) minmax(0,1.38fr); gap:16px; align-items:start; }
+.op8-mix-left { min-width:0; display:flex; flex-direction:column; gap:10px; }
+.op8-mix-left .np-donut { width:132px; height:132px; }
+.op8-mix-left .np-legend { gap:5px; }
+.op8-mix-left .np-legend-row { grid-template-columns:8px minmax(48px,1fr) auto auto; gap:6px; font-size:10.4px; }
+.op8-mix-left .np-legend-row small { font-size:9.2px; }
+.op8-sku-head { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:6px; }
+.op8-sku-head b { color:#dff4ff; font-size:11.5px; font-weight:650; }
+.op8-sku-head span { color:#739dbb; font-size:9.8px; }
+.op8-sku-scroll { max-height:292px; overflow:auto; border:1px solid rgba(var(--ac-rgb),.14); border-radius:7px; background:rgba(4,16,38,.30); scrollbar-width:thin; scrollbar-color:rgba(var(--ac-rgb),.36) transparent; outline:none; }
+.op8-sku-scroll:focus-visible { border-color:var(--ac); }
+.op8-sku-scroll::-webkit-scrollbar { width:6px; height:6px; }
+.op8-sku-scroll::-webkit-scrollbar-thumb { background:rgba(var(--ac-rgb),.32); border-radius:4px; }
+.op8-sku-scroll table { min-width:650px; }
+.op8-sku-scroll thead th { position:sticky; top:0; z-index:1; background:#081c3b; }
+.np-op8 .op8-sku-scroll th, .np-op8 .op8-sku-scroll td { padding:5px 8px; font-size:10.5px; }
+.np-op8 .op8-sku-scroll td { border-bottom:1px solid rgba(0,229,255,.055); }
+.np-op8 .op8-sku-scroll th:last-child, .np-op8 .op8-sku-scroll td:last-child { padding-right:58px; }
+.op8-sku-name { display:block; max-width:225px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#e4f7ff; font-weight:600; }
+.op8-sku-cat { display:inline-flex; align-items:center; padding:1px 6px; border-radius:3px; background:rgba(var(--ac-rgb),.08); color:#96c3df; font-size:9.4px; white-space:nowrap; }
+
+/* 03 时段营收 */
+.op8-heat-layout { display:grid; grid-template-columns:minmax(0,1.58fr) minmax(280px,.74fr); gap:16px; align-items:stretch; }
+.op8-heat-box { min-width:0; padding:10px 12px 11px; border:1px solid rgba(var(--ac-rgb),.14); border-radius:8px; background:rgba(4,17,40,.34); }
+.op8-heat-title { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px; color:#9bc6e0; font-size:10.5px; }
+.op8-heat-title b { color:#e2f7ff; font-size:11.5px; font-weight:650; }
+.op8-heat-title small { margin-left:5px; color:#6f99b8; font-size:9.5px; font-weight:400; }
+.op8-heat-scale { display:inline-flex; align-items:center; gap:5px; color:#7099b8; font-size:9px; white-space:nowrap; }
+.op8-heat-scale i { width:76px; height:7px; border:1px solid rgba(var(--ac-rgb),.18); border-radius:4px; background:linear-gradient(90deg,rgba(var(--ac-rgb),.08),rgba(var(--ac-rgb),.62)); }
+.op8-heat-scroll { overflow-x:auto; }
+.op8-heat { display:grid; gap:4px; align-items:stretch; min-width:420px; }
+.op8-heat-col { padding:3px 2px 2px; text-align:center; color:#86b3cf; font-size:9.5px; white-space:nowrap; }
+.op8-heat-day { display:flex; align-items:center; justify-content:flex-end; padding-right:5px; color:#8eb9d4; font-size:9.8px; white-space:nowrap; }
+.op8-heat-cell { display:flex; align-items:center; justify-content:center; min-height:30px; border:1px solid rgba(var(--ac-rgb),.10); border-radius:4px; color:#e8f9ff; font-size:10px; white-space:nowrap; font-variant-numeric:tabular-nums; transition:filter .15s; }
+.op8-heat-cell:hover { filter:brightness(1.18); }
+.op8-heat-cell.peak { border-color:var(--ac); box-shadow:0 0 0 1px rgba(var(--ac-rgb),.35),inset 0 0 12px rgba(var(--ac-rgb),.16); font-weight:700; }
+.op8-heat-cell.trough { border-color:rgba(125,170,206,.28); color:#b8d7e9; }
+.op8-heat-side { min-width:0; display:flex; flex-direction:column; gap:8px; }
+.op8-heat-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+.op8-mini-title { margin-top:2px; color:#709bb9; font-size:9.5px; letter-spacing:.45px; line-height:1.5; }
+.op8-slot-levels { display:flex; flex-direction:column; gap:6px; margin-top:2px; }
+.op8-slot-level { display:grid; grid-template-columns:58px minmax(0,1fr) 34px; gap:7px; align-items:center; color:#93bbd5; font-size:10px; }
+.op8-slot-level b { color:#dff5ff; text-align:right; font-weight:600; font-variant-numeric:tabular-nums; }
+.op8-slot-level .np-track { height:5px; border-radius:3px; }
+
+/* 04 区域台桌 */
+.op8-area-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-bottom:10px; }
+.op8-area-card { min-width:0; padding:9px 11px; border:1px solid rgba(var(--ac-rgb),.15); border-radius:7px; background:rgba(var(--ac-rgb),.035); }
+.op8-area-top { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+.op8-area-top b { color:#e8f9ff; font-size:12px; font-weight:650; }
+.op8-area-top span { color:var(--ac); font-size:10px; font-variant-numeric:tabular-nums; }
+.op8-area-amt { margin-top:4px; color:#f0fbff; font-size:17px; line-height:1.25; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.op8-area-sub { margin-top:2px; color:#82aac5; font-size:9.7px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.op8-area-card .np-track { height:5px; margin-top:7px; border-radius:3px; }
+.op8-region-layout { display:grid; grid-template-columns:minmax(0,1.58fr) minmax(270px,.72fr); gap:16px; align-items:start; }
+.op8-inline-bar { display:inline-flex; align-items:center; gap:7px; vertical-align:middle; }
+.op8-inline-bar .np-track { display:inline-block; flex:0 0 52px; width:52px; height:5px; border-radius:3px; vertical-align:middle; }
+.op8-inline-bar > .n { color:#dff5ff; font-variant-numeric:tabular-nums; white-space:nowrap; }
+
+/* 05 销售渠道分析 */
+.op8-share-strip { display:flex; gap:2px; height:15px; margin-bottom:8px; overflow:hidden; border:1px solid rgba(var(--ac-rgb),.14); border-radius:5px; background:rgba(2,12,28,.42); }
+.op8-share-seg { display:block; height:100%; min-width:3px; }
+.op8-share-legend { display:flex; flex-wrap:wrap; gap:5px 14px; margin-bottom:9px; }
+.op8-share-legend span { display:inline-flex; align-items:center; gap:5px; color:#9dc4dd; font-size:10px; white-space:nowrap; }
+.op8-share-legend i { display:inline-block; width:8px; height:8px; border-radius:2px; }
+.op8-share-legend b { color:#e5f8ff; font-weight:600; font-variant-numeric:tabular-nums; }
+.op8-channel-grid { display:grid; grid-template-columns:minmax(0,1.62fr) minmax(260px,.64fr); gap:16px; align-items:start; }
+
+/* 06 会员储值 */
+.op8-member-grid { display:grid; grid-template-columns:minmax(0,1.04fr) minmax(250px,.86fr) minmax(240px,.74fr); gap:16px; align-items:start; }
+.op8-funnel { display:flex; flex-direction:column; gap:8px; margin-top:8px; }
+.op8-funnel-row { display:grid; grid-template-columns:88px minmax(0,1fr) 48px; gap:7px; align-items:center; font-size:10.3px; }
+.op8-funnel-row > span:first-child { color:#9cc4dc; white-space:nowrap; }
+.op8-funnel-row > b { color:#e6f8ff; text-align:right; font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.op8-funnel-row .np-track { height:8px; border-radius:3px; }
+.op8-rfm-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
+.op8-ticket-compare { display:flex; flex-direction:column; gap:7px; margin-top:8px; }
+.op8-ticket-row { display:grid; grid-template-columns:62px minmax(0,1fr) 52px; gap:8px; align-items:center; color:#9cc4dc; font-size:10.3px; }
+.op8-ticket-row > b { color:#e8f9ff; text-align:right; font-weight:650; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.op8-ticket-row .np-track { height:7px; border-radius:3px; }
+.op8-ticket-gap { margin-top:2px; color:#82abc6; font-size:10px; }
+.op8-ticket-gap b { color:#7dffef; font-weight:650; }
+.op8-member-grid .np-callout { margin-top:10px; }
+
+/* 07 营销费用 */
+.op8-mkt-grid { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(300px,.76fr); gap:16px; align-items:start; }
+.op8-promo-line { display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:9px; color:#88b0ca; font-size:10px; line-height:1.6; }
+.op8-promo-line b { color:#e2f7ff; font-weight:600; margin-left:2px; font-variant-numeric:tabular-nums; }
+.op8-period-box { margin-top:0; padding:8px 10px 9px; border:1px solid rgba(var(--ac-rgb),.12); border-radius:6px; background:rgba(var(--ac-rgb),.03); }
+.op8-period-row { display:grid; grid-template-columns:48px minmax(0,1fr) 30px; gap:8px; align-items:center; margin-top:6px; color:#93bbd5; font-size:10px; }
+.op8-period-row b { color:#e5f8ff; text-align:right; font-weight:600; font-variant-numeric:tabular-nums; }
+.op8-period-row .np-track { height:6px; border-radius:3px; }
+
+/* 08 利润分析 */
+.op8-profit-grid { display:grid; grid-template-columns:minmax(360px,1.14fr) minmax(258px,.8fr) minmax(286px,.9fr); gap:16px; align-items:start; }
+.op8-pnl { min-width:0; }
+.op8-pnl-row { display:grid; grid-template-columns:112px minmax(50px,1fr) 52px 82px; gap:8px; align-items:center; margin-top:6px; font-size:10.4px; }
+.op8-pnl-row > span:first-child { color:#a6ccdf; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.op8-pnl-row .np-track { height:6px; border-radius:3px; }
+.op8-pnl-row .rate, .op8-pnl-row .amt { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.op8-pnl-row .rate { color:#e7f8ff; font-weight:600; }
+.op8-pnl-row .amt { color:#8eb7d2; font-size:10px; }
+.op8-pnl-row.total-rev > span:first-child { color:#e7f8ff; font-weight:650; }
+.op8-pnl-row.profit .rate, .op8-pnl-row.profit .amt { color:#7dffef; font-weight:650; }
+.op8-pnl-row.major { margin-top:8px; padding-top:6px; border-top:1px dashed rgba(var(--ac-rgb),.18); }
+.op8-pnl-row.sub { margin-top:3px; font-size:9.8px; }
+.op8-pnl-row.sub > span:first-child { padding-left:10px; color:#789fbc; }
+.op8-pnl-row.sub .np-track { height:4px; }
+.op8-pnl-row.sub .rate, .op8-pnl-row.sub .amt { color:#9dbfd5; font-weight:500; }
+.op8-pnl-foot { margin-top:9px; padding:7px 9px; border-left:2px solid rgba(var(--ac-rgb),.55); border-radius:0 5px 5px 0; background:rgba(var(--ac-rgb),.045); color:#8fb7d2; font-size:9.8px; line-height:1.65; }
+.op8-pnl-foot b { color:#e3f8ff; font-weight:600; }
+.op8-profit-mid { min-width:0; }
+.op8-eff-strip { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin-top:8px; }
+.op8-store-rank { min-width:0; }
+.op8-store-rank .np-table-scroll { border:1px solid rgba(var(--ac-rgb),.12); border-radius:7px; background:rgba(4,16,38,.28); }
+.np-op8 .op8-store-rank th, .np-op8 .op8-store-rank td { padding:5px 6px; font-size:10px; }
+.op8-store-name { display:block; max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#e4f7ff; font-weight:600; }
+.np-op8 .op8-store-rank td small { font-size:9px; color:#6f98b7; }
+.np-op8 .op8-store-rank th:last-child, .np-op8 .op8-store-rank td:last-child { padding-right:58px; }
+
+@media (max-width:1240px) {
+  .op8-overview-grid, .op8-member-grid, .op8-profit-grid { grid-template-columns:1fr 1fr; }
+  .op8-ov-main, .op8-ov-chart, .op8-ov-side { min-height:0; }
+  .op8-ov-side { grid-column:1 / -1; }
+  .op8-mix-grid, .op8-heat-layout, .op8-region-layout, .op8-channel-grid, .op8-mkt-grid { grid-template-columns:1fr; }
+  .op8-member-grid > div:last-child { grid-column:1 / -1; }
+  .op8-profit-grid > .op8-store-rank { grid-column:1 / -1; }
+  .op8-area-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .op8-inline-facts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:820px) {
+  .op8-overview-grid, .op8-member-grid, .op8-profit-grid { grid-template-columns:1fr; }
+  .op8-ov-side, .op8-member-grid > div:last-child, .op8-profit-grid > .op8-store-rank { grid-column:auto; }
+  .op8-head-meta { margin-left:0; justify-content:flex-start; }
+  .np-op8 .op8-mod { padding:13px 12px 12px; }
+  .op8-ov-big { font-size:clamp(22px,6vw,30px); }
+  .op8-heat-facts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:560px) {
+  .op8-area-grid, .op8-inline-facts { grid-template-columns:1fr; }
+  .np-op8 .op8-ov-periods { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .op8-facts-2, .op8-hero-facts, .op8-heat-facts, .op8-eff-strip { grid-template-columns:1fr 1fr; }
+  .np-op8 .op8-sku-scroll table { min-width:620px; }
+  .op8-pnl-row { grid-template-columns:98px minmax(36px,1fr) 48px 72px; gap:6px; }
+}
 </style>
 </head>
 <body>
@@ -2594,7 +2800,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   }
   function timebar(pageKey) {
     var opts = ['今日', '昨日', '本周', '本月'];
-    var cur = RANGE[activeKey] || '今日';
+    var cur = RANGE[activeKey] || (OP8 && OP8[pageKey] ? '本月' : '今日');
     var left = '<div class="np-filter-group"><div class="np-select">' + opts.map(function (o) { return '<button type="button" class="np-choice np-tbtn' + (o === cur ? ' active' : '') + '" data-range="' + o + '">' + o + '</button>'; }).join('') + '</div></div>';
     var right = '';
     if (pageKey && SCOPE_BIZ[pageKey]) {
@@ -2618,6 +2824,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   }
   function applyScope(key) {
     if (!SCOPE_BIZ[key]) return;
+    if (root.querySelector('.np-op8')) return;
     var p = scopePick(key);
     if (!p || p.level === 'overview') return;
     var biz = SCOPE_BIZ[key], tot = parseNum(getBiz(biz).revenue), f = p.rev / tot;
@@ -2834,126 +3041,9 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     return '<svg class="fin-line-chart fin-trend-chart" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(opt.aria || '趋势图') + '">' + grid + '<line x1="' + left + '" y1="' + top + '" x2="' + left + '" y2="' + (h - bottom) + '" stroke="rgba(125,170,206,.2)"/><line x1="' + left + '" y1="' + (h - bottom) + '" x2="' + (w - right) + '" y2="' + (h - bottom) + '" stroke="rgba(125,170,206,.2)"/>' + extras + lines + marks + xlabels + '</svg>';
   }
 
-  /* ===== 01 酒吧 ===== */
-  function renderBar() {
-    var cats = [['洋酒', 31, 76, '#00e5ff'], ['啤酒', 26, 65, '#2b8cff'], ['鸡尾酒', 22, 73, '#7dffef'], ['无酒精', 12, 64, '#ffd88a'], ['其他', 9, 56, '#8a7cff']];
-    var pos = 0, stops = cats.map(function (c) { var a = pos; pos += c[1]; return c[3] + ' ' + a + '% ' + pos + '%'; }).join(',');
-    var legend = cats.map(function (c) { return '<div class="np-legend-row"><i style="background:' + c[3] + ';color:' + c[3] + '"></i><span>' + c[0] + '</span><em>' + c[1] + '%</em><small>毛利率 ' + c[2] + '%</small></div>'; }).join('');
-    var storeRows = [
-      ['群众青年（泉州店）', '癸卯兔', '850,171.75', '25.8%', '92.4%', '-18.4%', '关注'],
-      ['UDCD2（成都）', 'uday', '842,655.54', '27.1%', '101.2%', '+8.6%', ''],
-      ['群众青年（福州店）', '癸卯兔', '831,355.21', '24.6%', '96.8%', '+4.1%', ''],
-      ['群众青年（宁波店）', '癸卯兔', '796,477.24', '23.9%', '97.2%', '+6.4%', ''],
-      ['群众青年（郑州店）', '癸卯兔', '793,063.93', '26.2%', '104.6%', '+9.1%', ''],
-      ['洲（贵阳二店）', '梦星南', '780,000.00', '22.4%', '98.3%', '+3.2%', ''],
-      ['三横一竖（福州店）', '癸卯兔', '771,620.67', '20.1%', '89.6%', '-3.8%', '预算偏差'],
-      ['群众青年（南京店）', '癸卯兔', '767,639.91', '27.4%', '103.5%', '+11.2%', ''],
-      ['青春九厂（合肥店）', '辰色', '764,918.86', '21.6%', '94.1%', '+2.7%', '']
-    ];
-    var storeHTML = storeRows.map(function (s, i) {
-      var badG = s[5].charAt(0) === '-', badB = parseFloat(s[4]) < 92;
-      return '<tr class="np-store-tr np-pick-row" data-i="' + i + '" data-pick-brand-name="' + esc(s[1]) + '" data-pick-store-name="' + esc(s[0]) + '"><td><span class="np-rank-no ' + (i < 3 ? 'top' : '') + '" style="margin-right:7px">' + (i + 1) + '</span><b>' + s[0] + '</b><small style="display:inline;margin-left:8px">' + s[1] + '</small></td><td class="n">¥' + s[2] + '</td><td class="n">' + s[3] + '</td><td class="n ' + (badB ? 'warn' : '') + '">' + s[4] + '</td><td class="n ' + (badG ? 'bad' : 'good') + '">' + s[5] + '</td><td>' + (s[6] ? pill(s[6], 'warn') : pill('正常', 'ok')) + '</td></tr>';
-    }).join('');
-    var body = hero('业务入口 01 / 酒水驱动型夜间经营', '酒吧经营驾驶舱', '把酒水结构、会员储值与成本保本连成一条线：先看真实消耗，再看离保本多远、哪家店在赚钱。') + timebar('bar') +
-      kpis([
-        ['期间营业额', '¥19,402,300.00', '占集团 56.9% / 原表口径', 'acc'],
-        ['酒水收入占比', '69.1%', '酒水毛利额 ¥1,341.6万', ''],
-        ['期末储值余额', '¥286.4万', '待履约负债 / 不等于收入', 'warn'],
-        ['经营利润', '¥4,268,506.00', '利润率 22.0%', 'good'],
-        ['安全边际', '39.6%', '保本营收 ¥1,171.0万', '']
-      ]) +
-      '<div class="np-layout">' +
-      card('s5', '酒水结构与毛利', 'P0 / 收入结构与 SKU', '洋酒贡献最高', '<div class="np-donut-wrap"><div class="np-donut" style="background:conic-gradient(' + stops + ')"><span><b>69.1%</b><small>酒水收入占比</small></span></div><div class="np-legend">' + legend + '</div></div><div class="np-divider"></div><div class="np-mini-list"><div class="np-mini-row"><span>SKU 01 / 黑牌12年 / 洋酒</span><b>销售额 ¥86.4万</b></div><div class="np-mini-row"><span>SKU 02 / 科罗娜 / 啤酒</span><b>销售额 ¥64.2万</b></div><div class="np-mini-row"><span>结构提示 / 赠饮不计收入但计成本</span><b>赠饮成本 ¥6.8万</b></div></div>') +
-      card('s4', '会员与储值', 'P0 / 先看消耗，不把充值当收入', '', '<div class="np-facts"><div class="np-fact acc"><span>本期充值</span><b>¥126.8万</b></div><div class="np-fact good"><span>实际消耗</span><b>¥98.4万</b></div><div class="np-fact warn"><span>期末未耗余额</span><b>¥286.4万</b></div><div class="np-fact"><span>新增会员</span><b>1,284</b></div><div class="np-fact"><span>活跃会员</span><b>8,620</b></div><div class="np-fact"><span>复购率</span><b>41.6%</b></div></div><div class="np-progress-line np-mt12"><span>充值消耗比</span><span class="np-track"><i class="np-fill" style="width:77.6%"></i></span><b>77.6%</b></div><div class="np-warnline"><span>大额充值待核验 / 超90天未消费余额</span><b>12笔 / ¥18.6万</b></div><div class="np-callout warn">储值充值增加现金流，但不确认营业收入；未耗余额列作待履约负债，需与财务账对账。</div>') +
-      card('s3', '成本、保本与利润', 'P0 / 离保本还有多远', '营业收入 = 100%', '<div class="np-cost-row"><span>直接成本</span><span class="np-track"><i class="np-fill grey" style="width:79.6%"></i></span><b>39.8%</b></div><div class="np-cost-row"><span>人工</span><span class="np-track"><i class="np-fill grey" style="width:34.6%"></i></span><b>17.3%</b></div><div class="np-cost-row"><span>房租场地</span><span class="np-track"><i class="np-fill grey" style="width:17%"></i></span><b>8.5%</b></div><div class="np-cost-row"><span>其他费用</span><span class="np-track"><i class="np-fill grey" style="width:24.8%"></i></span><b>12.4%</b></div><div class="np-cost-row"><span>经营利润</span><span class="np-track"><i class="np-fill ok" style="width:44%"></i></span><b>22.0%</b></div><div class="np-divider"></div><div class="np-facts two"><div class="np-fact"><span>边际贡献率</span><b>60.2%</b></div><div class="np-fact"><span>保本营收</span><b>¥1,171.0万</b></div></div>') +
-      '</div><div class="np-layout">' +
-      card('s7', '品牌与门店经营对比', 'P0 / 先看品牌，再看单店', '营业额为原表口径', brandSummaryTable('酒吧') + '<div class="np-table-scroll" style="margin-top:8px"><table><thead><tr><th>门店 / 品牌</th><th class="n">营业额</th><th class="n">经营利润率</th><th class="n">预算达成</th><th class="n">同店增长</th><th>信号</th></tr></thead><tbody>' + storeHTML + '</tbody></table></div><div id="barStoreFocus"></div>') +
-      card('s5', '时段与台位效率', 'P1 / 黄金场是否被低估，凌晨是否赔钱', 'RevPASH', '<div class="np-slot-grid"><div class="np-slot"><h4>预热</h4><small>18:00-20:00</small><b>¥28.6</b><span>开台 32% / 翻台 0.8</span><span class="np-track mt6"><i class="np-fill grey" style="width:24%"></i></span></div><div class="np-slot"><h4>晚市</h4><small>20:00-22:00</small><b>¥71.4</b><span>开台 78% / 翻台 1.3</span><span class="np-track mt6"><i class="np-fill" style="width:60%"></i></span></div><div class="np-slot"><h4>黄金场</h4><small>22:00-01:00</small><b>¥118.9</b><span>开台 96% / 排队 16桌</span><span class="np-track mt6"><i class="np-fill ok" style="width:100%"></i></span></div><div class="np-slot"><h4>凌晨场</h4><small>01:00-03:00</small><b>¥42.3</b><span>开台 31% / 专属成本</span><span class="np-track mt6"><i class="np-fill warn" style="width:36%"></i></span></div></div>') +
-      '</div><div class="np-layout">' +
-      card('s4', '营销与渠道', 'P1 / 看净毛利，不只看曝光', '投入产出', '<table><thead><tr><th>渠道 / 活动</th><th class="n">投入</th><th class="n">增量毛利</th><th class="n">ROI</th></tr></thead><tbody><tr><td>私域会员券</td><td class="n">¥8.2万</td><td class="n">¥19.6万</td><td class="n good">2.39</td></tr><tr><td>达人探店</td><td class="n">¥12.5万</td><td class="n">¥26.2万</td><td class="n">2.10</td></tr><tr><td>公域投放</td><td class="n">¥9.8万</td><td class="n">¥17.7万</td><td class="n warn">1.81</td></tr></tbody></table>') +
-      card('s4', '库存、存酒与损耗', 'P1 / 高毛利可能漏在库存里', '期末', '<div class="np-facts"><div class="np-fact"><span>库存金额</span><b>¥164.2万</b></div><div class="np-fact"><span>周转天数</span><b>38天</b></div><div class="np-fact warn"><span>损耗率</span><b>1.7%</b></div><div class="np-fact"><span>临期/低动销 SKU</span><b>23个</b></div><div class="np-fact"><span>存酒待履约</span><b>¥42.6万</b></div><div class="np-fact warn"><span>盘亏金额</span><b>¥3.6万</b></div></div><div class="np-callout">赠酒不计酒水营收，却消耗成本；存酒是待履约义务，不等同当期收入。</div>') +
-      card('s4', '人效与排班', 'P1 / 找高峰缺岗与平峰闲置', '考勤', '<div class="np-facts"><div class="np-fact acc"><span>人均边际贡献</span><b>¥412</b></div><div class="np-fact"><span>有效工时利用率</span><b>78.4%</b></div><div class="np-fact warn"><span>高峰缺岗</span><b>6人次</b></div><div class="np-fact"><span>加班工时占比</span><b>8.6%</b></div><div class="np-fact"><span>每万元营收工时</span><b>5.8h</b></div><div class="np-fact good"><span>平峰排班冗余额</span><b>-4.2%</b></div></div>') +
-      '</div><div class="np-layout">' +
-      card('s7', '营销人员贡献', 'P2 / 订台与归因预览', '归因规则待确认', '<table><thead><tr><th>营销人</th><th class="n">有效订台</th><th class="n">到店率</th><th class="n">归因净毛利</th><th class="n">协作分单</th><th class="n">退款冲回</th></tr></thead><tbody><tr><td>王倩</td><td class="n">46</td><td class="n">78.3%</td><td class="n">¥5.8万</td><td class="n">¥0.6万</td><td class="n warn">-¥0.2万</td></tr><tr><td>李强</td><td class="n">38</td><td class="n">71.1%</td><td class="n">¥4.2万</td><td class="n">¥0.9万</td><td class="n">0</td></tr><tr><td>张敏</td><td class="n">31</td><td class="n">64.5%</td><td class="n">¥2.6万</td><td class="n">¥0.4万</td><td class="n warn">-¥0.5万</td></tr><tr><td>刘洋（新人）</td><td class="n">12</td><td class="n">50.0%</td><td class="n">¥0.8万</td><td class="n">¥0.2万</td><td class="n">0</td></tr></tbody></table>') +
-      card('s5', '新人爬坡与过程行为', 'P2 / 过程管理预览', '', '<div class="np-facts"><div class="np-fact warn"><span>连续 2 周未达标</span><b>1人</b></div><div class="np-fact"><span>低于人工线</span><b>0人</b></div><div class="np-fact warn"><span>爽约退单偏高</span><b>1人</b></div><div class="np-fact"><span>虚假订台嫌疑</span><b>待核查</b></div></div>') +
-      '</div>' + roadmap(['P1 门禁与台位数据接入', 'P1 采购价趋势', 'P1 分时段营销基线', 'P2 薪酬与提成口径联动', 'P2 导出与定时快照']);
-    root.innerHTML = '<div class="np-wrap np np-bar">' + body + '</div>';
-    var cityMap = {};
-    getStoreRows('酒吧').forEach(function (r) { cityMap[r.name] = r.city; });
-    var focusEl = root.querySelector('#barStoreFocus');
-    root.querySelectorAll('.np-store-tr').forEach(function (tr) {
-      tr.addEventListener('click', function () {
-        var i = +tr.getAttribute('data-i'), d = storeRows[i];
-        root.querySelectorAll('.np-store-tr').forEach(function (x) { x.classList.toggle('active', x === tr); });
-        var city = cityMap[d[0]] || '-';
-        var share = (parseFloat(d[2].replace(/,/g, '')) / 19402300 * 100).toFixed(1);
-        focusEl.innerHTML = '<div class="np-divider"></div><div class="np-facts">' +
-          '<div class="np-fact acc"><span>门店 / 城市</span><b>' + d[0] + '</b><small>' + d[1] + ' / ' + city + ' / 业务内第 ' + (i + 1) + ' 位</small></div>' +
-          '<div class="np-fact"><span>营业额（原表）</span><b>¥' + d[2] + '</b><small>占酒吧营业额 ' + share + '%</small></div>' +
-          '<div class="np-fact"><span>经营利润率</span><b>' + d[3] + '</b></div>' +
-          '<div class="np-fact"><span>预算达成</span><b>' + d[4] + '</b></div>' +
-          '<div class="np-fact"><span>同店增长</span><b>' + d[5] + '</b></div>' +
-          '</div>';
-      });
-    });
-  }
-
-  /* ===== 02 live house ===== */
-  function renderLive() {
-    var shows = [
-      { id: 's6', date: '12-12', time: '20:00', name: '冬夜回声', venue: '梦田（成都店）', status: '已结算', sold: 312, cap: 360, ticket: 124800, onsite: 86400, cost: 176300 },
-      { id: 's5', date: '12-13', time: '20:00', name: '山海专场', venue: '梦田（贵阳二店）', status: '已结算', sold: 368, cap: 420, ticket: 147200, onsite: 98600, cost: 190400 },
-      { id: 's3', date: '12-14', time: '19:30', name: '城市民谣夜', venue: '叁两声（厦门店）', status: '已结算', sold: 228, cap: 300, ticket: 79800, onsite: 56400, cost: 108600 },
-      { id: 's4', date: '12-15', time: '20:00', name: 'NOVA 现场', venue: '梦田（成都二店）', status: '已结算', sold: 182, cap: 320, ticket: 65520, onsite: 48300, cost: 132800 },
-      { id: 's1', date: '12-16', time: '20:00', name: '回声走廊', venue: '梦田（佛山店）', status: '已开演', sold: 196, cap: 260, ticket: 70560, onsite: 37200, cost: 94500 },
-      { id: 's2', date: '12-17', time: '19:30', name: '晚风计划', venue: '梦田（成都店）', status: '待开场', sold: 210, cap: 360, ticket: 71400, onsite: 0, cost: 0 },
-      { id: 's7', date: '12-18', time: '20:00', name: '重音之夜', venue: '梦田（贵阳二店）', status: '售票中', sold: 288, cap: 420, ticket: 102240, onsite: 0, cost: 0 }
-    ];
-    var spLive = scopePick('live');
-    if (spLive && spLive.level !== 'overview') {
-      shows = shows.filter(function (x) { return spLive.level === 'store' ? x.venue === spLive.store.name : x.venue.indexOf(spLive.brand.name) === 0; });
-    }
-    var selected = (shows.filter(function (x) { return x.id === 's4'; })[0] || shows[0] || { id: '' }).id;
-    var showButtons = shows.map(function (s) {
-      var rev = s.ticket + s.onsite, con = rev - s.cost, settled = s.status === '已结算';
-      return '<button type="button" class="np-show" data-show="' + s.id + '"><small>' + s.date + ' ' + s.time + '</small><b>' + s.name + '</b><span>' + s.venue + '</span><strong class="' + (settled && con < 0 ? 'bad' : '') + '">' + (settled ? (con < 0 ? '-' : '+') + '¥' + nf(Math.abs(con)) : s.status) + '</strong></button>';
-    }).join('');
-    var body = hero('业务入口 02 / 以单场演出为利润单元', 'live house 经营驾驶舱', '集团汇总掩盖不了单场亏损。把排期、票务到场、现场消费和专属成本放到同一场次下看。') + timebar('live') +
-      kpis([
-        ['期间营业额', '¥4,440,000.00', '5 家门店 / 2 个品牌 / 原表口径', 'acc'],
-        ['票房实收', '¥2,686,000', '现场酒水餐食 ¥1,754,000', ''],
-        ['演出场次', '46 场', '已结算', ''],
-        ['场均贡献', '¥17,374', '总贡献 ¥799,200 / 46 场', 'good'],
-        ['到场率', '88.9%', '核销到场 6,824 / 出票 7,680', 'warn']
-      ]) + '<div class="np-layout">' +
-      card('s8', '排期日历与单场驾驶舱', 'P0 / 点击任一场次查看', '2026-12-12 至 12-18', '<div class="np-shows">' + showButtons + '</div><div class="np-divider"></div><div class="np-show-detail" id="liveShowDetail"></div>') +
-      card('s4', '票务与到场', 'P0 / 票务、门禁与 POS 分开', '全期', '<div class="np-funnel"><div class="np-funnel-row"><span>计划售票</span><span class="np-track"><i class="np-fill" style="width:100%"></i></span><b>8,400</b></div><div class="np-funnel-row"><span>实际出票</span><span class="np-track"><i class="np-fill" style="width:91.4%"></i></span><b>7,680</b></div><div class="np-funnel-row"><span>退票</span><span class="np-track"><i class="np-fill bad" style="width:3.7%"></i></span><b>284</b></div><div class="np-funnel-row"><span>核销</span><span class="np-track"><i class="np-fill" style="width:83.9%"></i></span><b>7,046</b></div><div class="np-funnel-row"><span>到场</span><span class="np-track"><i class="np-fill ok" style="width:81.2%"></i></span><b>6,824</b></div></div><div class="np-divider"></div><div class="np-facts"><div class="np-fact"><span>自营渠道</span><b>46%</b></div><div class="np-fact"><span>合作票务</span><b>39%</b></div><div class="np-fact"><span>现场/包场</span><b>15%</b></div></div><div class="np-warnline"><span>平台票款应收未结</span><b>¥428,600</b></div><div class="np-callout warn">票款未结算不是可用现金。出票、到场不能用现场营业额反推；需先确认票务平台关联字段。</div>') +
-      '</div><div class="np-layout">' +
-      card('s5', '现场酒水餐食与转化', 'P0 / 票房之外的第二利润', '', '<div class="np-donut-wrap"><div class="np-donut" style="width:126px;height:126px;background:conic-gradient(#8cb9ff 0 72%,#ffd88a 72% 100%)"><span><b>72%</b><small>现场酒水占比</small></span></div><div class="np-facts two" style="flex:1"><div class="np-fact acc"><span>现场营业额</span><b>¥1,754,000</b></div><div class="np-fact"><span>现场客单</span><b>¥94.0</b></div><div class="np-fact good"><span>每张票带动现场消费</span><b>¥228.4</b></div><div class="np-fact"><span>酒水连带率</span><b>1.86</b></div></div></div><div class="np-divider"></div><div class="np-progress-line"><span>票房实收</span><span class="np-track"><i class="np-fill" style="width:100%"></i></span><b>¥268.6万</b></div><div class="np-progress-line np-mt6"><span>现场消费</span><span class="np-track"><i class="np-fill warn" style="width:65.3%"></i></span><b>¥175.4万</b></div>') +
-      card('s3', '分场次成本与贡献', 'P0 / 专属成本先归集', '成本结构', '<div class="np-cost-row"><span>演出报酬</span><span class="np-track"><i class="np-fill grey" style="width:56%"></i></span><b>28%</b></div><div class="np-cost-row"><span>制作灯光音响</span><span class="np-track"><i class="np-fill grey" style="width:36%"></i></span><b>18%</b></div><div class="np-cost-row"><span>票务抽佣</span><span class="np-track"><i class="np-fill grey" style="width:16%"></i></span><b>8%</b></div><div class="np-cost-row"><span>现场人工</span><span class="np-track"><i class="np-fill grey" style="width:30%"></i></span><b>15%</b></div><div class="np-cost-row"><span>专属营销</span><span class="np-track"><i class="np-fill grey" style="width:18%"></i></span><b>9%</b></div><div class="np-cost-row"><span>分摊场地</span><span class="np-track"><i class="np-fill grey" style="width:44%"></i></span><b>22%</b></div>') +
-      '</div><div class="np-layout">' +
-      card('s4', '营销活动与会员', 'P1 / 拉新能否变长期顾客', '', '<div class="np-facts"><div class="np-fact acc"><span>本期营销投入</span><b>¥18.0万</b></div><div class="np-fact"><span>新增会员</span><b>1,246</b></div><div class="np-fact"><span>新客占比</span><b>38.4%</b></div><div class="np-fact"><span>复购率</span><b>29.6%</b></div><div class="np-fact"><span>活动核销率</span><b>64.2%</b></div><div class="np-fact good"><span>预售带动现场客单</span><b>¥94.0</b></div></div>') +
-      card('s4', '商品库存与损耗', 'P1 / 高峰断货与积压都损失利润', '', '<div class="np-facts"><div class="np-fact acc"><span>备货满足率</span><b>92.4%</b></div><div class="np-fact warn"><span>高峰缺货</span><b>2品</b></div><div class="np-fact"><span>库存周转</span><b>22天</b></div><div class="np-fact"><span>库存金额</span><b>¥86.4万</b></div><div class="np-fact warn"><span>损耗率</span><b>1.9%</b></div><div class="np-fact"><span>赠饮成本</span><b>¥2.8万</b></div></div>') +
-      card('s4', '排班人效与门店对比', 'P1 / 同类型场次才可直接比较', '', '<div class="np-facts"><div class="np-fact"><span>每场服务人手</span><b>11.8人</b></div><div class="np-fact"><span>兼职占比</span><b>34%</b></div><div class="np-fact warn"><span>加班工时占比</span><b>6.2%</b></div><div class="np-fact acc"><span>场均现场营业额</span><b>¥38,130</b></div><div class="np-fact"><span>场均现场人效</span><b>¥3,231</b></div><div class="np-fact"><span>排班满足率</span><b>91.8%</b></div></div>') +
-      '</div><div class="np-layout">' + card('s12', '品牌与门店明细', 'P0 / 原表品牌与门店', '按营业额排序', brandSummaryTable('live house') + storeTable('live house')) + '</div>' + roadmap(['P1 持门店演出比价', 'P1 排班与兼职成本归因', 'P2 会员粉丝运营', '票务平台导出与对账', '门禁核销与 POS 场次关联']);
-    root.innerHTML = '<div class="np-wrap np np-live">' + body + '</div>';
-    var detail = root.querySelector('#liveShowDetail');
-    function showDetail(id) {
-      var s = shows.filter(function (x) { return x.id === id; })[0] || shows[0];
-      if (!s) { detail.innerHTML = ''; return; }
-      var settled = s.status === '已结算', rev = s.ticket + s.onsite, con = rev - s.cost, rate = s.ticket / s.sold;
-      selected = s.id;
-      root.querySelectorAll('.np-show').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-show') === id); });
-      var costs = [['演出报酬', 0.28], ['制作与灯光音响', 0.18], ['票务抽佣', 0.08], ['现场人工', 0.15], ['专属营销', 0.09], ['分摊场地', 0.22]];
-      detail.innerHTML = '<div><div class="np-show-title">' + s.date + ' ' + s.time + ' / ' + s.name + '<small>' + s.venue + ' / ' + s.status + '</small></div>' +
-        '<div class="np-facts" style="margin-top:9px"><div class="np-fact acc"><span>票务实收</span><b>¥' + nf(s.ticket) + '</b></div><div class="np-fact"><span>现场消费</span><b>' + (settled ? '¥' + nf(s.onsite) : '待发生') + '</b></div><div class="np-fact"><span>售出 / 容量</span><b>' + s.sold + ' / ' + s.cap + '</b><small>售出率 ' + (s.sold / s.cap * 100).toFixed(1) + '%</small></div><div class="np-fact"><span>平均票价</span><b>¥' + rate.toFixed(0) + '</b></div></div>' +
-        (settled ? '<div class="np-callout ' + (con < 0 ? 'bad' : '') + '"><strong>' + (con < 0 ? '本场贡献为负' : '本场贡献为正') + '：' + (con < 0 ? '-¥' : '+¥') + nf(Math.abs(con)) + '</strong>，收入 ¥' + nf(rev) + '，专属与分摊成本合计 ¥' + nf(s.cost) + '。' + (con < 0 ? '优先复核票档定价、到场与现场转化。' : '贡献为正仍需复核分摊口径。') + '</div>' : '<div class="np-callout warn">' + s.status + '场次仅展示已售与实时票房，不计算最终贡献；待票务结算与费用归集。</div>') +
-        '</div>' +
-        '<div><div class="np-kicker">COST BREAKDOWN / 单场成本</div>' + costs.map(function (c) { var amt = settled ? s.cost * c[1] : 0; return '<div class="np-cost-row" style="grid-template-columns:92px 1fr 68px"><span>' + c[0] + '</span><span class="np-track"><i class="np-fill ' + (con < 0 ? 'bad' : '') + '" style="width:' + (settled ? c[1] * 100 : 0) + '%"></i></span><b>' + (settled ? '¥' + nf(amt) : '待归集') + '</b></div>'; }).join('') + '</div>';
-    }
-    root.querySelectorAll('.np-show').forEach(function (b) { b.addEventListener('click', function () { showDetail(b.getAttribute('data-show')); }); });
-    showDetail(selected);
-  }
+  /* ===== 01–04 酒吧 / Live House / 民谣 / 餐酒：四业态统一八大经营模块 ===== */
+  function renderBar() { renderOp8('bar'); }
+  function renderLive() { renderOp8('live'); }
 
   /* ===== DATA 辅助（原表真实口径） ===== */
   var DATA_REF = window.DATA || { regions: [] };
@@ -2985,83 +3075,581 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     return out.sort(function (a, b) { return b.rev - a.rev; });
   }
 
-  /* ===== 03 民谣 ===== */
-  function renderFolk() {
-    var models = [
-      { id: 'A', title: '驻唱 + 酒水餐饮', tag: '推荐起点（待确认）', desc: '复用酒吧的酒水结构、会员储值和成本保本；增加演出排期、节目/演艺成本、分时段客流。', tail: '不做票务大盘与演出收入占比，避免把餐饮包装成演艺。', active: ['酒水会员', '成本保本', '分时段客流', '演艺成本'], pending: ['票务占比', '演出 ROI', '艺人 ROI'] },
-      { id: 'B', title: '按场次演出 / 包场', tag: '备选形态（待确认）', desc: '以场次日历、票务或定金、单场贡献为骨架，复用 live house 的排期与专属成本。', tail: '按真实业务保留票档与包场，不先堆重票务、粉丝大盘。', active: ['场次日历', '票务或定金', '单场 P&L', '演艺成本'], pending: ['重票务大盘', '艺人 ROI', '酒水会员'] },
-      { id: 'C', title: '文艺餐饮', tag: '备选形态（待确认）', desc: '以菜单毛利、食材损耗、台位时段和保本为主干，餐酒口径优先；演出内容与演艺成本轻量挂接。', tail: '不先套酒水驱动模型，不造演出 ROI 或艺人 ROI。', active: ['菜单毛利', '食材损耗', '时段台位', '演艺成本'], pending: ['票务', '演出 ROI', '酒水会员'] }
-    ];
-    var cfg = { A: { en: ['P0 经营总览', 'P0 酒水结构与会员', 'P0 成本保本与门店', 'P1 分时段客流', 'P1 演艺成本归集'], dis: ['票务大盘', '演出收入占比', '艺人 ROI'] }, B: { en: ['P0 场次日历', 'P0 票务或包场台账', 'P0 单场贡献', 'P0 专属与分摊成本', 'P1 到场/取消/定金'], dis: ['重票务中台', '艺人 ROI', '酒水会员大盘'] }, C: { en: ['P0 菜单毛利', 'P0 食材成本损耗', 'P0 时段与台位', 'P0 保本与门店', 'P1 轻量演艺成本'], dis: ['票务大盘', '演出 ROI', '艺人 ROI'] } };
-    var selectedModel = null;
-    var stores = getStoreRows('民谣'), maxRev = stores.length ? stores[0].rev : 1;
-    var storeRows = stores.map(function (s, i) { return '<tr class="np-pick-row" data-pick-brand-name="' + esc(s.brand) + '" data-pick-store-name="' + esc(s.name) + '"><td><span class="np-rank-no ' + (i < 3 ? 'top' : '') + '" style="margin-right:7px">' + (i + 1) + '</span><b>' + esc(s.name) + '</b><small>' + s.city + '</small></td><td class="n">¥' + s.revText + '</td><td><span class="np-track" style="display:inline-block;width:92px;vertical-align:middle"><i class="np-fill" style="width:' + (s.rev / maxRev * 100).toFixed(1) + '%"></i></span></td></tr>'; }).join('');
-    var body = hero('业务入口 03 / 名称不是经营模型', '民谣经营驾驶舱', '先确认是驻唱餐饮、按场次演出还是文艺餐饮。模型未定前，先搭可切换的页面骨架，不用演出口径替它下结论。') + timebar('folk') +
-      kpis([
-        ['期间营业额', '¥4,280,000.00', '原表口径 / 6 店 1 品牌', 'acc'],
-        ['经营利润', '¥856,000.00', '利润率 20.0%', 'warn'],
-        ['收入结构', '待拆分', '酒水 / 餐食 / 演出可能重叠', 'warn'],
-        ['演出相关收入', '待确认', '不预设独立票价或占比', 'warn'],
-        ['演艺成本归属', '待确认', '不能归到单场就不算 ROI', 'warn']
-      ]) +
-      '<div class="np-layout">' + card('s12', '先选经营形态，再看需要哪些模块', 'P0 / 配置预览，不写回需求', '未选择时仅展示待确认框架', '<div class="np-model-grid" id="folkModels">' + models.map(function (m) { return '<button type="button" class="np-model" data-model="' + m.id + '" aria-pressed="false"><div class="np-model-top"><h4>' + m.title + '</h4>' + tag(m.tag, 'pending') + '</div><p>' + m.desc + '</p><small>' + m.tail + '</small></button>'; }).join('') + '</div>') + '</div>' +
-      '<div class="np-layout">' +
-      card('s7', '经营总览与收入结构', '先看现有可核实事实', '原表营业额', '<div class="np-facts"><div class="np-fact acc"><span>酒水收入占比</span><b>54.0%</b><small></small></div><div class="np-fact"><span>餐食收入占比</span><b>28.0%</b><small></small></div><div class="np-fact warn"><span>演出相关及其他</span><b>18.0%</b><small>待拆分</small></div></div><div class="np-divider"></div><div class="np-facts"><div class="np-fact"><span>可确认营业额</span><b>¥4,280,000.00</b></div><div class="np-fact"><span>6 店月均营业额</span><b>¥713,333.33</b></div><div class="np-fact"><span>客单价</span><b>待确认口径</b></div></div><div class="np-callout warn">收入结构为待确认口径：驻唱演出、现场酒水与餐食可能共用同一笔账单。口径未确认前不作为经营结论，也不计算演出收入占比。</div>') +
-      card('s5', '形态配置预览', '根据选择启用，不混套全部指标', '待确认', '<div id="folkConfig"></div>') +
-      '</div><div class="np-layout">' +
-      card('s7', '品牌与门店规模明细', '仅列原表可核实字段', '按营业额排序', brandSummaryTable('民谣') + '<table style="margin-top:8px"><thead><tr><th>门店 / 城市</th><th class="n">营业额</th><th>相对规模</th></tr></thead><tbody>' + storeRows + '</tbody></table>') +
-      card('s5', '确认模型前的问题清单', '待业务方 / 门店确认', '待口径确认', '<div class="np-rule-list"><div class="np-rule"><em>01</em><div><b>收入是否独立？</b>演出是否单独售票、定价或包场？还是仅作为驻唱内容带动酒水餐食？</div></div><div class="np-rule"><em>02</em><div><b>成本能否归到单场或单个节目？</b>演艺费、舞台制作、器材、票务抽佣是否有独立合同或单据？</div></div><div class="np-rule"><em>03</em><div><b>餐饮和演艺共用哪些资源？</b>共用场地、人工、会员、库存时，分摊规则是否已确认？</div></div><div class="np-rule"><em>04</em><div><b>是否需要票务 / 定金 / 包场台账？</b>先确认最小字段，再决定复用 live house 的哪一段。</div></div></div>') +
-      '</div><div class="np-layout">' +
-      card('s6', '成本与保本预览', 'P0 / 形态确认后细化口径', '按月', '<div class="np-facts"><div class="np-fact"><span>固定成本合计</span><b>¥38.6万/月</b></div><div class="np-fact"><span>变动成本率</span><b>46.8%</b></div><div class="np-fact acc"><span>边际贡献率</span><b>53.2%</b></div><div class="np-fact"><span>保本营收</span><b>¥72.6万/月</b></div><div class="np-fact warn"><span>安全边际率</span><b>14.8%</b></div><div class="np-fact"><span>保本上座 / 客流</span><b>待确认口径</b></div></div><div class="np-callout warn">固定成本、变动成本率与保本为待确认口径；驻唱餐饮与按场次演出的成本归属不同，口径确认前不作为经营结论。</div>') +
-      card('s6', '三种形态的模块清单', '并列展示 / 确认后删掉不要的', '不预设选择', '<div class="np-config-row"><span>形态A</span><div class="np-tags"><span class="np-pill ok">酒水结构与会员储值</span><span class="np-pill ok">成本保本</span><span class="np-pill">分时段客流</span><span class="np-pill">驻唱班次与演艺成本</span><span class="np-pill disabled" style="opacity:.42;border-style:dashed">票务大盘</span></div></div><div class="np-config-row"><span>形态B</span><div class="np-tags"><span class="np-pill ok">场次日历</span><span class="np-pill ok">票务或定金台账</span><span class="np-pill ok">单场贡献与专属成本</span><span class="np-pill">到场与取消</span><span class="np-pill disabled" style="opacity:.42;border-style:dashed">酒水会员大盘</span></div></div><div class="np-config-row"><span>形态C</span><div class="np-tags"><span class="np-pill ok">菜单毛利</span><span class="np-pill ok">食材成本与损耗</span><span class="np-pill ok">时段台位与保本</span><span class="np-pill">轻量演艺成本</span><span class="np-pill disabled" style="opacity:.42;border-style:dashed">演出 ROI</span></div></div>') +
-      '</div>' + roadmap(['P1 演艺合同与费用归集', 'P1 分时段客流与驻唱班次（形态A）', 'P1 轻量演出排期（形态B）', 'P2 内容与驻唱效益（仅确认后）', 'P2 艺人 / 节目 ROI（仅确认后）']);
-    root.innerHTML = '<div class="np-wrap np np-folk">' + body + '</div>';
-    var cfgEl = root.querySelector('#folkConfig');
-    function drawConfig() {
-      if (!selectedModel) {
-        cfgEl.innerHTML = '<div class="np-callout warn" style="margin-top:0"><strong>当前：模型待确认。</strong>点选上方任一形态，预览对应启用的模块。</div><div class="np-kicker np-mt12">通用 P0（模型明确后仍保留）</div><div class="np-tags np-mt6"><span class="np-tag">经营总览</span><span class="np-tag">成本保本</span><span class="np-tag">门店对比</span></div><div class="np-kicker np-mt12">暂不启用（依据待补）</div><div class="np-tags np-mt6"><span class="np-tag" style="opacity:.5">票务大盘</span><span class="np-tag" style="opacity:.5">演出 ROI</span><span class="np-tag" style="opacity:.5">艺人 ROI</span></div>';
-        return;
-      }
-      var c = cfg[selectedModel], m = models.filter(function (x) { return x.id === selectedModel; })[0];
-      cfgEl.innerHTML = '<div class="np-tags"><span class="np-tag sample">仅预览：' + m.title + '</span></div><div class="np-kicker np-mt12">建议启用</div><div class="np-config-row"><span>P0</span><div class="np-tags">' + c.en.filter(function (x) { return x.indexOf('P0') === 0; }).map(function (x) { return '<span class="np-pill ok">' + x.slice(2).trim() + '</span>'; }).join('') + '</div></div><div class="np-config-row"><span>P1</span><div class="np-tags">' + c.en.filter(function (x) { return x.indexOf('P1') === 0; }).map(function (x) { return '<span class="np-pill">' + x.slice(2).trim() + '</span>'; }).join('') + '</div></div><div class="np-kicker np-mt12">暂不启用</div><div class="np-tags np-mt6">' + c.dis.map(function (x) { return '<span class="np-pill disabled" style="opacity:.42;border-style:dashed">' + x + '</span>'; }).join('') + '</div>';
+  function renderFolk() { renderOp8('folk'); }
+  function renderDining() { renderOp8('dining'); }
+
+  /* ===== 四业态统一八大经营模块（经营大屏） ===== */
+  var OP8_RANGE_FACTORS = { '今日': 0.038, '昨日': 0.035, '本周': 0.24, '本月': 1 };
+  var OP8_MODULES = ['营收总览', '商品营收', '时段营收', '区域台桌', '销售渠道分析', '会员储值', '营销费用', '利润分析'];
+  var OP8_KICKERS = ['核心指标 / 收入、目标与趋势', '核心指标 / 品类结构与 SKU', '核心指标 / 分时结构与效率', '核心指标 / 区域台桌与坪效', '核心指标 / 渠道结构与净贡献', '核心指标 / 会员资产与储值', '核心指标 / 投入产出与核销', '核心指标 / 成本、费用与利润'];
+  var OP8_ACTIONS = ['量价拆解：人次 × 客单价；偏差归因到时段 / 渠道 / 品类', 'ABC 分层定位畅销 / 平销 / 滞销；用价量利矩阵找结构问题', '分时热力对比上周同期；按高峰排班与出品速度匹配', '区域坪效排名与面积调整；动线与座位组合优化建议', '渠道毛利贡献排序；各渠道获客成本对比', '储值—到店—复购漏斗；RFM 分层与唤醒名单', '活动期与前后同期对比；券种核销结构与套利排查', '本量利敏感性测算；费用超支归因到具体科目'];
+  var OP8_PALETTE = ['#00e5ff', '#2b8cff', '#7dffef', '#ffd88a', '#b9a8ff', '#ff9d8a', '#9aa8ff'];
+  var OP8_TREND = [0.84, 0.865, 0.885, 0.90, 0.875, 0.915, 0.935, 0.905, 0.945, 0.96, 0.978, 1];
+
+  var OP8 = {
+    bar: {
+      biz: '酒吧', label: '酒吧', accent: '#00e5ff', rgb: '0,229,255',
+      netMargin: 0.22, ach: 0.962, mom: 0.063, yoy: 0.048, momVol: 0.041, momPrice: 0.022,
+      staff: 420, areaSqm: 12800, holidayIndex: 1.36, alcoholShare: 0.691,
+      ticket: 168, tableTicket: 1286, turnLabel: '翻台率', turnValue: '1.86 次',
+      visitorLabel: '接待人次', ticketLabel: '客单价', tableLabel: '桌均消费',
+      openLabel: '开台率', ticketWord: '桌均', areaUnit: '台桌', weekendRate: 0.664, vacant: 18, vacantUnit: '桌次', vacantLabel: '空置超 30 分钟',
+      cats: [
+        { n: '洋酒', w: 24.0, m: 0.72 }, { n: '啤酒', w: 19.0, m: 0.64 }, { n: '鸡尾酒', w: 14.0, m: 0.462 },
+        { n: '无酒精', w: 7.0, m: 0.62 }, { n: '其他', w: 5.1, m: 0.55 }, { n: '餐食', w: 20.0, m: 0.55 }, { n: '小食', w: 10.9, m: 0.60 }
+      ],
+      skus: [
+        ['黑牌12年苏格兰威士忌', '洋酒', 0.72, 0.045, 468], ['科罗娜啤酒', '啤酒', 0.64, 0.036, 28], ['招牌特调鸡尾酒', '鸡尾酒', 0.462, 0.032, 68],
+        ['精酿 IPA', '啤酒', 0.62, 0.028, 42], ['轩尼诗 VSOP', '洋酒', 0.68, 0.026, 788], ['炭烤串拼盘', '餐食', 0.55, 0.025, 98],
+        ['精酿白啤', '啤酒', 0.63, 0.022, 38], ['小吃四宫格', '小食', 0.60, 0.020, 68], ['莫吉托', '鸡尾酒', 0.48, 0.019, 58],
+        ['百威啤酒', '啤酒', 0.62, 0.018, 26], ['卤味拼盘', '小食', 0.58, 0.018, 48], ['野格利口酒', '洋酒', 0.67, 0.016, 328],
+        ['招牌牛肉汉堡', '餐食', 0.52, 0.016, 68], ['无酒精莫吉托', '无酒精', 0.62, 0.015, 38], ['香槟套餐', '其他', 0.58, 0.015, 1088],
+        ['长岛冰茶', '鸡尾酒', 0.47, 0.014, 78], ['芝士薯条', '小食', 0.61, 0.014, 42], ['鲜榨橙汁', '无酒精', 0.64, 0.010, 32],
+        ['热红酒', '其他', 0.57, 0.008, 58], ['瓶装气泡水', '无酒精', 0.66, 0.005, 18]
+      ],
+      ops: { moving: 0.648, slow: 23, bundle: 0.214 },
+      heat: { slots: [{ n: '18–20', w: 0.08, h: 2 }, { n: '20–22', w: 0.19, h: 2 }, { n: '22–00', w: 0.31, h: 2 }, { n: '00–01', w: 0.29, h: 1 }, { n: '01–03', w: 0.13, h: 2 }], combo: '洋酒 / 鸡尾酒' },
+      areas: [
+        { n: '吧台', share: 0.16, units: 16, open: 0.78, turn: 2.6, ticket: 268 }, { n: '散台', share: 0.18, units: 24, open: 0.72, turn: 2.1, ticket: 312 },
+        { n: '卡座', share: 0.46, units: 24, open: 0.66, turn: 1.18, ticket: 1286 }, { n: '包间', share: 0.20, units: 6, open: 0.54, turn: 0.82, ticket: 2680 }
+      ],
+      areaNote: '黄金场卡座贡献最高，但开台率仅 66%、周五六台位利用率 66.4%：优先复核卡座低消门槛与开场时段排位。',
+      channels: [
+        { n: '自然到店', share: 0.28, comm: 0.0, gm: 0.62, newRate: 0.30 }, { n: '会员复购', share: 0.27, comm: 0.02, gm: 0.66, newRate: 0.10 },
+        { n: '协议客户', share: 0.12, comm: 0.03, gm: 0.58, newRate: 0.08 }, { n: '抖音团购', share: 0.15, comm: 0.12, gm: 0.52, newRate: 0.55 },
+        { n: '美团 / 点评', share: 0.12, comm: 0.08, gm: 0.55, newRate: 0.48 }, { n: '其他线上', share: 0.06, comm: 0.10, gm: 0.50, newRate: 0.52 }
+      ],
+      channelNote: '线上平台佣金高于线下；渠道毛利贡献仍以会员复购与自然到店为主，团购渠道重点看核销后的净贡献。',
+      member: { new: 1284, active: 8620, lost: 486, rechargeRate: 0.065, consumeRate: 0.0505, balanceRate: 0.148, repeat: 0.416, arrival: 0.642, memberTicket: 412, nonTicket: 328, highValue: 0.124 },
+      marketing: { expenseRate: 0.068, discountRate: 0.106, giftRate: 0.028, freeRate: 0.012, cac: 38, period: [100, 138, 112], campaigns: [{ n: '私域会员券', w: 0.28, roi: 2.62, redeem: 0.724 }, { n: '达人探店', w: 0.34, roi: 2.10, redeem: 0.681 }, { n: '公域投放', w: 0.24, roi: 1.81, redeem: 0.584 }, { n: '异业合作', w: 0.14, roi: 2.34, redeem: 0.612 }] },
+      expMix: [['人力', 0.454], ['房租场地', 0.220], ['能耗', 0.109], ['其他费用', 0.217]]
+    },
+    live: {
+      biz: 'live house', label: 'Live House', accent: '#8cb9ff', rgb: '140,185,255',
+      netMargin: 0.18, ach: 0.934, mom: 0.081, yoy: 0.062, momVol: 0.052, momPrice: 0.029,
+      staff: 112, areaSqm: 5100, holidayIndex: 1.42, ticketShare: 0.605, checkin: 0.889, showCount: 46,
+      ticket: 651, tableTicket: 38130, turnLabel: '场均售罄率', turnValue: '89.4%',
+      visitorLabel: '到场人次', ticketLabel: '综合客单', tableLabel: '场均现场消费',
+      openLabel: '上座率', ticketWord: '客单', areaUnit: '区域点位', weekendRate: 0.816, vacant: 46, vacantUnit: '席次', vacantLabel: '空置超 30 分钟',
+      cats: [{ n: '票房', w: 60.5, m: 0.55 }, { n: '酒水', w: 20.0, m: 0.68 }, { n: '餐食', w: 11.0, m: 0.56 }, { n: '周边/套餐', w: 8.5, m: 0.62 }],
+      skus: [
+        ['冬夜回声预售票', '票房', 0.55, 0.085, 320], ['山海专场 VIP 票', '票房', 0.58, 0.070, 680], ['城市民谣夜全价票', '票房', 0.55, 0.060, 350],
+        ['山海专场全价票', '票房', 0.55, 0.055, 400], ['冬夜回声现场票', '票房', 0.55, 0.045, 380], ['NOVA 现场早鸟票', '票房', 0.53, 0.040, 280],
+        ['梦田精酿套餐', '酒水', 0.66, 0.032, 168], ['黑牌12年威士忌', '酒水', 0.70, 0.028, 468], ['现场烤串拼盘', '餐食', 0.56, 0.024, 88],
+        ['冬夜回声纪念 T 恤', '周边/套餐', 0.62, 0.020, 128], ['卡座低消果盘套餐', '周边/套餐', 0.60, 0.019, 388], ['精酿 IPA', '酒水', 0.65, 0.018, 42],
+        ['威士忌可乐桶', '酒水', 0.68, 0.017, 188], ['演出爆米花小食', '餐食', 0.62, 0.015, 35], ['艺人签名海报', '周边/套餐', 0.70, 0.012, 88],
+        ['科罗娜啤酒', '酒水', 0.64, 0.012, 28], ['招牌特调鸡尾酒', '酒水', 0.48, 0.011, 68], ['山海专场应援周边', '周边/套餐', 0.60, 0.010, 58],
+        ['瓶装软饮', '酒水', 0.66, 0.008, 18], ['现场寄存与服务', '周边/套餐', 0.75, 0.005, 20]
+      ],
+      ops: { moving: 0.612, slow: 14, bundle: 0.285 },
+      heat: { slots: [{ n: '18–19', w: 0.06, h: 1 }, { n: '19–20', w: 0.15, h: 1 }, { n: '20–21', w: 0.15, h: 1 }, { n: '21–22', w: 0.25, h: 1 }, { n: '22–23', w: 0.27, h: 1 }, { n: '23–00', w: 0.12, h: 1 }], combo: '现场酒水 / 周边套餐' },
+      areas: [
+        { n: '内场站席', share: 0.44, units: 480, open: 0.89, turn: 1.00, ticket: 168 }, { n: '卡座区', share: 0.28, units: 68, open: 0.76, turn: 1.18, ticket: 780 },
+        { n: '二层看台', share: 0.17, units: 96, open: 0.64, turn: 0.90, ticket: 238 }, { n: '吧台区', share: 0.11, units: 32, open: 0.58, turn: 2.10, ticket: 226 }
+      ],
+      areaNote: '卡座区贡献最高但上座率 76%，二层看台仅 64%：建议按演出类型开放分区票价并优化散场动线。',
+      channels: [
+        { n: '自营票务', share: 0.38, comm: 0.03, gm: 0.58, newRate: 0.35 }, { n: '合作票务平台', share: 0.27, comm: 0.12, gm: 0.50, newRate: 0.48 },
+        { n: '抖音团购', share: 0.14, comm: 0.10, gm: 0.46, newRate: 0.62 }, { n: '现场加购', share: 0.12, comm: 0.01, gm: 0.66, newRate: 0.05 },
+        { n: '会员 / 包场', share: 0.09, comm: 0.02, gm: 0.62, newRate: 0.15 }
+      ],
+      channelNote: '合作票务平台核销到场率 81.6%，低于整体 88.9%；建议复核退票与核销口径，并提高自营票务占比。',
+      member: { new: 1246, active: 5320, lost: 318, rechargeRate: 0.036, consumeRate: 0.029, balanceRate: 0.062, repeat: 0.296, arrival: 0.586, memberTicket: 286, nonTicket: 218, highValue: 0.092 },
+      marketing: { expenseRate: 0.054, discountRate: 0.086, giftRate: 0.021, freeRate: 0.008, cac: 32, period: [100, 146, 118], campaigns: [{ n: '自营预售', w: 0.30, roi: 2.45, redeem: 0.782 }, { n: '合作票务推广', w: 0.34, roi: 1.72, redeem: 0.694 }, { n: '短视频达人', w: 0.22, roi: 1.58, redeem: 0.612 }, { n: '现场活动', w: 0.14, roi: 2.18, redeem: 0.648 }] },
+      expMix: [['人力', 0.385], ['房租场地', 0.223], ['能耗', 0.069], ['其他费用', 0.323]]
+    },
+    folk: {
+      biz: '民谣', label: '民谣', accent: '#ffd07c', rgb: '255,208,124',
+      netMargin: 0.20, ach: 0.875, mom: 0.042, yoy: 0.031, momVol: 0.028, momPrice: 0.014,
+      staff: 140, areaSqm: 4200, holidayIndex: 1.34, alcoholShare: 0.54,
+      ticket: 152, tableTicket: 520, turnLabel: '翻台率', turnValue: '1.32 次',
+      visitorLabel: '接待人次', ticketLabel: '客单价', tableLabel: '桌均消费',
+      openLabel: '开台率', ticketWord: '桌均', areaUnit: '台桌', weekendRate: 0.708, vacant: 9, vacantUnit: '桌次', vacantLabel: '空置超 30 分钟',
+      cats: [{ n: '酒水', w: 54.0, m: 0.66 }, { n: '餐食', w: 28.0, m: 0.52 }, { n: '小食', w: 10.0, m: 0.60 }, { n: '周边/套餐', w: 8.0, m: 0.55 }],
+      skus: [
+        ['民谣集精酿鲜啤', '酒水', 0.66, 0.052, 38], ['招牌烤鸡', '餐食', 0.54, 0.048, 108], ['黑牌12年威士忌', '酒水', 0.72, 0.042, 468],
+        ['民谣特调鸡尾酒', '酒水', 0.62, 0.036, 68], ['秘制烤鱼', '餐食', 0.50, 0.034, 138], ['招牌牛肉串', '餐食', 0.52, 0.030, 48],
+        ['果盘拼盘', '小食', 0.66, 0.028, 78], ['驻唱特惠双人餐', '周边/套餐', 0.55, 0.026, 268], ['精酿白啤', '酒水', 0.65, 0.026, 38],
+        ['科罗娜啤酒', '酒水', 0.64, 0.024, 28], ['炭烤鸡翅', '餐食', 0.54, 0.022, 42], ['卤味四拼', '小食', 0.60, 0.020, 58],
+        ['原创民谣纪念 CD', '周边/套餐', 0.62, 0.016, 88], ['民谣之夜双人套票', '周边/套餐', 0.55, 0.016, 328], ['莫吉托', '酒水', 0.61, 0.018, 58],
+        ['手工薯条', '小食', 0.62, 0.016, 32], ['鲜榨果汁', '酒水', 0.66, 0.014, 32], ['烤蔬菜拼盘', '餐食', 0.58, 0.014, 36],
+        ['瓶装气泡水', '酒水', 0.66, 0.010, 18], ['民谣集帆布袋', '周边/套餐', 0.64, 0.008, 58]
+      ],
+      ops: { moving: 0.576, slow: 18, bundle: 0.168 },
+      heat: { slots: [{ n: '17–19', w: 0.16, h: 2 }, { n: '19–21', w: 0.35, h: 2 }, { n: '21–23', w: 0.31, h: 2 }, { n: '23–01', w: 0.18, h: 2 }], combo: '酒水 / 驻唱套餐' },
+      areas: [
+        { n: '驻唱前区', share: 0.42, units: 88, open: 0.74, turn: 1.30, ticket: 520 }, { n: '卡座区', share: 0.30, units: 36, open: 0.69, turn: 1.12, ticket: 860 },
+        { n: '包间', share: 0.16, units: 6, open: 0.55, turn: 0.82, ticket: 2200 }, { n: '散台', share: 0.12, units: 24, open: 0.71, turn: 1.92, ticket: 360 }
+      ],
+      areaNote: '驻唱前区贡献最高且靠近舞台；当前区域与驻唱班次为原型样例，待民谣经营形态确认后固化区域口径。',
+      channels: [
+        { n: '自然到店', share: 0.32, comm: 0.0, gm: 0.62, newRate: 0.28 }, { n: '会员复购', share: 0.23, comm: 0.02, gm: 0.65, newRate: 0.08 },
+        { n: '美团 / 点评', share: 0.17, comm: 0.08, gm: 0.55, newRate: 0.46 }, { n: '抖音', share: 0.13, comm: 0.10, gm: 0.52, newRate: 0.58 },
+        { n: '协议 / 包场', share: 0.09, comm: 0.02, gm: 0.60, newRate: 0.15 }, { n: '其他线上', share: 0.06, comm: 0.06, gm: 0.54, newRate: 0.40 }
+      ],
+      channelNote: '渠道结构与佣金率为原型样例；待经营形态、演出/包场及渠道字典确认后替换。',
+      member: { new: 968, active: 4380, lost: 352, rechargeRate: 0.041, consumeRate: 0.030, balanceRate: 0.082, repeat: 0.348, arrival: 0.612, memberTicket: 176, nonTicket: 142, highValue: 0.104 },
+      marketing: { expenseRate: 0.062, discountRate: 0.098, giftRate: 0.024, freeRate: 0.010, cac: 34, period: [100, 134, 109], campaigns: [{ n: '私域会员券', w: 0.26, roi: 2.28, redeem: 0.708 }, { n: '达人探店', w: 0.30, roi: 1.64, redeem: 0.642 }, { n: '平台团购推广', w: 0.28, roi: 1.56, redeem: 0.586 }, { n: '驻唱主题活动', w: 0.16, roi: 2.02, redeem: 0.574 }] },
+      expMix: [['人力', 0.443], ['房租场地', 0.222], ['能耗', 0.074], ['其他费用', 0.261]]
+    },
+    dining: {
+      biz: '餐酒', label: '餐酒', accent: '#ffa075', rgb: '255,160,117',
+      netMargin: 0.17, ach: 0.928, mom: 0.055, yoy: 0.044, momVol: 0.036, momPrice: 0.019,
+      staff: 96, areaSqm: 2200, holidayIndex: 1.30, foodTheoretical: 0.308, foodActual: 0.342,
+      ticket: 126, tableTicket: 346, turnLabel: '翻台率', turnValue: '1.72 次',
+      visitorLabel: '接待人次', ticketLabel: '客单价', tableLabel: '桌均消费',
+      openLabel: '开台率', ticketWord: '桌均', areaUnit: '台桌', weekendRate: 0.781, vacant: 12, vacantUnit: '桌次', vacantLabel: '空置超 30 分钟',
+      cats: [{ n: '菜品', w: 58.0, m: 0.62 }, { n: '酒水', w: 24.0, m: 0.74 }, { n: '小食', w: 10.0, m: 0.58 }, { n: '套餐/其他', w: 8.0, m: 0.48 }],
+      skus: [
+        ['招牌黑椒牛柳', '菜品', 0.684, 0.050, 88], ['秘制烤鸡', '菜品', 0.632, 0.044, 78], ['战斧牛排', '菜品', 0.726, 0.040, 298],
+        ['海鲜意面', '菜品', 0.678, 0.032, 68], ['四季沙律', '菜品', 0.424, 0.026, 38], ['手工薯条', '小食', 0.481, 0.022, 28],
+        ['精酿白啤', '酒水', 0.72, 0.040, 38], ['招牌红葡萄酒', '酒水', 0.68, 0.034, 268], ['民谣特调鸡尾酒', '酒水', 0.72, 0.028, 68],
+        ['秘制烤鸡双人套餐', '套餐/其他', 0.48, 0.026, 268], ['黑椒牛柳意面套餐', '套餐/其他', 0.48, 0.024, 158], ['香槟庆祝套餐', '酒水', 0.70, 0.022, 688],
+        ['蒜香烤翅', '小食', 0.58, 0.018, 42], ['松露蘑菇汤', '小食', 0.60, 0.016, 38], ['田园蔬菜沙拉', '菜品', 0.56, 0.020, 42],
+        ['法式焦糖布丁', '小食', 0.62, 0.014, 36], ['科罗娜啤酒', '酒水', 0.70, 0.018, 28], ['鲜榨橙汁', '酒水', 0.74, 0.014, 32],
+        ['黑松露烩饭', '菜品', 0.64, 0.022, 68], ['餐前面包篮', '小食', 0.58, 0.012, 22]
+      ],
+      ops: { moving: 0.664, slow: 11, bundle: 0.236 },
+      heat: { slots: [{ n: '11–13', w: 0.13, h: 2 }, { n: '13–15', w: 0.09, h: 2 }, { n: '17–19', w: 0.20, h: 2 }, { n: '19–21', w: 0.38, h: 2 }, { n: '21–23', w: 0.20, h: 2 }], combo: '菜品 / 酒水' },
+      areas: [
+        { n: '大厅散台', share: 0.42, units: 42, open: 0.82, turn: 2.10, ticket: 286 }, { n: '靠窗卡座', share: 0.24, units: 18, open: 0.76, turn: 1.60, ticket: 520 },
+        { n: '包间', share: 0.22, units: 8, open: 0.61, turn: 1.05, ticket: 1280 }, { n: '吧台', share: 0.12, units: 14, open: 0.52, turn: 1.70, ticket: 245 }
+      ],
+      areaNote: '晚市大厅散台翻台最高；包间桌均 ¥1,280 但开台率仅 61%，建议区分商务宴请与日常预订，提高包间利用率。',
+      channels: [
+        { n: '自然到店', share: 0.32, comm: 0.0, gm: 0.64, newRate: 0.28 }, { n: '平台团购', share: 0.26, comm: 0.09, gm: 0.56, newRate: 0.50 },
+        { n: '私域会员', share: 0.18, comm: 0.02, gm: 0.68, newRate: 0.08 }, { n: '达人探店', share: 0.10, comm: 0.11, gm: 0.50, newRate: 0.62 },
+        { n: '抖音团购', share: 0.09, comm: 0.08, gm: 0.55, newRate: 0.55 }, { n: '协议客户', share: 0.05, comm: 0.02, gm: 0.60, newRate: 0.18 }
+      ],
+      channelNote: '平台团购实收低、净贡献薄；重点看核销后的净毛利与新客转化，不只看 GMV。',
+      member: { new: 1040, active: 5760, lost: 410, rechargeRate: 0.048, consumeRate: 0.036, balanceRate: 0.095, repeat: 0.452, arrival: 0.668, memberTicket: 146, nonTicket: 112, highValue: 0.134 },
+      marketing: { expenseRate: 0.058, discountRate: 0.118, giftRate: 0.026, freeRate: 0.014, cac: 41, period: [100, 142, 121], campaigns: [{ n: '平台团购推广', w: 0.36, roi: 1.66, redeem: 0.618 }, { n: '达人探店', w: 0.24, roi: 1.48, redeem: 0.542 }, { n: '私域会员券', w: 0.26, roi: 2.74, redeem: 0.746 }, { n: '节日套餐活动', w: 0.14, roi: 2.12, redeem: 0.582 }] },
+      expMix: [['人力', 0.410], ['房租场地', 0.220], ['能耗', 0.086], ['其他费用', 0.284]]
     }
-    root.querySelectorAll('.np-model').forEach(function (b) { b.addEventListener('click', function () { selectedModel = b.getAttribute('data-model'); root.querySelectorAll('.np-model').forEach(function (x) { var on = x === b; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); }); drawConfig(); }); });
-    drawConfig();
+  };
+
+  function opY(n, d) { return '¥' + nf(n, d == null ? 2 : d); }
+  function opW(n, d) { return '¥' + nf(n / 10000, d == null ? 1 : d) + '万'; }
+  function opShort(n) { if (Math.abs(n) >= 100000000) return '¥' + nf(n / 100000000, 2) + '亿'; if (Math.abs(n) >= 10000) return '¥' + nf(n / 10000, 1) + '万'; return opY(n, Math.abs(n) >= 100 ? 0 : 2); }
+  function opP(x, d) { return (x * 100).toFixed(d == null ? 1 : d) + '%'; }
+  function opSgn(x, d) { return (x >= 0 ? '+' : '-') + Math.abs(x * 100).toFixed(d == null ? 1 : d) + '%'; }
+  function opFact(label, val, cls, small) { return '<div class="np-fact ' + (cls || '') + '"><span>' + label + '</span><b>' + val + '</b>' + (small ? '<small>' + small + '</small>' : '') + '</div>'; }
+  function opIFact(label, val, cls) { return '<div class="op8-inline-fact"><span title="' + label + '">' + label + '</span><b class="' + (cls || '') + '">' + val + '</b></div>'; }
+
+  function op8Context(key) {
+    var cfg = OP8[key];
+    var region = getBiz(cfg.biz) || { revenue: '0', brands: [], brandCount: 0, storeCount: 0 };
+    var baseRev = parseNum(region.revenue);
+    var pd = scopePick(key) || { level: 'overview' };
+    if (!pd.level) pd.level = 'overview';
+    var share = pd.level === 'overview' ? 1 : (baseRev > 0 ? pd.rev / baseRev : 0);
+    if (!(share > 0)) share = 1;
+    var range = RANGE[key] || '本月';
+    var rf = OP8_RANGE_FACTORS[range] || 1;
+    var monthRev = baseRev * share;
+    var rev = monthRev * rf;
+    var totalRev = parseNum(DATA_REF.meta && DATA_REF.meta.totalRevenue ? DATA_REF.meta.totalRevenue : '0');
+    var scopeDesc = pd.level === 'store' ? (pd.brand.name + ' / ' + pd.store.name) : (pd.level === 'brand' ? (pd.brand.name + ' · ' + pd.brand.stores + ' 家门店') : (region.brandCount + ' 品牌 · ' + region.storeCount + ' 家门店'));
+    return {
+      key: key, cfg: cfg, pd: pd, region: region, baseRev: baseRev, share: share, range: range, rf: rf,
+      monthRev: monthRev, rev: rev, scopeDesc: scopeDesc, groupShare: totalRev > 0 ? monthRev / totalRev : 0,
+      scopeStaff: Math.max(1, Math.round(cfg.staff * share)), scopeArea: Math.max(20, Math.round(cfg.areaSqm * share))
+    };
   }
 
-  /* ===== 04 餐酒 ===== */
-  function renderDining() {
-    var dishes = [
-      ['1', '招牌黑椒牛柳', 1286, 68.4, 38.2, '明星', 'good', 80, 78],
-      ['2', '秘制烤鸡', 1042, 63.2, 42.6, '明星', 'good', 69, 66],
-      ['3', '战斧牛排', 284, 72.6, 89.4, '机会', 'warn', 24, 84],
-      ['4', '海鲜意面', 326, 67.8, 46.8, '机会', 'warn', 39, 68],
-      ['5', '四季沙律', 1120, 42.4, 18.6, '走量', '', 78, 37],
-      ['6', '手工薯条', 1486, 48.1, 9.8, '走量', '', 61, 28],
-      ['7', '冷萃乌龙', 214, 35.2, 11.4, '待优化', 'bad', 28, 23]
+  function op8Finance(cfg, rev) {
+    var gm = 0;
+    cfg.cats.forEach(function (c) { gm += c.w / 100 * c.m; });
+    var directRate = 1 - gm, fixedRate = gm - cfg.netMargin;
+    var fixedCost = rev * fixedRate;
+    var parts = [], used = 0;
+    cfg.expMix.forEach(function (x, i) {
+      var rate = i === cfg.expMix.length - 1 ? (fixedRate - used) : fixedRate * x[1];
+      if (i !== cfg.expMix.length - 1) used += rate;
+      parts.push({ n: x[0], rate: rate, amt: rev * rate });
+    });
+    var breakeven = gm > 0 ? fixedCost / gm : 0;
+    var safety = rev > 0 ? (rev - breakeven) / rev : 0;
+    return { gm: gm, directRate: directRate, fixedRate: fixedRate, gross: rev * gm, directCost: rev * directRate, fixedCost: fixedCost, net: rev * cfg.netMargin, parts: parts, breakeven: breakeven, safety: safety };
+  }
+
+  function op8Card(no, title, meta, body) {
+    var idx = parseInt(no, 10) - 1;
+    return '<section class="np-card op8-mod" data-op8="' + no + '" aria-labelledby="op8-h-' + no + '">' +
+      '<div class="np-card-h"><div class="op8-title"><span class="op8-no">' + no + '</span><div><div class="np-kicker">' + OP8_KICKERS[idx] + '</div><h3 id="op8-h-' + no + '">' + title + '</h3></div></div>' +
+      '<div class="op8-head-meta">' + (meta ? '<span class="op8-tag">' + meta + '</span>' : '') + '</div></div>' +
+      body +
+      '<div class="op8-action"><span>分析动作</span><p>' + OP8_ACTIONS[idx] + '</p></div>' +
+      '</section>';
+  }
+
+  function op8SampleBar(ctx) {
+    if (ctx.key === 'folk') return '<div class="op8-sample-bar"><b>形态待确认</b><span>民谣经营形态尚未确认；当前按「驻唱 + 餐饮」形态预览八大模块，金额与字段均为原型样例，不代表已确认口径。</span></div>';
+    return '<div class="op8-sample-bar"><b>原型样例</b><span>营业额基准取原表口径；其余经营指标、时段 / 区域拆分、渠道、会员、营销与利润为原型样例，用于确认八大模块版式与口径。</span></div>';
+  }
+
+  function op8Kpis(ctx, fin) {
+    var c = ctx, p = c.cfg, rev = c.rev;
+    var basis = c.range === '本月' ? '原表口径' : '按原表月度口径折算';
+    var revSub = basis + ' / 占集团 ' + opP(c.groupShare);
+    var arr;
+    if (c.key === 'bar') {
+      arr = [
+        ['期间营业额', opY(rev, 2), revSub, 'acc'],
+        ['酒水收入占比', opP(p.alcoholShare), '酒水毛利额 ' + opW(rev * p.alcoholShare * 0.63, 1) + '（样例）', ''],
+        ['期末储值余额', opW(c.monthRev * p.member.balanceRate, 1), '待履约负债 / 不等于收入', 'warn'],
+        ['经营利润', opY(rev * p.netMargin, 2), '净利率 ' + opP(p.netMargin), 'good'],
+        ['安全边际', opP(fin.safety), '保本营收 ' + opW(fin.breakeven, 1), '']
+      ];
+    } else if (c.key === 'live') {
+      var shows = Math.max(1, Math.round(p.showCount * c.share * c.rf));
+      arr = [
+        ['期间营业额', opY(rev, 2), revSub, 'acc'],
+        ['票房实收', opW(rev * p.ticketShare, 1), '现场酒水餐食 ' + opW(rev * (1 - p.ticketShare), 1), ''],
+        ['演出场次', nf(shows) + ' 场', '按原表口径与范围折算（样例）', ''],
+        ['场均经营净利', opY(rev * p.netMargin / shows, 0), '经营净利率 ' + opP(p.netMargin), 'good'],
+        ['到场率', opP(p.checkin), '核销到场 6,824 / 出票 7,680（样例）', '']
+      ];
+    } else if (c.key === 'folk') {
+      arr = [
+        ['期间营业额', opY(rev, 2), revSub, 'acc'],
+        ['目标达成率', opP(p.ach), '距目标 ' + opW(rev / p.ach - rev, 1) + '（原型）', 'warn'],
+        ['经营净利', opY(rev * p.netMargin, 2), '净利率 ' + opP(p.netMargin), 'good'],
+        ['酒水收入占比', opP(p.alcoholShare), '收入结构为原型样例 / 形态待确认', ''],
+        ['期末储值余额', opW(c.monthRev * p.member.balanceRate, 1), '待履约负债 / 形态待确认', 'warn']
+      ];
+    } else {
+      arr = [
+        ['期间营业额', opY(rev, 2), revSub, 'acc'],
+        ['综合毛利率', opP(fin.gm), '菜品与酒水混合 / 原型样例', 'good'],
+        ['经营净利', opY(rev * p.netMargin, 2), '净利率 ' + opP(p.netMargin), 'good'],
+        ['安全边际', opP(fin.safety), '保本营收 ' + opW(fin.breakeven, 1), ''],
+        ['食材实际成本率', opP(p.foodActual), '理论 ' + opP(p.foodTheoretical) + ' / 差额 +' + ((p.foodActual - p.foodTheoretical) * 100).toFixed(1) + 'pp（样例）', 'warn']
+      ];
+    }
+    return '<div class="np-kpis">' + arr.map(function (k) {
+      return '<div class="np-kpi"><span>' + k[0] + '</span><b class="' + (k[3] || '') + '">' + k[1] + '</b><small>' + k[2] + '</small></div>';
+    }).join('') + '</div>';
+  }
+
+  function op8Overview(ctx, fin) {
+    var c = ctx, p = c.cfg, rev = c.rev;
+    var target = rev / p.ach;
+    var gap = target - rev;
+    var vals = OP8_TREND.map(function (k) { return rev * k / 10000; });
+    var targetW = target / 10000;
+    var allT = vals.concat([targetW]);
+    var mnT = Math.min.apply(null, allT), mxT = Math.max.apply(null, allT), spanT = Math.max(0.01, mxT - mnT);
+    var roughT = spanT / 4, magT = Math.pow(10, Math.floor(Math.log(roughT) / Math.LN10)), normT = roughT / magT;
+    var stepT = (normT <= 1 ? 1 : normT <= 2 ? 2 : normT <= 2.5 ? 2.5 : normT <= 5 ? 5 : 10) * magT;
+    var minYT = Math.floor(mnT / stepT) * stepT, maxYT = Math.ceil(mxT / stepT) * stepT;
+    var ticksT = [];
+    for (var ti = minYT; ti <= maxYT + stepT * 1e-6; ti += stepT) ticksT.push(Math.round(ti * 100) / 100);
+    var chart = finTrendChart([{ vals: vals, color: p.accent, width: 2.4, dotR: 2.5 }], {
+      w: 760, h: 202, left: 54, right: 28, top: 20, bottom: 30, minY: minYT, maxY: maxYT, ticks: ticksT,
+      months: ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8', 'W9', 'W10', 'W11', 'W12'],
+      target: targetW, targetLabel: '目标 ' + nf(targetW, 0) + '万', fmtY: function (v) { return nf(v, 0); },
+      aria: p.label + '近 12 周营收趋势，单位万元'
+    });
+    var periods = [
+      ['当日', c.monthRev * OP8_RANGE_FACTORS['今日']], ['当周', c.monthRev * OP8_RANGE_FACTORS['本周']],
+      ['当月', c.monthRev], ['累计', c.monthRev * 9.86]
     ];
-    var bubbles = dishes.map(function (d, i) { return '<span class="np-bub ' + (d[6] === 'bad' || d[6] === '走量' ? 'low' : '') + '" style="left:' + d[7] + '%;top:' + (100 - d[8]) + '%" title="' + d[1] + ' / 毛利率 ' + d[3] + '%">' + d[0] + '</span>'; }).join('');
-    var dishRows = dishes.map(function (d) { return '<tr><td><b>' + d[0] + ' ' + d[1] + '</b></td><td class="n">' + nf(d[2]) + '份</td><td class="n ' + (d[3] >= 65 ? 'good' : d[3] < 45 ? 'bad' : '') + '">' + d[3] + '%</td><td class="n">¥' + d[4].toFixed(2) + '</td><td>' + pill(d[5], d[6]) + '</td></tr>'; }).join('');
-    var costRows = [['配方偏差', '0.7pp', 44, 'warn'], ['实际损耗', '1.6pp', 100, 'bad'], ['退赠折扣', '0.8pp', 50, 'warn'], ['盘点差异', '0.3pp', 19, '']].map(function (c) { return '<div class="np-loss-row"><span>' + c[0] + '</span><span class="np-track"><i class="np-fill ' + c[3] + '" style="width:' + c[2] + '%"></i></span><b>' + c[1] + '</b></div>'; }).join('');
-    var body = hero('业务入口 04 / 餐食与酒饮组合经营', '餐酒经营驾驶舱', '先看菜单里哪道菜真赚钱，再看食材标准成本与实际耗用的差额，最后落到时段、台位、出品和保本。') + timebar('dining') +
-      kpis([
-        ['期间营业额', '¥3,050,000.00', '4 家门店 / 3 个品牌 / 原表口径', 'acc'],
-        ['综合毛利率', '62.4%', '菜品与酒水混合', 'good'],
-        ['经营利润', '¥518,500.00', '利润率 17.0%', ''],
-        ['安全边际', '25.2%', '保本营收 ¥2,280,000', 'warn'],
-        ['食材实际成本率', '34.2%', '理论 30.8% / 差额 +3.4pp', 'warn']
-      ]) +
-      '<div class="np-layout">' + card('s7', '菜单工程矩阵与菜品明细', 'P0 / 销量 × 毛利率 × 标准成本', '点击圆点看菜名提示', '<div class="np-menu-flex"><div class="np-matrix" role="img" aria-label="菜单工程矩阵，横轴销量，纵轴毛利率"><span class="np-quad np-q1">高毛利高销量 / 明星</span><span class="np-quad np-q2">高毛利低销量 / 机会</span><span class="np-quad np-q3">低毛利低销量 / 待优化</span><span class="np-quad np-q4">低毛利高销量 / 走量</span><span class="np-axis y">毛利率 ↑</span><span class="np-axis x">销量 →</span>' + bubbles + '</div><div class="np-menu-list"><div class="np-table-scroll"><table><thead><tr><th># 菜品</th><th class="n">销量</th><th class="n">毛利率</th><th class="n">标准成本</th><th>定位</th></tr></thead><tbody>' + dishRows + '</tbody></table></div></div></div>') +
-      card('s5', '成本、损耗与保本', 'P0 / 从理论成本追到实际耗用', '差额拆解', '<div class="np-facts"><div class="np-fact"><span>理论食材成本率</span><b>30.8%</b></div><div class="np-fact warn"><span>实际耗用成本率</span><b>34.2%</b></div><div class="np-fact bad"><span>待解释差额</span><b>+3.4pp</b></div></div><div class="np-kicker np-mt12">差额拆解 / 合计 +3.4pp</div>' + costRows + '<div class="np-divider"></div><div class="np-facts"><div class="np-fact"><span>边际贡献率</span><b>58.6%</b></div><div class="np-fact"><span>保本营收</span><b>¥2,280,000</b></div><div class="np-fact good"><span>安全边际</span><b>25.2%</b></div></div>') +
-      '</div><div class="np-layout">' +
-      card('s7', '台位、时段与出品效率', 'P0 / 晚市赚不赚钱，还看等位与出品', 'RevPASH / 出餐', '<div class="np-time-grid"><div class="np-time-card"><h4>午市</h4><small>11:30-14:00</small><dl><dt>翻台率</dt><dd>1.2</dd><dt>桌均消费</dt><dd>¥268</dd><dt>RevPASH</dt><dd>¥43</dd><dt>平均出餐</dt><dd>28分钟</dd><dt>等位流失</dt><dd>8桌</dd></dl></div><div class="np-time-card" style="border-color:rgba(255,160,117,.36)"><h4>晚市（重点）</h4><small>17:30-21:30</small><dl><dt>翻台率</dt><dd>1.8</dd><dt>桌均消费</dt><dd>¥426</dd><dt>RevPASH</dt><dd>¥112</dd><dt>平均出餐</dt><dd class="warn">36分钟</dd><dt>等位流失</dt><dd class="warn">23桌</dd></dl></div><div class="np-time-card"><h4>夜酒</h4><small>21:30-01:00</small><dl><dt>翻台率</dt><dd>0.9</dd><dt>桌均消费</dt><dd>¥310</dd><dt>RevPASH</dt><dd>¥62</dd><dt>平均出酒</dt><dd>6分钟</dd><dt>等位流失</dt><dd>2桌</dd></dl></div></div><div class="np-facts np-mt10"><div class="np-fact"><span>台位总数</span><b>34桌</b></div><div class="np-fact"><span>晚市平均等位</span><b>14分钟</b></div><div class="np-fact warn"><span>晚市出餐超时率</span><b>18.6%</b></div></div><div class="np-callout warn">晚市桌均与 RevPASH 最高，却同时出现出餐 36 分钟与等位流失 23 桌：优先核查出品瓶颈和翻台节奏，而不是只推更多客流。</div>') +
-      card('s5', '品牌与门店明细', 'P0 / 原表品牌与门店', '按营业额排序', brandSummaryTable('餐酒') + storeTable('餐酒')) +
-      card('s5', '渠道、酒水与会员', 'P1 / 团购核销后还留下多少净贡献', '', '<table><thead><tr><th>渠道</th><th class="n">核销 / 实收</th><th class="n">净贡献</th></tr></thead><tbody><tr><td>平台团购套餐</td><td class="n">412份 / ¥24.8万</td><td class="n warn">¥5.2万</td></tr><tr><td>达人探店</td><td class="n">164份 / ¥8.6万</td><td class="n">¥1.7万</td></tr><tr><td>私域会员券</td><td class="n">528份 / ¥12.4万</td><td class="n good">¥6.4万</td></tr></tbody></table><div class="np-divider"></div><div class="np-facts"><div class="np-fact"><span>酒水收入占比</span><b>41.8%</b></div><div class="np-fact"><span>会员复购率</span><b>45.2%</b></div><div class="np-fact"><span>储值余额</span><b>¥86.4万</b></div></div>') +
-      '</div><div class="np-layout">' +
-      card('s6', '人效与排班', 'P1 / 餐期波峰波谷与厨师瓶颈', '', '<div class="np-facts"><div class="np-fact acc"><span>人均营业收入</span><b>¥28,400</b></div><div class="np-fact"><span>后厨占比</span><b>46%</b></div><div class="np-fact"><span>前厅占比</span><b>38%</b></div><div class="np-fact"><span>兼职占比</span><b>24%</b></div><div class="np-fact warn"><span>晚市高峰缺岗</span><b>3人次</b></div><div class="np-fact"><span>加班工时占比</span><b>7.8%</b></div></div>') +
-      card('s6', '库存与报损', 'P1 / 配方标准成本要靠库存盘点闭环', '', '<div class="np-facts"><div class="np-fact"><span>食材库存金额</span><b>¥42.8万</b></div><div class="np-fact"><span>库存周转</span><b>12天</b></div><div class="np-fact warn"><span>食材报损率</span><b>2.1%</b></div><div class="np-fact"><span>酒水库存金额</span><b>¥31.6万</b></div><div class="np-fact"><span>盘点差异金额</span><b>¥1.2万</b></div><div class="np-fact bad"><span>报损偏高品类</span><b>3类</b></div></div>') +
-      '</div>' + roadmap(['P1 分店 / 分供应商采购价差', 'P1 等位与预订转化', 'P2 宴会 / 包场贡献', 'P2 菜单改版与价格弹性', '外卖与堂食分渠道口径（待确认）']);
-    root.innerHTML = '<div class="np-wrap np np-dining">' + body + '</div>';
+    var periodHTML = periods.map(function (x) { return '<div class="op8-ov-period" title="' + x[0] + ' ' + opY(x[1], 2) + '"><span>' + x[0] + '</span><b>' + opShort(x[1]) + '</b></div>'; }).join('');
+    var visitors = Math.max(1, Math.round(rev / p.ticket));
+    var goalFill = p.ach < 0.9 ? 'warn' : 'ok';
+    var body = '<div class="op8-overview-grid">' +
+      '<div class="op8-ov-main">' +
+        '<div class="op8-ov-label"><span>营业收入（' + c.range + '）</span><span class="op8-tag">' + c.cfg.label + '</span></div>' +
+        '<div class="op8-ov-big">' + opY(rev, 2) + '</div>' +
+        '<div class="op8-ov-badges"><span class="op8-ov-badge up">环比 ' + opSgn(p.mom) + '</span><span class="op8-ov-badge up">同比 ' + opSgn(p.yoy) + '</span><span class="op8-ov-badge neutral">' + c.scopeDesc + '</span></div>' +
+        '<div class="op8-goal-box">' +
+          '<div class="op8-goal-line"><span>目标达成率</span><b>' + opP(p.ach) + (p.ach < 0.9 ? ' <em>低于 90%</em>' : '') + '</b></div>' +
+          '<div class="np-track"><i class="np-fill ' + goalFill + '" style="width:' + Math.min(100, p.ach * 100).toFixed(1) + '%"></i></div>' +
+          '<div class="op8-goal-sub">目标营收 ' + opW(target, 1) + ' · ' + (gap >= 0 ? '距目标 ' + opW(gap, 1) : '超目标 ' + opW(-gap, 1)) + '</div>' +
+        '</div>' +
+        '<div class="op8-ov-periods">' + periodHTML + '</div>' +
+      '</div>' +
+      '<div class="op8-ov-chart">' +
+        '<div class="op8-chart-head"><b>近 12 周营收趋势（万元）</b><span class="op8-legend"><span><i style="background:' + p.accent + '"></i>营收</span><span><i style="background:#7dffef;opacity:.8"></i>目标线</span></span></div>' +
+        '<div class="op8-chart">' + chart + '</div>' +
+      '</div>' +
+      '<div class="op8-ov-side">' +
+        '<div class="op8-facts-2">' +
+          opFact(p.ticketLabel, opY(p.ticket, 0), 'acc') +
+          opFact(p.tableLabel, opY(p.tableTicket, 0), '') +
+          opFact(p.visitorLabel, nf(visitors) + ' 人次', '') +
+          opFact(p.turnLabel, p.turnValue, 'good') +
+        '</div>' +
+        '<div class="op8-decomp"><b>量价拆解：</b>' + p.visitorLabel + ' × ' + p.ticketLabel + ' ≈ 营业收入；环比差异中，客流贡献 <b>' + opSgn(p.momVol, 1).replace('%', 'pp') + '</b>、客单贡献 <b>' + opSgn(p.momPrice, 1).replace('%', 'pp') + '</b>。</div>' +
+      '</div>' +
+    '</div>';
+    return op8Card('01', '营收总览', '目标达成 ' + opP(p.ach), body);
+  }
+
+  function op8Product(ctx, fin) {
+    var c = ctx, p = c.cfg, rev = c.rev, cats = p.cats;
+    var totalW = cats.reduce(function (a, x) { return a + x.w; }, 0) || 100;
+    var pos = 0, stops = [], legend = '';
+    cats.forEach(function (x, i) {
+      var col = OP8_PALETTE[i % OP8_PALETTE.length], w = x.w / totalW * 100;
+      stops.push(col + ' ' + pos.toFixed(2) + '% ' + (pos + w).toFixed(2) + '%'); pos += w;
+      legend += '<div class="np-legend-row"><i style="background:' + col + ';color:' + col + '"></i><span>' + x.n + '</span><em>' + opP(x.w / totalW) + '</em><small>毛利 ' + opP(x.m, 0) + '</small></div>';
+    });
+    var skuRows = '', topShare = 0;
+    p.skus.forEach(function (s, i) {
+      var amt = rev * s[3], profit = amt * s[2], units = Math.max(1, Math.round(amt / s[4]));
+      topShare += s[3];
+      var cls = s[2] < 0.5 ? 'bad' : (s[2] >= 0.65 ? 'good' : '');
+      skuRows += '<tr><td><span class="np-rank-no ' + (i < 3 ? 'top' : '') + '">' + (i + 1) + '</span></td>' +
+        '<td><b class="op8-sku-name" title="' + esc(s[0]) + '">' + esc(s[0]) + '</b></td>' +
+        '<td><span class="op8-sku-cat">' + esc(s[1]) + '</span></td>' +
+        '<td class="n">' + nf(units) + '</td><td class="n">' + opW(amt, 1) + '</td><td class="n">' + opW(profit, 1) + '</td>' +
+        '<td class="n ' + cls + '">' + opP(s[2]) + '</td></tr>';
+    });
+    var slowCls = p.ops.slow > 15 ? 'warn' : '';
+    var body = '<div class="op8-mix-grid">' +
+      '<div class="op8-mix-left">' +
+        '<div class="np-donut-wrap"><div class="np-donut" style="background:conic-gradient(' + stops.join(',') + ')"><span><b>' + opP(fin.gm) + '</b><small>综合毛利率</small></span></div><div class="np-legend">' + legend + '</div></div>' +
+        '<div class="op8-inline-facts">' +
+          opIFact('综合毛利率', opP(fin.gm), 'good') +
+          opIFact('动销率', opP(p.ops.moving)) +
+          opIFact('滞销 SKU', p.ops.slow + ' 个', slowCls) +
+          opIFact('套餐 / 搭售占比', opP(p.ops.bundle)) +
+        '</div>' +
+      '</div>' +
+      '<div class="op8-mix-right">' +
+        '<div class="op8-sku-head"><b>SKU 排行 TOP20</b><span>按销售额排序 · 可滚动 · TOP20 覆盖销售额 ' + opW(rev * topShare, 1) + '（' + opP(topShare) + '）</span></div>' +
+        '<div class="op8-sku-scroll" tabindex="0" aria-label="' + p.label + 'SKU 排行 TOP20"><table><thead><tr><th>#</th><th>商品 / SKU</th><th>品类</th><th class="n">销量</th><th class="n">销售额</th><th class="n">毛利额</th><th class="n">毛利率</th></tr></thead><tbody>' + skuRows + '</tbody></table></div>' +
+      '</div>' +
+    '</div>';
+    return op8Card('02', '商品营收', 'TOP20 覆盖 ' + opP(topShare), body);
+  }
+
+  function op8Time(ctx) {
+    var c = ctx, p = c.cfg, heat = p.heat, slots = heat.slots;
+    var days = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+    var dayW = [0.82, 0.84, 0.86, 0.90, 1.08, 1.26, 1.04];
+    var sumDay = dayW.reduce(function (a, b) { return a + b; }, 0);
+    var vals = [], maxV = -Infinity, minV = Infinity, peakPos = null, troughPos = null;
+    for (var di = 0; di < 7; di++) {
+      vals[di] = [];
+      for (var si = 0; si < slots.length; si++) {
+        var v = c.rev * slots[si].w * dayW[di] / sumDay;
+        vals[di][si] = v;
+        if (v > maxV) { maxV = v; peakPos = [di, si]; }
+        if (v < minV) { minV = v; troughPos = [di, si]; }
+      }
+    }
+    var peak = slots[0], trough = slots[0];
+    slots.forEach(function (s) { if (s.w > peak.w) peak = s; if (s.w < trough.w) trough = s; });
+    var head = '<div class="op8-heat-corner"></div>' + slots.map(function (s) { return '<div class="op8-heat-col">' + s.n + '</div>'; }).join('');
+    var grid = '';
+    for (var d = 0; d < 7; d++) {
+      grid += '<div class="op8-heat-day">' + days[d] + '</div>';
+      for (var k = 0; k < slots.length; k++) {
+        var val = vals[d][k], ratio = maxV > minV ? (val - minV) / (maxV - minV) : 0.5;
+        var alpha = 0.07 + ratio * 0.46;
+        var cls = (d === peakPos[0] && k === peakPos[1]) ? ' peak' : ((d === troughPos[0] && k === troughPos[1]) ? ' trough' : '');
+        grid += '<div class="op8-heat-cell' + cls + '" style="background:rgba(' + p.rgb + ',' + alpha.toFixed(3) + ')" title="' + days[d] + ' ' + slots[k].n + ' · ' + opW(val, 1) + '">' + nf(val / 10000, 1) + '</div>';
+      }
+    }
+    var avgAll = sumDay / 7;
+    var weekdayIdx = ((dayW[0] + dayW[1] + dayW[2] + dayW[3] + dayW[4]) / 5) / avgAll;
+    var weekendIdx = ((dayW[5] + dayW[6]) / 2) / avgAll;
+    var holidayIdx = p.holidayIndex;
+    var maxIdx = Math.max(weekdayIdx, weekendIdx, holidayIdx, 1);
+    var levelRows = [['平日日均', weekdayIdx], ['周末日均', weekendIdx], ['节假日日均', holidayIdx]].map(function (x) {
+      return '<div class="op8-slot-level"><span>' + x[0] + '</span><span class="np-track"><i class="np-fill" style="width:' + (x[1] / maxIdx * 100).toFixed(1) + '%"></i></span><b>' + Math.round(x[1] * 100) + '</b></div>';
+    }).join('');
+    var pingxiao = c.monthRev * peak.w / 30 / peak.h / c.scopeArea;
+    var renxiao = c.monthRev * peak.w / 30 / peak.h / c.scopeStaff;
+    var body = '<div class="op8-heat-layout">' +
+      '<div class="op8-heat-box">' +
+        '<div class="op8-heat-title"><b>分时营收热力图<small>单位：万元 · 原型样例</small></b><span class="op8-heat-scale">低<i></i>高</span></div>' +
+        '<div class="op8-heat-scroll"><div class="op8-heat" style="grid-template-columns:52px repeat(' + slots.length + ',minmax(54px,1fr))">' + head + grid + '</div></div>' +
+      '</div>' +
+      '<div class="op8-heat-side">' +
+        '<div class="op8-heat-facts">' +
+          opFact('高峰时段', peak.n, 'acc', '营收占比 ' + opP(peak.w)) +
+          opFact('低谷时段', trough.n, '', '营收占比 ' + opP(trough.w)) +
+          opFact('月均峰值坪效', opY(pingxiao, 1) + '/㎡·时', '', '按原表月度均值测算') +
+          opFact('月均峰值人效', opY(renxiao, 0) + '/人·时', '', '按原表月度均值测算') +
+          opFact('峰值时段 × 主要品类', heat.combo, 'good', '时段 × 品类组合') +
+          opFact('时段营收波动', '峰谷差 ' + opP(peak.w - trough.w), '', '按分时权重测算') +
+        '</div>' +
+        '<div class="op8-mini-title">平日 / 周末 / 节假日营收指数（日均，100 = 全周均值）</div>' +
+        '<div class="op8-slot-levels">' + levelRows + '</div>' +
+      '</div>' +
+    '</div>';
+    return op8Card('03', '时段营收', '高峰 ' + peak.n, body);
+  }
+
+  function op8Area(ctx) {
+    var c = ctx, p = c.cfg, rev = c.rev;
+    var areas = p.areas.map(function (a) { return { n: a.n, share: a.share, units: a.units, open: a.open, turn: a.turn, ticket: a.ticket, rev: rev * a.share }; });
+    var maxShare = Math.max.apply(null, areas.map(function (a) { return a.share; }));
+    var maxEff = Math.max.apply(null, areas.map(function (a) { return a.rev / a.units; }));
+    var topEff = areas.slice().sort(function (a, b) { return b.rev / b.units - a.rev / a.units; })[0];
+    var topTicket = areas.slice().sort(function (a, b) { return b.ticket - a.ticket; })[0];
+    var totalUnits = areas.reduce(function (s, a) { return s + a.units; }, 0);
+    var openWeighted = areas.reduce(function (s, a) { return s + a.share * a.open; }, 0);
+    var cards = areas.map(function (a) {
+      return '<div class="op8-area-card"><div class="op8-area-top"><b>' + a.n + '</b><span>' + opP(a.share) + '</span></div>' +
+        '<div class="op8-area-amt">' + opW(a.rev, 1) + '</div>' +
+        '<div class="op8-area-sub">' + p.openLabel + ' ' + opP(a.open, 0) + ' · ' + p.ticketWord + ' ' + opY(a.ticket, 0) + ' · 周转 ' + a.turn.toFixed(2) + '</div>' +
+        '<span class="np-track"><i class="np-fill" style="width:' + (a.share / maxShare * 100).toFixed(1) + '%"></i></span></div>';
+    }).join('');
+    var rows = areas.map(function (a) {
+      var effIdx = Math.round((a.rev / a.units) / maxEff * 100);
+      return '<tr><td><b>' + a.n + '</b></td><td class="n">' + opW(a.rev, 1) + '</td><td class="n">' + opP(a.share) + '</td>' +
+        '<td><span class="op8-inline-bar"><i class="np-track"><i class="np-fill" style="width:' + (a.open * 100).toFixed(0) + '%"></i></i></span><span class="n">' + opP(a.open, 0) + '</span></td>' +
+        '<td class="n">' + a.turn.toFixed(2) + '</td><td class="n">' + opY(a.ticket, 0) + '</td><td class="n">' + effIdx + '</td></tr>';
+    }).join('');
+    var facts = opFact(p.areaUnit + '总数', nf(totalUnits) + ' ' + p.areaUnit, '') +
+      opFact('综合' + p.openLabel, opP(openWeighted), 'good') +
+      opFact('最高' + p.ticketWord + '区域', topTicket.n, 'acc', opY(topTicket.ticket, 0)) +
+      opFact('周末' + p.openLabel, opP(p.weekendRate), p.weekendRate < 0.7 ? 'warn' : '') +
+      opFact(p.vacantLabel, p.vacant + ' ' + p.vacantUnit, 'warn') +
+      opFact('最高区域坪效（点位产出）', topEff.n, 'good', '指数 100');
+    var body = '<div class="op8-area-grid">' + cards + '</div>' +
+      '<div class="op8-region-layout">' +
+        '<div class="np-table-scroll"><table><thead><tr><th>区域 / 点位</th><th class="n">营业收入</th><th class="n">收入占比</th><th>' + p.openLabel + '</th><th class="n">周转</th><th class="n">' + p.ticketWord + '</th><th class="n">坪效指数</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+        '<div class="op8-side"><div class="op8-hero-facts">' + facts + '</div><div class="np-callout warn">' + p.areaNote + '</div></div>' +
+      '</div>';
+    return op8Card('04', '区域台桌', '最高' + p.ticketWord + ' ' + topTicket.n, body);
+  }
+
+  function op8Channel(ctx) {
+    var c = ctx, p = c.cfg, rev = c.rev;
+    var chans = p.channels.map(function (a) { return { n: a.n, share: a.share, comm: a.comm, gm: a.gm, newRate: a.newRate, rev: rev * a.share, commAmt: rev * a.share * a.comm, netGross: rev * a.share * (a.gm - a.comm), netRate: a.gm - a.comm }; });
+    var wComm = 0, wGm = 0, wNew = 0;
+    chans.forEach(function (a) { wComm += a.share * a.comm; wGm += a.share * a.gm; wNew += a.share * a.newRate; });
+    var top = chans.slice().sort(function (a, b) { return b.share - a.share; })[0];
+    var highComm = chans.slice().sort(function (a, b) { return b.comm - a.comm; })[0];
+    var strip = chans.map(function (a, i) { return '<span class="op8-share-seg" style="width:' + (a.share * 100).toFixed(2) + '%;background:' + OP8_PALETTE[i % OP8_PALETTE.length] + '" title="' + a.n + ' ' + opP(a.share) + '"></span>'; }).join('');
+    var legend = chans.map(function (a, i) { return '<span><i style="background:' + OP8_PALETTE[i % OP8_PALETTE.length] + '"></i>' + a.n + ' <b>' + opP(a.share) + '</b></span>'; }).join('');
+    var rows = chans.map(function (a) {
+      return '<tr><td><b>' + a.n + '</b></td><td class="n">' + opW(a.rev, 1) + '</td><td class="n">' + opP(a.share) + '</td>' +
+        '<td class="n">' + opW(a.commAmt, 1) + '<small>' + opP(a.comm) + '</small></td>' +
+        '<td class="n">' + opW(a.netGross, 1) + '</td><td class="n ' + (a.netRate >= 0.55 ? 'good' : 'warn') + '">' + opP(a.netRate) + '</td><td class="n">' + opP(a.newRate, 0) + '</td></tr>';
+    }).join('');
+    var facts = opFact('综合佣金率', opP(wComm), '') +
+      opFact('渠道毛利额', opW(rev * (wGm - wComm), 1), 'good', '已扣佣金') +
+      opFact('渠道毛利率', opP(wGm - wComm), '') +
+      opFact('第一大渠道', top.n, 'acc', '占比 ' + opP(top.share)) +
+      opFact('新客占比', opP(wNew, 0), '', '按渠道加权') +
+      opFact('最高佣金渠道', highComm.n, 'warn', opP(highComm.comm));
+    var body = '<div class="op8-share-strip" aria-hidden="true">' + strip + '</div>' +
+      '<div class="op8-share-legend">' + legend + '</div>' +
+      '<div class="op8-channel-grid">' +
+        '<div class="np-table-scroll"><table><thead><tr><th>渠道</th><th class="n">营业收入</th><th class="n">占比</th><th class="n">佣金成本</th><th class="n">渠道毛利</th><th class="n">渠道毛利率</th><th class="n">新客占比</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+        '<div class="op8-side"><div class="op8-hero-facts">' + facts + '</div><div class="np-callout">' + p.channelNote + '</div></div>' +
+      '</div>';
+    return op8Card('05', '销售渠道分析', '综合佣金率 ' + opP(wComm), body);
+  }
+
+  function op8Member(ctx) {
+    var c = ctx, p = c.cfg, m = p.member, rev = c.rev;
+    var scale = c.share * c.rf;
+    var nNew = Math.max(1, Math.round(m.new * scale)), nActive = Math.max(1, Math.round(m.active * scale)), nLost = Math.max(1, Math.round(m.lost * scale));
+    var recharge = rev * m.rechargeRate, consume = rev * m.consumeRate, balance = c.monthRev * m.balanceRate;
+    var consumeRatio = m.rechargeRate > 0 ? m.consumeRate / m.rechargeRate : 0;
+    var facts = opFact('新增会员', nf(nNew) + ' 人', 'acc') + opFact('活跃会员', nf(nActive) + ' 人', '') + opFact('流失会员', nf(nLost) + ' 人', 'warn') +
+      opFact('本期充值', opW(recharge, 1), '') + opFact('实际消耗', opW(consume, 1), 'good') + opFact('期末未耗余额', opW(balance, 1), 'warn', '待履约负债');
+    var funnelRows = [['储值会员基数', 1, '100%'], ['30日内到店', m.arrival, opP(m.arrival)], ['储值消耗率', consumeRatio, opP(consumeRatio)], ['30日复购率', m.repeat, opP(m.repeat)]].map(function (x, i) {
+      return '<div class="op8-funnel-row"><span>' + x[0] + '</span><span class="np-track"><i class="np-fill ' + (i === 0 ? '' : (i === 3 ? 'ok' : '')) + '" style="width:' + (x[1] * 100).toFixed(1) + '%"></i></span><b>' + x[2] + '</b></div>';
+    }).join('');
+    var memW = Math.max(m.memberTicket, m.nonTicket), prem = m.nonTicket > 0 ? m.memberTicket / m.nonTicket - 1 : 0;
+    var ticketRows = '<div class="op8-ticket-row"><span>会员客单</span><span class="np-track"><i class="np-fill" style="width:' + (m.memberTicket / memW * 100).toFixed(1) + '%"></i></span><b>' + opY(m.memberTicket, 0) + '</b></div>' +
+      '<div class="op8-ticket-row"><span>非会员客单</span><span class="np-track"><i class="np-fill grey" style="width:' + (m.nonTicket / memW * 100).toFixed(1) + '%"></i></span><b>' + opY(m.nonTicket, 0) + '</b></div>' +
+      '<div class="op8-ticket-gap">会员客单溢价 <b>+' + opP(prem) + '</b></div>';
+    var body = '<div class="op8-member-grid">' +
+      '<div><div class="np-kicker">会员规模与储值变动（本期）</div><div class="np-facts two np-mt6">' + facts + '</div></div>' +
+      '<div><div class="np-kicker">储值—到店—复购漏斗</div><div class="op8-funnel">' + funnelRows + '</div><div class="op8-rfm-tags"><span class="np-tag ok">高价值会员 ' + opP(m.highValue) + '</span><span class="np-tag pending">待唤醒 ' + nf(nLost) + ' 人</span><span class="np-tag sample">RFM 分层样例</span></div></div>' +
+      '<div><div class="np-kicker">会员 / 非会员客单对比</div><div class="op8-ticket-compare">' + ticketRows + '</div><div class="np-callout warn">充值额 ≠ 营业收入；期末未耗余额为预收 / 合同负债，待履约，不确认为当期收入。</div></div>' +
+    '</div>';
+    return op8Card('06', '会员储值', '30日复购 ' + opP(m.repeat), body);
+  }
+
+  function op8Marketing(ctx) {
+    var c = ctx, p = c.cfg, m = p.marketing, rev = c.rev;
+    var expense = rev * m.expenseRate, sumW = 0, sumWroi = 0, sumWredeem = 0;
+    m.campaigns.forEach(function (x) { sumW += x.w; sumWroi += x.w * x.roi; sumWredeem += x.w * x.redeem; });
+    var roiAvg = sumW > 0 ? sumWroi / sumW : 0, redeemAvg = sumW > 0 ? sumWredeem / sumW : 0;
+    var rows = '';
+    m.campaigns.forEach(function (x) {
+      var invest = expense * x.w, incr = invest * x.roi;
+      var roiCls = x.roi < 1.5 ? 'bad' : (x.roi >= 2.2 ? 'good' : 'warn');
+      rows += '<tr><td><b>' + x.n + '</b></td><td class="n">' + opW(invest, 1) + '</td><td class="n">' + opW(incr, 1) + '</td><td class="n ' + roiCls + '">' + x.roi.toFixed(2) + '</td><td class="n">' + opP(x.redeem) + '</td></tr>';
+    });
+    rows += '<tr class="op8-total-row"><td>合计 / 加权</td><td class="n">' + opW(expense, 1) + '</td><td class="n">' + opW(expense * roiAvg, 1) + '</td><td class="n">' + roiAvg.toFixed(2) + '</td><td class="n">' + opP(redeemAvg) + '</td></tr>';
+    var facts = opFact('营销费用额', opW(expense, 1), 'acc') + opFact('营销费用率', opP(m.expenseRate), '') +
+      opFact('活动综合 ROI', roiAvg.toFixed(2), roiAvg >= 1.5 ? 'good' : 'bad') + opFact('获客成本', opY(m.cac, 0) + '/人', '') +
+      opFact('券核销率', opP(redeemAvg), '') + opFact('综合折扣率', opP(m.discountRate), m.discountRate > 0.12 ? 'warn' : '');
+    var maxP = Math.max.apply(null, m.period);
+    var pRows = ['活动前', '活动期', '活动后'].map(function (lab, i) {
+      return '<div class="op8-period-row"><span>' + lab + '</span><span class="np-track"><i class="np-fill ' + (i === 1 ? '' : 'grey') + '" style="width:' + (m.period[i] / maxP * 100).toFixed(1) + '%"></i></span><b>' + m.period[i] + '</b></div>';
+    }).join('');
+    var totalGive = m.discountRate + m.giftRate + m.freeRate;
+    var body = '<div class="op8-mkt-grid">' +
+      '<div><div class="np-table-scroll"><table><thead><tr><th>活动 / 渠道</th><th class="n">投入</th><th class="n">增量毛利</th><th class="n">ROI</th><th class="n">券核销率</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+        '<div class="op8-promo-line"><span>让利合计占营收 <b>' + opP(totalGive) + '</b></span><span>综合折扣率 <b>' + opP(m.discountRate) + '</b></span><span>赠酒占比 <b>' + opP(m.giftRate) + '</b></span><span>免单占比 <b>' + opP(m.freeRate) + '</b></span></div></div>' +
+      '<div class="op8-side"><div class="op8-hero-facts">' + facts + '</div>' +
+        '<div class="op8-period-box"><div class="op8-mini-title" style="margin-top:0">活动前后日均营收指数（活动前 = 100）</div>' + pRows + '</div>' +
+      '</div>' +
+    '</div>';
+    return op8Card('07', '营销费用', '综合 ROI ' + roiAvg.toFixed(2), body);
+  }
+
+  function op8Profit(ctx, fin) {
+    var c = ctx, p = c.cfg, rev = c.rev;
+    function row(label, rate, amt, cls, fill, fillCls) {
+      return '<div class="op8-pnl-row ' + (cls || '') + '"><span>' + label + '</span><span class="np-track"><i class="np-fill ' + (fillCls || '') + '" style="width:' + Math.min(100, Math.max(0, fill == null ? rate * 100 : fill)).toFixed(1) + '%"></i></span><span class="rate">' + opP(rate) + '</span><span class="amt">' + opW(amt, 1) + '</span></div>';
+    }
+    var pnl = row('营业收入', 1, rev, 'total-rev', 100, '') +
+      row('直接成本', fin.directRate, fin.directCost, '', fin.directRate * 100, 'grey') +
+      row('毛利额（边际贡献）', fin.gm, fin.gross, 'major', fin.gm * 100, '') +
+      row('固定与期间费用', fin.fixedRate, fin.fixedCost, '', fin.fixedRate * 100, 'grey');
+    fin.parts.forEach(function (x) { pnl += row(x.n, x.rate, x.amt, 'sub', x.rate * 100, 'grey'); });
+    pnl += row('经营净利', p.netMargin, fin.net, 'major profit', p.netMargin * 100, 'ok');
+    var facts = opFact('毛利额', opW(fin.gross, 1), 'acc') + opFact('毛利率', opP(fin.gm), 'good') +
+      opFact('经营净利', opW(fin.net, 1), 'good') + opFact('净利率', opP(p.netMargin), 'good') +
+      opFact('保本点营业额', opW(fin.breakeven, 1), '') + opFact('安全边际率', opP(fin.safety), '');
+    var eff = opFact('人效（营业收入 / 人）', opY(c.monthRev / c.scopeStaff, 0), '') + opFact('坪效（营业收入 / ㎡）', opY(c.monthRev / c.scopeArea, 0) + '/㎡', '');
+    var stores = getStoreRows(p.biz);
+    if (c.pd.level === 'brand') stores = stores.filter(function (s) { return s.brand === c.pd.brand.name; });
+    else if (c.pd.level === 'store') stores = stores.filter(function (s) { return s.name === c.pd.store.name; });
+    stores = stores.slice().sort(function (a, b) { return b.rev - a.rev; });
+    var totalScopeStoresRev = stores.reduce(function (a, s) { return a + s.rev; }, 0) || 1;
+    var topStores = stores.slice(0, 5);
+    var storeRows = topStores.map(function (s, i) {
+      var pshare = s.rev / totalScopeStoresRev;
+      var profitAmt = s.rev * p.netMargin * c.rf;
+      return '<tr><td><span class="np-rank-no ' + (i < 3 ? 'top' : '') + '">' + (i + 1) + '</span></td><td><b class="op8-store-name" title="' + esc(s.name) + '">' + esc(s.name) + '</b><small>' + esc(s.brand) + ' · ' + esc(s.city) + '</small></td><td class="n">' + opW(s.rev * c.rf, 1) + '</td><td class="n good">' + opW(profitAmt, 1) + '</td><td class="n">' + opP(pshare) + '</td></tr>';
+    }).join('');
+    var storeTitle = stores.length > 5 ? '门店利润贡献 TOP5（测算）' : '门店利润贡献（测算）';
+    var body = '<div class="op8-profit-grid">' +
+      '<div class="op8-pnl"><div class="np-kicker">利润形成链路（占营业收入）</div>' + pnl +
+        '<div class="op8-pnl-foot">保本营收 = 固定与期间费用 ÷ 边际贡献率 = ' + opW(fin.fixedCost, 1) + ' ÷ ' + opP(fin.gm) + ' = <b>' + opW(fin.breakeven, 1) + '</b>；安全边际率 = 净利率 ÷ 边际贡献率 = <b>' + opP(fin.safety) + '</b>。</div>' +
+      '</div>' +
+      '<div class="op8-profit-mid"><div class="np-kicker">利润与效率（本期）</div><div class="np-facts two np-mt6">' + facts + '</div><div class="op8-eff-strip">' + eff + '</div></div>' +
+      '<div class="op8-store-rank"><div class="op8-sku-head"><b>' + storeTitle + '</b><span>按统一净利率测算，不代表单店真实核算</span></div>' +
+        '<div class="np-table-scroll"><table><thead><tr><th>#</th><th>门店</th><th class="n">营业收入</th><th class="n">利润贡献</th><th class="n">占比</th></tr></thead><tbody>' + storeRows + '</tbody></table></div>' +
+      '</div>' +
+    '</div>';
+    return op8Card('08', '利润分析', '净利率 ' + opP(p.netMargin), body);
+  }
+
+  function renderOp8(key) {
+    var cfg = OP8[key];
+    if (!cfg) return;
+    var ctx = op8Context(key);
+    var fin = op8Finance(cfg, ctx.rev);
+    var body = timebar(key) + op8SampleBar(ctx) + op8Kpis(ctx, fin) +
+      op8Overview(ctx, fin) + op8Product(ctx, fin) + op8Time(ctx) + op8Area(ctx) +
+      op8Channel(ctx) + op8Member(ctx) + op8Marketing(ctx) + op8Profit(ctx, fin);
+    root.innerHTML = '<div class="np-wrap np np-' + key + ' np-op8" data-op8-page="' + key + '">' + body + '</div>';
   }
 
   /* ===== 05 超市 ===== */
@@ -4532,18 +5120,18 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   /* ===== 模块卡预警：规则与阈值配置在管理后台，前端只消费触发结果 ===== */
   var MOD_WARN = {
     bar: {
-      '酒水结构与毛利': { level:'red', rule:'毛利率低于 50%', now:'当前毛利率 46.2%', act:'价盘与赠饮结构排查' },
-      '时段与台位效率': { level:'yellow', rule:'周五六台位利用率低于 70%', now:'周五利用率 66.4%', act:'卡座最低消费与开场时段复核' }
+      '商品营收': { level:'red', rule:'鸡尾酒品类毛利率低于 50%', now:'当前鸡尾酒毛利率 46.2%', act:'价盘与赠饮结构排查' },
+      '区域台桌': { level:'yellow', rule:'周五六台位利用率低于 70%', now:'周五六利用率 66.4%', act:'卡座最低消费与开场时段复核' }
     },
     live: {
-      '票务与到场': { level:'yellow', rule:'核销到场率低于 85%', now:'核销到场率 81.6%', act:'退票与核销口径复核' },
-      '分场次成本与贡献': { level:'red', rule:'单场成本超出预算 100%', now:'本周最高超预算 108%', act:'嘉宾艺人费录入预算版本核查' }
+      '销售渠道分析': { level:'yellow', rule:'合作票务渠道核销到场率低于 85%', now:'当前核销到场率 81.6%', act:'退票与核销口径复核' },
+      '利润分析': { level:'red', rule:'个别场次专属成本超预算 100%', now:'本周最高超预算 108%', act:'嘉宾艺人费录入预算版本核查' }
     },
     folk: {
-      '经营总览与收入结构': { level:'yellow', rule:'目标达成率低于 90%', now:'本月达成率 87.5%', act:'形态确认后按月复核' }
+      '营收总览': { level:'yellow', rule:'目标达成率低于 90%', now:'本月达成率 87.5%', act:'形态确认后按月复核' }
     },
     dining: {
-      '成本、损耗与保本': { level:'orange', rule:'食材损耗率高于 3.2%', now:'本周损耗率 3.6%', act:'生鲜验收与损耗口径复核' }
+      '利润分析': { level:'orange', rule:'食材损耗率高于 3.2%', now:'本周损耗率 3.6%', act:'生鲜验收与损耗口径复核' }
     },
     market: {
       '库存与周转': { level:'red', rule:'库存周转天数高于 60 天', now:'当前周转 64 天', act:'生鲜订货量与促销清货复核' }
@@ -4802,7 +5390,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       var top = r.brands.slice().sort(function (a, b) { return num(b.revenue) - num(a.revenue); })[0];
       return '<p>' + pill('原表') + '本期营业额 <strong>¥' + wan(cur) + '</strong>（' + r.brandCount + ' 品牌 / ' + r.storeCount + ' 门店），占集团 ' + share + '%；规模第一品牌「' + top.name + '」¥' + wan(num(top.revenue)) + '。</p>'
         + '<p>' + pill('推演') + '对比上一周期：上期 ¥' + wan(prev) + '，本期 <strong>+' + grow + '%</strong>（推演口径，判断因素确认后细化）。</p>'
-        + '<p>' + pill('推演') + '经营利润率约 ' + MARGIN[key] + '，保本与费用结构见本页「成本、保本与利润」卡片。</p>';
+        + '<p>' + pill('推演') + '经营利润率约 ' + MARGIN[key] + '，保本与费用结构见本页「利润分析」模块。</p>';
     }
     return '<p>' + pill('原表') + '集团本期营业额 <strong>¥' + wan(total()) + '</strong>，15 品牌 / 57 门店；酒吧贡献 56.9%、live house 12.9%、民谣 12.5%、餐酒 8.9%、超市 8.5%。</p>'
       + '<p>' + pill('推演') + '对比上一周期集团整体 +5.7%（推演口径）；进入具体业务页后，这里换成该业务与上一周期的对比。</p>';
@@ -4821,13 +5409,13 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     r.brands.forEach(function (b) { b.stores.forEach(function (x) { st.push({ n: x.name, c: b.name, v: num(x.revenue) }); }); });
     st.sort(function (a, b) { return b.v - a.v; });
     var lis = st.slice(0, 3).map(function (s, i) { return '<li><strong>' + (i + 1) + '. ' + s.n + '</strong>（' + s.c + '）¥' + wan(s.v) + '</li>'; }).join('');
-    return '<p>' + pill('原表') + NAME[key] + '门店营业额 TOP3：</p><ul>' + lis + '</ul><p>' + pill('口径') + '完整名次与单店明细见本页「品牌与门店经营对比」。</p>';
+    return '<p>' + pill('原表') + NAME[key] + '门店营业额 TOP3：</p><ul>' + lis + '</ul><p>' + pill('口径') + '完整名次与单店明细见本页「利润分析」模块的门店利润贡献。</p>';
   }
   function brandHtml(key) {
     var r = region(key);
     if (!r) return '<p>' + pill('口径') + '请先进入某个业务页，再查看品牌亮点。</p>';
     var top = r.brands.slice().sort(function (a, b) { return num(b.revenue) - num(a.revenue); })[0];
-    return '<p>' + pill('原表') + NAME[key] + '规模第一品牌「<strong>' + top.name + '</strong>」营业额 ¥' + wan(num(top.revenue)) + '，' + top.storeCount + ' 家门店，平均 ¥' + wan(num(top.avg)) + '。</p><p>' + pill('口径') + '品牌利润与毛利结构为推演口径，见本页对应卡片。</p>';
+    return '<p>' + pill('原表') + NAME[key] + '规模第一品牌「<strong>' + top.name + '</strong>」营业额 ¥' + wan(num(top.revenue)) + '，' + top.storeCount + ' 家门店，平均 ¥' + wan(num(top.avg)) + '。</p><p>' + pill('口径') + '品牌利润与毛利结构为推演口径，见本页「利润分析」模块。</p>';
   }
   var CHIPS = [['上一周期对比', 'cycle'], ['利润率', 'margin'], ['品牌亮点', 'brand'], ['门店 TOP3', 'stores'], ['相关预警', 'alert']];
   var body = document.getElementById('apBody'), chips = document.getElementById('apChips'), foot = document.getElementById('apFoot'), pop = document.getElementById('assistantPop'), fab = document.getElementById('assistantFab');
