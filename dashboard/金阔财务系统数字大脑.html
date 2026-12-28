@@ -1006,16 +1006,17 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-quick-row { display:flex; justify-content:flex-start; align-items:center; gap:8px; flex-wrap:nowrap; padding:9px 14px 2px; overflow-x:auto; scrollbar-width:thin; }
 .np-quick-chip { flex:0 0 auto; white-space:nowrap; appearance:none; cursor:pointer; border:1px solid rgba(var(--ac-rgb),.32); background:rgba(var(--ac-rgb),.05); color:#d8ecff; border-radius:14px; padding:5px 12px; font-family:inherit; font-size:11.5px; line-height:1.5; transition:.16s; }
 .np-quick-chip:hover { border-color:var(--ac); background:rgba(var(--ac-rgb),.12); color:#f0fbff; }
-.np-guard { border-top:1px solid rgba(var(--ac-rgb),.17); padding:9px 15px 12px; color:#9db8cf; }
-.np-guard summary { cursor:pointer; color:#8fb3d4; font-size:11px; letter-spacing:.3px; }
-.np-guard[open] summary { margin-bottom:9px; }
-.np-guard .np-rule-list { gap:6px; margin-bottom:9px; }
-.np-guard .np-callout { margin:0; }
 .np-ai-welcome { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; min-height:calc(100vh - 320px); padding:36px 20px 24px; text-align:center; }
 .np-ai-brand { font-size:26px; font-weight:600; color:#eaf7ff; letter-spacing:3px; }
 .np-ai-sub { max-width:560px; color:#8fb3d4; font-size:12px; line-height:1.7; margin:0; }
-.np-ai-welcome .np-quick-row { max-width:640px; width:100%; padding:0; }
-.np-ai-input-row { display:flex; align-items:center; gap:8px; width:min(680px,100%); padding:10px 12px; border:1px solid rgba(var(--ac-rgb),.26); border-radius:12px; background:rgba(4,18,41,.58); }
+.np-ai-hero { width:min(680px,100%); display:flex; flex-direction:column; gap:12px; text-align:left; }
+.np-ai-hero .np-quick-row { width:100%; padding:0; }
+.np-ai-input-row { display:flex; flex-direction:column; gap:10px; width:100%; padding:13px 15px 12px; border:1px solid rgba(var(--ac-rgb),.26); border-radius:16px; background:rgba(4,18,41,.58); }
+.np-ai-input { appearance:none; outline:none; width:100%; height:42px; border:0; background:transparent; color:#eaf7ff; font-family:inherit; font-size:14px; padding:0 2px; }
+.np-ai-input::placeholder { color:#6f93b3; }
+.np-ai-tools { display:flex; align-items:center; gap:8px; }
+.np-ai-tools .np-send { margin-left:auto; height:32px; padding:0 18px; border-radius:8px; font-size:12px; }
+.np-ai-gen-note { text-align:center; color:#61809b; font-size:10px; }
 .np-emp-select { appearance:none; -webkit-appearance:none; cursor:pointer; border:1px solid rgba(0,229,255,.32); background:rgba(0,229,255,.05); color:#d8ecff; border-radius:10px; padding:6px 8px; font-family:inherit; font-size:11.5px; flex:0 0 auto; }
 .np-chat-input .np-emp-select { padding:5px 6px; }
 .np-ai-recent { width:min(680px,100%); display:flex; flex-direction:column; gap:6px; text-align:left; }
@@ -1041,6 +1042,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-chat-top strong { color:#e8f7ff; font-size:13px; }
 .np-chat-top small { display:block; color:#7da4c1; font-size:9.5px; margin-top:1px; }
 .np-chat-scroll { flex:1; min-height:0; overflow-y:auto; padding:14px 16px; display:flex; flex-direction:column; gap:11px; }
+.np-chat-foot { padding:7px 16px 12px; color:#718fa9; font-size:10px; border-top:1px solid rgba(var(--ac-rgb),.13); }
 .np-msg { max-width:92%; font-size:11.5px; line-height:1.75; }
 .np-msg.user { align-self:flex-end; max-width:76%; padding:8px 11px; border-radius:10px 2px 10px 10px; background:rgba(185,168,255,.16); border:1px solid rgba(185,168,255,.28); color:#eeeaff; }
 .np-msg.bot { align-self:flex-start; padding:10px 12px; border-radius:2px 10px 10px 10px; border:1px solid rgba(var(--ac-rgb),.19); background:rgba(var(--ac-rgb),.055); color:#cfe7f5; }
@@ -1057,7 +1059,6 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-chat-input .np-field { flex:1; min-width:0; height:34px; }
 .np-send { appearance:none; cursor:pointer; flex:0 0 auto; height:34px; padding:0 15px; border:1px solid #b9a8ff; border-radius:6px; background:linear-gradient(135deg,#cfc4ff,#8d7cff); color:#180f42; font-family:inherit; font-size:11.5px; font-weight:700; }
 .np-send:hover { box-shadow:0 0 16px rgba(185,168,255,.35); }
-.np-ai-foot { margin:10px 1px 0; display:flex; justify-content:space-between; gap:12px; color:#718fa9; font-size:10px; }
 .np-rule-list { display:flex; flex-direction:column; gap:8px; }
 .np-rule { display:flex; gap:8px; align-items:flex-start; padding-bottom:8px; border-bottom:1px dashed rgba(var(--ac-rgb),.13); font-size:10.6px; line-height:1.65; color:#a9c7d9; }
 .np-rule:last-child { border-bottom:0; padding-bottom:0; }
@@ -5002,25 +5003,20 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     function welcomeHTML() {
       var recents = AI_STATE.sessions.filter(function (s) { return s.msgs.length; }).slice(-3).reverse();
       var recentHTML = recents.length ? '<div class="np-ai-recent"><div class="np-ai-recent-title">历史会话</div>' + recents.map(function (s) { return '<button type="button" class="np-ai-recent-item" data-sid="' + s.id + '"><span class="t">' + esc(s.title) + '</span><span class="m">' + AI_CONFIG.employees[s.emp].name + '</span></button>'; }).join('') + '</div>' : '';
-      return '<div class="np-ai-welcome"><div class="np-ai-brand">金阔助手</div><p class="np-ai-sub">用自然语言找数、拆解和总结；每个数字回到指标、期间与来源，结论供经营参考。选择 AI 员工后直接提问，或点击输入框上方的快捷指令。</p>' + chipsHTML(AI_STATE.emp) + inputRowHTML(AI_STATE.emp) + recentHTML + '</div>';
-    }
-    function guardsHTML() {
-      return '<details class="np-guard"><summary>回答背后是什么（取数与边界）</summary><div class="np-rule-list"><div class="np-rule"><em>范围</em><div><b>集团总部 / 全业务 / 57 店</b>期间与数据快照按请求固化，不跨权限查数。</div></div><div class="np-rule"><em>事实</em><div><b>仅总营业额、门店与品牌营业额可追溯原表</b>其余经营指标均为推演。</div></div><div class="np-rule"><em>证据</em><div><b>能回到来源与口径</b>回答区分事实、计算、推断和建议；资料不足就明确说无法判断。</div></div><div class="np-rule"><em>权限</em><div><b>不因会话扩大权限</b>预警的确认、转派与关闭由责任岗人工执行，重大事项以人工复核为准。</div></div><div class="np-rule"><em>审计</em><div><b>每次提问记录范围、模型与数据版本</b>回答可回溯到来源页面与口径。</div></div></div><div class="np-callout">回答基于当前会话数据与指标口径，结论供经营参考。</div></details>' +
-        '<details class="np-guard"><summary>日报、推演、导出与知识库</summary><div class="np-rule-list"><div class="np-rule"><em>日报</em><div>每日 09:00 生成日报（营收与环比、达成、异动 TOP、预警摘要、明日关注），每月 1 日生成月报（同比环比、成本率与预算差异、门店 TOP 与 BOTTOM、储值与现金流、预警闭环率与行动清单）；数据缺失项明确标注。在对话输入「生成今日经营日报」可直接获取。</div></div><div class="np-rule"><em>推演</em><div>下周营收预测区间随活动排期与客流修正，主要不确定为活动排期与天气；主动建议（泉州店渠道与排班核查、现金短债覆盖 0.82 倍的付款优先级、超市低动销 SKU 淘汰清单）已在对话回答中给出，均标推演口径。</div></div><div class="np-rule"><em>导出</em><div>日报与月报导出为带口径脚注的 PDF，标注数据快照时间；分享生成带有效期与权限范围的只读链接；定时推送到飞书或邮件群，接收范围与数据权限一致。</div></div><div class="np-rule"><em>知识库</em><div>回答引用指标公式（RevPASH、翻台、上座率、边际贡献率、保本营收）、口径解释（赠酒不计收入、储值列待履约负债、营业日跨零点归属）与制度条目（预警分级响应时限、营销归因首触末触规则、采购四单匹配），每次口径修订保留版本号、生效日期与修订人。</div></div></div></details>';
+      return '<div class="np-ai-welcome"><div class="np-ai-brand">金阔助手</div><p class="np-ai-sub">用自然语言找数、拆解和总结；每个数字回到指标、期间与来源，结论供经营参考。选择 AI 员工后直接提问，或点击输入框上方的快捷指令。</p><div class="np-ai-hero">' + chipsHTML(AI_STATE.emp) + '<div class="np-ai-input-row"><input id="aiInput" class="np-ai-input" type="text" placeholder="输入问题，例如：哪些酒吧利润率低于目标？" autocomplete="off" aria-label="向金阔助手提问"><div class="np-ai-tools">' + empSelectHTML(AI_STATE.emp) + '<button type="button" class="np-send" id="aiSend">发送</button></div></div><div class="np-ai-gen-note">内容由AI生成，请仔细甄别</div></div>' + recentHTML + '</div>';
     }
     function chatHTML() {
       var s = AI_STATE.cur;
       var emp = s ? s.emp : AI_STATE.emp;
       var tags = pill('推演口径', 'neutral') + pill('当前会话', 'neutral');
-      return sidebarHTML('') + '<section class="np-card np-chat"><div class="np-chat-top"><div><strong>金阔助手</strong><small>' + (s ? esc(s.title) + '，当前员工：' + AI_CONFIG.employees[emp].name : '当前范围：集团总部 / 全业务 / 57 家门店') + '</small></div><div class="np-tags">' + tags + '</div></div><div class="np-chat-scroll" id="aiChat"></div>' + chipsHTML(emp) + inputRowHTML(emp) + '</section>';
+      return sidebarHTML('') + '<section class="np-card np-chat"><div class="np-chat-top"><div><strong>金阔助手</strong><small>' + (s ? esc(s.title) + '，当前员工：' + AI_CONFIG.employees[emp].name : '当前范围：集团总部 / 全业务 / 57 家门店') + '</small></div><div class="np-tags">' + tags + '</div></div><div class="np-chat-scroll" id="aiChat"></div>' + chipsHTML(emp) + inputRowHTML(emp) + '<div class="np-chat-foot">内容由AI生成，请仔细甄别</div></section>';
     }
     function sidebarHTML(filter) {
       return '<aside class="np-ai-side"><div class="np-ai-side-title">会话</div><button type="button" class="np-ai-new" id="aiNew">开启新对话</button><input id="aiSearch" class="np-field np-ai-search" type="text" placeholder="搜索历史会话" aria-label="搜索历史会话"><div class="np-ai-sessions" id="aiSessionList">' + sessionListInner(filter) + '</div><div class="np-ai-side-note">会话暂存于本页，正式版将按账号独立保存到服务端，并按账号隔离。</div></aside>';
     }
     function renderView() {
       root.innerHTML = '<div class="np-wrap np np-ai">' + hero('集团入口 03 / 有来源的经营分析', '金阔助手', '用自然语言找数、拆解和总结；每个数字回到指标、期间与来源，结论供经营参考。') +
-        (AI_STATE.cur ? '<div class="np-ai-work">' + chatHTML() + '</div>' + guardsHTML() : welcomeHTML()) +
-        '<div class="np-ai-foot"><span>回答引用来源页面与指标口径，数字可回链。</span><span>结论供经营参考，重大事项以人工复核为准。</span></div></div>';
+        (AI_STATE.cur ? '<div class="np-ai-work">' + chatHTML() + '</div>' : welcomeHTML()) + '</div>';
       bind();
       renderMsgs();
     }
