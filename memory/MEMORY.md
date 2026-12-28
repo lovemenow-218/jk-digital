@@ -291,3 +291,7 @@ HTML 当前结构：11 个一级目录、89 个二级导航挂载项、32 个页
 ## 2026-12-28 指令#157 浏览器标签页业务名称改为经营数据
 - 用户「浏览器那个标签页的名字不要叫xxx驾驶舱就叫xxx经营数据好了」。`pageTitles` 一处改名（与 #156 同提交 `2f26441`）：bar 酒吧经营数据 / live Live House 经营数据 / folk 民谣经营数据 / dining 餐酒经营数据 / market 超市经营数据；初始总览标题「金阔财务系统数字大脑」、rank/finance/ai/alerts 均不变；仅改 document.title，页面正文不动。
 - 验证 `_audit/title_rename_test.mjs` 22/22（九入口标题、无「驾驶舱」、回总览恢复原标题、0 报错）。
+
+## 2026-12-28 指令#158 管理后台 AI 服务商配置照 DSH 模型提供商界面重做
+- 用户发 DSH「模型」设置页与 DeepSeek API 编辑弹层截图：「你后台管理系统配置ai的配置的地方就照这个做」。源码 `541d9b3`（`dashboard/金阔集团管理后台.html`，+371/−88）：p8_1/m9「AI 服务商配置」重做为暖灰圆角模型设置面板：5 个提供商卡片（DeepSeek 账号 绿点已登录无编辑；DeepSeek API deepseek-official 红点未配置 API 密钥；TokenBank 自定义+绿点+编辑/红色删除；WorkBuddy、WorkBuddy Global 仅编辑）+ 虚线「＋ 添加模型提供商」；编辑弹层 602px（API 密钥密码框+环境变量占位/提示、模型列表可折叠支持行内改 ID/显示名称/增删、高级设置可折叠含 API 地址+协议说明+重试策略、取消/保存黑底按钮）。保存密钥即脱敏并翻绿为「已配置 API 密钥」，新增/编辑/删除/密钥轮换写入操作审计；完整密钥不回显 DOM。m9 旧表格及与 p8_2/p8_3/p8_4 重复的面板移除（相关数据保留）。
+- 验证 `_audit/admin_ai_config_test.mjs` 56/56、`_audit/admin_smoke_all_pages.mjs` 92 个导航入口 0 报错、1600/1366/1920 无溢出；截图 `_audit/admin_after_ai.png`、`admin_after_ai_modal.png`。
