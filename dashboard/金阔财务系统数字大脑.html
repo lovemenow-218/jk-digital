@@ -1235,11 +1235,11 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-tag { display:inline-flex; align-items:center; height:22px; padding:0 8px; border:1px solid rgba(var(--ac-rgb),.24); border-radius:4px; color:#a5cfe8; background:rgba(var(--ac-rgb),.05); font-size:10px; white-space:nowrap; }
 .np-op8 .np-mod-badge { margin-left:2px; }
 .np-op8 .np-mod-warn { margin:-2px 0 11px; padding:8px 11px; font-size:11.4px; }
-.np-card.np-mod-glow { --glow: rgba(255,193,7,.42); animation: npModGlow 2.2s ease-in-out infinite; }
-.np-card.np-mod-glow.lv-red { --glow: rgba(255,71,87,.5); }
-.np-card.np-mod-glow.lv-orange { --glow: rgba(255,138,60,.46); }
-@keyframes npModGlow { 0%,100% { box-shadow: 0 0 0 0 transparent; } 50% { box-shadow: 0 0 22px 3px var(--glow); } }
-@media (prefers-reduced-motion: reduce) { .np-card.np-mod-glow { animation: none; box-shadow: 0 0 14px 2px var(--glow); } }
+.np-card.np-mod-glow { --glow: rgba(255,193,7,.30); animation: npModGlow 2.2s ease-in-out infinite; }
+.np-card.np-mod-glow.lv-red { --glow: rgba(255,71,87,.38); }
+.np-card.np-mod-glow.lv-orange { --glow: rgba(255,138,60,.34); }
+@keyframes npModGlow { 0%,100% { box-shadow: inset 0 0 0 0 transparent; } 50% { box-shadow: inset 0 0 30px 4px var(--glow); } }
+@media (prefers-reduced-motion: reduce) { .np-card.np-mod-glow { animation: none; box-shadow: inset 0 0 20px 3px var(--glow); } }
 .op8-side { min-width:0; display:flex; flex-direction:column; gap:8px; }
 .op8-hero-facts, .op8-side-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
 .op8-side .np-callout { margin-top:0; }
