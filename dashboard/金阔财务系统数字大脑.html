@@ -1225,22 +1225,16 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-mod-warn b { flex:0 0 auto; color:#fff; }
 .np-mod-warn span { margin-left:auto; color:rgba(213,234,248,.62); font-size:11px; }
 /* ===== 四业态统一八大经营模块（经营大屏） ===== */
-.np-op8 .op8-sample-bar { display:flex; align-items:flex-start; gap:8px; margin-top:9px; padding:7px 11px; border:1px dashed rgba(var(--ac-rgb),.28); border-radius:7px; background:rgba(5,21,47,.58); color:#8fb8d4; font-size:10.6px; line-height:1.6; }
-.np-op8 .op8-sample-bar > b { flex:0 0 auto; padding:0 7px; border:1px solid rgba(255,216,138,.34); border-radius:4px; background:rgba(69,48,15,.32); color:#ffe0a1; font-size:9.5px; line-height:19px; font-weight:600; letter-spacing:.3px; white-space:nowrap; }
 .np-op8 .np-kpis { margin-top:10px; }
 .np-op8 .op8-mod { margin-top:11px; padding:15px 18px 13px; scroll-margin-top:10px; }
 .np-op8 .op8-mod .np-card-h { align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:11px; }
 .op8-title { display:flex; align-items:center; gap:11px; min-width:0; }
 .op8-no { flex:0 0 auto; display:inline-flex; width:38px; height:38px; align-items:center; justify-content:center; border-radius:9px; background:linear-gradient(145deg,rgba(var(--ac-rgb),.20),rgba(var(--ac-rgb),.055)); border:1px solid rgba(var(--ac-rgb),.36); color:var(--ac); font-size:15px; font-weight:800; letter-spacing:.4px; box-shadow:inset 0 0 14px rgba(var(--ac-rgb),.06); font-variant-numeric:tabular-nums; }
-.op8-title .np-kicker { margin-bottom:3px; font-size:9.2px; letter-spacing:1.05px; }
 .np-op8 .op8-title h3 { font-size:clamp(16px,1.15vw,19px); line-height:1.25; letter-spacing:.85px; }
 .op8-head-meta { margin-left:auto; display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:6px; }
 .op8-tag { display:inline-flex; align-items:center; height:22px; padding:0 8px; border:1px solid rgba(var(--ac-rgb),.24); border-radius:4px; color:#a5cfe8; background:rgba(var(--ac-rgb),.05); font-size:10px; white-space:nowrap; }
 .np-op8 .np-mod-badge { margin-left:2px; }
 .np-op8 .np-mod-warn { margin:-2px 0 11px; padding:8px 11px; font-size:11.4px; }
-.np-op8 .op8-action { display:flex; align-items:flex-start; gap:9px; margin-top:11px; padding-top:9px; border-top:1px dashed rgba(var(--ac-rgb),.16); color:#97bfd8; font-size:10.5px; line-height:1.6; }
-.op8-action > span { flex:0 0 auto; padding:1px 7px; border:1px solid rgba(var(--ac-rgb),.24); border-radius:4px; background:rgba(var(--ac-rgb),.10); color:var(--ac); font-size:9.5px; font-weight:700; letter-spacing:.4px; }
-.op8-action p { margin:0; }
 .op8-side { min-width:0; display:flex; flex-direction:column; gap:8px; }
 .op8-hero-facts, .op8-side-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
 .op8-side .np-callout { margin-top:0; }
@@ -3081,8 +3075,6 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   /* ===== 四业态统一八大经营模块（经营大屏） ===== */
   var OP8_RANGE_FACTORS = { '今日': 0.038, '昨日': 0.035, '本周': 0.24, '本月': 1 };
   var OP8_MODULES = ['营收总览', '商品营收', '时段营收', '区域台桌', '销售渠道分析', '会员储值', '营销费用', '利润分析'];
-  var OP8_KICKERS = ['核心指标 / 收入、目标与趋势', '核心指标 / 品类结构与 SKU', '核心指标 / 分时结构与效率', '核心指标 / 区域台桌与坪效', '核心指标 / 渠道结构与净贡献', '核心指标 / 会员资产与储值', '核心指标 / 投入产出与核销', '核心指标 / 成本、费用与利润'];
-  var OP8_ACTIONS = ['量价拆解：人次 × 客单价；偏差归因到时段 / 渠道 / 品类', 'ABC 分层定位畅销 / 平销 / 滞销；用价量利矩阵找结构问题', '分时热力对比上周同期；按高峰排班与出品速度匹配', '区域坪效排名与面积调整；动线与座位组合优化建议', '渠道毛利贡献排序；各渠道获客成本对比', '储值—到店—复购漏斗；RFM 分层与唤醒名单', '活动期与前后同期对比；券种核销结构与套利排查', '本量利敏感性测算；费用超支归因到具体科目'];
   var OP8_PALETTE = ['#00e5ff', '#2b8cff', '#7dffef', '#ffd88a', '#b9a8ff', '#ff9d8a', '#9aa8ff'];
   var OP8_TREND = [0.84, 0.865, 0.885, 0.90, 0.875, 0.915, 0.935, 0.905, 0.945, 0.96, 0.978, 1];
 
@@ -3274,18 +3266,11 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   }
 
   function op8Card(no, title, meta, body) {
-    var idx = parseInt(no, 10) - 1;
     return '<section class="np-card op8-mod" data-op8="' + no + '" aria-labelledby="op8-h-' + no + '">' +
-      '<div class="np-card-h"><div class="op8-title"><span class="op8-no">' + no + '</span><div><div class="np-kicker">' + OP8_KICKERS[idx] + '</div><h3 id="op8-h-' + no + '">' + title + '</h3></div></div>' +
+      '<div class="np-card-h"><div class="op8-title"><span class="op8-no">' + no + '</span><div><h3 id="op8-h-' + no + '">' + title + '</h3></div></div>' +
       '<div class="op8-head-meta">' + (meta ? '<span class="op8-tag">' + meta + '</span>' : '') + '</div></div>' +
       body +
-      '<div class="op8-action"><span>分析动作</span><p>' + OP8_ACTIONS[idx] + '</p></div>' +
       '</section>';
-  }
-
-  function op8SampleBar(ctx) {
-    if (ctx.key === 'folk') return '<div class="op8-sample-bar"><b>形态待确认</b><span>民谣经营形态尚未确认；当前按「驻唱 + 餐饮」形态预览八大模块，金额与字段均为原型样例，不代表已确认口径。</span></div>';
-    return '<div class="op8-sample-bar"><b>原型样例</b><span>营业额基准取原表口径；其余经营指标、时段 / 区域拆分、渠道、会员、营销与利润为原型样例，用于确认八大模块版式与口径。</span></div>';
   }
 
   function op8Kpis(ctx, fin) {
@@ -3646,7 +3631,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     if (!cfg) return;
     var ctx = op8Context(key);
     var fin = op8Finance(cfg, ctx.rev);
-    var body = timebar(key) + op8SampleBar(ctx) + op8Kpis(ctx, fin) +
+    var body = timebar(key) + op8Kpis(ctx, fin) +
       op8Overview(ctx, fin) + op8Product(ctx, fin) + op8Time(ctx) + op8Area(ctx) +
       op8Channel(ctx) + op8Member(ctx) + op8Marketing(ctx) + op8Profit(ctx, fin);
     root.innerHTML = '<div class="np-wrap np np-' + key + ' np-op8" data-op8-page="' + key + '">' + body + '</div>';
