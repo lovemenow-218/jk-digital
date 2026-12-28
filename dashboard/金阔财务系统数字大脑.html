@@ -1235,6 +1235,11 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-tag { display:inline-flex; align-items:center; height:22px; padding:0 8px; border:1px solid rgba(var(--ac-rgb),.24); border-radius:4px; color:#a5cfe8; background:rgba(var(--ac-rgb),.05); font-size:10px; white-space:nowrap; }
 .np-op8 .np-mod-badge { margin-left:2px; }
 .np-op8 .np-mod-warn { margin:-2px 0 11px; padding:8px 11px; font-size:11.4px; }
+.np-card.np-mod-glow { --glow: rgba(255,193,7,.42); animation: npModGlow 2.2s ease-in-out infinite; }
+.np-card.np-mod-glow.lv-red { --glow: rgba(255,71,87,.5); }
+.np-card.np-mod-glow.lv-orange { --glow: rgba(255,138,60,.46); }
+@keyframes npModGlow { 0%,100% { box-shadow: 0 0 0 0 transparent; } 50% { box-shadow: 0 0 22px 3px var(--glow); } }
+@media (prefers-reduced-motion: reduce) { .np-card.np-mod-glow { animation: none; box-shadow: 0 0 14px 2px var(--glow); } }
 .op8-side { min-width:0; display:flex; flex-direction:column; gap:8px; }
 .op8-hero-facts, .op8-side-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
 .op8-side .np-callout { margin-top:0; }
@@ -5108,6 +5113,8 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       if (!h || !h3 || c.dataset.modWarned) continue;
       var s = conf[h3.textContent.trim()] || null;
       c.dataset.modWarned = '1';
+      c.classList.remove('np-mod-glow', 'lv-red', 'lv-orange', 'lv-yellow');
+      if (s) c.classList.add('np-mod-glow', 'lv-' + s.level);
       var b = document.createElement('span');
       b.className = 'np-mod-badge ' + (s ? s.level : 'ok');
       b.textContent = s ? (s.level === 'red' ? '红色预警' : (s.level === 'orange' ? '橙色预警' : '黄色预警')) : '正常';
