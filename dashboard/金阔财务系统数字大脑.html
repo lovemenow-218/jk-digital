@@ -1002,17 +1002,15 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-check-line:last-child { border-bottom:0; }
 .np-check-line span { color:#b5d5e7; }
 /* 金阔助手 */
-.np-ai-layout { display:grid; grid-template-columns:218px minmax(0,1fr) 288px; gap:12px; margin-top:11px; align-items:stretch; }
-.np-ai-side, .np-ai-right { min-height:0; align-self:stretch; }
-.np-ai-side h3, .np-ai-right h3 { color:#e7f7ff; font-size:14px; margin:0 0 10px; }
-.np-quick-list { display:flex; flex-direction:column; gap:7px; }
-.np-quick { appearance:none; text-align:left; cursor:pointer; padding:8px 9px; border:1px solid rgba(var(--ac-rgb),.2); border-radius:6px; background:rgba(var(--ac-rgb),.035); color:#cce6f7; font-family:inherit; font-size:11px; line-height:1.55; transition:.16s; }
-.np-quick:hover { border-color:var(--ac); background:rgba(var(--ac-rgb),.08); color:#f0fbff; }
-.np-quick span { display:block; color:#779dbb; font-size:9.2px; margin-top:3px; letter-spacing:.4px; }
-.np-side-divider { height:1px; margin:13px 0 10px; background:rgba(var(--ac-rgb),.15); }
-.np-session { display:flex; gap:8px; align-items:flex-start; padding:6px 7px; border-radius:5px; margin-top:4px; color:#8fb6d0; font-size:10.5px; }
-.np-session.active { background:rgba(var(--ac-rgb),.075); color:#d6effb; }
-.np-session i { width:5px; height:5px; border-radius:50%; background:var(--ac); box-shadow:0 0 6px var(--ac); margin-top:5px; flex:0 0 auto; }
+.np-ai-chat-wrap { margin-top:11px; }
+.np-quick-row { display:flex; gap:8px; flex-wrap:wrap; padding:9px 14px 0; }
+.np-quick-chip { appearance:none; cursor:pointer; border:1px solid rgba(var(--ac-rgb),.32); background:rgba(var(--ac-rgb),.05); color:#d8ecff; border-radius:14px; padding:5px 12px; font-family:inherit; font-size:11.5px; line-height:1.5; transition:.16s; }
+.np-quick-chip:hover { border-color:var(--ac); background:rgba(var(--ac-rgb),.12); color:#f0fbff; }
+.np-guard { border-top:1px solid rgba(var(--ac-rgb),.17); padding:9px 15px 12px; color:#9db8cf; }
+.np-guard summary { cursor:pointer; color:#8fb3d4; font-size:11px; letter-spacing:.3px; }
+.np-guard[open] summary { margin-bottom:9px; }
+.np-guard .np-rule-list { gap:6px; margin-bottom:9px; }
+.np-guard .np-callout { margin:0; }
 .np-chat { display:flex; flex-direction:column; min-height:500px; height:calc(100vh - 308px); max-height:700px; padding:0; }
 .np-chat-top { flex:0 0 auto; display:flex; justify-content:space-between; align-items:center; gap:10px; padding:11px 15px; border-bottom:1px solid rgba(var(--ac-rgb),.17); background:rgba(var(--ac-rgb),.035); }
 .np-chat-top strong { color:#e8f7ff; font-size:13px; }
@@ -1099,14 +1097,13 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 /* 页面响应式 */
 @media (max-width:1240px) {
   .np-s3 { grid-column:span 6; } .np-s4 { grid-column:span 6; } .np-s5 { grid-column:span 12; } .np-s7 { grid-column:span 12; } .np-s8 { grid-column:span 12; } .np-s9 { grid-column:span 12; }
-  .np-ai-layout { grid-template-columns:190px minmax(0,1fr); } .np-ai-right { grid-column:span 2; }
   .np-model-grid { grid-template-columns:1fr; } .np-alert-kpis { grid-template-columns:repeat(3,minmax(0,1fr)); }
   .np-nine-group-label, .nine-group-label { display:none; }
 }
 @media (max-width:900px) {
   .np-s3, .np-s4, .np-s5, .np-s6, .np-s7, .np-s8, .np-s9 { grid-column:span 12; }
   .np-hero { align-items:flex-start; flex-direction:column; } .np-hero-side { flex-direction:row; align-items:center; width:100%; justify-content:space-between; }
-  .np-alert-layout, .np-rank-layout { grid-template-columns:1fr; } .np-ai-layout { grid-template-columns:1fr; } .np-ai-right { grid-column:auto; } .np-ai-side { display:none; }
+  .np-alert-layout, .np-rank-layout { grid-template-columns:1fr; }
   .np-donut-wrap, .np-menu-flex, .np-matrix-flex { flex-wrap:wrap; } .np-matrix { flex-basis:100%; } .np-menu-list { flex-basis:100%; }
   .np-time-grid, .np-slot-grid, .np-response-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .np-slot-grid .np-slot { min-width:0; }
   .np-show-detail { grid-template-columns:1fr; } .np-facts, .np-facts.four { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -1119,7 +1116,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
   .np-hero h2 { font-size:21px; } .np-chat { height:560px; } .np-evidence { grid-template-columns:1fr; } .np-detail-fields { grid-template-columns:1fr; }
 }
 @media (prefers-reduced-motion:reduce) {
-  #ninePage { scroll-behavior:auto; } .nine-tab, .np-show, .np-rank-row, .np-model, .np-quick { transition:none; }
+  #ninePage { scroll-behavior:auto; } .nine-tab, .np-show, .np-rank-row, .np-model, .np-quick-chip { transition:none; }
 }
 
 
@@ -4942,20 +4939,13 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       folk: { html: '<p><span class="np-pill bad">无法判断</span> 当前不能计算民谣的演出 ROI。经营模型尚未确认，演出相关收入是否独立、演艺成本能否归到单场或节目都没有口径。</p><p>要先确认四件事：① 演出是否单独售票、定价或包场；② 演艺费、制作、票务抽佣是否有独立单据；③ 场地、人工、会员、库存如何分摊；④ 是否需要票务 / 定金台账。</p><p>在确认前不生成演出收入占比、演出 ROI 或艺人 ROI，避免把推断当结论。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="folk">来源：民谣业务页</button></div>' },
       alerts: { html: '<p><span class="np-pill bad">当前有效 22 条</span> 红色 3 条、黄色 7 条、蓝色 12 条；待接单 12 条、处理中 7 条、待复核 3 条。红色 2 小时内响应，黄色当日处置，蓝色周会跟进。</p><p><strong>优先看红色：</strong></p><ul><li>营收异常：群众青年（泉州店）周营业额环比 <strong>-18.4%</strong></li><li>费用超预算：梦田（成都店）演出成本超预算 <strong>12.6%</strong></li><li>现金短债覆盖：集团 <strong>0.82 倍</strong>，低于 1.00 安全线</li></ul><p>每条都要核对证据、阈值版本和偏差，再由责任岗处置；AI 不能替你确认或关闭预警。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="alerts">来源：预警中心</button></div>' },
       daily: { html: '<p><span class="np-pill ok">今日日报 / 12-18</span> 集团营收<strong>¥128.4万</strong>，较昨日同期 +3.2%，达成率 96.4%，黄金场贡献 41.2%；新增会员 1,284，储值净增 ¥36.8万。</p><p><span class="np-pill warn">异动与归因线索</span> 泉州店营收环比 -18.4%（红色预警处置中）；梦田成都店演出成本超预算 ¥5.9万；门店食材损耗率 3.8% 高于 3.2% 目标。归因仅为待核实线索，结论以复盘为准。</p><p><span class="np-pill neutral">明日关注</span> 泉州店排班与渠道核查结果、NOVA 场次成本复盘、13 周现金预测是否触及安全线。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="alerts">来源：预警中心</button><button type="button" class="np-src" data-goto="finance">来源：财务中心</button><button type="button" class="np-src" data-goto="rank">来源：经营分析</button></div>' },
-      fallback: { html: '<p>这个问题暂未匹配到分析模板。可以在左侧选择快捷提问，或换个问法，例如「哪些门店低于目标」「本周经营亮点」「单场贡献」「最急预警」。</p><p>涉及口径不足的问题，我会明确说明无法判断，不编造数字或原因。</p>' }
+      fallback: { html: '<p>这个问题暂未匹配到分析模板。可以点击输入框上方的快捷提问按钮，或换个问法，例如「哪些门店低于目标」「本周经营亮点」「单场贡献」「最急预警」。</p><p>涉及口径不足的问题，我会明确说明无法判断，不编造数字或原因。</p>' }
     };
     var body = hero('集团入口 03 / 有来源的经营分析', '金阔助手', '用自然语言找数、拆解和总结；每个数字回到指标、期间与来源，结论供经营参考。') +
-      '<div class="np-ai-layout">' +
-      '<aside class="np-card np-ai-side"><div class="np-kicker">ASK / 快捷提问</div><h3>你可以这样问</h3><div class="np-quick-list"><button type="button" class="np-quick" data-ask="margin">哪些酒吧利润率低于目标？<span>跨门店筛选</span></button><button type="button" class="np-quick" data-ask="brief">本周经营有哪些亮点与风险？<span>事实与推算分开</span></button><button type="button" class="np-quick" data-ask="why">为什么整体营业额环比变化？<span>检查归因边界</span></button><button type="button" class="np-quick" data-ask="live">哪些 live house 场次亏损？<span>单场贡献</span></button><button type="button" class="np-quick" data-ask="folk">查一下民谣的演出 ROI<span>口径不足时拒答</span></button><button type="button" class="np-quick" data-ask="alerts">现在哪些预警最急？<span>分级与责任</span></button><button type="button" class="np-quick" data-ask="daily">生成今日经营日报<span>日报 / 月报结构</span></button></div><div class="np-side-divider"></div><div class="np-kicker">SESSIONS / 会话</div><div class="np-session active"><i></i><div>今日经营简报<br><small style="color:#6f95b3">当前会话</small></div></div><div class="np-session"><i style="background:#6f88a2;box-shadow:none"></i><div>储值余额异动解释<br><small style="color:#6f95b3">历史会话</small></div></div></aside>' +
-      '<section class="np-card np-chat"><div class="np-chat-top"><div><strong>金阔助手</strong><small>当前范围：集团总部 / 全业务 / 57 家门店</small></div><div class="np-tags">' + pill('推演口径', 'neutral') + pill('当前会话', 'neutral') + '</div></div><div class="np-emp-row" role="group" aria-label="选择 AI 员工"><button type="button" class="np-emp active" data-emp="A00">A00 调度总管</button><button type="button" class="np-emp" data-emp="A01">A01 会计</button><button type="button" class="np-emp" data-emp="A02">A02 出纳</button></div><div class="np-chat-scroll" id="aiChat"></div><div class="np-chat-input"><input id="aiInput" class="np-field" type="text" placeholder="输入问题，例如：哪些酒吧利润率低于目标？" autocomplete="off" aria-label="向金阔助手提问"><button type="button" class="np-send" id="aiSend">发送</button></div></section>' +
-      '<aside class="np-card np-ai-right"><div class="np-kicker">GUARDRAILS / 取数与边界</div><h3>回答背后是什么</h3><div class="np-rule-list"><div class="np-rule"><em>范围</em><div><b>集团总部 / 全业务 / 57 店</b>期间与数据快照按请求固化，不跨权限查数。</div></div><div class="np-rule"><em>事实</em><div><b>仅总营业额、门店与品牌营业额可追溯原表</b>其余经营指标均为推演。</div></div><div class="np-rule"><em>证据</em><div><b>能回到来源与口径</b>回答区分事实、计算、推断和建议；资料不足就明确说无法判断。</div></div><div class="np-rule"><em>权限</em><div><b>不因会话扩大权限</b>预警的确认、转派与关闭由责任岗人工执行，重大事项以人工复核为准。</div></div><div class="np-rule"><em>审计</em><div><b>每次提问记录范围、模型与数据版本</b>回答可回溯到来源页面与口径。</div></div></div><div class="np-callout">回答基于当前会话数据与指标口径，结论供经营参考。</div></aside></div>' +
-      '<div class="np-layout">' +
-      card('s7', '日报与月报分析', 'REPORTS / 定时生成', '数字均回链来源页面', '<div class="np-facts"><div class="np-fact acc"><span>今日营收</span><b>¥128.4万</b><small>环比 +3.2%</small></div><div class="np-fact"><span>达成率</span><b>96.4%</b></div><div class="np-fact warn"><span>红色预警未闭环</span><b>3条</b></div><div class="np-fact"><span>新增会员</span><b>1,284</b></div></div><div class="np-divider"></div><div class="np-rule-list"><div class="np-rule"><em>日报</em><div>每日 09:00 生成：营收与环比、达成、异动 TOP、预警摘要、明日关注；数据缺失项明确标注。</div></div><div class="np-rule"><em>月报</em><div>每月 1 日生成：月度同比环比、成本率与预算差异、门店 TOP 与 BOTTOM、储值与现金流、预警闭环率与行动清单。</div></div><div class="np-rule"><em>口径</em><div>推算与可核实事实分层标注；异常归因只列待核实假设，结论以复盘为准。</div></div></div>') +
-      card('s5', '预测推演与主动建议', 'FORECAST / 推演', '随活动排期与客流修正', '<div class="np-facts"><div class="np-fact"><span>下周营收预测区间</span><b>¥3,180-3,420万</b><small>推演</small></div><div class="np-fact warn"><span>主要不确定</span><b>活动排期 / 天气</b></div></div><div class="np-kicker np-mt12">主动建议</div><div class="np-rule-list"><div class="np-rule"><em>01</em><div>泉州店营收连续下滑，建议今日完成渠道与排班核查。</div></div><div class="np-rule"><em>02</em><div>现金短债覆盖 0.82 倍，建议优先排出 30 天付款优先级。</div></div><div class="np-rule"><em>03</em><div>超市低动销 SKU 占比偏高，建议周会确认淘汰清单。</div></div></div>') +
-      '</div><div class="np-layout">' +
-      card('s5', '报告导出与协同', 'EXPORT / 分发入口', '带口径脚注与数据快照时间', '<div class="np-rule-list"><div class="np-rule"><em>PDF</em><div>日报与月报导出为带口径脚注的 PDF，标注数据快照时间。</div></div><div class="np-rule"><em>分享</em><div>生成带有效期与权限范围的只读链接。</div></div><div class="np-rule"><em>推送</em><div>定时推送到飞书或邮件群，接收范围与数据权限一致。</div></div></div>') +
-      card('s7', '业务与财务知识库', 'KNOWLEDGE / 口径与制度', '回答引用知识库条目并带版本号', '<div class="np-rule-list"><div class="np-rule"><em>指标</em><div>RevPASH、翻台、上座率、边际贡献率、保本营收的公式与适用边界。</div></div><div class="np-rule"><em>口径</em><div>赠酒不计收入、储值列待履约负债、营业日跨零点归属等口径解释。</div></div><div class="np-rule"><em>制度</em><div>预警分级响应时限、营销归因首触末触规则、采购四单匹配。</div></div><div class="np-rule"><em>版本</em><div>每次口径修订保留版本号、生效日期与修订人。</div></div></div>') +
-      '</div>' +
+      '<div class="np-ai-chat-wrap">' +
+      '<section class="np-card np-chat"><div class="np-chat-top"><div><strong>金阔助手</strong><small>当前范围：集团总部 / 全业务 / 57 家门店</small></div><div class="np-tags">' + pill('推演口径', 'neutral') + pill('当前会话', 'neutral') + '</div></div><div class="np-emp-row" role="group" aria-label="选择 AI 员工"><button type="button" class="np-emp active" data-emp="A00">A00 调度总管</button><button type="button" class="np-emp" data-emp="A01">A01 会计</button><button type="button" class="np-emp" data-emp="A02">A02 出纳</button></div><div class="np-chat-scroll" id="aiChat"></div><div class="np-quick-row"><button type="button" class="np-quick-chip" data-ask="margin">哪些酒吧利润率低于目标？</button><button type="button" class="np-quick-chip" data-ask="brief">本周经营有哪些亮点与风险？</button><button type="button" class="np-quick-chip" data-ask="why">为什么整体营业额环比变化？</button><button type="button" class="np-quick-chip" data-ask="live">哪些 live house 场次亏损？</button><button type="button" class="np-quick-chip" data-ask="folk">查一下民谣的演出 ROI</button><button type="button" class="np-quick-chip" data-ask="alerts">现在哪些预警最急？</button><button type="button" class="np-quick-chip" data-ask="daily">生成今日经营日报</button></div><div class="np-chat-input"><input id="aiInput" class="np-field" type="text" placeholder="输入问题，例如：哪些酒吧利润率低于目标？" autocomplete="off" aria-label="向金阔助手提问"><button type="button" class="np-send" id="aiSend">发送</button></div></section>' +
+      '<details class="np-guard"><summary>回答背后是什么（取数与边界）</summary><div class="np-rule-list"><div class="np-rule"><em>范围</em><div><b>集团总部 / 全业务 / 57 店</b>期间与数据快照按请求固化，不跨权限查数。</div></div><div class="np-rule"><em>事实</em><div><b>仅总营业额、门店与品牌营业额可追溯原表</b>其余经营指标均为推演。</div></div><div class="np-rule"><em>证据</em><div><b>能回到来源与口径</b>回答区分事实、计算、推断和建议；资料不足就明确说无法判断。</div></div><div class="np-rule"><em>权限</em><div><b>不因会话扩大权限</b>预警的确认、转派与关闭由责任岗人工执行，重大事项以人工复核为准。</div></div><div class="np-rule"><em>审计</em><div><b>每次提问记录范围、模型与数据版本</b>回答可回溯到来源页面与口径。</div></div></div><div class="np-callout">回答基于当前会话数据与指标口径，结论供经营参考。</div></details>' +
+      '<details class="np-guard"><summary>日报、推演、导出与知识库</summary><div class="np-rule-list"><div class="np-rule"><em>日报</em><div>每日 09:00 生成日报（营收与环比、达成、异动 TOP、预警摘要、明日关注），每月 1 日生成月报（同比环比、成本率与预算差异、门店 TOP 与 BOTTOM、储值与现金流、预警闭环率与行动清单）；数据缺失项明确标注。在对话输入「生成今日经营日报」可直接获取。</div></div><div class="np-rule"><em>推演</em><div>下周营收预测区间随活动排期与客流修正，主要不确定为活动排期与天气；主动建议（泉州店渠道与排班核查、现金短债覆盖 0.82 倍的付款优先级、超市低动销 SKU 淘汰清单）已在对话回答中给出，均标推演口径。</div></div><div class="np-rule"><em>导出</em><div>日报与月报导出为带口径脚注的 PDF，标注数据快照时间；分享生成带有效期与权限范围的只读链接；定时推送到飞书或邮件群，接收范围与数据权限一致。</div></div><div class="np-rule"><em>知识库</em><div>回答引用指标公式（RevPASH、翻台、上座率、边际贡献率、保本营收）、口径解释（赠酒不计收入、储值列待履约负债、营业日跨零点归属）与制度条目（预警分级响应时限、营销归因首触末触规则、采购四单匹配），每次口径修订保留版本号、生效日期与修订人。</div></div></div></details></div>' +
       '<div class="np-ai-foot"><span>回答引用来源页面与指标口径，数字可回链。</span><span>结论供经营参考，重大事项以人工复核为准。</span></div>';
     root.innerHTML = '<div class="np-wrap np np-ai">' + body + '</div>';
     var chat = root.querySelector('#aiChat'), input = root.querySelector('#aiInput');
@@ -4969,7 +4959,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     function scrollBottom() { chat.scrollTop = chat.scrollHeight; }
     function bot(html, name) { var el = document.createElement('div'); el.className = 'np-msg bot'; el.innerHTML = '<div class="author"><i>AI</i>' + (name || '调度总管') + ' <span class="np-pill" style="font-size:8.5px;margin-left:3px">参考</span></div>' + html; chat.appendChild(el); }
     function user(text) { var el = document.createElement('div'); el.className = 'np-msg user'; el.textContent = text; chat.appendChild(el); }
-    bot('<p>你好，我是<strong>调度总管</strong>。可以帮你找数、解释口径、查看单场贡献和预警摘要，也可以切换到会计、出纳岗位对话。</p><p>目前集团总营业额、门店与品牌营业额来自原表；利润率、客流、预算等均为<strong>参考口径</strong>。请在左侧选择快捷提问，或用上方按钮选择 AI 员工。</p><p>对于缺口径的问题，我会明确说无法判断，不编造数字或原因。数据接口与提示词模板待接入。</p>');
+    bot('<p>你好，我是<strong>调度总管</strong>。可以帮你找数、解释口径、查看单场贡献和预警摘要，也可以切换到会计、出纳岗位对话。</p><p>目前集团总营业额、门店与品牌营业额来自原表；利润率、客流、预算等均为<strong>参考口径</strong>。可点击输入框上方的快捷提问按钮，或用上方按钮选择 AI 员工。</p><p>对于缺口径的问题，我会明确说无法判断，不编造数字或原因。数据接口与提示词模板待接入。</p>');
     function answer(key) { if (curEmp !== 'A00') { roleReply(); return; } var a = answers[key] || answers.fallback; var el = document.createElement('div'); el.className = 'np-msg bot'; el.innerHTML = '<div class="author"><i>AI</i>调度总管 <span class="np-pill" style="font-size:8.5px;margin-left:3px">参考</span></div>' + a.html; chat.appendChild(el); scrollBottom(); }
     function route(text) {
       var t = text.toLowerCase();
@@ -4983,7 +4973,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       return 'fallback';
     }
     function ask(key, text) { user(text); setTimeout(function () { answer(key); }, 90); }
-    root.querySelectorAll('.np-quick').forEach(function (b) { b.addEventListener('click', function () { ask(b.getAttribute('data-ask'), b.firstChild.textContent); }); });
+    root.querySelectorAll('.np-quick-chip').forEach(function (b) { b.addEventListener('click', function () { ask(b.getAttribute('data-ask'), b.firstChild.textContent); }); });
     function submit() { var v = input.value.trim(); if (!v) return; input.value = ''; ask(route(v), v); }
     root.querySelector('#aiSend').addEventListener('click', submit);
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); submit(); } });
