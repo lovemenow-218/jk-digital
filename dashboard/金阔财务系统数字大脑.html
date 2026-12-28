@@ -1056,7 +1056,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-alert-row.active { border-color:rgba(var(--ac-rgb),.48); background:rgba(var(--ac-rgb),.085); }
 .np-lvl { display:inline-flex; align-items:center; justify-content:center; height:22px; padding:0 5px; border-radius:4px; font-size:10px; font-weight:700; white-space:nowrap; border:1px solid; }
 .np-lvl.red { color:#ffb6c0; background:rgba(255,105,124,.14); border-color:rgba(255,138,152,.4); }
-.np-lvl.orange { color:#ffd29e; background:rgba(255,170,87,.12); border-color:rgba(255,184,107,.35); }
+.np-lvl.blue { color:#a9c8ff; background:rgba(140,185,255,.12); border-color:rgba(140,185,255,.35); }
 .np-lvl.yellow { color:#ffedb6; background:rgba(255,227,141,.09); border-color:rgba(255,227,141,.28); }
 .np-arow-main { min-width:0; }
 .np-arow-main b { display:block; color:#e9f8ff; font-size:11.1px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -1093,8 +1093,8 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-alert-note::placeholder { color:#6387a3; }
 .np-response-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
 .np-response { padding:9px 10px; border:1px solid rgba(255,138,152,.22); border-radius:7px; background:rgba(255,138,152,.045); }
-.np-response.orange { border-color:rgba(255,184,107,.22); background:rgba(255,184,107,.04); } .np-response.yellow { border-color:rgba(255,227,141,.2); background:rgba(255,227,141,.035); }
-.np-response h4 { margin:0 0 4px; font-size:12px; color:#ffb3bd; font-weight:700; } .np-response.orange h4 { color:#ffd3a0; } .np-response.yellow h4 { color:#ffedb6; } .np-response p { margin:0; font-size:10.5px; line-height:1.7; color:#b7d0df; }
+.np-response.blue { border-color:rgba(140,185,255,.22); background:rgba(140,185,255,.045); } .np-response.yellow { border-color:rgba(255,227,141,.2); background:rgba(255,227,141,.035); }
+.np-response h4 { margin:0 0 4px; font-size:12px; color:#ffb3bd; font-weight:700; } .np-response.blue h4 { color:#a9c8ff; } .np-response.yellow h4 { color:#ffedb6; } .np-response p { margin:0; font-size:10.5px; line-height:1.7; color:#b7d0df; }
 .np-response .np-tags { margin-top:7px; }
 /* 页面响应式 */
 @media (max-width:1240px) {
@@ -1123,6 +1123,10 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 }
 
 
+/* AI 员工选择 */
+.np-emp-row { display:flex; gap:8px; padding:10px 14px 0; flex-wrap:wrap; }
+.np-emp { border:1px solid rgba(0,229,255,.32); background:rgba(0,229,255,.05); color:#d8ecff; border-radius:14px; padding:5px 14px; font-size:12px; cursor:pointer; }
+.np-emp.active { background:rgba(0,229,255,.22); color:#fff; border-color:rgba(0,229,255,.72); }
 /* ===== 金阔助手 悬浮入口与对话弹层 ===== */
 .assistant-fab { position:fixed; right:22px; bottom:22px; z-index:90; display:flex; align-items:center; height:48px; width:48px; padding:0; border-radius:50%; justify-content:center; cursor:grab; touch-action:none; user-select:none; font-family:inherit; font-size:13px; font-weight:700; letter-spacing:1px; color:#03223d; background:linear-gradient(135deg,#52f3ff,#00bce7); border:1px solid rgba(255,255,255,.35); box-shadow:0 8px 24px rgba(0,180,220,.45),0 2px 8px rgba(0,10,30,.4); transition:transform .18s,box-shadow .18s; }
 .assistant-fab:hover { transform:translateY(-2px); box-shadow:0 12px 30px rgba(0,200,240,.55),0 2px 10px rgba(0,10,30,.4); }
@@ -1210,11 +1214,11 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-mod-warn { display:flex; align-items:center; gap:10px; margin:10px 0 2px; padding:9px 12px; border-radius:8px; font-size:12px; border:1px solid; flex-wrap:wrap; }
 .np-mod-warn.red { color:#ffb3b3; background:rgba(255,71,87,.10); border-color:rgba(255,71,87,.32); }
 .np-mod-warn.yellow { color:#ffe2a8; background:rgba(255,193,7,.08); border-color:rgba(255,193,7,.28); }
-.np-mod-badge.orange { color:#ffc39b; background:rgba(255,138,60,.14); border:1px solid rgba(255,138,60,.40); }
-.np-mod-badge.orange::before { background:#ff8a3c; box-shadow:0 0 9px rgba(255,138,60,.75); }
-.np-mod-badge.yellow, .np-mod-badge.orange, .np-mod-badge.red { cursor:pointer; transition:filter .2s; }
-.np-mod-badge.yellow:hover, .np-mod-badge.orange:hover, .np-mod-badge.red:hover { filter:brightness(1.15); }
-.np-mod-warn.orange { color:#ffc39b; background:rgba(255,138,60,.09); border-color:rgba(255,138,60,.30); }
+.np-mod-badge.blue { color:#a9c8ff; background:rgba(140,185,255,.14); border:1px solid rgba(140,185,255,.40); }
+.np-mod-badge.blue::before { background:#5f8dff; box-shadow:0 0 9px rgba(95,141,255,.75); }
+.np-mod-badge.yellow, .np-mod-badge.blue, .np-mod-badge.red { cursor:pointer; transition:filter .2s; }
+.np-mod-badge.yellow:hover, .np-mod-badge.blue:hover, .np-mod-badge.red:hover { filter:brightness(1.15); }
+.np-mod-warn.blue { color:#a9c8ff; background:rgba(140,185,255,.09); border-color:rgba(140,185,255,.30); }
 .np-mod-warn { cursor:pointer; }
 .np-mod-warn:hover { filter:brightness(1.1); }
 .alert-item.level-warn { border-left-color:#ffc107; background:rgba(255,193,7,.08); }
@@ -1237,7 +1241,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-op8 .np-mod-warn { margin:-2px 0 11px; padding:8px 11px; font-size:11.4px; }
 .np-card.np-mod-glow { --glow: rgba(255,193,7,.30); animation: npModGlow 2.2s ease-in-out infinite; }
 .np-card.np-mod-glow.lv-red { --glow: rgba(255,71,87,.38); }
-.np-card.np-mod-glow.lv-orange { --glow: rgba(255,138,60,.34); }
+.np-card.np-mod-glow.lv-blue { --glow: rgba(95,141,255,.30); }
 @keyframes npModGlow { 0%,100% { box-shadow: inset 0 0 0 0 transparent; } 50% { box-shadow: inset 0 0 30px 4px var(--glow); } }
 @media (prefers-reduced-motion: reduce) { .np-card.np-mod-glow { animation: none; box-shadow: inset 0 0 20px 3px var(--glow); } }
 .op8-side { min-width:0; display:flex; flex-direction:column; gap:8px; }
@@ -1511,11 +1515,11 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
       <div class="risk-block panel">
         <h3>财务经营预警</h3>
         <div class="risk-body risk-flex">
-          <div class="risk-counts risk-counts-vert"><div class="risk-count"><b id="rcRed">06</b><span>红色</span></div><div class="risk-count mid"><b id="rcOrange">08</b><span>橙色</span></div><div class="risk-count wait"><b id="rcYellow">16</b><span>黄色</span></div></div>
+          <div class="risk-counts risk-counts-vert"><div class="risk-count"><b id="rcRed">06</b><span>红色</span></div><div class="risk-count mid"><b id="rcYellow">08</b><span>黄色</span></div><div class="risk-count wait"><b id="rcBlue">16</b><span>蓝色</span></div></div>
           <div class="risk-alert-list"><div class="alert-item" data-alert="营收异常"><b>营收异常</b><span>酒吧 / 群众青年（泉州店） / 周环比下降 18.4%</span></div>
           <div class="alert-item level-mid" data-alert="费用超预算"><b>费用超预算</b><span>live house / 梦田（成都店） / 演出成本超预算 12.6%</span></div>
           <div class="alert-item level-mid" data-alert="利润异常"><b>利润异常</b><span>餐酒 / 民谣集（佛山店） / 食材损耗率偏高</span></div>
-          <div class="alert-item level-warn" data-alert="会员储值异常"><b>会员储值异常</b><span>酒吧 / 癸卯兔 / 储值余额波动异常</span></div>
+          <div class="alert-item level-info" data-alert="会员储值异常"><b>会员储值异常</b><span>酒吧 / 癸卯兔 / 储值余额波动异常</span></div>
         </div>
         </div>
       </div>
@@ -2519,7 +2523,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     if(!counts.length || !list || list.dataset.filterInit) return;
     list.dataset.filterInit = '1';
     var baseHTML = list.innerHTML;
-    var LV = { high: 'red', mid: 'orange', wait: 'yellow' };
+    var LV = { high: 'red', mid: 'yellow', wait: 'blue' };
     function esc(v){ return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
     function restore(){
       counts.forEach(function(o){ o.classList.remove('active'); });
@@ -2540,7 +2544,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         c.setAttribute('aria-pressed','true');
         var rulesAll = (window.dsbRuleCases && window.dsbRuleCases()) || [];
         var firings = rulesAll.filter(function(w){ return w.level === LV[lv]; }).map(function(w){
-          var cls = w.level === 'orange' ? ' level-mid' : (w.level === 'yellow' ? ' level-warn' : '');
+          var cls = w.level === 'yellow' ? ' level-mid' : (w.level === 'blue' ? ' level-info' : '');
           return '<div class="alert-item' + cls + ' rule-hit" data-rule-hit data-page="' + esc(w.page) + '" data-card="' + esc(w.card) + '"><b>' + esc(w.rule) + '（触发中）</b><span>' + esc(w.label + ' / ' + w.card + ' / ' + w.now) + '</span></div>';
         });
         var rows = (window.NP_ALERT_ROWS || []).filter(function(r){ return r[1] === LV[lv]; });
@@ -2548,7 +2552,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         if(track) track.remove();
         list.classList.add('static');
         list.innerHTML = firings.concat(rows.map(function(r){
-          var cls = r[1] === 'orange' ? ' level-mid' : (r[1] === 'yellow' ? ' level-info' : '');
+          var cls = r[1] === 'yellow' ? ' level-mid' : (r[1] === 'blue' ? ' level-info' : '');
           return '<div class="alert-item' + cls + '" data-alert-title="' + esc(r[2]) + '" data-entity="' + esc(r[4]) + '" data-desc="' + esc(r[13]) + '" data-status="' + esc(r[12]) + '" data-diag="责任岗 ' + esc(r[10]) + '；响应时限 ' + esc(r[11]) + '；触发规则 ' + esc(r[15]) + '"><b>' + esc(r[2]) + '（' + esc(r[0]) + '）</b><span>' + esc(r[5]) + ' / ' + esc(r[4]) + ' / ' + esc(r[7]) + '</span></div>';
         })).join('') || '<div class="alert-item level-info"><b>该级别暂无预警</b><span>再次点击计数卡可返回全部列表</span></div>';
       });
@@ -2561,16 +2565,16 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var rules = (window.dsbRuleCases && window.dsbRuleCases()) || [];
     if (!rules.length) return;
     var frag = rules.map(function (w) {
-      var cls = w.level === 'orange' ? ' level-mid' : (w.level === 'yellow' ? ' level-warn' : '');
+      var cls = w.level === 'yellow' ? ' level-mid' : (w.level === 'blue' ? ' level-info' : '');
       return '<div class="alert-item' + cls + ' rule-hit" data-rule-hit data-page="' + w.page + '" data-card="' + w.card + '"><b>' + w.rule + '</b><span>' + w.label + ' / ' + w.card + ' / ' + w.now + '</span></div>';
     }).join('');
     list.insertAdjacentHTML('afterbegin', frag);
     var reg = (window.NP_ALERT_ROWS || []).filter(function (r) { return r[12] !== '已关闭'; });
-    var n = { red: 0, orange: 0, yellow: 0 };
+    var n = { red: 0, yellow: 0, blue: 0 };
     rules.forEach(function (w) { n[w.level]++; });
     reg.forEach(function (r) { n[r[1]]++; });
     var setc = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = (v < 10 ? '0' : '') + v; };
-    setc('rcRed', n.red); setc('rcOrange', n.orange); setc('rcYellow', n.yellow);
+    setc('rcRed', n.red); setc('rcYellow', n.yellow); setc('rcBlue', n.blue);
   }
   document.addEventListener('DOMContentLoaded', function () {
     injectRuleCases();
@@ -4932,18 +4936,18 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var finWhyHTML = '酒吧贡献原始总营业额的 ' + barShare + '%，' + finShareText + '。';
     var answers = {
       margin: { html: '<p><span class="np-pill bad">口径筛选</span> 按当前酒吧经营利润率推演，低于目标线 20% 的门店包括：</p><ul><li><strong>G（福州店）</strong>：16.4%</li><li><strong>啦蹦（建瓯店）</strong>：17.8%</li><li><strong>辰色酒馆（西安钟楼店）</strong>：18.6%</li></ul><p>目标线按业务、店龄、区域还是预算版本取值，需先确认口径。建议进入经营分析切换「经营利润率」看完整名次。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="rank">来源：经营分析</button><button type="button" class="np-src" data-goto="bar">来源：酒吧业务页</button></div>' },
-      brief: { html: finBriefHTML + '<p><span class="np-pill warn">需核查的风险线索</span> 最高优先是红色预警：群众青年（泉州店）营收异常、梦田（成都店）演出成本超预算、集团现金短债覆盖低于安全线。它们目前为推演，需责任岗核实证据。</p><p><span class="np-pill neutral">建议</span> 先看红色三条是否超时与是否已接单，再对橙色预警做当日处置；不要仅凭排行做奖惩。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="finance">来源：财务中心</button><button type="button" class="np-src" data-goto="alerts">来源：预警中心</button></div>' },
+      brief: { html: finBriefHTML + '<p><span class="np-pill warn">需核查的风险线索</span> 最高优先是红色预警：群众青年（泉州店）营收异常、梦田（成都店）演出成本超预算、集团现金短债覆盖低于安全线。它们目前为推演，需责任岗核实证据。</p><p><span class="np-pill neutral">建议</span> 先看红色三条是否超时与是否已接单，再对黄色预警做当日处置；不要仅凭排行做奖惩。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="finance">来源：财务中心</button><button type="button" class="np-src" data-goto="alerts">来源：预警中心</button></div>' },
       why: { html: '<p><span class="np-pill bad">无法判断因果</span> 现有推算数据与汇总口径不足以回答“为什么”。可以核实的只是结构：' + finWhyHTML + '</p><p><span class="np-pill neutral">还缺什么</span> 同店增长、客流、客单、品类、渠道、活动日历与基期口径。汇总之和与经营变化不是同一件事，不能编造原因。</p><p><span class="np-pill warn">建议的拆解顺序</span> 先确认期间和同店集合 → 按业务拆 → 同店 / 新店 / 闭店拆 → 营业额 = 客流 × 客单 → 再定位品类或渠道。每一步都保留来源，变化幅度为推算时不作结论。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="finance">来源：财务中心</button><button type="button" class="np-src" data-goto="rank">来源：经营分析</button></div>' },
       live: { html: '<p><span class="np-pill bad">推演单场亏损</span> 排期推演中，<strong>NOVA 现场</strong>（12-15 20:00，梦田成都二店）的贡献为负：票务实收 <strong>¥65,520</strong> + 现场消费 <strong>¥48,300</strong> - 成本 <strong>¥132,800</strong> = <strong class="bad">-¥18,980</strong>。</p><p>本场售出 182 / 320，售出率 56.9%。这只说明该场需要复核，不能直接推断是票价、到场、现场转化还是成本问题。建议先看票档与到场，再看现场消费转化、专属成本明细。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="live">来源：live house 场次</button><button type="button" class="np-src" data-goto="alerts">来源：预警中心</button></div>' },
       folk: { html: '<p><span class="np-pill bad">无法判断</span> 当前不能计算民谣的演出 ROI。经营模型尚未确认，演出相关收入是否独立、演艺成本能否归到单场或节目都没有口径。</p><p>要先确认四件事：① 演出是否单独售票、定价或包场；② 演艺费、制作、票务抽佣是否有独立单据；③ 场地、人工、会员、库存如何分摊；④ 是否需要票务 / 定金台账。</p><p>在确认前不生成演出收入占比、演出 ROI 或艺人 ROI，避免把推断当结论。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="folk">来源：民谣业务页</button></div>' },
-      alerts: { html: '<p><span class="np-pill bad">当前有效 22 条</span> 红色 3 条、橙色 7 条、黄色 12 条；待接单 12 条、处理中 7 条、待复核 3 条。红色 2 小时内响应，橙色当日处置，黄色周会跟进。</p><p><strong>优先看红色：</strong></p><ul><li>营收异常：群众青年（泉州店）周营业额环比 <strong>-18.4%</strong></li><li>费用超预算：梦田（成都店）演出成本超预算 <strong>12.6%</strong></li><li>现金短债覆盖：集团 <strong>0.82 倍</strong>，低于 1.00 安全线</li></ul><p>每条都要核对证据、阈值版本和偏差，再由责任岗处置；AI 不能替你确认或关闭预警。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="alerts">来源：预警中心</button></div>' },
+      alerts: { html: '<p><span class="np-pill bad">当前有效 22 条</span> 红色 3 条、黄色 7 条、蓝色 12 条；待接单 12 条、处理中 7 条、待复核 3 条。红色 2 小时内响应，黄色当日处置，蓝色周会跟进。</p><p><strong>优先看红色：</strong></p><ul><li>营收异常：群众青年（泉州店）周营业额环比 <strong>-18.4%</strong></li><li>费用超预算：梦田（成都店）演出成本超预算 <strong>12.6%</strong></li><li>现金短债覆盖：集团 <strong>0.82 倍</strong>，低于 1.00 安全线</li></ul><p>每条都要核对证据、阈值版本和偏差，再由责任岗处置；AI 不能替你确认或关闭预警。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="alerts">来源：预警中心</button></div>' },
       daily: { html: '<p><span class="np-pill ok">今日日报 / 12-18</span> 集团营收<strong>¥128.4万</strong>，较昨日同期 +3.2%，达成率 96.4%，黄金场贡献 41.2%；新增会员 1,284，储值净增 ¥36.8万。</p><p><span class="np-pill warn">异动与归因线索</span> 泉州店营收环比 -18.4%（红色预警处置中）；梦田成都店演出成本超预算 ¥5.9万；门店食材损耗率 3.8% 高于 3.2% 目标。归因仅为待核实线索，结论以复盘为准。</p><p><span class="np-pill neutral">明日关注</span> 泉州店排班与渠道核查结果、NOVA 场次成本复盘、13 周现金预测是否触及安全线。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="alerts">来源：预警中心</button><button type="button" class="np-src" data-goto="finance">来源：财务中心</button><button type="button" class="np-src" data-goto="rank">来源：经营分析</button></div>' },
       fallback: { html: '<p>这个问题暂未匹配到分析模板。可以在左侧选择快捷提问，或换个问法，例如「哪些门店低于目标」「本周经营亮点」「单场贡献」「最急预警」。</p><p>涉及口径不足的问题，我会明确说明无法判断，不编造数字或原因。</p>' }
     };
     var body = hero('集团入口 03 / 有来源的经营分析', '金阔助手', '用自然语言找数、拆解和总结；每个数字回到指标、期间与来源，结论供经营参考。') +
       '<div class="np-ai-layout">' +
       '<aside class="np-card np-ai-side"><div class="np-kicker">ASK / 快捷提问</div><h3>你可以这样问</h3><div class="np-quick-list"><button type="button" class="np-quick" data-ask="margin">哪些酒吧利润率低于目标？<span>跨门店筛选</span></button><button type="button" class="np-quick" data-ask="brief">本周经营有哪些亮点与风险？<span>事实与推算分开</span></button><button type="button" class="np-quick" data-ask="why">为什么整体营业额环比变化？<span>检查归因边界</span></button><button type="button" class="np-quick" data-ask="live">哪些 live house 场次亏损？<span>单场贡献</span></button><button type="button" class="np-quick" data-ask="folk">查一下民谣的演出 ROI<span>口径不足时拒答</span></button><button type="button" class="np-quick" data-ask="alerts">现在哪些预警最急？<span>分级与责任</span></button><button type="button" class="np-quick" data-ask="daily">生成今日经营日报<span>日报 / 月报结构</span></button></div><div class="np-side-divider"></div><div class="np-kicker">SESSIONS / 会话</div><div class="np-session active"><i></i><div>今日经营简报<br><small style="color:#6f95b3">当前会话</small></div></div><div class="np-session"><i style="background:#6f88a2;box-shadow:none"></i><div>储值余额异动解释<br><small style="color:#6f95b3">历史会话</small></div></div></aside>' +
-      '<section class="np-card np-chat"><div class="np-chat-top"><div><strong>经营分析助手</strong><small>当前范围：集团总部 / 全业务 / 57 家门店</small></div><div class="np-tags">' + pill('推演口径', 'neutral') + pill('当前会话', 'neutral') + '</div></div><div class="np-chat-scroll" id="aiChat"></div><div class="np-chat-input"><input id="aiInput" class="np-field" type="text" placeholder="输入问题，例如：哪些酒吧利润率低于目标？" autocomplete="off" aria-label="向经营分析助手提问"><button type="button" class="np-send" id="aiSend">发送</button></div></section>' +
+      '<section class="np-card np-chat"><div class="np-chat-top"><div><strong>金阔助手</strong><small>当前范围：集团总部 / 全业务 / 57 家门店</small></div><div class="np-tags">' + pill('推演口径', 'neutral') + pill('当前会话', 'neutral') + '</div></div><div class="np-emp-row" role="group" aria-label="选择 AI 员工"><button type="button" class="np-emp active" data-emp="A00">A00 调度总管</button><button type="button" class="np-emp" data-emp="A01">A01 会计</button><button type="button" class="np-emp" data-emp="A02">A02 出纳</button></div><div class="np-chat-scroll" id="aiChat"></div><div class="np-chat-input"><input id="aiInput" class="np-field" type="text" placeholder="输入问题，例如：哪些酒吧利润率低于目标？" autocomplete="off" aria-label="向金阔助手提问"><button type="button" class="np-send" id="aiSend">发送</button></div></section>' +
       '<aside class="np-card np-ai-right"><div class="np-kicker">GUARDRAILS / 取数与边界</div><h3>回答背后是什么</h3><div class="np-rule-list"><div class="np-rule"><em>范围</em><div><b>集团总部 / 全业务 / 57 店</b>期间与数据快照按请求固化，不跨权限查数。</div></div><div class="np-rule"><em>事实</em><div><b>仅总营业额、门店与品牌营业额可追溯原表</b>其余经营指标均为推演。</div></div><div class="np-rule"><em>证据</em><div><b>能回到来源与口径</b>回答区分事实、计算、推断和建议；资料不足就明确说无法判断。</div></div><div class="np-rule"><em>权限</em><div><b>不因会话扩大权限</b>预警的确认、转派与关闭由责任岗人工执行，重大事项以人工复核为准。</div></div><div class="np-rule"><em>审计</em><div><b>每次提问记录范围、模型与数据版本</b>回答可回溯到来源页面与口径。</div></div></div><div class="np-callout">回答基于当前会话数据与指标口径，结论供经营参考。</div></aside></div>' +
       '<div class="np-layout">' +
       card('s7', '日报与月报分析', 'REPORTS / 定时生成', '数字均回链来源页面', '<div class="np-facts"><div class="np-fact acc"><span>今日营收</span><b>¥128.4万</b><small>环比 +3.2%</small></div><div class="np-fact"><span>达成率</span><b>96.4%</b></div><div class="np-fact warn"><span>红色预警未闭环</span><b>3条</b></div><div class="np-fact"><span>新增会员</span><b>1,284</b></div></div><div class="np-divider"></div><div class="np-rule-list"><div class="np-rule"><em>日报</em><div>每日 09:00 生成：营收与环比、达成、异动 TOP、预警摘要、明日关注；数据缺失项明确标注。</div></div><div class="np-rule"><em>月报</em><div>每月 1 日生成：月度同比环比、成本率与预算差异、门店 TOP 与 BOTTOM、储值与现金流、预警闭环率与行动清单。</div></div><div class="np-rule"><em>口径</em><div>推算与可核实事实分层标注；异常归因只列待核实假设，结论以复盘为准。</div></div></div>') +
@@ -4955,11 +4959,18 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '<div class="np-ai-foot"><span>回答引用来源页面与指标口径，数字可回链。</span><span>结论供经营参考，重大事项以人工复核为准。</span></div>';
     root.innerHTML = '<div class="np-wrap np np-ai">' + body + '</div>';
     var chat = root.querySelector('#aiChat'), input = root.querySelector('#aiInput');
+    var AI_EMP = {
+      A00: { name: '调度总管' },
+      A01: { name: '会计', intro: '负责岗位流程 P02 记账与核对：财务数据同步 → 按科目规则记账 → 与源系统核对差异 → 差异进入冲突处理。', reply: '会计岗位已收到。将按岗位流程 P02 记账与核对执行：财务数据同步 → 按科目规则记账 → 与源系统核对差异 → 差异进入冲突处理。当前数据接口与提示词模板待接入，暂不返回具体数值。' },
+      A02: { name: '出纳', intro: '负责岗位流程 P03 资金核对：银行流水与支付渠道数据同步 → 与日记账核对 → 标记未达账 → 生成核对结果。', reply: '出纳岗位已收到。将按岗位流程 P03 资金核对执行：银行流水与支付渠道数据同步 → 与日记账核对 → 标记未达账 → 生成核对结果。当前数据接口与提示词模板待接入，暂不返回具体数值。' }
+    };
+    var curEmp = 'A00';
+    function roleReply() { var e = AI_EMP[curEmp]; var el = document.createElement('div'); el.className = 'np-msg bot'; el.innerHTML = '<div class="author"><i>AI</i>' + e.name + '</div><p>' + e.reply + '</p>'; chat.appendChild(el); scrollBottom(); }
     function scrollBottom() { chat.scrollTop = chat.scrollHeight; }
-    function bot(html) { var el = document.createElement('div'); el.className = 'np-msg bot'; el.innerHTML = '<div class="author"><i>AI</i>经营分析助手 <span class="np-pill" style="font-size:8.5px;margin-left:3px">参考</span></div>' + html; chat.appendChild(el); }
+    function bot(html, name) { var el = document.createElement('div'); el.className = 'np-msg bot'; el.innerHTML = '<div class="author"><i>AI</i>' + (name || '调度总管') + ' <span class="np-pill" style="font-size:8.5px;margin-left:3px">参考</span></div>' + html; chat.appendChild(el); }
     function user(text) { var el = document.createElement('div'); el.className = 'np-msg user'; el.textContent = text; chat.appendChild(el); }
-    bot('<p>你好，我是<strong>经营分析助手</strong>。可以帮你找数、解释口径、查看单场贡献和预警摘要。</p><p>目前集团总营业额、门店与品牌营业额来自原表；利润率、客流、预算等均为<strong>参考口径</strong>。请在左侧选择快捷提问，或输入包含“利润率”“亮点”“场次”“ROI”“预警”等问题。</p><p>对于缺口径的问题，我会明确说无法判断，不编造数字或原因。</p>');
-    function answer(key) { var a = answers[key] || answers.fallback; var el = document.createElement('div'); el.className = 'np-msg bot'; el.innerHTML = '<div class="author"><i>AI</i>经营分析助手 <span class="np-pill" style="font-size:8.5px;margin-left:3px">参考</span></div>' + a.html; chat.appendChild(el); scrollBottom(); }
+    bot('<p>你好，我是<strong>调度总管</strong>。可以帮你找数、解释口径、查看单场贡献和预警摘要，也可以切换到会计、出纳岗位对话。</p><p>目前集团总营业额、门店与品牌营业额来自原表；利润率、客流、预算等均为<strong>参考口径</strong>。请在左侧选择快捷提问，或用上方按钮选择 AI 员工。</p><p>对于缺口径的问题，我会明确说无法判断，不编造数字或原因。数据接口与提示词模板待接入。</p>');
+    function answer(key) { if (curEmp !== 'A00') { roleReply(); return; } var a = answers[key] || answers.fallback; var el = document.createElement('div'); el.className = 'np-msg bot'; el.innerHTML = '<div class="author"><i>AI</i>调度总管 <span class="np-pill" style="font-size:8.5px;margin-left:3px">参考</span></div>' + a.html; chat.appendChild(el); scrollBottom(); }
     function route(text) {
       var t = text.toLowerCase();
       if (t.indexOf('利润率') >= 0 || t.indexOf('低于目标') >= 0) return 'margin';
@@ -4976,6 +4987,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     function submit() { var v = input.value.trim(); if (!v) return; input.value = ''; ask(route(v), v); }
     root.querySelector('#aiSend').addEventListener('click', submit);
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); submit(); } });
+    root.querySelectorAll('.np-emp').forEach(function (b) { b.addEventListener('click', function () { curEmp = b.getAttribute('data-emp'); root.querySelectorAll('.np-emp').forEach(function (x) { x.classList.toggle('active', x === b); }); if (curEmp === 'A00') { bot('<p>已切回<strong>调度总管</strong>。可继续快捷提问或输入问题，我会按岗位流程派给对应 AI 员工。</p>'); } else { bot('<p>已切换到<strong>' + AI_EMP[curEmp].name + '</strong>。' + AI_EMP[curEmp].intro + '当前数据接口与提示词模板待接入。</p>'); } scrollBottom(); }); });
     scrollBottom();
   }
 
@@ -4984,30 +4996,30 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   ['A01','red','营收异常','营收周环比异常下滑','群众青年（泉州店）','酒吧','12-18 09:10','-18.4%','≤ -15%','-3.4pp','陈琳','2小时','待接单','近 7 日净营业额 48.6 万元，较前 7 日下降 18.4%；已排除退单与汇总口径变化，待核查渠道、活动与排班。',[59.5,57.8,55.2,52.4,50.1,49.2,48.6],'周营业额环比下降超过 15%'],
   ['A02','red','费用超预算','演出成本超预算且未见变更审批','梦田（成都店）','live house','12-18 08:40','112.6%','≤ 100% 预算','+12.6pp','周航','2小时','待接单','近期演出成本 52.4 万元，预算 46.5 万元；超支 5.9 万元，当前未见审批变更单。',[42.1,44.6,46.2,48.3,49.8,52.4],'单场及周度直接成本超过预算版本'],
   ['A03','red','现金短债覆盖','可用资金低于短期到期债务','集团','集团','12-18 08:15','0.82倍','≥ 1.00倍','-0.18倍','李雯','2小时','待接单','可用资金 864 万元，短期到期债务 1053 万元，覆盖 0.82 倍；储值余额及受限资金未计入可用资金。',[1.20,1.14,1.06,0.97,0.89,0.82],'现金短债覆盖倍数低于 1.00'],
-  ['A04','orange','成本异常','食材损耗率超过目标线','山丘餐酒（天津店）','餐酒','12-18 08:05','4.8%','≤ 3.2%','+1.6pp','徐蕾','当日','处理中','近 7 日食材损耗 4.8%，目标 3.2%；待厨房复盘领用、盘点与报损记录。',[3.1,3.4,3.8,4.1,4.6,4.8],'连续 3 日损耗率高于目标'],
-  ['A05','orange','会员储值','储值余额单日异常减少','星辰酒吧（武汉店）','酒吧','12-18 09:30','-¥36.8万','日变动 ≤ 10%','-12.8%','陈琳','当日','待接单','储值余额从 286.4 万降至 249.6 万，单日变动 -36.8 万（-12.8%）；待核对核销、退款与大额消费凭证。',[312,308,306,300,286.4,249.6],'单日储值余额变动超过 10%'],
-  ['A06','orange','负贡献场次','单场演出贡献为负','NOVA 现场（梦田成都二店）','live house','12-15 20:00','-¥18,980','单场贡献 ≥ ¥0','-¥18,980','周航','当日','处理中','票务实收 65,520 元 + 现场消费 48,300 元 - 成本 132,800 元 = -18,980 元；售出 182/320。',[31200,24500,10800,-5000,-12800,-18980],'单场贡献连续低于 0'],
-  ['A07','orange','出品效率','高峰出餐等待超时','老街小馆（广州店）','餐酒','12-18 12:15','36分钟','≤ 20分钟','+16分钟','徐蕾','当日','待接单','午高峰平均出餐等待 36 分钟，目标 20 分钟；待核对工序、缺岗与外卖平台共用产能。',[24,27,29,32,34,36],'高峰平均出餐等待超过 20 分钟'],
-  ['A08','orange','安全库存','高毛利 SKU 预计可售天数不足','喜悦超市-城东店','超市','12-18 07:50','0.6天','≥ 2.0天','-1.4天','韩松','当日','处理中','高毛利 SKU 预计可售 0.6 天，配送在途未到；待确认补货单与替代陈列。',[2.4,2.1,1.9,1.5,1.0,0.6],'预计可售天数低于 2.0 天'],
-  ['A09','orange','往来异常','平台票款未结算超账期','集团-live house','live house','12-18 08:20','¥428.6万','账龄 < 15天','超账期3天','李雯','当日','待复核','平台票款未结 428.6 万元，其中 18 万元已超约定账期 3 天；已提交结算单与对账明细待复核。',[286,302,318,344,371,398],'平台结算账龄超过合同约定'],
-  ['A10','orange','成本异常','酒水成本率上升超过目标线','G（福州店）','酒吧','12-18 08:00','15.6%','≤ 14.5%','+1.1pp','徐蕾','当日','待接单','近 7 日酒水成本率 15.6%，目标 14.5%；待区分调价、赠饮、盘点差异与产品结构。',[11.8,12.4,13.1,13.8,14.9,15.6],'酒水成本率连续 3 周高于目标'],
-  ['A11','yellow','同店下滑','同店营业额连续下降','小酒馆（长沙店）','酒吧','12-18 08:00','-6.8%','≥ -3.0%','-3.8pp','陈琳','本周','待接单','同店营业额周环比 -6.8%，目标区间 -3.0% 以内；待看分时段与老客回访。',[-1.2,-2.4,-3.1,-4.3,-5.9,-6.8],'连续 3 周同店营业额下降'],
-  ['A12','yellow','动销下降','精酿啤酒 SKU 动销下降','长夜酒馆（南昌店）','酒吧','12-18 07:30','7.2箱/日','≥ 9.0箱/日','-1.8箱/日','韩松','本周','处理中','该 SKU 近 7 日日均动销 7.2 箱，目标 9.0 箱；待调整陈列并检查替代品与库存新鲜度。',[9.2,8.8,8.4,8.1,7.5,7.2],'核心 SKU 日均动销低于目标'],
-  ['A13','yellow','临期滞销','临期与滞销库存金额上升','喜悦超市-城南店','超市','12-18 07:40','¥26.8万','≤ ¥20万','+¥6.8万','韩松','本周','待接单','临期与滞销库存合计 26.8 万元，目标不高于 20 万元；待确认临期分级、退换货与促销清单。',[12.4,15.8,18.6,21.4,23.8,26.8],'库存账龄超 60 天金额高于目标'],
-  ['A14','yellow','排队超时','周末高峰期排队超时','山丘餐酒（天津店）','餐酒','12-15 21:00','14分钟','≤ 10分钟','+4分钟','徐蕾','本周','待接单','周末高峰期平均排队 14 分钟，目标 10 分钟；待看台位释放、预订到店与翻台衔接。',[5,7,8,10,12,14],'高峰期平均排队超过 10 分钟'],
-  ['A15','yellow','活动ROI走低','近 4 期活动 ROI 走低','星辰酒吧（武汉店）','酒吧','12-18 08:10','1.2','≥ 1.5','-0.3','陈琳','本周','待复核','最近 4 期主题活动 ROI 1.2，目标 1.5；已提交券核销与活动费用复盘待复核。',[2.6,2.3,2.1,1.8,1.5,1.2],'近 4 期活动 ROI 低于目标'],
-  ['A16','yellow','开演前售出偏低','开演前 48 小时售出率偏低','夏夜现场（梦田二店）','live house','12-17 14:00','48.6%','≥ 60%','-11.4pp','周航','本周','处理中','开演前 48 小时售出 48.6%，目标 60%；待核实票档曝光、渠道库存与推送节奏。',[81,74,68,60,54,48.6],'开演前 48 小时售出率低于 60%'],
-  ['A17','yellow','库存结构','低动销 SKU 占比偏高','喜悦超市-城东店','超市','12-18 07:35','14.2%','≤ 10%','+4.2pp','韩松','本周','待接单','低动销 SKU 销售额占比 14.2%，目标不高于 10%；待做品类角色与淘汰建议。',[8.6,9.8,11.2,12.5,13.4,14.2],'低动销 SKU 占比高于 10%'],
-  ['A18','yellow','赠饮成本','赠饮与招待成本率上升','小酒馆（长沙店）','酒吧','12-18 08:05','3.9%','≤ 3.0%','+0.9pp','徐蕾','本周','待接单','近 7 日赠饮与招待成本率 3.9%，目标 3.0%；待核对审批、活动归属与赠饮去向。',[1.8,2.1,2.4,2.9,3.4,3.9],'赠饮成本率高于目标'],
-  ['A19','yellow','会员新增','新增有效会员数量下降','民谣部落（北京店）','民谣','12-18 08:25','-12.4%','≥ -5%','-7.4pp','陈琳','本周','处理中','周新增有效会员环比 -12.4%，目标不低于 -5%；待排除渠道归因与注册口径变化。',[-3.2,-5.1,-6.4,-8.8,-10.2,-12.4],'周新增有效会员环比降幅超过 5%'],
-  ['A20','yellow','库存周转','库存周转天数上升','喜悦超市-城北店','超市','12-18 07:45','56天','≤ 45天','+11天','韩松','本周','待接单','库存周转 56 天，目标不高于 45 天；待按品类拆分呆滞与补货批量。',[42,44,47,50,53,56],'库存周转天数高于目标 10 天以上'],
-  ['A21','yellow','时段贡献','深夜时段经营贡献下降','G（福州店）','酒吧','12-18 08:30','-28.4%','≥ -20%','-8.4pp','陈琳','本周','待复核','深夜时段贡献环比 -28.4%，目标降幅不超过 20%；已提交排班与低销品检查记录待复核。',[6.4,6.1,5.7,5.1,4.7,4.2],'连续 3 周时段贡献下降超过 20%'],
-  ['A22','yellow','往来余额','平台未结算余额上升','集团-线上零售','超市','12-18 08:35','+8.6%','< 5%','+3.6pp','李雯','本周','待接单','平台未结算余额周环比 +8.6%，目标低于 5%；待核对结算周期、退款在途与渠道账期。',[286,302,318,344,371,398],'平台未结算余额周增幅超过 5%']
+  ['A04','yellow','成本异常','食材损耗率超过目标线','山丘餐酒（天津店）','餐酒','12-18 08:05','4.8%','≤ 3.2%','+1.6pp','徐蕾','当日','处理中','近 7 日食材损耗 4.8%，目标 3.2%；待厨房复盘领用、盘点与报损记录。',[3.1,3.4,3.8,4.1,4.6,4.8],'连续 3 日损耗率高于目标'],
+  ['A05','yellow','会员储值','储值余额单日异常减少','星辰酒吧（武汉店）','酒吧','12-18 09:30','-¥36.8万','日变动 ≤ 10%','-12.8%','陈琳','当日','待接单','储值余额从 286.4 万降至 249.6 万，单日变动 -36.8 万（-12.8%）；待核对核销、退款与大额消费凭证。',[312,308,306,300,286.4,249.6],'单日储值余额变动超过 10%'],
+  ['A06','yellow','负贡献场次','单场演出贡献为负','NOVA 现场（梦田成都二店）','live house','12-15 20:00','-¥18,980','单场贡献 ≥ ¥0','-¥18,980','周航','当日','处理中','票务实收 65,520 元 + 现场消费 48,300 元 - 成本 132,800 元 = -18,980 元；售出 182/320。',[31200,24500,10800,-5000,-12800,-18980],'单场贡献连续低于 0'],
+  ['A07','yellow','出品效率','高峰出餐等待超时','老街小馆（广州店）','餐酒','12-18 12:15','36分钟','≤ 20分钟','+16分钟','徐蕾','当日','待接单','午高峰平均出餐等待 36 分钟，目标 20 分钟；待核对工序、缺岗与外卖平台共用产能。',[24,27,29,32,34,36],'高峰平均出餐等待超过 20 分钟'],
+  ['A08','yellow','安全库存','高毛利 SKU 预计可售天数不足','喜悦超市-城东店','超市','12-18 07:50','0.6天','≥ 2.0天','-1.4天','韩松','当日','处理中','高毛利 SKU 预计可售 0.6 天，配送在途未到；待确认补货单与替代陈列。',[2.4,2.1,1.9,1.5,1.0,0.6],'预计可售天数低于 2.0 天'],
+  ['A09','yellow','往来异常','平台票款未结算超账期','集团-live house','live house','12-18 08:20','¥428.6万','账龄 < 15天','超账期3天','李雯','当日','待复核','平台票款未结 428.6 万元，其中 18 万元已超约定账期 3 天；已提交结算单与对账明细待复核。',[286,302,318,344,371,398],'平台结算账龄超过合同约定'],
+  ['A10','yellow','成本异常','酒水成本率上升超过目标线','G（福州店）','酒吧','12-18 08:00','15.6%','≤ 14.5%','+1.1pp','徐蕾','当日','待接单','近 7 日酒水成本率 15.6%，目标 14.5%；待区分调价、赠饮、盘点差异与产品结构。',[11.8,12.4,13.1,13.8,14.9,15.6],'酒水成本率连续 3 周高于目标'],
+  ['A11','blue','同店下滑','同店营业额连续下降','小酒馆（长沙店）','酒吧','12-18 08:00','-6.8%','≥ -3.0%','-3.8pp','陈琳','本周','待接单','同店营业额周环比 -6.8%，目标区间 -3.0% 以内；待看分时段与老客回访。',[-1.2,-2.4,-3.1,-4.3,-5.9,-6.8],'连续 3 周同店营业额下降'],
+  ['A12','blue','动销下降','精酿啤酒 SKU 动销下降','长夜酒馆（南昌店）','酒吧','12-18 07:30','7.2箱/日','≥ 9.0箱/日','-1.8箱/日','韩松','本周','处理中','该 SKU 近 7 日日均动销 7.2 箱，目标 9.0 箱；待调整陈列并检查替代品与库存新鲜度。',[9.2,8.8,8.4,8.1,7.5,7.2],'核心 SKU 日均动销低于目标'],
+  ['A13','blue','临期滞销','临期与滞销库存金额上升','喜悦超市-城南店','超市','12-18 07:40','¥26.8万','≤ ¥20万','+¥6.8万','韩松','本周','待接单','临期与滞销库存合计 26.8 万元，目标不高于 20 万元；待确认临期分级、退换货与促销清单。',[12.4,15.8,18.6,21.4,23.8,26.8],'库存账龄超 60 天金额高于目标'],
+  ['A14','blue','排队超时','周末高峰期排队超时','山丘餐酒（天津店）','餐酒','12-15 21:00','14分钟','≤ 10分钟','+4分钟','徐蕾','本周','待接单','周末高峰期平均排队 14 分钟，目标 10 分钟；待看台位释放、预订到店与翻台衔接。',[5,7,8,10,12,14],'高峰期平均排队超过 10 分钟'],
+  ['A15','blue','活动ROI走低','近 4 期活动 ROI 走低','星辰酒吧（武汉店）','酒吧','12-18 08:10','1.2','≥ 1.5','-0.3','陈琳','本周','待复核','最近 4 期主题活动 ROI 1.2，目标 1.5；已提交券核销与活动费用复盘待复核。',[2.6,2.3,2.1,1.8,1.5,1.2],'近 4 期活动 ROI 低于目标'],
+  ['A16','blue','开演前售出偏低','开演前 48 小时售出率偏低','夏夜现场（梦田二店）','live house','12-17 14:00','48.6%','≥ 60%','-11.4pp','周航','本周','处理中','开演前 48 小时售出 48.6%，目标 60%；待核实票档曝光、渠道库存与推送节奏。',[81,74,68,60,54,48.6],'开演前 48 小时售出率低于 60%'],
+  ['A17','blue','库存结构','低动销 SKU 占比偏高','喜悦超市-城东店','超市','12-18 07:35','14.2%','≤ 10%','+4.2pp','韩松','本周','待接单','低动销 SKU 销售额占比 14.2%，目标不高于 10%；待做品类角色与淘汰建议。',[8.6,9.8,11.2,12.5,13.4,14.2],'低动销 SKU 占比高于 10%'],
+  ['A18','blue','赠饮成本','赠饮与招待成本率上升','小酒馆（长沙店）','酒吧','12-18 08:05','3.9%','≤ 3.0%','+0.9pp','徐蕾','本周','待接单','近 7 日赠饮与招待成本率 3.9%，目标 3.0%；待核对审批、活动归属与赠饮去向。',[1.8,2.1,2.4,2.9,3.4,3.9],'赠饮成本率高于目标'],
+  ['A19','blue','会员新增','新增有效会员数量下降','民谣部落（北京店）','民谣','12-18 08:25','-12.4%','≥ -5%','-7.4pp','陈琳','本周','处理中','周新增有效会员环比 -12.4%，目标不低于 -5%；待排除渠道归因与注册口径变化。',[-3.2,-5.1,-6.4,-8.8,-10.2,-12.4],'周新增有效会员环比降幅超过 5%'],
+  ['A20','blue','库存周转','库存周转天数上升','喜悦超市-城北店','超市','12-18 07:45','56天','≤ 45天','+11天','韩松','本周','待接单','库存周转 56 天，目标不高于 45 天；待按品类拆分呆滞与补货批量。',[42,44,47,50,53,56],'库存周转天数高于目标 10 天以上'],
+  ['A21','blue','时段贡献','深夜时段经营贡献下降','G（福州店）','酒吧','12-18 08:30','-28.4%','≥ -20%','-8.4pp','陈琳','本周','待复核','深夜时段贡献环比 -28.4%，目标降幅不超过 20%；已提交排班与低销品检查记录待复核。',[6.4,6.1,5.7,5.1,4.7,4.2],'连续 3 周时段贡献下降超过 20%'],
+  ['A22','blue','往来余额','平台未结算余额上升','集团-线上零售','超市','12-18 08:35','+8.6%','< 5%','+3.6pp','李雯','本周','待接单','平台未结算余额周环比 +8.6%，目标低于 5%；待核对结算周期、退款在途与渠道账期。',[286,302,318,344,371,398],'平台未结算余额周增幅超过 5%']
   ];
   window.NP_ALERT_ROWS = ALERT_RAW;
   function renderAlerts() {
     var raw = ALERT_RAW;
-    var names = { red: '红色', orange: '橙色', yellow: '黄色' };
+    var names = { red: '红色', yellow: '黄色', blue: '蓝色' };
     var state = { level: 'all', q: '', selected: 'A01' };
     var alerts = raw.map(function (r) {
       var a = { id: r[0], level: r[1], cat: r[2], title: r[3], entity: r[4], biz: r[5], time: r[6], value: r[7], threshold: r[8], dev: r[9], owner: r[10], due: r[11], status: r[12], evidence: r[13], trend: r[14], rule: r[15], overdue: r[0] === 'A02' || r[0] === 'A03' };
@@ -5016,16 +5028,16 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       if (a.status === '待复核') a.timeline.push({ time: '待复核', text: '已提交销项说明，等待复核抽查' });
       return a;
     });
-    var levels = [{ v: 'all', t: '全部 22' }, { v: 'red', t: '红色 3' }, { v: 'orange', t: '橙色 7' }, { v: 'yellow', t: '黄色 12' }];
+    var levels = [{ v: 'all', t: '全部 22' }, { v: 'red', t: '红色 3' }, { v: 'yellow', t: '黄色 7' }, { v: 'blue', t: '蓝色 12' }];
     var body = hero('集团入口 04 / 预警、责任与复核闭环', '预警中心', '把「哪里偏了」变成「谁在什么时候核查、处置了什么、是否真的改善」。红色先响应，但任何预警都必须有证据和阈值版本，不能把推算当结论。') +
       '<div class="np-alert-kpis">' +
-      [['有效预警', '22', '三条规则', 'blue'], ['红色', '3', '2 小时内响应', 'red'], ['橙色', '7', '当日处置', 'orange'], ['黄色', '12', '周会跟进', 'yellow'], ['已超时', '2', '按响应时限', 'red'], ['已闭环', '0', '本地关闭会实时计数', 'teal']].map(function (k) { return '<div class="np-akpi ' + k[3] + '"><span>' + k[0] + '</span><b>' + k[1] + '</b><small>' + k[2] + '</small></div>'; }).join('') +
+      [['有效预警', '22', '三条规则', 'blue'], ['红色', '3', '2 小时内响应', 'red'], ['黄色', '7', '当日处置', 'yellow'], ['蓝色', '12', '周会跟进', 'blue'], ['已超时', '2', '按响应时限', 'red'], ['已闭环', '0', '本地关闭会实时计数', 'teal']].map(function (k) { return '<div class="np-akpi ' + k[3] + '"><span>' + k[0] + '</span><b>' + k[1] + '</b><small>' + k[2] + '</small></div>'; }).join('') +
       '</div>' +
       '<div class="np-alert-layout"><section class="np-card"><div class="np-alert-tools"><div class="np-filter-group"><div class="np-select">' + levels.map(function (l) { return '<button type="button" class="np-choice lvl-filter' + (l.v === 'all' ? ' active' : '') + '" data-level="' + l.v + '">' + l.t + '</button>'; }).join('') + '</div></div><input class="np-field" id="alertSearch" type="search" placeholder="搜索对象、预警、责任岗" aria-label="搜索预警" autocomplete="off"></div><div class="np-alert-list" id="alertList"></div></section><section class="np-card np-alert-detail" id="alertDetail"></section></div>' +
-      '<div class="np-section-title">响应、处置与复核闭环 <small>状态以服务端记录为准</small></div><div class="np-response-grid"><div class="np-response"><h4>红色（立即响应）</h4><p>2 小时内由责任岗接单，说明已影响的现金、收入或合规风险，列出证据缺口与临时控制。涉及费用超支先核实是否已审批，不能直接对外定性。</p><div class="np-tags">' + pill('接单', '') + pill('证据复核', 'warn') + pill('升级', 'bad') + '</div></div><div class="np-response orange"><h4>橙色（当日处置）</h4><p>定位业务、门店和时间段，查看趋势与明细，提交处置动作和预期改善。跨门店问题交业务负责人，集团本部门问题回到财务、运营或供应链。</p><div class="np-tags">' + pill('责任到岗', '') + pill('动作', 'warn') + pill('跟进', '') + '</div></div><div class="np-response yellow"><h4>黄色（周会跟进）</h4><p>跟踪趋势与结构变化，判断是否持续需要转橙，避免所有问题都当紧急事件。长期无改善时结合业务判断调阈值或改数据规则，而不是直接关闭。</p><div class="np-tags">' + pill('趋势', '') + pill('复盘', 'warn') + pill('观察', '') + '</div></div></div>' +
+      '<div class="np-section-title">响应、处置与复核闭环 <small>状态以服务端记录为准</small></div><div class="np-response-grid"><div class="np-response"><h4>红色（立即响应）</h4><p>2 小时内由责任岗接单，说明已影响的现金、收入或合规风险，列出证据缺口与临时控制。涉及费用超支先核实是否已审批，不能直接对外定性。</p><div class="np-tags">' + pill('接单', '') + pill('证据复核', 'warn') + pill('升级', 'bad') + '</div></div><div class="np-response yellow"><h4>黄色（当日处置）</h4><p>定位业务、门店和时间段，查看趋势与明细，提交处置动作和预期改善。跨门店问题交业务负责人，集团本部门问题回到财务、运营或供应链。</p><div class="np-tags">' + pill('责任到岗', '') + pill('动作', 'warn') + pill('跟进', '') + '</div></div><div class="np-response blue"><h4>蓝色（周会跟进）</h4><p>跟踪趋势与结构变化，判断是否持续需要转黄，避免所有问题都当紧急事件。长期无改善时结合业务判断调阈值或改数据规则，而不是直接关闭。</p><div class="np-tags">' + pill('趋势', '') + pill('复盘', 'warn') + pill('观察', '') + '</div></div></div>' +
       '<div class="np-layout">' +
       card('s7', '规则与阈值配置', 'RULES / 阈值版本与责任岗', '阈值随业务与季节校正', '<div class="np-table-scroll"><table><thead><tr><th>规则</th><th class="n">当前阈值</th><th class="n">版本 / 生效</th><th>责任岗</th><th class="n">近30天触发</th></tr></thead><tbody><tr><td>营收周环比异常下滑</td><td class="n">≤ -15%</td><td class="n">v1.3 / 12-01</td><td>陈琳</td><td class="n">4次</td></tr><tr><td>演出成本超预算</td><td class="n">≤ 100% 预算</td><td class="n">v1.1 / 11-20</td><td>周航</td><td class="n">2次</td></tr><tr><td>现金短债覆盖</td><td class="n">≥ 1.00倍</td><td class="n">v2.0 / 12-10</td><td>李雯</td><td class="n">1次</td></tr><tr><td>食材损耗率超目标</td><td class="n">≤ 3.2%</td><td class="n">v1.5 / 12-05</td><td>徐蕾</td><td class="n">6次</td></tr><tr><td>高峰出餐等待超时</td><td class="n">≤ 20分钟</td><td class="n">v1.0 / 11-15</td><td>徐蕾</td><td class="n">5次</td></tr></tbody></table></div>') +
-      card('s5', '通知与值班', 'ONCALL / 值班与升级', '升级路径 值班 → 主管 → 财务', '<div class="np-facts"><div class="np-fact"><span>今日值班</span><b>陈琳（总部）</b></div><div class="np-fact"><span>区域值班</span><b>李锐（华东）</b></div><div class="np-fact"><span>升级路径</span><b>值班 → 主管 → 财务</b></div><div class="np-fact"><span>红色响应时限</span><b>2 小时</b></div></div><div class="np-rule-list np-mt8"><div class="np-rule"><em>红色</em><div>立即推送并电话确认，2 小时内响应。</div></div><div class="np-rule"><em>橙色</em><div>当日日报汇总到主管，次日复盘。</div></div><div class="np-rule"><em>黄色</em><div>周会清单，不推送即时消息。</div></div></div>') +
+      card('s5', '通知与值班', 'ONCALL / 值班与升级', '升级路径 值班 → 主管 → 财务', '<div class="np-facts"><div class="np-fact"><span>今日值班</span><b>陈琳（总部）</b></div><div class="np-fact"><span>区域值班</span><b>李锐（华东）</b></div><div class="np-fact"><span>升级路径</span><b>值班 → 主管 → 财务</b></div><div class="np-fact"><span>红色响应时限</span><b>2 小时</b></div></div><div class="np-rule-list np-mt8"><div class="np-rule"><em>红色</em><div>立即推送并电话确认，2 小时内响应。</div></div><div class="np-rule"><em>黄色</em><div>当日日报汇总到主管，次日复盘。</div></div><div class="np-rule"><em>蓝色</em><div>周会清单，不推送即时消息。</div></div></div>') +
       '</div><div class="np-layout">' +
       card('s6', '预警分析', 'STATS / 本周统计', '按规则聚合', '<div class="np-facts"><div class="np-fact acc"><span>本周新增</span><b>18条</b></div><div class="np-fact good"><span>已闭环</span><b>9条</b></div><div class="np-fact warn"><span>超时</span><b>2条</b></div><div class="np-fact"><span>平均处置时长</span><b>5.6小时</b></div></div><div class="np-kicker np-mt12">触发次数 TOP 规则</div><div class="np-loss-row"><span>食材损耗率超目标</span><span class="np-track"><i class="np-fill" style="width:100%"></i></span><b>6次</b></div><div class="np-loss-row"><span>高峰出餐等待超时</span><span class="np-track"><i class="np-fill" style="width:83%"></i></span><b>5次</b></div><div class="np-loss-row"><span>营收周环比异常下滑</span><span class="np-track"><i class="np-fill warn" style="width:67%"></i></span><b>4次</b></div>') +
       card('s6', '根因与知识沉淀', 'REVIEW / 复盘案例', '结论确认后入知识库', '<div class="np-rule-list"><div class="np-rule"><em>案例1</em><div>泉州店营收下滑：待核查渠道、活动与排班；初判方向为排班缺口叠加活动退坡（未证实）。</div></div><div class="np-rule"><em>案例2</em><div>梦田演出成本超支：嘉宾艺人费未录入预算版本，流程缺口待补。</div></div><div class="np-rule"><em>沉淀</em><div>复盘结论进入知识库并挂到规则与门店，避免同类问题重复触发。</div></div></div>') +
@@ -5037,7 +5049,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     function updateCounts() {
       var ks = root.querySelectorAll('.np-akpi b'); if (!ks.length) return;
       var open = alerts.filter(function (a) { return a.status !== '已关闭'; });
-      var cols = [open.length, open.filter(function (a) { return a.level === 'red'; }).length, open.filter(function (a) { return a.level === 'orange'; }).length, open.filter(function (a) { return a.level === 'yellow'; }).length, open.filter(function (a) { return a.overdue && a.status === '待接单'; }).length, alerts.filter(function (a) { return a.status === '已关闭'; }).length];
+      var cols = [open.length, open.filter(function (a) { return a.level === 'red'; }).length, open.filter(function (a) { return a.level === 'yellow'; }).length, open.filter(function (a) { return a.level === 'blue'; }).length, open.filter(function (a) { return a.overdue && a.status === '待接单'; }).length, alerts.filter(function (a) { return a.status === '已关闭'; }).length];
       ks.forEach(function (k, i) { k.textContent = cols[i]; });
     }
     function drawList() {
@@ -5049,7 +5061,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     function actionBtn(act, text, cls) { return '<button type="button" class="np-action-btn ' + (cls || '') + '" data-act="' + act + '">' + text + '</button>'; }
     function drawDetail() {
       var a = getA(state.selected) || alerts[0]; if (!a) { return; }
-      var color = a.level === 'red' ? '#ff8a98' : a.level === 'orange' ? '#ffb86b' : '#ffe38d';
+      var color = a.level === 'red' ? '#ff8a98' : a.level === 'yellow' ? '#ffe38d' : '#8cb9ff';
       var input = '';
       if (a.status === '待接单') input = '<button type="button" class="np-action-btn primary" data-act="accept">确认接单，进入处理中</button>';
       else if (a.status === '处理中') input = '<input class="np-alert-note" id="alertNote" maxlength="120" placeholder="填写处置说明（最多 120 字）" aria-label="处置说明"><button type="button" class="np-action-btn primary" data-act="resolve">提交销项申请</button>';
@@ -5083,23 +5095,23 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   var MOD_WARN = {
     bar: {
       '商品营收': { level:'red', rule:'鸡尾酒品类毛利率低于 50%', now:'当前鸡尾酒毛利率 46.2%', act:'价盘与赠饮结构排查' },
-      '区域台桌': { level:'yellow', rule:'周五六台位利用率低于 70%', now:'周五六利用率 66.4%', act:'卡座最低消费与开场时段复核' }
+      '区域台桌': { level:'blue', rule:'周五六台位利用率低于 70%', now:'周五六利用率 66.4%', act:'卡座最低消费与开场时段复核' }
     },
     live: {
-      '销售渠道分析': { level:'yellow', rule:'合作票务渠道核销到场率低于 85%', now:'当前核销到场率 81.6%', act:'退票与核销口径复核' },
+      '销售渠道分析': { level:'blue', rule:'合作票务渠道核销到场率低于 85%', now:'当前核销到场率 81.6%', act:'退票与核销口径复核' },
       '利润分析': { level:'red', rule:'个别场次专属成本超预算 100%', now:'本周最高超预算 108%', act:'嘉宾艺人费录入预算版本核查' }
     },
     folk: {
-      '营收总览': { level:'yellow', rule:'目标达成率低于 90%', now:'本月达成率 87.5%', act:'形态确认后按月复核' }
+      '营收总览': { level:'blue', rule:'目标达成率低于 90%', now:'本月达成率 87.5%', act:'形态确认后按月复核' }
     },
     dining: {
-      '利润分析': { level:'orange', rule:'食材损耗率高于 3.2%', now:'本周损耗率 3.6%', act:'生鲜验收与损耗口径复核' }
+      '利润分析': { level:'yellow', rule:'食材损耗率高于 3.2%', now:'本周损耗率 3.6%', act:'生鲜验收与损耗口径复核' }
     },
     market: {
       '库存与周转': { level:'red', rule:'库存周转天数高于 60 天', now:'当前周转 64 天', act:'生鲜订货量与促销清货复核' }
     },
     finance: {
-      '预算执行与筹建预算': { level:'yellow', rule:'时间进度落后预算执行 5 个点以上', now:'当前落后 6.3 个点', act:'月度费用投向与节奏调整' }
+      '预算执行与筹建预算': { level:'blue', rule:'时间进度落后预算执行 5 个点以上', now:'当前落后 6.3 个点', act:'月度费用投向与节奏调整' }
     }
   };
   function applyModWarn(scopeEl, pageKey) {
@@ -5113,11 +5125,11 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       if (!h || !h3 || c.dataset.modWarned) continue;
       var s = conf[h3.textContent.trim()] || null;
       c.dataset.modWarned = '1';
-      c.classList.remove('np-mod-glow', 'lv-red', 'lv-orange', 'lv-yellow');
+      c.classList.remove('np-mod-glow', 'lv-red', 'lv-yellow', 'lv-blue');
       if (s) c.classList.add('np-mod-glow', 'lv-' + s.level);
       var b = document.createElement('span');
       b.className = 'np-mod-badge ' + (s ? s.level : 'ok');
-      b.textContent = s ? (s.level === 'red' ? '红色预警' : (s.level === 'orange' ? '橙色预警' : '黄色预警')) : '正常';
+      b.textContent = s ? (s.level === 'red' ? '红色预警' : (s.level === 'yellow' ? '黄色预警' : '蓝色预警')) : '正常';
       h.appendChild(b);
       if (s) {
         var w = document.createElement('div');
@@ -5333,8 +5345,8 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   function alertInfo(key) {
     var rows = window.NP_ALERT_ROWS || [];
     if (BIZ[key]) { var f = rows.filter(function (r) { return r[5] === BIZ[key]; }); return f.length ? '该业务当前相关预警 ' + f.length + ' 条，最高级别「' + f[0][2] + ' / ' + f[0][3] + '（' + f[0][4] + '）」。' : '该业务当前暂无预警记录。'; }
-    var red = rows.filter(function (r) { return r[1] === 'red'; }).length, orange = rows.filter(function (r) { return r[1] === 'orange'; }).length, yellow = rows.filter(function (r) { return r[1] === 'yellow'; }).length;
-    return '集团当前预警 红 ' + red + ' / 橙 ' + orange + ' / 黄 ' + yellow + '，共 ' + rows.length + ' 条。';
+    var red = rows.filter(function (r) { return r[1] === 'red'; }).length, yellow = rows.filter(function (r) { return r[1] === 'yellow'; }).length, blue = rows.filter(function (r) { return r[1] === 'blue'; }).length;
+    return '集团当前预警 红 ' + red + ' / 黄 ' + yellow + ' / 蓝 ' + blue + '，共 ' + rows.length + ' 条。';
   }
   function defaultHtml(key) {
     var sc = scopeOf(key);
