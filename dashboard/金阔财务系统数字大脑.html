@@ -4992,7 +4992,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       return arr.map(function (s) { return '<button type="button" class="np-ai-session-item' + (AI_STATE.cur && AI_STATE.cur.id === s.id ? ' active' : '') + '" data-sid="' + s.id + '"><span class="t">' + esc(s.title) + '</span><span class="m">' + AI_CONFIG.employees[s.emp].name + ' ' + s.msgs.length + ' 条消息</span></button>'; }).join('');
     }
     function welcomeHTML() {
-      return '<section class="np-ai-welcome" aria-label="金阔助手新对话"><div class="np-ai-brand">金阔助手</div><p class="np-ai-sub">查经营数据、看财务表现、找异常线索——直接提问就好。</p><div class="np-ai-hero">' + chipsHTML(AI_STATE.emp) + '<div class="np-ai-input-row"><input id="aiInput" class="np-ai-input" type="text" placeholder="输入问题，例如：哪些酒吧利润率低于目标？" autocomplete="off" aria-label="向金阔助手提问"><div class="np-ai-tools">' + empSelectHTML(AI_STATE.emp) + '<button type="button" class="np-send" id="aiSend">发送</button></div></div><div class="np-ai-gen-note">内容由AI生成，请仔细甄别</div></div></section>';
+      return '<section class="np-ai-welcome" aria-label="金阔助手新对话"><div class="np-ai-brand">金阔助手</div><p class="np-ai-sub">查经营数据、看财务表现、找异常线索——直接提问就好。</p><div class="np-ai-hero">' + chipsHTML(AI_STATE.emp) + '<div class="np-ai-input-row"><input id="aiInput" class="np-ai-input" type="text" placeholder="输入问题，例如：哪些酒吧利润率低于目标？" autocomplete="off" aria-label="向金阔助手提问"><div class="np-ai-tools">' + empSelectHTML(AI_STATE.emp) + '<button type="button" class="np-send" id="aiSend">发送</button></div></div></div></section>';
     }
     function chatHTML() {
       var emp = AI_STATE.cur ? AI_STATE.cur.emp : AI_STATE.emp;
