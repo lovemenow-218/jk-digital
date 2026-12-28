@@ -1311,6 +1311,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-heat-title { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px; color:#9bc6e0; font-size:10.5px; }
 .op8-heat-title b { color:#e2f7ff; font-size:11.5px; font-weight:650; }
 .op8-heat-title small { margin-left:5px; color:#6f99b8; font-size:9.5px; font-weight:400; }
+.op8-heat-unit { margin-left:auto; color:#6f99b8; font-size:9.5px; font-weight:400; white-space:nowrap; }
 .op8-heat-scale { display:inline-flex; align-items:center; gap:5px; color:#7099b8; font-size:9px; white-space:nowrap; }
 .op8-heat-scale i { width:76px; height:7px; border:1px solid rgba(var(--ac-rgb),.18); border-radius:4px; background:linear-gradient(90deg,rgba(var(--ac-rgb),.08),rgba(var(--ac-rgb),.62)); }
 .op8-heat-scroll { overflow-x:auto; }
@@ -3273,7 +3274,6 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   function op8Card(no, title, meta, body) {
     return '<section class="np-card op8-mod" data-op8="' + no + '" aria-labelledby="op8-h-' + no + '">' +
       '<div class="np-card-h"><div class="op8-title"><span class="op8-no">' + no + '</span><div><h3 id="op8-h-' + no + '">' + title + '</h3></div></div>' +
-      '<div class="op8-head-meta">' + (meta ? '<span class="op8-tag">' + meta + '</span>' : '') + '</div></div>' +
       body +
       '</section>';
   }
@@ -3428,7 +3428,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var renxiao = c.monthRev * peak.w / 30 / peak.h / c.scopeStaff;
     var body = '<div class="op8-heat-layout">' +
       '<div class="op8-heat-box">' +
-        '<div class="op8-heat-title"><b>分时营收热力图</b><span class="op8-heat-scale">低<i></i>高</span></div>' +
+        '<div class="op8-heat-title"><b>分时营收热力图</b><span class="op8-heat-unit">单位：万元</span><span class="op8-heat-scale">低<i></i>高</span></div>' +
         '<div class="op8-heat-scroll"><div class="op8-heat" style="grid-template-columns:52px repeat(' + slots.length + ',minmax(54px,1fr))">' + head + grid + '</div></div>' +
       '</div>' +
       '<div class="op8-heat-side">' +
