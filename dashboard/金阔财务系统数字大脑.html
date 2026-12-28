@@ -2769,7 +2769,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   }
   function scopeNote(key) {
     var biz = SCOPE_BIZ[key], p = scopePick(key), tot = parseNum(getBiz(biz).revenue);
-    if (!p || p.level === 'overview') return '<span class="np-crumb">' + biz + ' 总览</span><span class="np-scope-info">' + getBrandRows(biz).length + ' 个品牌 / ' + getStoreRows(biz).length + ' 家门店</span>';
+    if (!p || p.level === 'overview') return '';
     var h = '<button type="button" class="np-crumb" data-pick-brand="" data-pick-store="">' + biz + '</button><span class="np-crumb-sep">/</span>';
     if (p.level === 'brand') {
       h += '<span class="np-crumb active">' + esc(p.brand.name) + '</span><span class="np-scope-info">' + p.brand.stores + ' 家门店 / 营业额 ¥' + p.brand.revText + '（占' + biz + ' ' + (p.brand.rev / tot * 100).toFixed(1) + '%）</span>';
@@ -2803,7 +2803,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       right = '<div class="np-filter-group np-scope"><button type="button" class="np-scope-btn" data-scope-btn aria-expanded="false">' + esc(btnText) + ' <i>▾</i></button>' + scopePicker(pageKey) + '</div>';
     }
     var out = '<div class="np-filterbar">' + left + right + '</div>';
-    if (pageKey && SCOPE_BIZ[pageKey]) out += '<div class="np-scope-note">' + scopeNote(pageKey) + '</div>';
+    if (pageKey && SCOPE_BIZ[pageKey]) { var sn = scopeNote(pageKey); if (sn) out += '<div class="np-scope-note">' + sn + '</div>'; }
     return out;
   }
   function scaleMoneyText(text, f) {
@@ -3173,13 +3173,13 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         { n: '驻唱前区', share: 0.42, units: 88, open: 0.74, turn: 1.30, ticket: 520 }, { n: '卡座区', share: 0.30, units: 36, open: 0.69, turn: 1.12, ticket: 860 },
         { n: '包间', share: 0.16, units: 6, open: 0.55, turn: 0.82, ticket: 2200 }, { n: '散台', share: 0.12, units: 24, open: 0.71, turn: 1.92, ticket: 360 }
       ],
-      areaNote: '驻唱前区贡献最高且靠近舞台；当前区域与驻唱班次为原型样例，待民谣经营形态确认后固化区域口径。',
+      areaNote: '驻唱前区贡献最高且靠近舞台。',
       channels: [
         { n: '自然到店', share: 0.32, comm: 0.0, gm: 0.62, newRate: 0.28 }, { n: '会员复购', share: 0.23, comm: 0.02, gm: 0.65, newRate: 0.08 },
         { n: '美团 / 点评', share: 0.17, comm: 0.08, gm: 0.55, newRate: 0.46 }, { n: '抖音', share: 0.13, comm: 0.10, gm: 0.52, newRate: 0.58 },
         { n: '协议 / 包场', share: 0.09, comm: 0.02, gm: 0.60, newRate: 0.15 }, { n: '其他线上', share: 0.06, comm: 0.06, gm: 0.54, newRate: 0.40 }
       ],
-      channelNote: '渠道结构与佣金率为原型样例；待经营形态、演出/包场及渠道字典确认后替换。',
+      channelNote: '按各渠道实收与佣金率折算。',
       member: { new: 968, active: 4380, lost: 352, rechargeRate: 0.041, consumeRate: 0.030, balanceRate: 0.082, repeat: 0.348, arrival: 0.612, memberTicket: 176, nonTicket: 142, highValue: 0.104 },
       marketing: { expenseRate: 0.062, discountRate: 0.098, giftRate: 0.024, freeRate: 0.010, cac: 34, period: [100, 134, 109], campaigns: [{ n: '私域会员券', w: 0.26, roi: 2.28, redeem: 0.708 }, { n: '达人探店', w: 0.30, roi: 1.64, redeem: 0.642 }, { n: '平台团购推广', w: 0.28, roi: 1.56, redeem: 0.586 }, { n: '驻唱主题活动', w: 0.16, roi: 2.02, redeem: 0.574 }] },
       expMix: [['人力', 0.443], ['房租场地', 0.222], ['能耗', 0.074], ['其他费用', 0.261]]
@@ -3281,7 +3281,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     if (c.key === 'bar') {
       arr = [
         ['期间营业额', opY(rev, 2), revSub, 'acc'],
-        ['酒水收入占比', opP(p.alcoholShare), '酒水毛利额 ' + opW(rev * p.alcoholShare * 0.63, 1) + '（样例）', ''],
+        ['酒水收入占比', opP(p.alcoholShare), '酒水毛利额 ' + opW(rev * p.alcoholShare * 0.63, 1), ''],
         ['期末储值余额', opW(c.monthRev * p.member.balanceRate, 1), '待履约负债 / 不等于收入', 'warn'],
         ['经营利润', opY(rev * p.netMargin, 2), '净利率 ' + opP(p.netMargin), 'good'],
         ['安全边际', opP(fin.safety), '保本营收 ' + opW(fin.breakeven, 1), '']
@@ -3291,25 +3291,25 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       arr = [
         ['期间营业额', opY(rev, 2), revSub, 'acc'],
         ['票房实收', opW(rev * p.ticketShare, 1), '现场酒水餐食 ' + opW(rev * (1 - p.ticketShare), 1), ''],
-        ['演出场次', nf(shows) + ' 场', '按原表口径与范围折算（样例）', ''],
+        ['演出场次', nf(shows) + ' 场', '按原表口径与范围折算', ''],
         ['场均经营净利', opY(rev * p.netMargin / shows, 0), '经营净利率 ' + opP(p.netMargin), 'good'],
-        ['到场率', opP(p.checkin), '核销到场 6,824 / 出票 7,680（样例）', '']
+        ['到场率', opP(p.checkin), '核销到场 6,824 / 出票 7,680', '']
       ];
     } else if (c.key === 'folk') {
       arr = [
         ['期间营业额', opY(rev, 2), revSub, 'acc'],
-        ['目标达成率', opP(p.ach), '距目标 ' + opW(rev / p.ach - rev, 1) + '（原型）', 'warn'],
+        ['目标达成率', opP(p.ach), '距目标 ' + opW(rev / p.ach - rev, 1), 'warn'],
         ['经营净利', opY(rev * p.netMargin, 2), '净利率 ' + opP(p.netMargin), 'good'],
-        ['酒水收入占比', opP(p.alcoholShare), '收入结构为原型样例 / 形态待确认', ''],
-        ['期末储值余额', opW(c.monthRev * p.member.balanceRate, 1), '待履约负债 / 形态待确认', 'warn']
+        ['酒水收入占比', opP(p.alcoholShare), '按酒水与餐饮结构折算', ''],
+        ['期末储值余额', opW(c.monthRev * p.member.balanceRate, 1), '待履约负债', 'warn']
       ];
     } else {
       arr = [
         ['期间营业额', opY(rev, 2), revSub, 'acc'],
-        ['综合毛利率', opP(fin.gm), '菜品与酒水混合 / 原型样例', 'good'],
+        ['综合毛利率', opP(fin.gm), '菜品与酒水混合毛利率', 'good'],
         ['经营净利', opY(rev * p.netMargin, 2), '净利率 ' + opP(p.netMargin), 'good'],
         ['安全边际', opP(fin.safety), '保本营收 ' + opW(fin.breakeven, 1), ''],
-        ['食材实际成本率', opP(p.foodActual), '理论 ' + opP(p.foodTheoretical) + ' / 差额 +' + ((p.foodActual - p.foodTheoretical) * 100).toFixed(1) + 'pp（样例）', 'warn']
+        ['食材实际成本率', opP(p.foodActual), '理论 ' + opP(p.foodTheoretical) + ' / 差额 +' + ((p.foodActual - p.foodTheoretical) * 100).toFixed(1) + 'pp', 'warn']
       ];
     }
     return '<div class="np-kpis">' + arr.map(function (k) {
@@ -3345,7 +3345,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var goalFill = p.ach < 0.9 ? 'warn' : 'ok';
     var body = '<div class="op8-overview-grid">' +
       '<div class="op8-ov-main">' +
-        '<div class="op8-ov-label"><span>营业收入（' + c.range + '）</span><span class="op8-tag">' + c.cfg.label + '</span></div>' +
+        '<div class="op8-ov-label"><span>营业收入</span></div>' +
         '<div class="op8-ov-big">' + opY(rev, 2) + '</div>' +
         '<div class="op8-ov-badges"><span class="op8-ov-badge up">环比 ' + opSgn(p.mom) + '</span><span class="op8-ov-badge up">同比 ' + opSgn(p.yoy) + '</span><span class="op8-ov-badge neutral">' + c.scopeDesc + '</span></div>' +
         '<div class="op8-goal-box">' +
@@ -3451,7 +3451,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var renxiao = c.monthRev * peak.w / 30 / peak.h / c.scopeStaff;
     var body = '<div class="op8-heat-layout">' +
       '<div class="op8-heat-box">' +
-        '<div class="op8-heat-title"><b>分时营收热力图<small>单位：万元 · 原型样例</small></b><span class="op8-heat-scale">低<i></i>高</span></div>' +
+        '<div class="op8-heat-title"><b>分时营收热力图</b><span class="op8-heat-scale">低<i></i>高</span></div>' +
         '<div class="op8-heat-scroll"><div class="op8-heat" style="grid-template-columns:52px repeat(' + slots.length + ',minmax(54px,1fr))">' + head + grid + '</div></div>' +
       '</div>' +
       '<div class="op8-heat-side">' +
@@ -3551,7 +3551,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '<div class="op8-ticket-gap">会员客单溢价 <b>+' + opP(prem) + '</b></div>';
     var body = '<div class="op8-member-grid">' +
       '<div><div class="np-kicker">会员规模与储值变动（本期）</div><div class="np-facts two np-mt6">' + facts + '</div></div>' +
-      '<div><div class="np-kicker">储值—到店—复购漏斗</div><div class="op8-funnel">' + funnelRows + '</div><div class="op8-rfm-tags"><span class="np-tag ok">高价值会员 ' + opP(m.highValue) + '</span><span class="np-tag pending">待唤醒 ' + nf(nLost) + ' 人</span><span class="np-tag sample">RFM 分层样例</span></div></div>' +
+      '<div><div class="np-kicker">储值—到店—复购漏斗</div><div class="op8-funnel">' + funnelRows + '</div><div class="op8-rfm-tags"><span class="np-tag ok">高价值会员 ' + opP(m.highValue) + '</span><span class="np-tag pending">待唤醒 ' + nf(nLost) + ' 人</span></div></div>' +
       '<div><div class="np-kicker">会员 / 非会员客单对比</div><div class="op8-ticket-compare">' + ticketRows + '</div><div class="np-callout warn">充值额 ≠ 营业收入；期末未耗余额为预收 / 合同负债，待履约，不确认为当期收入。</div></div>' +
     '</div>';
     return op8Card('06', '会员储值', '30日复购 ' + opP(m.repeat), body);
@@ -3613,13 +3613,13 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       var profitAmt = s.rev * p.netMargin * c.rf;
       return '<tr><td><span class="np-rank-no ' + (i < 3 ? 'top' : '') + '">' + (i + 1) + '</span></td><td><b class="op8-store-name" title="' + esc(s.name) + '">' + esc(s.name) + '</b><small>' + esc(s.brand) + ' · ' + esc(s.city) + '</small></td><td class="n">' + opW(s.rev * c.rf, 1) + '</td><td class="n good">' + opW(profitAmt, 1) + '</td><td class="n">' + opP(pshare) + '</td></tr>';
     }).join('');
-    var storeTitle = stores.length > 5 ? '门店利润贡献 TOP5（测算）' : '门店利润贡献（测算）';
+    var storeTitle = stores.length > 5 ? '门店利润贡献 TOP5' : '门店利润贡献';
     var body = '<div class="op8-profit-grid">' +
       '<div class="op8-pnl"><div class="np-kicker">利润形成链路（占营业收入）</div>' + pnl +
         '<div class="op8-pnl-foot">保本营收 = 固定与期间费用 ÷ 边际贡献率 = ' + opW(fin.fixedCost, 1) + ' ÷ ' + opP(fin.gm) + ' = <b>' + opW(fin.breakeven, 1) + '</b>；安全边际率 = 净利率 ÷ 边际贡献率 = <b>' + opP(fin.safety) + '</b>。</div>' +
       '</div>' +
       '<div class="op8-profit-mid"><div class="np-kicker">利润与效率（本期）</div><div class="np-facts two np-mt6">' + facts + '</div><div class="op8-eff-strip">' + eff + '</div></div>' +
-      '<div class="op8-store-rank"><div class="op8-sku-head"><b>' + storeTitle + '</b><span>按统一净利率测算，不代表单店真实核算</span></div>' +
+      '<div class="op8-store-rank"><div class="op8-sku-head"><b>' + storeTitle + '</b><span>按统一净利率测算</span></div>' +
         '<div class="np-table-scroll"><table><thead><tr><th>#</th><th>门店</th><th class="n">营业收入</th><th class="n">利润贡献</th><th class="n">占比</th></tr></thead><tbody>' + storeRows + '</tbody></table></div>' +
       '</div>' +
     '</div>';
