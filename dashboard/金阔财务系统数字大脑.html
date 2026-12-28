@@ -3277,41 +3277,13 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var c = ctx, p = c.cfg, rev = c.rev;
     var basis = c.range === '本月' ? '原表口径' : '按原表月度口径折算';
     var revSub = basis + ' / 占集团 ' + opP(c.groupShare);
-    var arr;
-    if (c.key === 'bar') {
-      arr = [
-        ['期间营业额', opY(rev, 2), revSub, 'acc'],
-        ['酒水收入占比', opP(p.alcoholShare), '酒水毛利额 ' + opW(rev * p.alcoholShare * 0.63, 1), ''],
-        ['期末储值余额', opW(c.monthRev * p.member.balanceRate, 1), '待履约负债 / 不等于收入', 'warn'],
-        ['经营利润', opY(rev * p.netMargin, 2), '净利率 ' + opP(p.netMargin), 'good'],
-        ['安全边际', opP(fin.safety), '保本营收 ' + opW(fin.breakeven, 1), '']
-      ];
-    } else if (c.key === 'live') {
-      var shows = Math.max(1, Math.round(p.showCount * c.share * c.rf));
-      arr = [
-        ['期间营业额', opY(rev, 2), revSub, 'acc'],
-        ['票房实收', opW(rev * p.ticketShare, 1), '现场酒水餐食 ' + opW(rev * (1 - p.ticketShare), 1), ''],
-        ['演出场次', nf(shows) + ' 场', '按原表口径与范围折算', ''],
-        ['场均经营净利', opY(rev * p.netMargin / shows, 0), '经营净利率 ' + opP(p.netMargin), 'good'],
-        ['到场率', opP(p.checkin), '核销到场 6,824 / 出票 7,680', '']
-      ];
-    } else if (c.key === 'folk') {
-      arr = [
-        ['期间营业额', opY(rev, 2), revSub, 'acc'],
-        ['目标达成率', opP(p.ach), '距目标 ' + opW(rev / p.ach - rev, 1), 'warn'],
-        ['经营净利', opY(rev * p.netMargin, 2), '净利率 ' + opP(p.netMargin), 'good'],
-        ['酒水收入占比', opP(p.alcoholShare), '按酒水与餐饮结构折算', ''],
-        ['期末储值余额', opW(c.monthRev * p.member.balanceRate, 1), '待履约负债', 'warn']
-      ];
-    } else {
-      arr = [
-        ['期间营业额', opY(rev, 2), revSub, 'acc'],
-        ['综合毛利率', opP(fin.gm), '菜品与酒水混合毛利率', 'good'],
-        ['经营净利', opY(rev * p.netMargin, 2), '净利率 ' + opP(p.netMargin), 'good'],
-        ['安全边际', opP(fin.safety), '保本营收 ' + opW(fin.breakeven, 1), ''],
-        ['食材实际成本率', opP(p.foodActual), '理论 ' + opP(p.foodTheoretical) + ' / 差额 +' + ((p.foodActual - p.foodTheoretical) * 100).toFixed(1) + 'pp', 'warn']
-      ];
-    }
+    var arr = [
+      ['期间营业额', opY(rev, 2), revSub, 'acc'],
+      ['客均消费', opY(p.ticket, 0), p.tableLabel + ' ' + opY(p.tableTicket, 0), ''],
+      ['经营利润', opY(rev * p.netMargin, 2), '净利率 ' + opP(p.netMargin), 'good'],
+      ['会员复购', opP(p.member.repeat), '会员客单 ' + opY(p.member.memberTicket, 0) + ' / 非会员 ' + opY(p.member.nonTicket, 0), ''],
+      ['保本营收', opW(fin.breakeven, 1), '高出保本 ' + opW(rev - fin.breakeven, 1), '']
+    ];
     return '<div class="np-kpis">' + arr.map(function (k) {
       return '<div class="np-kpi"><span>' + k[0] + '</span><b class="' + (k[3] || '') + '">' + k[1] + '</b><small>' + k[2] + '</small></div>';
     }).join('') + '</div>';
