@@ -466,6 +466,129 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     { t: '12-24 11:02', acct: '集团管理员', obj: '权限与账号', act: '定制开通', detail: '店长（群众青年泉州店）开通本品牌营业额只读至 12-31' },
     { t: '12-22 14:05', acct: '财务分析', obj: 'R01 酒吧毛利率', act: '阈值修订', detail: '黄 55 / 橙 52 / 红 50，版本 v1.4' }
   ];
+  var AI_SC = [
+    { id: 'S001', emp: 'A00', label: '生成经营日报', at: '报告', prompt: '生成昨日经营日报：营业额、客流、客单价与同比环比。', sort: 1, on: true, ver: 'v1.0', by: '集团管理员', t: '12-28 10:00' },
+    { id: 'S002', emp: 'A00', label: '生成财务月报', at: '报告', prompt: '生成当月财务月报：收入、成本、费用与利润完成情况。', sort: 2, on: true, ver: 'v1.0', by: '集团管理员', t: '12-28 10:00' },
+    { id: 'S003', emp: 'A00', label: '核对门店流水', at: '核对', prompt: '核对各门店流水与实收金额的差异，列出异常明细。', sort: 3, on: true, ver: 'v1.0', by: '集团管理员', t: '12-28 10:00' },
+    { id: 'S004', emp: 'A01', label: '核对门店流水', at: '核对', prompt: '核对各门店流水与实收金额的差异，列出异常明细。', sort: 1, on: true, ver: 'v1.0', by: '集团管理员', t: '12-28 10:00' },
+    { id: 'S005', emp: 'A01', label: '生成财务月报', at: '报告', prompt: '生成当月财务月报：收入、成本、费用与利润完成情况。', sort: 2, on: true, ver: 'v1.0', by: '集团管理员', t: '12-28 10:00' },
+    { id: 'S006', emp: 'A01', label: '检查收入与退款差异', at: '核对', prompt: '核对收入与退款记录的差异，列出待处理单据。', sort: 3, on: true, ver: 'v1.0', by: '集团管理员', t: '12-28 10:00' },
+    { id: 'S007', emp: 'A02', label: '核对门店流水', at: '核对', prompt: '核对各门店流水与实收金额的差异，列出异常明细。', sort: 1, on: true, ver: 'v1.0', by: '集团管理员', t: '12-28 10:00' },
+    { id: 'S008', emp: 'A02', label: '核对银行流水', at: '核对', prompt: '核对银行流水与资金日记账的差异，标记未达账项。', sort: 2, on: true, ver: 'v1.0', by: '集团管理员', t: '12-28 10:00' },
+    { id: 'S009', emp: 'A02', label: '汇总资金日报', at: '报告', prompt: '汇总昨日资金收支与账户余额，生成资金日报。', sort: 3, on: true, ver: 'v1.0', by: '集团管理员', t: '12-28 10:00' }
+  ];
+  function scFor(emp) { return AI_SC.filter(function (s) { return s.emp === emp; }).sort(function (a, b) { return a.sort - b.sort; }); }
+  function scBump(ver) { var m = /v(\d+)\.(\d+)/.exec(ver || 'v1.0'); return m ? 'v' + m[1] + '.' + (+m[2] + 1) : 'v1.1'; }
+  function scAudit(empName, act, detail) { AUDIT.unshift({ t: nowT(), acct: '集团管理员', obj: '金阔助手 / ' + empName + ' 快捷指令', act: act, detail: detail }); }
+  function scPanelHtml(emp) {
+    var list = scFor(emp);
+    var h = '<div class="gd-sec">快捷指令配置</div><div class="mini" style="margin:0 0 8px;">本页维护员工级快捷指令（名称、提示词、动作类型、排序与启停），下发后大屏金阔助手按岗位展示。</div>';
+    list.forEach(function (s) {
+      h += '<div class="sc-item" style="border:1px solid #e5e6eb;border-radius:6px;padding:8px 10px;margin-bottom:8px;">'
+        + '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><b>' + escH(s.label) + '</b><span style="white-space:nowrap;"><button class="btn" data-sc-act="edit" data-sc-id="' + s.id + '">编辑</button><button class="btn" data-sc-act="toggle" data-sc-id="' + s.id + '">' + (s.on ? '停用' : '启用') + '</button><button class="btn" data-sc-act="up" data-sc-id="' + s.id + '">上移</button><button class="btn" data-sc-act="down" data-sc-id="' + s.id + '">下移</button></span></div>'
+        + '<div class="mini">' + escH(s.prompt) + '</div>'
+        + '<div class="mini">动作类型 ' + escH(s.at) + '，排序 ' + s.sort + '，状态 ' + (s.on ? '启用' : '停用') + '，版本 ' + escH(s.ver) + '，最后修改 ' + escH(s.t) + '</div>'
+        + '</div>';
+    });
+    h += '<div class="gd-acts" style="margin-top:10px;"><button class="btn" data-sc-act="new">新增指令</button><button class="btn" data-sc-act="pub">下发到大屏</button></div>';
+    h += '<div id="scForm" style="display:none;margin-top:10px;">'
+      + '<div class="gd-sec">指令编辑</div>'
+      + '<div class="gd-row"><span>指令名称</span><input id="scLabel" type="text" style="flex:1;margin-left:8px;"></div>'
+      + '<div class="gd-row"><span>动作类型</span><select id="scAt" style="margin-left:8px;"><option>报告</option><option>核对</option><option>问答</option></select></div>'
+      + '<div class="gd-row"><span>提示词文本</span><input id="scPrompt" type="text" style="flex:1;margin-left:8px;"></div>'
+      + '<div class="gd-row"><span>排序</span><input id="scSort" type="number" min="1" max="9" style="width:60px;margin-left:8px;"></div>'
+      + '<div class="gd-row"><span>状态</span><select id="scOn" style="margin-left:8px;"><option value="1">启用</option><option value="0">停用</option></select></div>'
+      + '<div class="mini" id="scMeta" style="margin-top:6px;"></div>'
+      + '<div class="gd-acts"><button class="btn" data-sc-act="save">保存</button><button class="btn" data-sc-act="cancel">取消</button></div></div>';
+    return h;
+  }
+  function showEmpSc(basicHtml, emp, empName) {
+    var body = document.getElementById('gdBody');
+    body._scBase = basicHtml;
+    body.dataset.emp = emp;
+    body.dataset.empName = empName;
+    document.getElementById('gdTitle').textContent = 'AI 岗位员工详情（' + empName + '）';
+    body.innerHTML = basicHtml + scPanelHtml(emp);
+    if (!body._scBound) {
+      body._scBound = true;
+      body.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('[data-sc-act]') : null;
+        if (!btn) return;
+        var act = btn.getAttribute('data-sc-act');
+        var id = btn.getAttribute('data-sc-id');
+        var emp2 = body.dataset.emp, empName2 = body.dataset.empName;
+        var list = scFor(emp2);
+        var form = body.querySelector('#scForm');
+        var editing = body._scEditing || null;
+        if (act === 'edit') {
+          var s0 = AI_SC.filter(function (x) { return x.id === id; })[0];
+          body._scEditing = id;
+          form.style.display = 'block';
+          form.querySelector('#scLabel').value = s0.label;
+          form.querySelector('#scAt').value = s0.at;
+          form.querySelector('#scPrompt').value = s0.prompt;
+          form.querySelector('#scSort').value = s0.sort;
+          form.querySelector('#scOn').value = s0.on ? '1' : '0';
+          form.querySelector('#scMeta').textContent = '当前版本 ' + s0.ver + '，最后修改 ' + s0.t + '，操作人 ' + s0.by;
+          form.scrollIntoView({ block: 'nearest' });
+        } else if (act === 'new') {
+          body._scEditing = null;
+          form.style.display = 'block';
+          form.querySelector('#scLabel').value = '';
+          form.querySelector('#scPrompt').value = '';
+          form.querySelector('#scAt').value = '报告';
+          form.querySelector('#scSort').value = list.length ? Math.max.apply(null, list.map(function (x) { return x.sort; })) + 1 : 1;
+          form.querySelector('#scOn').value = '1';
+          form.querySelector('#scMeta').textContent = '新增后版本 v1.0，操作人 集团管理员';
+        } else if (act === 'save') {
+          var lb = (form.querySelector('#scLabel').value || '').trim();
+          var pm = (form.querySelector('#scPrompt').value || '').trim();
+          if (!lb || !pm) { toast('指令名称与提示词文本不能为空'); return; }
+          var at = form.querySelector('#scAt').value;
+          var so = Math.min(9, Math.max(1, +form.querySelector('#scSort').value || 1));
+          var on = form.querySelector('#scOn').value === '1';
+          if (editing) {
+            var s1 = AI_SC.filter(function (x) { return x.id === editing; })[0];
+            var nv = scBump(s1.ver);
+            s1.label = lb; s1.at = at; s1.prompt = pm; s1.sort = so; s1.on = on; s1.ver = nv; s1.by = '集团管理员'; s1.t = nowT();
+            scAudit(empName2, '编辑', lb + '（' + at + '），版本 ' + nv);
+            toast('指令 ' + lb + ' 已保存，版本 ' + nv);
+          } else {
+            var nmax = AI_SC.reduce(function (m, x) { return Math.max(m, +('' + x.id).replace('S', '') || 0); }, 0);
+            AI_SC.push({ id: 'S' + (nmax + 1 < 10 ? '0' + (nmax + 1) : nmax + 1), emp: emp2, label: lb, at: at, prompt: pm, sort: so, on: on, ver: 'v1.0', by: '集团管理员', t: nowT() });
+            scAudit(empName2, '新增', lb + '（' + at + '），版本 v1.0');
+            toast('指令 ' + lb + ' 已新增，版本 v1.0');
+          }
+          body._scEditing = null;
+          body.innerHTML = body._scBase + scPanelHtml(emp2);
+        } else if (act === 'cancel') {
+          body._scEditing = null;
+          form.style.display = 'none';
+        } else if (act === 'toggle') {
+          var s2 = AI_SC.filter(function (x) { return x.id === id; })[0];
+          s2.on = !s2.on; s2.by = '集团管理员'; s2.t = nowT();
+          scAudit(empName2, s2.on ? '启用' : '停用', s2.label);
+          toast('指令 ' + s2.label + ' 已' + (s2.on ? '启用' : '停用'));
+          body.innerHTML = body._scBase + scPanelHtml(emp2);
+        } else if (act === 'up' || act === 'down') {
+          var idx = list.map(function (x) { return x.id; }).indexOf(id);
+          var j = act === 'up' ? idx - 1 : idx + 1;
+          if (j < 0 || j >= list.length) { toast('已在本岗位指令的边界，无法继续' + (act === 'up' ? '上移' : '下移')); return; }
+          var t1 = list[idx], t2 = list[j];
+          var tmp = t1.sort; t1.sort = t2.sort; t2.sort = tmp;
+          t1.by = '集团管理员'; t1.t = nowT();
+          scAudit(empName2, '排序调整', t1.label + ' 与 ' + t2.label + ' 交换排序');
+          toast('指令排序已调整');
+          body.innerHTML = body._scBase + scPanelHtml(emp2);
+        } else if (act === 'pub') {
+          var n = AI_SC.filter(function (x) { return x.on && x.emp === emp2; }).length;
+          scAudit(empName2, '下发', '岗位快捷指令 ' + n + ' 条下发，大屏金阔助手按岗位展示');
+          toast('已下发，' + empName2 + ' 启用指令 ' + n + ' 条，大屏金阔助手生效');
+        }
+      });
+    }
+    document.getElementById('gDrawer').classList.add('on');
+  }
   var TODO = [
     { txt: 'R07 超市库存周转 64 天红色触发，待库存主管接单', mod: '05 预警规则中心', st: '处理中', go: 'm5' },
     { txt: '6606 财务费用科目映射待确认口径', mod: '06 指标与科目映射', st: '待确认', go: 'm8' },
@@ -1363,6 +1486,11 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
       btn.addEventListener('click', function () {
         var i = +btn.getAttribute('data-gview');
         var r = rows[i] || [];
+        if (pg === 'p8_8') {
+          var bhtml = '<div class="gd-sec">基本信息</div>' + r.map(function (c, j) { return '<div class="gd-row"><span>' + escH(sp.cols[j] || '字段 ' + (j + 1)) + '</span><b>' + escH(c) + '</b></div>'; }).join('');
+          showEmpSc(bhtml, r[0], r[1]);
+          return;
+        }
         document.getElementById('gdTitle').textContent = d.t + ' 详情';
         var body = '<div class="gd-sec">基本信息</div>';
         body += r.map(function (c, j) { return '<div class="gd-row"><span>' + escH(sp.cols[j] || '字段 ' + (j + 1)) + '</span><b>' + escH(c) + '</b></div>'; }).join('');

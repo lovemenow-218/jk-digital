@@ -1011,6 +1011,31 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-guard[open] summary { margin-bottom:9px; }
 .np-guard .np-rule-list { gap:6px; margin-bottom:9px; }
 .np-guard .np-callout { margin:0; }
+.np-ai-welcome { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; min-height:calc(100vh - 320px); padding:36px 20px 24px; text-align:center; }
+.np-ai-brand { font-size:26px; font-weight:600; color:#eaf7ff; letter-spacing:3px; }
+.np-ai-sub { max-width:560px; color:#8fb3d4; font-size:12px; line-height:1.7; margin:0; }
+.np-ai-welcome .np-quick-row { max-width:640px; width:100%; padding:0; }
+.np-ai-input-row { display:flex; align-items:center; gap:8px; width:min(680px,100%); padding:10px 12px; border:1px solid rgba(var(--ac-rgb),.26); border-radius:12px; background:rgba(4,18,41,.58); }
+.np-emp-select { appearance:none; -webkit-appearance:none; cursor:pointer; border:1px solid rgba(0,229,255,.32); background:rgba(0,229,255,.05); color:#d8ecff; border-radius:10px; padding:6px 8px; font-family:inherit; font-size:11.5px; flex:0 0 auto; }
+.np-chat-input .np-emp-select { padding:5px 6px; }
+.np-ai-recent { width:min(680px,100%); display:flex; flex-direction:column; gap:6px; text-align:left; }
+.np-ai-recent-title { color:#7da4c1; font-size:10.5px; letter-spacing:.4px; }
+.np-ai-recent-item { cursor:pointer; border:1px solid rgba(var(--ac-rgb),.18); background:rgba(var(--ac-rgb),.04); color:#cfe6f7; border-radius:10px; padding:8px 12px; font-size:12px; font-family:inherit; display:flex; justify-content:space-between; align-items:center; gap:10px; text-align:left; }
+.np-ai-recent-item:hover { border-color:rgba(var(--ac-rgb),.45); }
+.np-ai-recent-item .t { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.np-ai-recent-item .m { color:#7da4c1; font-size:10px; flex:0 0 auto; }
+.np-ai-work { display:flex; gap:12px; margin-top:11px; align-items:stretch; }
+.np-ai-work .np-chat { flex:1; min-width:0; max-height:none; height:calc(100vh - 254px); }
+.np-ai-side { flex:0 0 232px; display:flex; flex-direction:column; gap:9px; min-width:0; }
+.np-ai-side-title { color:#8fb3d4; font-size:11px; letter-spacing:.4px; }
+.np-ai-new { cursor:pointer; border:1px solid rgba(0,229,255,.4); background:rgba(0,229,255,.1); color:#e8f7ff; border-radius:10px; padding:8px 10px; font-family:inherit; font-size:12px; }
+.np-ai-search { height:32px; }
+.np-ai-sessions { flex:1; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:6px; }
+.np-ai-session-item { cursor:pointer; border:1px solid rgba(var(--ac-rgb),.16); background:rgba(var(--ac-rgb),.04); color:#cfe6f7; border-radius:10px; padding:8px 10px; font-size:11.5px; font-family:inherit; line-height:1.5; text-align:left; }
+.np-ai-session-item.active { border-color:rgba(0,229,255,.55); background:rgba(0,229,255,.1); }
+.np-ai-session-item .t { display:block; color:#e2f3ff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.np-ai-session-item .m { color:#7da4c1; font-size:10px; }
+.np-ai-side-note { color:#61809b; font-size:9.5px; line-height:1.6; }
 .np-chat { display:flex; flex-direction:column; min-height:500px; height:calc(100vh - 308px); max-height:700px; padding:0; }
 .np-chat-top { flex:0 0 auto; display:flex; justify-content:space-between; align-items:center; gap:10px; padding:11px 15px; border-bottom:1px solid rgba(var(--ac-rgb),.17); background:rgba(var(--ac-rgb),.035); }
 .np-chat-top strong { color:#e8f7ff; font-size:13px; }
@@ -1113,7 +1138,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 }
 @media (max-width:620px) {
   .np-facts { grid-template-columns:1fr 1fr; } .np-kpis { grid-template-columns:1fr 1fr; } .np-time-grid { grid-template-columns:1fr; }
-  .np-hero h2 { font-size:21px; } .np-chat { height:560px; } .np-evidence { grid-template-columns:1fr; } .np-detail-fields { grid-template-columns:1fr; }
+  .np-hero h2 { font-size:21px; } .np-chat { height:560px; } .np-evidence { grid-template-columns:1fr; } .np-detail-fields { grid-template-columns:1fr; } .np-ai-work { flex-direction:column; } .np-ai-side { flex:0 0 auto; } .np-ai-welcome { min-height:calc(100vh - 420px); }
 }
 @media (prefers-reduced-motion:reduce) {
   #ninePage { scroll-behavior:auto; } .nine-tab, .np-show, .np-rank-row, .np-model, .np-quick-chip { transition:none; }
@@ -4939,31 +4964,103 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       folk: { html: '<p><span class="np-pill bad">无法判断</span> 当前不能计算民谣的演出 ROI。经营模型尚未确认，演出相关收入是否独立、演艺成本能否归到单场或节目都没有口径。</p><p>要先确认四件事：① 演出是否单独售票、定价或包场；② 演艺费、制作、票务抽佣是否有独立单据；③ 场地、人工、会员、库存如何分摊；④ 是否需要票务 / 定金台账。</p><p>在确认前不生成演出收入占比、演出 ROI 或艺人 ROI，避免把推断当结论。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="folk">来源：民谣业务页</button></div>' },
       alerts: { html: '<p><span class="np-pill bad">当前有效 22 条</span> 红色 3 条、黄色 7 条、蓝色 12 条；待接单 12 条、处理中 7 条、待复核 3 条。红色 2 小时内响应，黄色当日处置，蓝色周会跟进。</p><p><strong>优先看红色：</strong></p><ul><li>营收异常：群众青年（泉州店）周营业额环比 <strong>-18.4%</strong></li><li>费用超预算：梦田（成都店）演出成本超预算 <strong>12.6%</strong></li><li>现金短债覆盖：集团 <strong>0.82 倍</strong>，低于 1.00 安全线</li></ul><p>每条都要核对证据、阈值版本和偏差，再由责任岗处置；AI 不能替你确认或关闭预警。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="alerts">来源：预警中心</button></div>' },
       daily: { html: '<p><span class="np-pill ok">今日日报 / 12-18</span> 集团营收<strong>¥128.4万</strong>，较昨日同期 +3.2%，达成率 96.4%，黄金场贡献 41.2%；新增会员 1,284，储值净增 ¥36.8万。</p><p><span class="np-pill warn">异动与归因线索</span> 泉州店营收环比 -18.4%（红色预警处置中）；梦田成都店演出成本超预算 ¥5.9万；门店食材损耗率 3.8% 高于 3.2% 目标。归因仅为待核实线索，结论以复盘为准。</p><p><span class="np-pill neutral">明日关注</span> 泉州店排班与渠道核查结果、NOVA 场次成本复盘、13 周现金预测是否触及安全线。</p><div class="np-src-row"><button type="button" class="np-src" data-goto="alerts">来源：预警中心</button><button type="button" class="np-src" data-goto="finance">来源：财务中心</button><button type="button" class="np-src" data-goto="rank">来源：经营分析</button></div>' },
-      shortcutDaily: { html: '<p><span class="np-pill neutral">经营日报任务</span> 已收到生成经营日报的请求。正式运行时将按当前账号授权范围、已发布指标口径和最近一次批量同步完成的数据生成，并标注数据截止时间与来源。</p><p>当前原型尚未连接正式财务数据与报告生成服务。</p>' },
-      shortcutMonthly: { html: '<p><span class="np-pill neutral">财务月报任务</span> 已收到生成财务月报的请求。正式运行时将按所选月份、当前账号授权范围和已发布财务指标口径生成，并附数据期间、数据截止时间及引用来源。</p><p>当前原型尚未连接正式财务数据与报告生成服务。</p>' },
-      shortcutReconcile: { html: '<p><span class="np-pill neutral">门店流水核对任务</span> 已收到核对门店流水的请求。正式运行时需等待对应门店和营业日期的订单、退款及财务批量数据同步完成，再执行差异核对并列出待复核事项。</p><p>当前原型尚未连接正式订单与财务核对服务。</p>' },
-      fallback: { html: '<p>这个问题暂未匹配到分析模板。可以点击输入框上方的快捷提问按钮，或换个问法，例如「哪些门店低于目标」「本周经营亮点」「单场贡献」「最急预警」。</p><p>涉及口径不足的问题，我会明确说明无法判断，不编造数字或原因。</p>' }
+      reconcile: { html: '<p><span class="np-pill neutral">流水核对任务</span> 已收到核对请求。正式运行时需等待对应门店和营业日期的订单、退款及财务批量数据同步完成，再执行差异核对并列出待复核事项。</p><p>核对结果将按门店、支付渠道和科目分组展示差异，差异进入冲突处理流程，由会计与出纳岗位分别复核。</p>' },
+      fallback: { html: '<p>这个问题暂未匹配到分析模板。可以点击输入框上方的快捷指令，或换个问法，例如「哪些门店低于目标」「本周经营亮点」「单场贡献」「最急预警」。</p><p>涉及口径不足的问题，我会明确说明无法判断，不编造数字或原因。</p>' }
     };
-    var body = hero('集团入口 03 / 有来源的经营分析', '金阔助手', '用自然语言找数、拆解和总结；每个数字回到指标、期间与来源，结论供经营参考。') +
-      '<div class="np-ai-chat-wrap">' +
-      '<section class="np-card np-chat"><div class="np-chat-top"><div><strong>金阔助手</strong><small>当前范围：集团总部 / 全业务 / 57 家门店</small></div><div class="np-tags">' + pill('推演口径', 'neutral') + pill('当前会话', 'neutral') + '</div></div><div class="np-emp-row" role="group" aria-label="选择 AI 员工"><button type="button" class="np-emp active" data-emp="A00">A00 调度总管</button><button type="button" class="np-emp" data-emp="A01">A01 会计</button><button type="button" class="np-emp" data-emp="A02">A02 出纳</button></div><div class="np-chat-scroll" id="aiChat"></div><div class="np-quick-row" aria-label="快捷指令"><button type="button" class="np-quick-chip" data-ask="shortcutDaily">生成经营日报</button><button type="button" class="np-quick-chip" data-ask="shortcutMonthly">生成财务月报</button><button type="button" class="np-quick-chip" data-ask="shortcutReconcile">核对门店流水</button></div><div class="np-chat-input"><input id="aiInput" class="np-field" type="text" placeholder="输入问题，例如：哪些酒吧利润率低于目标？" autocomplete="off" aria-label="向金阔助手提问"><button type="button" class="np-send" id="aiSend">发送</button></div></section>' +
-      '<details class="np-guard"><summary>回答背后是什么（取数与边界）</summary><div class="np-rule-list"><div class="np-rule"><em>范围</em><div><b>集团总部 / 全业务 / 57 店</b>期间与数据快照按请求固化，不跨权限查数。</div></div><div class="np-rule"><em>事实</em><div><b>仅总营业额、门店与品牌营业额可追溯原表</b>其余经营指标均为推演。</div></div><div class="np-rule"><em>证据</em><div><b>能回到来源与口径</b>回答区分事实、计算、推断和建议；资料不足就明确说无法判断。</div></div><div class="np-rule"><em>权限</em><div><b>不因会话扩大权限</b>预警的确认、转派与关闭由责任岗人工执行，重大事项以人工复核为准。</div></div><div class="np-rule"><em>审计</em><div><b>每次提问记录范围、模型与数据版本</b>回答可回溯到来源页面与口径。</div></div></div><div class="np-callout">回答基于当前会话数据与指标口径，结论供经营参考。</div></details>' +
-      '<details class="np-guard"><summary>日报、推演、导出与知识库</summary><div class="np-rule-list"><div class="np-rule"><em>日报</em><div>每日 09:00 生成日报（营收与环比、达成、异动 TOP、预警摘要、明日关注），每月 1 日生成月报（同比环比、成本率与预算差异、门店 TOP 与 BOTTOM、储值与现金流、预警闭环率与行动清单）；数据缺失项明确标注。在对话输入「生成今日经营日报」可直接获取。</div></div><div class="np-rule"><em>推演</em><div>下周营收预测区间随活动排期与客流修正，主要不确定为活动排期与天气；主动建议（泉州店渠道与排班核查、现金短债覆盖 0.82 倍的付款优先级、超市低动销 SKU 淘汰清单）已在对话回答中给出，均标推演口径。</div></div><div class="np-rule"><em>导出</em><div>日报与月报导出为带口径脚注的 PDF，标注数据快照时间；分享生成带有效期与权限范围的只读链接；定时推送到飞书或邮件群，接收范围与数据权限一致。</div></div><div class="np-rule"><em>知识库</em><div>回答引用指标公式（RevPASH、翻台、上座率、边际贡献率、保本营收）、口径解释（赠酒不计收入、储值列待履约负债、营业日跨零点归属）与制度条目（预警分级响应时限、营销归因首触末触规则、采购四单匹配），每次口径修订保留版本号、生效日期与修订人。</div></div></div></details></div>' +
-      '<div class="np-ai-foot"><span>回答引用来源页面与指标口径，数字可回链。</span><span>结论供经营参考，重大事项以人工复核为准。</span></div>';
-    root.innerHTML = '<div class="np-wrap np np-ai">' + body + '</div>';
-    var chat = root.querySelector('#aiChat'), input = root.querySelector('#aiInput');
-    var AI_EMP = {
-      A00: { name: '调度总管' },
-      A01: { name: '会计', intro: '负责岗位流程 P02 记账与核对：财务数据同步 → 按科目规则记账 → 与源系统核对差异 → 差异进入冲突处理。', reply: '会计岗位已收到。将按岗位流程 P02 记账与核对执行：财务数据同步 → 按科目规则记账 → 与源系统核对差异 → 差异进入冲突处理。当前数据接口与提示词模板待接入，暂不返回具体数值。' },
-      A02: { name: '出纳', intro: '负责岗位流程 P03 资金核对：银行流水与支付渠道数据同步 → 与日记账核对 → 标记未达账 → 生成核对结果。', reply: '出纳岗位已收到。将按岗位流程 P03 资金核对执行：银行流水与支付渠道数据同步 → 与日记账核对 → 标记未达账 → 生成核对结果。当前数据接口与提示词模板待接入，暂不返回具体数值。' }
+    var AI_CONFIG = {
+      employees: {
+        A00: { name: '调度总管', intro: '统筹财务、业务与资金类问题，并按岗位流程派给对应 AI 员工。' },
+        A01: { name: '会计', intro: '负责岗位流程 P02 记账与核对：财务数据同步 → 按科目规则记账 → 与源系统核对差异 → 差异进入冲突处理。' },
+        A02: { name: '出纳', intro: '负责岗位流程 P03 资金核对：银行流水与支付渠道数据同步 → 与日记账核对 → 标记未达账 → 生成核对结果。' }
+      },
+      shortcuts: {
+        A00: [ { label: '生成经营日报', prompt: '生成今日经营日报' }, { label: '生成财务月报', prompt: '生成财务月报' }, { label: '核对门店流水', prompt: '核对门店流水' } ],
+        A01: [ { label: '核对门店流水', prompt: '核对门店流水' }, { label: '生成财务月报', prompt: '生成财务月报' }, { label: '检查收入与退款差异', prompt: '检查收入与退款差异' } ],
+        A02: [ { label: '核对门店流水', prompt: '核对门店流水' }, { label: '核对银行流水', prompt: '核对银行流水' }, { label: '汇总资金日报', prompt: '汇总资金日报' } ]
+      }
     };
-    var curEmp = 'A00';
-    function roleReply() { var e = AI_EMP[curEmp]; var el = document.createElement('div'); el.className = 'np-msg bot'; el.innerHTML = '<div class="author"><i>AI</i>' + e.name + '</div><p>' + e.reply + '</p>'; chat.appendChild(el); scrollBottom(); }
-    function scrollBottom() { chat.scrollTop = chat.scrollHeight; }
-    function bot(html, name) { var el = document.createElement('div'); el.className = 'np-msg bot'; el.innerHTML = '<div class="author"><i>AI</i>' + (name || '调度总管') + ' <span class="np-pill" style="font-size:8.5px;margin-left:3px">参考</span></div>' + html; chat.appendChild(el); }
-    function user(text) { var el = document.createElement('div'); el.className = 'np-msg user'; el.textContent = text; chat.appendChild(el); }
-    bot('<p>你好，我是<strong>调度总管</strong>。可以帮你找数、解释口径、查看单场贡献和预警摘要，也可以切换到会计、出纳岗位对话。</p><p>目前集团总营业额、门店与品牌营业额来自原表；利润率、客流、预算等均为<strong>参考口径</strong>。可点击输入框上方的快捷提问按钮，或用上方按钮选择 AI 员工。</p><p>对于缺口径的问题，我会明确说无法判断，不编造数字或原因。数据接口与提示词模板待接入。</p>');
-    function answer(key) { if (curEmp !== 'A00') { roleReply(); return; } var a = answers[key] || answers.fallback; var el = document.createElement('div'); el.className = 'np-msg bot'; el.innerHTML = '<div class="author"><i>AI</i>调度总管 <span class="np-pill" style="font-size:8.5px;margin-left:3px">参考</span></div>' + a.html; chat.appendChild(el); scrollBottom(); }
+    var AI_STATE = window.__JK_AI_STATE || (window.__JK_AI_STATE = { sessions: [], nextId: 1, cur: null, emp: 'A00' });
+    var EMP_ORDER = ['A00', 'A01', 'A02'];
+    function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    function chipsHTML(emp) {
+      var arr = AI_CONFIG.shortcuts[emp] || [];
+      if (!arr.length) return '';
+      return '<div class="np-quick-row" aria-label="快捷指令">' + arr.map(function (s) { return '<button type="button" class="np-quick-chip" data-ask="' + esc(s.prompt) + '">' + esc(s.label) + '</button>'; }).join('') + '</div>';
+    }
+    function empSelectHTML(emp) {
+      return '<select class="np-emp-select" aria-label="选择 AI 员工">' + EMP_ORDER.map(function (id) { return '<option value="' + id + '"' + (id === emp ? ' selected' : '') + '>' + id + ' ' + AI_CONFIG.employees[id].name + '</option>'; }).join('') + '</select>';
+    }
+    function inputRowHTML(emp) {
+      return '<div class="np-chat-input">' + empSelectHTML(emp) + '<input id="aiInput" class="np-field" type="text" placeholder="输入问题，例如：哪些酒吧利润率低于目标？" autocomplete="off" aria-label="向金阔助手提问"><button type="button" class="np-send" id="aiSend">发送</button></div>';
+    }
+    function sessionListInner(filter) {
+      var f = (filter || '').toLowerCase();
+      var arr = AI_STATE.sessions.filter(function (s) { return s.msgs.length && (!f || s.title.toLowerCase().indexOf(f) >= 0 || AI_CONFIG.employees[s.emp].name.toLowerCase().indexOf(f) >= 0); }).slice().reverse();
+      if (!arr.length) return '<div class="np-ai-side-note">还没有历史会话，发送第一条消息后自动保存。</div>';
+      return arr.map(function (s) { return '<button type="button" class="np-ai-session-item' + (AI_STATE.cur && AI_STATE.cur.id === s.id ? ' active' : '') + '" data-sid="' + s.id + '"><span class="t">' + esc(s.title) + '</span><span class="m">' + AI_CONFIG.employees[s.emp].name + ' ' + s.msgs.length + ' 条消息</span></button>'; }).join('');
+    }
+    function welcomeHTML() {
+      var recents = AI_STATE.sessions.filter(function (s) { return s.msgs.length; }).slice(-3).reverse();
+      var recentHTML = recents.length ? '<div class="np-ai-recent"><div class="np-ai-recent-title">历史会话</div>' + recents.map(function (s) { return '<button type="button" class="np-ai-recent-item" data-sid="' + s.id + '"><span class="t">' + esc(s.title) + '</span><span class="m">' + AI_CONFIG.employees[s.emp].name + '</span></button>'; }).join('') + '</div>' : '';
+      return '<div class="np-ai-welcome"><div class="np-ai-brand">金阔助手</div><p class="np-ai-sub">用自然语言找数、拆解和总结；每个数字回到指标、期间与来源，结论供经营参考。选择 AI 员工后直接提问，或点击输入框上方的快捷指令。</p>' + chipsHTML(AI_STATE.emp) + inputRowHTML(AI_STATE.emp) + recentHTML + '</div>';
+    }
+    function guardsHTML() {
+      return '<details class="np-guard"><summary>回答背后是什么（取数与边界）</summary><div class="np-rule-list"><div class="np-rule"><em>范围</em><div><b>集团总部 / 全业务 / 57 店</b>期间与数据快照按请求固化，不跨权限查数。</div></div><div class="np-rule"><em>事实</em><div><b>仅总营业额、门店与品牌营业额可追溯原表</b>其余经营指标均为推演。</div></div><div class="np-rule"><em>证据</em><div><b>能回到来源与口径</b>回答区分事实、计算、推断和建议；资料不足就明确说无法判断。</div></div><div class="np-rule"><em>权限</em><div><b>不因会话扩大权限</b>预警的确认、转派与关闭由责任岗人工执行，重大事项以人工复核为准。</div></div><div class="np-rule"><em>审计</em><div><b>每次提问记录范围、模型与数据版本</b>回答可回溯到来源页面与口径。</div></div></div><div class="np-callout">回答基于当前会话数据与指标口径，结论供经营参考。</div></details>' +
+        '<details class="np-guard"><summary>日报、推演、导出与知识库</summary><div class="np-rule-list"><div class="np-rule"><em>日报</em><div>每日 09:00 生成日报（营收与环比、达成、异动 TOP、预警摘要、明日关注），每月 1 日生成月报（同比环比、成本率与预算差异、门店 TOP 与 BOTTOM、储值与现金流、预警闭环率与行动清单）；数据缺失项明确标注。在对话输入「生成今日经营日报」可直接获取。</div></div><div class="np-rule"><em>推演</em><div>下周营收预测区间随活动排期与客流修正，主要不确定为活动排期与天气；主动建议（泉州店渠道与排班核查、现金短债覆盖 0.82 倍的付款优先级、超市低动销 SKU 淘汰清单）已在对话回答中给出，均标推演口径。</div></div><div class="np-rule"><em>导出</em><div>日报与月报导出为带口径脚注的 PDF，标注数据快照时间；分享生成带有效期与权限范围的只读链接；定时推送到飞书或邮件群，接收范围与数据权限一致。</div></div><div class="np-rule"><em>知识库</em><div>回答引用指标公式（RevPASH、翻台、上座率、边际贡献率、保本营收）、口径解释（赠酒不计收入、储值列待履约负债、营业日跨零点归属）与制度条目（预警分级响应时限、营销归因首触末触规则、采购四单匹配），每次口径修订保留版本号、生效日期与修订人。</div></div></div></details>';
+    }
+    function chatHTML() {
+      var s = AI_STATE.cur;
+      var emp = s ? s.emp : AI_STATE.emp;
+      var tags = pill('推演口径', 'neutral') + pill('当前会话', 'neutral');
+      return sidebarHTML('') + '<section class="np-card np-chat"><div class="np-chat-top"><div><strong>金阔助手</strong><small>' + (s ? esc(s.title) + '，当前员工：' + AI_CONFIG.employees[emp].name : '当前范围：集团总部 / 全业务 / 57 家门店') + '</small></div><div class="np-tags">' + tags + '</div></div><div class="np-chat-scroll" id="aiChat"></div>' + chipsHTML(emp) + inputRowHTML(emp) + '</section>';
+    }
+    function sidebarHTML(filter) {
+      return '<aside class="np-ai-side"><div class="np-ai-side-title">会话</div><button type="button" class="np-ai-new" id="aiNew">开启新对话</button><input id="aiSearch" class="np-field np-ai-search" type="text" placeholder="搜索历史会话" aria-label="搜索历史会话"><div class="np-ai-sessions" id="aiSessionList">' + sessionListInner(filter) + '</div><div class="np-ai-side-note">会话暂存于本页，正式版将按账号独立保存到服务端，并按账号隔离。</div></aside>';
+    }
+    function renderView() {
+      root.innerHTML = '<div class="np-wrap np np-ai">' + hero('集团入口 03 / 有来源的经营分析', '金阔助手', '用自然语言找数、拆解和总结；每个数字回到指标、期间与来源，结论供经营参考。') +
+        (AI_STATE.cur ? '<div class="np-ai-work">' + chatHTML() + '</div>' + guardsHTML() : welcomeHTML()) +
+        '<div class="np-ai-foot"><span>回答引用来源页面与指标口径，数字可回链。</span><span>结论供经营参考，重大事项以人工复核为准。</span></div></div>';
+      bind();
+      renderMsgs();
+    }
+    var chatWrap = null, input = null, select = null, listEl = null;
+    function renderMsgs() {
+      if (!chatWrap) return;
+      chatWrap.innerHTML = '';
+      var s = AI_STATE.cur;
+      if (!s) return;
+      s.msgs.forEach(function (m) {
+        var el = document.createElement('div');
+        if (m.who === 'user') { el.className = 'np-msg user'; el.textContent = m.text; }
+        else { el.className = 'np-msg bot'; el.innerHTML = '<div class="author"><i>AI</i>' + m.name + (m.ref ? ' <span class="np-pill" style="font-size:8.5px;margin-left:3px">参考</span>' : '') + '</div>' + m.html; }
+        chatWrap.appendChild(el);
+      });
+      chatWrap.scrollTop = chatWrap.scrollHeight;
+    }
+    function send(raw) {
+      var v = (raw || '').trim();
+      if (!v) return;
+      if (input) input.value = '';
+      if (!AI_STATE.cur) {
+        AI_STATE.cur = { id: AI_STATE.nextId++, title: v.length > 16 ? v.slice(0, 16) + '…' : v, emp: AI_STATE.emp, msgs: [] };
+        AI_STATE.sessions.push(AI_STATE.cur);
+        renderView();
+      }
+      AI_STATE.cur.msgs.push({ who: 'user', text: v });
+      renderMsgs();
+      refreshSidebar();
+      setTimeout(function () {
+        if (AI_STATE.cur.emp !== 'A00') {
+          AI_STATE.cur.msgs.push({ who: 'bot', name: AI_CONFIG.employees[AI_STATE.cur.emp].name, html: '<p>已收到任务「' + esc(v) + '」。' + AI_CONFIG.employees[AI_STATE.cur.emp].intro + ' 当前数据接口与提示词模板待接入，暂不返回具体数值。</p>', ref: false });
+        } else {
+          var a = answers[route(v)] || answers.fallback;
+          AI_STATE.cur.msgs.push({ who: 'bot', name: '调度总管', html: a.html, ref: true });
+        }
+        renderMsgs();
+        refreshSidebar();
+      }, 90);
+    }
     function route(text) {
       var t = text.toLowerCase();
       if (t.indexOf('利润率') >= 0 || t.indexOf('低于目标') >= 0) return 'margin';
@@ -4971,17 +5068,47 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       if (t.indexOf('场次') >= 0 || t.indexOf('live') >= 0 || t.indexOf('亏损') >= 0) return 'live';
       if (t.indexOf('为什么') >= 0 || t.indexOf('环比') >= 0) return 'why';
       if (t.indexOf('预警') >= 0 || t.indexOf('最急') >= 0) return 'alerts';
-      if (t.indexOf('亮点') >= 0 || t.indexOf('风险') >= 0 || t.indexOf('简报') >= 0) return 'brief';
-      if (t.indexOf('日报') >= 0 || t.indexOf('月报') >= 0 || t.indexOf('简报') >= 0 || t.indexOf('报告') >= 0) return 'daily';
+      if (t.indexOf('亮点') >= 0 || t.indexOf('风险') >= 0) return 'brief';
+      if (t.indexOf('简报') >= 0) return 'brief';
+      if (t.indexOf('日报') >= 0 || t.indexOf('月报') >= 0 || t.indexOf('报告') >= 0) return 'daily';
+      if (t.indexOf('核对') >= 0 || t.indexOf('流水') >= 0 || t.indexOf('对账') >= 0) return 'reconcile';
       return 'fallback';
     }
-    function ask(key, text) { user(text); setTimeout(function () { answer(key); }, 90); }
-    root.querySelectorAll('.np-quick-chip').forEach(function (b) { b.addEventListener('click', function () { ask(b.getAttribute('data-ask'), b.firstChild.textContent); }); });
-    function submit() { var v = input.value.trim(); if (!v) return; input.value = ''; ask(route(v), v); }
-    root.querySelector('#aiSend').addEventListener('click', submit);
-    input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); submit(); } });
-    root.querySelectorAll('.np-emp').forEach(function (b) { b.addEventListener('click', function () { curEmp = b.getAttribute('data-emp'); root.querySelectorAll('.np-emp').forEach(function (x) { x.classList.toggle('active', x === b); }); if (curEmp === 'A00') { bot('<p>已切回<strong>调度总管</strong>。可继续快捷提问或输入问题，我会按岗位流程派给对应 AI 员工。</p>'); } else { bot('<p>已切换到<strong>' + AI_EMP[curEmp].name + '</strong>。' + AI_EMP[curEmp].intro + '当前数据接口与提示词模板待接入。</p>'); } scrollBottom(); }); });
-    scrollBottom();
+    function onEmp(v) {
+      if (AI_STATE.cur && AI_STATE.cur.emp !== v) {
+        if (AI_STATE.cur.msgs.length) {
+          if (!window.confirm('切换员工将开启新对话，当前对话会自动保存。是否继续？')) { select.value = AI_STATE.cur.emp; return; }
+        }
+        AI_STATE.emp = v; AI_STATE.cur = null; renderView(); return;
+      }
+      AI_STATE.emp = v;
+      renderView();
+    }
+    function bind() {
+      chatWrap = root.querySelector('#aiChat');
+      input = root.querySelector('#aiInput');
+      select = root.querySelector('.np-emp-select');
+      listEl = root.querySelector('#aiSessionList');
+      root.querySelectorAll('.np-quick-chip').forEach(function (b) { b.addEventListener('click', function () { send(b.getAttribute('data-ask')); }); });
+      root.querySelector('#aiSend').addEventListener('click', function () { send(input.value); });
+      input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); send(input.value); } });
+      select.addEventListener('change', function () { onEmp(select.value); });
+      var newBtn = root.querySelector('#aiNew');
+      if (newBtn) newBtn.addEventListener('click', function () { AI_STATE.cur = null; renderView(); });
+      var search = root.querySelector('#aiSearch');
+      if (search) search.addEventListener('input', function () { listEl.innerHTML = sessionListInner(search.value); bindSessionItems(); });
+      bindSessionItems();
+    }
+    function bindSessionItems() {
+      root.querySelectorAll('[data-sid]').forEach(function (b) { b.addEventListener('click', function () { var id = +b.getAttribute('data-sid'); var s = AI_STATE.sessions.filter(function (x) { return x.id === id; })[0]; if (!s) return; AI_STATE.cur = s; AI_STATE.emp = s.emp; renderView(); }); });
+    }
+    function refreshSidebar() {
+      if (!listEl) return;
+      var search = root.querySelector('#aiSearch');
+      listEl.innerHTML = sessionListInner(search ? search.value : '');
+      bindSessionItems();
+    }
+    renderView();
   }
 
   /* ===== 集团 04 预警中心 ===== */
