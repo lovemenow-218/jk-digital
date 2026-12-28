@@ -159,6 +159,92 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
 @media (max-width:900px){ .grid2 { grid-template-columns:1fr; } aside { width:64px; flex-basis:64px; } .nav-item span.tt, .logo small, .side-foot { display:none; } .nav-item { justify-content:center; } }
   .tb-badge { display:inline-block; min-width:16px; height:16px; line-height:16px; border-radius:8px; background:#e5484d; color:#fff; font-size:11px; text-align:center; margin-left:4px; }
   .tb-select { height:32px; border:1px solid #d8dee6; border-radius:6px; padding:0 8px; background:#fff; color:#1f2733; font-size:13px; }
+
+  /* ===== AI 服务商配置：模型提供商列表与编辑弹层 ===== */
+  .ai-model-page { max-width:780px; margin:0 auto; padding:4px 0 26px; }
+  .ai-model-sheet { background:#f7f6f3; border:1px solid #e7e4dd; border-radius:16px; padding:26px 28px 30px; box-shadow:0 6px 22px rgba(31,35,41,.06); }
+  .ai-model-sheet h3 { margin:0; font-size:18px; line-height:1.4; color:#1f2329; font-weight:600; letter-spacing:.2px; }
+  .ai-model-sub { margin:6px 0 20px; font-size:12.5px; color:#8a8f99; line-height:1.6; }
+  .ai-prov-list { display:flex; flex-direction:column; gap:11px; }
+  .ai-prov-card { display:flex; align-items:center; gap:10px; min-height:58px; padding:0 16px; background:#fff; border:1px solid #e6e3dc; border-radius:14px; box-shadow:0 1px 2px rgba(31,35,41,.04); transition:border-color .15s,box-shadow .15s; }
+  .ai-prov-card:hover { border-color:#d5d1c8; box-shadow:0 2px 8px rgba(31,35,41,.06); }
+  .ai-prov-name { font-size:14.5px; font-weight:600; color:#1f2329; letter-spacing:.1px; white-space:nowrap; }
+  .ai-prov-id { margin-left:2px; font-size:11px; color:#8a8f99; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ai-prov-tag { display:inline-flex; align-items:center; height:20px; padding:0 6px; border:1px solid #ddd9d1; border-radius:5px; background:#faf9f6; color:#7a808a; font-size:10.5px; white-space:nowrap; }
+  .ai-prov-status { display:inline-flex; align-items:center; gap:5px; font-size:11.5px; white-space:nowrap; }
+  .ai-prov-status.ok { color:#16803c; }
+  .ai-prov-status.err { color:#d8382f; }
+  .ai-prov-dot { width:7px; height:7px; flex:0 0 7px; border-radius:50%; background:#2db35e; box-shadow:0 0 0 2px rgba(45,179,94,.12); }
+  .ai-prov-dot.err { background:#e5484d; box-shadow:0 0 0 2px rgba(229,72,77,.12); }
+  .ai-prov-acts { margin-left:auto; display:flex; align-items:center; gap:8px; flex:0 0 auto; }
+  .ai-mini-btn { appearance:none; cursor:pointer; height:30px; padding:0 14px; border:1px solid #d9d5cd; border-radius:8px; background:#fff; color:#2c3037; font-family:inherit; font-size:12px; line-height:28px; transition:.15s; }
+  .ai-mini-btn:hover { border-color:#a9a49a; background:#faf9f7; }
+  .ai-mini-del { appearance:none; cursor:pointer; border:none; background:transparent; padding:4px 6px; color:#d8382f; font-family:inherit; font-size:12px; }
+  .ai-mini-del:hover { text-decoration:underline; }
+  .ai-prov-add { display:flex; align-items:center; justify-content:center; gap:6px; width:100%; height:48px; margin-top:14px; appearance:none; cursor:pointer; border:1px dashed #c9c4ba; border-radius:12px; background:rgba(255,255,255,.55); color:#2c3037; font-family:inherit; font-size:13px; transition:.15s; }
+  .ai-prov-add:hover { border-color:#8f8a80; background:#fff; }
+  .ai-prov-add .plus { font-size:15px; line-height:1; font-weight:400; }
+  .ai-prov-empty { padding:20px; text-align:center; font-size:12px; color:#8a8f99; border:1px dashed #d5d1c8; border-radius:12px; background:#fff; }
+  .ai-prov-mask { position:fixed; inset:0; z-index:70; display:none; align-items:center; justify-content:center; padding:24px; background:rgba(20,22,26,.42); }
+  .ai-prov-mask.show { display:flex; }
+  .ai-prov-dialog { width:min(602px,100%); max-height:92vh; display:flex; flex-direction:column; overflow:hidden; background:#fff; border:1px solid #ebe9e4; border-radius:16px; box-shadow:0 24px 70px rgba(15,20,30,.28); color:#1f2329; animation:aimIn .16s ease; }
+  @keyframes aimIn { from { opacity:0; transform:translateY(8px) scale(.985); } to { opacity:1; transform:none; } }
+  .ai-prov-scroll { flex:1 1 auto; min-height:0; overflow-y:auto; padding:22px 24px 20px; }
+  .ai-prov-head { display:flex; align-items:center; flex-wrap:wrap; gap:6px 8px; margin-bottom:16px; }
+  .ai-prov-head h4 { font-size:15px; font-weight:700; color:#1f2329; margin:0; }
+  .ai-prov-head .ai-prov-id { margin-left:0; }
+  .ai-prov-head .ai-prov-status { margin-left:4px; }
+  .ai-field { margin-bottom:14px; }
+  .ai-field:last-child { margin-bottom:0; }
+  .ai-label { display:flex; align-items:center; gap:5px; margin-bottom:6px; font-size:12.5px; color:#4e5969; }
+  .ai-help { display:inline-flex; align-items:center; justify-content:center; width:14px; height:14px; border:1px solid #c9cdd4; border-radius:50%; color:#86909c; font-size:9.5px; cursor:help; }
+  .ai-input, .ai-select { width:100%; height:38px; padding:0 11px; border:1px solid #d5d8de; border-radius:8px; background:#fff; color:#1f2329; font-family:inherit; font-size:12.5px; outline:none; transition:border-color .15s,box-shadow .15s; }
+  .ai-input::placeholder { color:#a2a8b3; }
+  .ai-input:focus, .ai-select:focus { border-color:#7b8494; box-shadow:0 0 0 3px rgba(80,90,110,.10); }
+  .ai-warn { margin-top:6px; font-size:11.5px; line-height:1.6; color:#b26a00; }
+  .ai-hint { margin-top:6px; font-size:11.5px; line-height:1.6; color:#8a8f99; }
+  .ai-divider { height:1px; margin:16px 0; background:#e9e7e2; }
+  .ai-sec-head { display:flex; align-items:center; gap:5px; padding:0; margin:0 0 10px; border:none; background:transparent; color:#1f2329; font-family:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+  .ai-sec-head svg { width:12px; height:12px; transition:transform .15s; color:#4e5969; }
+  .ai-sec.collapsed .ai-sec-head { margin-bottom:0; }
+  .ai-sec.collapsed .ai-sec-head svg { transform:rotate(-90deg); }
+  .ai-sec.collapsed .ai-sec-body { display:none; }
+  .ai-models { display:flex; flex-direction:column; gap:10px; }
+  .ai-model-item { border:1px solid #dfe2e7; border-radius:10px; background:#fff; overflow:hidden; }
+  .ai-model-row { display:flex; align-items:center; gap:8px; min-height:48px; padding:0 10px 0 14px; }
+  .ai-model-main { flex:1; min-width:0; display:flex; align-items:baseline; gap:10px; white-space:nowrap; overflow:hidden; }
+  .ai-model-id { font-size:12.5px; font-weight:500; color:#1f2329; overflow:hidden; text-overflow:ellipsis; }
+  .ai-model-name { font-size:11.5px; color:#7b818c; overflow:hidden; text-overflow:ellipsis; }
+  .ai-model-chev { display:inline-flex; align-items:center; justify-content:center; width:26px; height:28px; border:none; background:transparent; color:#6b7280; cursor:pointer; border-radius:6px; }
+  .ai-model-chev:hover { background:#f4f3f0; color:#1f2329; }
+  .ai-model-chev svg { width:12px; height:12px; transition:transform .15s; }
+  .ai-model-item.editing .ai-model-chev svg { transform:rotate(90deg); }
+  .ai-model-trash { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border:none; background:transparent; color:#6b7280; cursor:pointer; border-radius:6px; }
+  .ai-model-trash:hover { background:#fdecea; color:#d8382f; }
+  .ai-model-trash svg { width:14px; height:14px; }
+  .ai-model-edit { padding:2px 14px 12px; border-top:1px dashed #ebe9e4; background:#fbfbfa; }
+  .ai-model-edit-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding-top:10px; }
+  .ai-model-edit label { display:flex; flex-direction:column; gap:4px; font-size:10.5px; color:#8a8f99; }
+  .ai-model-edit input { height:32px; padding:0 9px; border:1px solid #d5d8de; border-radius:7px; font-family:inherit; font-size:12px; color:#1f2329; outline:none; background:#fff; }
+  .ai-model-edit input:focus { border-color:#7b8494; }
+  .ai-model-edit-foot { display:flex; justify-content:flex-end; margin-top:8px; }
+  .ai-model-done { height:28px; padding:0 12px; border:1px solid #d5d8de; border-radius:7px; background:#fff; color:#2c3037; font-family:inherit; font-size:11.5px; cursor:pointer; }
+  .ai-model-done:hover { border-color:#9aa0aa; }
+  .ai-add-model { display:inline-flex; align-items:center; gap:5px; height:34px; margin-top:12px; padding:0 12px; border:1px solid #d5d8de; border-radius:8px; background:#fff; color:#2c3037; font-family:inherit; font-size:12px; cursor:pointer; transition:.15s; }
+  .ai-add-model:hover { border-color:#9aa0aa; background:#faf9f7; }
+  .ai-add-model svg { width:12px; height:12px; }
+  .ai-prov-foot { flex:0 0 auto; display:flex; justify-content:flex-end; gap:10px; padding:14px 24px; border-top:1px solid #e9e7e2; background:#fff; }
+  .ai-btn { min-width:62px; height:36px; padding:0 18px; border-radius:8px; font-family:inherit; font-size:12.5px; font-weight:600; cursor:pointer; transition:.15s; }
+  .ai-btn-cancel { border:1px solid #d5d8de; background:#fff; color:#2c3037; }
+  .ai-btn-cancel:hover { border-color:#9aa0aa; background:#faf9f7; }
+  .ai-btn-save { border:1px solid #17191d; background:#17191d; color:#fff; }
+  .ai-btn-save:hover { background:#2a2d33; border-color:#2a2d33; }
+  @media (max-width:700px) {
+    .ai-model-sheet { padding:20px 16px 22px; }
+    .ai-prov-card { flex-wrap:wrap; padding:10px 12px; gap:6px 8px; }
+    .ai-prov-name { white-space:normal; }
+    .ai-model-edit-row { grid-template-columns:1fr; }
+  }
 </style>
 </head>
 <body>
@@ -269,30 +355,15 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
 
   <!-- 07 AI 配置 -->
   <section class="mod" id="m9">
-    <div class="mod-head"><h2>AI 服务商配置</h2><span class="sub">问答与分析范围对齐账号权限，由后端校验</span></div>
-    <div class="panel"><h3>服务商与 API 接入<span class="act"><button class="btn" id="aiProvAdd" style="padding:4px 12px;font-size:11px">新增服务商</button></span></h3>
-      <table><thead><tr><th>服务商</th><th>API 地址</th><th>认证方式</th><th>密钥</th><th>可用模型</th><th>连接状态</th><th>限流</th><th>操作</th></tr></thead><tbody id="aiProvBody"></tbody></table>
-      <div id="aiProvForm" style="display:none;margin-top:10px;border-top:1px dashed #d8dfe8;padding-top:10px">
-        <table><tbody>
-          <tr><td style="width:90px">服务商名称</td><td><input class="inp" id="pfName" style="width:200px"></td><td style="width:80px">API 地址</td><td><input class="inp" id="pfUrl" style="width:300px" placeholder="https://api.example.com/v1"></td></tr>
-          <tr><td>认证方式</td><td><select class="inp" id="pfAuth" style="width:150px"><option>Bearer Token</option><option>API Key Header</option></select></td><td>API 密钥</td><td><input class="inp" id="pfKey" type="password" style="width:300px" placeholder="新服务商必填；编辑时留空保持不变，后端加密存储"></td></tr>
-          <tr><td>可用模型</td><td><input class="inp" id="pfModels" style="width:300px" placeholder="逗号分隔，如 deepseek-chat,deepseek-reasoner"></td><td>调用区域</td><td><select class="inp" id="pfRegion" style="width:150px"><option>国内</option><option>国际</option></select></td></tr>
-          <tr><td>超时（毫秒）</td><td><input class="inp" id="pfTimeout" style="width:120px" value="60000"></td><td>限流（次/分钟）</td><td><input class="inp" id="pfLimit" style="width:120px" value="60"></td></tr>
-        </tbody></table>
-        <div style="margin-top:8px"><button class="btn" id="pfSave" style="padding:4px 12px;font-size:11px">保存并写入审计</button> <button class="btn" id="pfCancel" style="padding:4px 12px;font-size:11px;background:#eef1f5;color:#3a4456">取消</button></div>
+    <div class="mod-head"><h2>AI 服务商配置</h2><span class="sub">管理模型提供商连接与 API 密钥，密钥脱敏保存</span></div>
+    <div class="ai-model-page">
+      <div class="ai-model-sheet">
+        <h3>模型</h3>
+        <p class="ai-model-sub">填入各提供商的 API 密钥即可使用其模型。</p>
+        <div class="ai-prov-list" id="aiProvList"></div>
+        <button type="button" class="ai-prov-add" id="aiProvAdd"><span class="plus">＋</span> 添加模型提供商</button>
       </div>
     </div>
-    <div class="grid2">
-      <div class="panel"><h3>模型与路由</h3><table><thead><tr><th>配置项</th><th>当前值</th><th>操作</th></tr></thead><tbody id="aiCfgBody"></tbody></table></div>
-      <div class="panel"><h3>执行守则</h3><ul class="tl">
-        <li>回答限定在账号权限范围内的数据与指标口径<small>越权数据不进入问答上下文</small></li>
-        <li>数字与结论逐条回链来源页面与指标口径<small>无来源支撑的结论不输出</small></li>
-        <li>结论供经营参考，重大事项以人工复核为准<small>预警处置与资金动作不自动执行</small></li>
-        <li>问答记录与引用数据纳入审计留痕<small>按账号与时间可回查</small></li>
-        <li>模型与路由变更需审批后生效<small>生效后写入版本与审计</small></li>
-      </ul></div>
-    </div>
-    <div class="panel"><h3>分析范围</h3><table><thead><tr><th>页面</th><th>纳入问答</th><th>纳入日报分析</th><th>数据权限</th></tr></thead><tbody id="aiScopeBody"></tbody></table></div>
   </section>
 
   <!-- 08 报告管理 -->
@@ -348,6 +419,53 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
 </main>
 
 <div class="mask" id="mask"><div class="modal"><h4><span id="mTitle"></span><span class="x" data-close>✕</span></h4><div class="fgrid" id="mBody"></div><div class="mfoot"><button class="btn ghost" data-close>取消</button><button class="btn" id="mSave">保存</button></div></div></div>
+<div class="ai-prov-mask" id="aiProvModal" aria-hidden="true">
+  <div class="ai-prov-dialog" role="dialog" aria-modal="true" aria-labelledby="aiProvTitle">
+    <div class="ai-prov-scroll">
+      <div class="ai-prov-head">
+        <h4 id="aiProvTitle"></h4>
+        <span class="ai-prov-id" id="aiProvSub"></span>
+        <span class="ai-prov-status" id="aiProvStatus"><i class="ai-prov-dot"></i><span id="aiProvStatusText"></span></span>
+      </div>
+      <div class="ai-field" id="aiProvNameField" style="display:none">
+        <label class="ai-label" for="aiProvNameInput">服务商名称</label>
+        <input class="ai-input" id="aiProvNameInput" type="text" placeholder="例如：OpenAI、通义千问" autocomplete="off">
+      </div>
+      <div class="ai-field">
+        <label class="ai-label" for="aiKeyInput">API 密钥 <span class="ai-help" title="密钥仅用于后端调用模型，页面不回显完整密钥">?</span></label>
+        <input class="ai-input" id="aiKeyInput" type="password" autocomplete="new-password" spellcheck="false">
+        <div class="ai-warn" id="aiKeyWarn"></div>
+      </div>
+      <div class="ai-divider"></div>
+      <div class="ai-sec" id="aiModelsSec">
+        <button type="button" class="ai-sec-head" id="aiModelsToggle" aria-expanded="true"><span>模型</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.25 6 7.75l3.5-3.5"/></svg></button>
+        <div class="ai-sec-body">
+          <div class="ai-models" id="aiModelList"></div>
+          <button type="button" class="ai-add-model" id="aiAddModel"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 1.5v9M1.5 6h9"/></svg> 添加模型</button>
+        </div>
+      </div>
+      <div class="ai-divider"></div>
+      <div class="ai-sec" id="aiAdvSec">
+        <button type="button" class="ai-sec-head" id="aiAdvToggle" aria-expanded="true"><span>高级设置</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.25 6 7.75l3.5-3.5"/></svg></button>
+        <div class="ai-sec-body">
+          <div class="ai-field">
+            <label class="ai-label" for="aiUrlInput">API 地址</label>
+            <input class="ai-input" id="aiUrlInput" type="text" autocomplete="off" spellcheck="false">
+            <div class="ai-hint" id="aiUrlHint"></div>
+          </div>
+          <div class="ai-field">
+            <label class="ai-label" for="aiRetrySelect">重试策略</label>
+            <select class="ai-select" id="aiRetrySelect"><option value="default">默认（仅临时错误）</option><option value="none">不重试</option><option value="always">总是重试</option></select>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ai-prov-foot">
+      <button type="button" class="ai-btn ai-btn-cancel" id="aiProvCancel">取消</button>
+      <button type="button" class="ai-btn ai-btn-save" id="aiProvSave">保存</button>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -816,10 +934,12 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
   }
   function renderAI() {
     renderAIProv();
-    document.getElementById('aiCfgBody').innerHTML = AI_CFG.map(function (c, i) {
+    var cfgBody = document.getElementById('aiCfgBody');
+    if (cfgBody) cfgBody.innerHTML = AI_CFG.map(function (c, i) {
       return '<tr><td>' + c.item + '</td><td>' + c.val + '</td><td><span class="row-act" data-aicfg="' + i + '">编辑</span></td></tr>';
     }).join('');
-    document.getElementById('aiScopeBody').innerHTML = AI_SCOPE.map(function (s, i) {
+    var scopeBody = document.getElementById('aiScopeBody');
+    if (scopeBody) scopeBody.innerHTML = AI_SCOPE.map(function (s, i) {
       function sw(key, lab) { return '<label class="switch"><input type="checkbox" data-ai="' + i + '" data-key="' + key + '"' + (s[key] ? ' checked' : '') + '><i></i></label>'; }
       return '<tr><td>' + s.page + '</td><td>' + sw('qa') + '</td><td>' + sw('daily') + '</td><td class="mini">' + s.perm + '</td></tr>';
     }).join('');
@@ -924,80 +1044,243 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
   }
 
   var AIPROV = [
-    { name: 'DeepSeek', url: 'https://api.deepseek.com/v1', auth: 'Bearer Token', key: 'sk-****9d2a', models: 'deepseek-chat、deepseek-reasoner', region: '国内', st: 1, ms: 462, limit: 60 },
-    { name: '通义千问', url: 'https://dashscope.aliyuncs.com/compatible-mode/v1', auth: 'Bearer Token', key: 'sk-****e58c', models: 'qwen-max、qwen-plus', region: '国内', st: 1, ms: 538, limit: 60 },
-    { name: '智谱 GLM', url: 'https://open.bigmodel.cn/api/paas/v4', auth: 'Bearer Token', key: 'key-****f0b7', models: 'glm-4-plus、glm-4-flash', region: '国内', st: 2, ms: 0, limit: 30 },
-    { name: '本地兼容中转', url: 'http://10.0.8.66:8000/v1', auth: 'API Key Header', key: 'sk-****11c4', models: 'qwen2.5-72b-instruct', region: '国内', st: 0, ms: 0, limit: 120 }
+    { id: 'deepseek-account', name: 'DeepSeek 账号', sub: '', kind: 'account', status: 'ok', statusText: '已登录', custom: false, editable: false, deletable: false, configured: true },
+    { id: 'deepseek-official', name: 'DeepSeek API', sub: 'deepseek-official', kind: 'api', status: 'err', statusText: '未配置 API 密钥', custom: false, editable: true, deletable: false, configured: false, maskedKey: '', envKey: 'DEEPSEEK_API_KEY', url: '', urlPlaceholder: 'https://api.deepseek.com/anthropic（默认使用环境 DEEPSEEK_BASE_URL）', urlHint: '请填写兼容 Anthropic Messages 协议的 API 地址。', retry: 'default', models: [{ id: 'deepseek-flash', name: 'DeepSeek-V4.1-Flash' }, { id: 'deepseek-v4-pro', name: 'DeepSeek-V4-Pro' }] },
+    { id: 'tokenbank', name: 'TokenBank', sub: '', kind: 'api', status: 'ok', statusText: '', custom: true, editable: true, deletable: true, configured: true, maskedKey: 'sk-****7c1e', envKey: 'TOKENBANK_API_KEY', url: 'https://api.tokenbank.cn/v1', urlPlaceholder: 'https://api.tokenbank.cn/v1', urlHint: '请填写兼容所选协议的 API 地址。', retry: 'default', models: [{ id: 'gpt-5', name: 'GPT-5' }, { id: 'claude-sonnet-4', name: 'Claude Sonnet 4' }] },
+    { id: 'workbuddy', name: 'WorkBuddy', sub: '', kind: 'api', status: '', statusText: '', custom: false, editable: true, deletable: false, configured: true, maskedKey: 'sk-****3f8a', envKey: 'WORKBUDDY_API_KEY', url: 'https://api.workbuddy.cn/v1', urlPlaceholder: 'https://api.workbuddy.cn/v1', urlHint: '请填写兼容所选协议的 API 地址。', retry: 'default', models: [{ id: 'workbuddy-pro', name: 'WorkBuddy Pro' }] },
+    { id: 'workbuddy-global', name: 'WorkBuddy Global', sub: '', kind: 'api', status: '', statusText: '', custom: false, editable: true, deletable: false, configured: true, maskedKey: 'sk-****9b21', envKey: 'WORKBUDDY_GLOBAL_API_KEY', url: 'https://api.workbuddy.ai/v1', urlPlaceholder: 'https://api.workbuddy.ai/v1', urlHint: '请填写兼容所选协议的 API 地址。', retry: 'default', models: [{ id: 'workbuddy-global-pro', name: 'WorkBuddy Global Pro' }] }
   ];
-  var provEdit = -1;
+  var aiProvModalState = null;
   function nowT() { var d = new Date(); var z = function (x) { return (x < 10 ? '0' : '') + x; }; return z(d.getMonth() + 1) + '-' + z(d.getDate()) + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()); }
-  function maskKey(k) { return k.slice(0, 3) + '****' + k.slice(-4); }
+  function maskKey(k) { k = String(k || ''); if (k.length <= 8) return k.slice(0, 2) + '****'; return k.slice(0, 3) + '****' + k.slice(-4); }
+
   function renderAIProv() {
-    document.getElementById('aiProvBody').innerHTML = AIPROV.map(function (p, i) {
-      var st = p.st === 1 ? '<span class="pill" style="background:#e8f7ee;color:#2ea121">连接正常 ' + p.ms + 'ms</span>' : p.st === 2 ? '<span class="pill" style="background:#eef4ff;color:#2563eb">待验证</span>' : '<span class="pill" style="background:#f2f4f7;color:#8a94a6">已停用</span>';
-      return '<tr><td><b>' + p.name + '</b></td><td class="mini">' + p.url + '</td><td>' + p.auth + '</td><td>' + p.key + '</td><td class="mini">' + p.models + '</td><td>' + st + '</td><td>' + p.limit + ' 次/分</td><td><button class="btn" data-aitest="' + i + '" style="padding:3px 10px;font-size:11px">测试连接</button> <button class="btn" data-aiedit="' + i + '" style="padding:3px 10px;font-size:11px;background:#eef1f5;color:#3a4456">编辑</button> <button class="btn" data-aitoggle="' + i + '" style="padding:3px 10px;font-size:11px;background:#eef1f5;color:#3a4456">' + (p.st === 0 ? '启用' : '停用') + '</button></td></tr>';
+    var box = document.getElementById('aiProvList');
+    if (!box) return;
+    if (!AIPROV.length) { box.innerHTML = '<div class="ai-prov-empty">还没有模型提供商，点击下方按钮添加。</div>'; return; }
+    box.innerHTML = AIPROV.map(function (p, i) {
+      var tags = p.custom ? '<span class="ai-prov-tag">自定义</span>' : '';
+      var sub = p.sub ? '<span class="ai-prov-id">' + esc(p.sub) + '</span>' : '';
+      var status = '';
+      if (p.status) status = '<span class="ai-prov-status ' + (p.status === 'err' ? 'err' : 'ok') + '"><i class="ai-prov-dot' + (p.status === 'err' ? ' err' : '') + '"></i>' + (p.statusText ? '<span>' + esc(p.statusText) + '</span>' : '') + '</span>';
+      var acts = '';
+      if (p.editable !== false) acts += '<button type="button" class="ai-mini-btn" data-ai-edit="' + i + '">编辑</button>';
+      if (p.deletable) acts += '<button type="button" class="ai-mini-del" data-ai-delete="' + i + '">删除</button>';
+      return '<div class="ai-prov-card" data-ai-prov="' + esc(p.id) + '"><span class="ai-prov-name">' + esc(p.name) + '</span>' + tags + sub + status + '<span class="ai-prov-acts">' + acts + '</span></div>';
     }).join('');
   }
-  function openProvForm(i) {
-    provEdit = i;
-    var p = i >= 0 ? AIPROV[i] : { name: '', url: '', auth: 'Bearer Token', models: '', region: '国内' };
-    document.getElementById('pfName').value = p.name;
-    document.getElementById('pfUrl').value = p.url;
-    document.getElementById('pfAuth').value = p.auth;
-    document.getElementById('pfKey').value = '';
-    document.getElementById('pfKey').placeholder = i >= 0 ? '已配置（' + p.key + '）；留空保持不变' : '新服务商必填，保存后脱敏展示';
-    document.getElementById('pfModels').value = p.models;
-    document.getElementById('pfRegion').value = p.region;
-    document.getElementById('aiProvForm').style.display = '';
-  }
-  function saveProv() {
-    var name = document.getElementById('pfName').value.trim();
-    var url = document.getElementById('pfUrl').value.trim();
-    var key = document.getElementById('pfKey').value.trim();
-    var models = document.getElementById('pfModels').value.trim().replace(/\s*,\s*/g, '、');
-    if (!name) { toast('服务商名称不能为空'); return; }
-    if (!/^https?:\/\//.test(url)) { toast('API 地址需以 http 或 https 开头'); return; }
-    if (provEdit < 0 && !key) { toast('新服务商需填写 API 密钥'); return; }
-    var rec = provEdit >= 0 ? AIPROV[provEdit] : { st: 2, ms: 0 };
-    rec.name = name; rec.url = url;
-    rec.auth = document.getElementById('pfAuth').value;
-    if (key) rec.key = maskKey(key);
-    rec.models = models || '待配置';
-    rec.region = document.getElementById('pfRegion').value;
-    rec.limit = parseInt(document.getElementById('pfLimit').value, 10) || 60;
-    if (provEdit < 0) AIPROV.push(rec);
-    AUDIT.push({ t: nowT(), acct: '集团管理员', obj: 'AI 服务商 / ' + name, act: provEdit >= 0 ? '配置变更' : '新增服务商', detail: 'API 地址 ' + url + '；密钥脱敏存储' + (key ? '，已轮换' : '，未变更') });
-    renderAIProv(); renderVerAudit();
-    document.getElementById('aiProvForm').style.display = 'none';
-    toast(provEdit >= 0 ? name + ' 配置已保存，变更写入操作审计' : name + ' 已新增，保存后可执行连接测试');
-    provEdit = -1;
-  }
-  document.getElementById('aiProvBody').addEventListener('click', function (e) {
-    var t = e.target.closest('button'); if (!t) return;
-    if (t.hasAttribute('data-aitest')) {
-      var i = +t.getAttribute('data-aitest'); var p = AIPROV[i];
-      if (p.st === 0) { toast('服务已停用，先启用再测试连接'); return; }
-      p.st = 2; renderAIProv();
+
+  function aimRenderModels(focusIdx) {
+    var st = aiProvModalState; if (!st) return;
+    var listEl = document.getElementById('aiModelList');
+    var ms = st.draft.models || [];
+    if (!ms.length) {
+      listEl.innerHTML = '<div class="ai-prov-empty" style="padding:14px;">暂无模型，点击「添加模型」配置可用模型。</div>';
+    } else {
+      listEl.innerHTML = ms.map(function (m, i) {
+        var editing = st.editingModel === i;
+        var item = '<div class="ai-model-item' + (editing ? ' editing' : '') + '" data-ai-model="' + i + '">';
+        item += '<div class="ai-model-row"><div class="ai-model-main"><span class="ai-model-id">' + esc(m.id || '未命名模型') + '</span><span class="ai-model-name">' + esc(m.name || '') + '</span></div>';
+        item += '<button type="button" class="ai-model-chev" data-ai-model-toggle="' + i + '" aria-label="编辑模型 ' + esc(m.id || '') + '" aria-expanded="' + (editing ? 'true' : 'false') + '"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.25 2.5 7.75 6l-3.5 3.5"/></svg></button>';
+        item += '<button type="button" class="ai-model-trash" data-ai-model-del="' + i + '" aria-label="删除模型 ' + esc(m.id || '') + '"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M2.75 4.25h10.5M6.25 4.25V2.9c0-.36.29-.65.65-.65h2.2c.36 0 .65.29.65.65v1.35M4.1 4.25l.55 8.1c.04.52.47.9.99.9h4.72c.52 0 .95-.38.99-.9l.55-8.1M6.5 6.8v4M9.5 6.8v4"/></svg></button>';
+        item += '</div>';
+        if (editing) {
+          item += '<div class="ai-model-edit"><div class="ai-model-edit-row"><label>模型 ID<input type="text" data-ai-model-id="' + i + '" value="' + esc(m.id || '') + '" placeholder="例如：deepseek-chat" autocomplete="off"></label><label>显示名称<input type="text" data-ai-model-name="' + i + '" value="' + esc(m.name || '') + '" placeholder="例如：DeepSeek Chat" autocomplete="off"></label></div><div class="ai-model-edit-foot"><button type="button" class="ai-model-done" data-ai-model-done="' + i + '">完成</button></div></div>';
+        }
+        item += '</div>';
+        return item;
+      }).join('');
+    }
+    if (focusIdx !== undefined && focusIdx !== null && focusIdx >= 0) {
       setTimeout(function () {
-        p.st = 1; p.ms = 380 + (i * 67) % 240;
-        renderAIProv();
-        toast(p.name + ' 连接测试通过，延迟 ' + p.ms + ' 毫秒');
-        AUDIT.push({ t: nowT(), acct: '集团管理员', obj: 'AI 服务商 / ' + p.name, act: '连接测试', detail: '接口连通，延迟 ' + p.ms + 'ms；密钥脱敏校验通过' });
-        renderVerAudit();
-      }, 600);
-    } else if (t.hasAttribute('data-aiedit')) {
-      openProvForm(+t.getAttribute('data-aiedit'));
-    } else if (t.hasAttribute('data-aitoggle')) {
-      var j = +t.getAttribute('data-aitoggle'); var q = AIPROV[j];
-      q.st = q.st === 0 ? 2 : 0;
-      AUDIT.push({ t: nowT(), acct: '集团管理员', obj: 'AI 服务商 / ' + q.name, act: q.st === 0 ? '停用' : '启用', detail: '路由状态切换，变更写入操作审计' });
-      renderAIProv(); renderVerAudit();
-      toast(q.name + (q.st === 0 ? ' 已停用' : ' 已启用，待验证连接后进入路由'));
+        var inp = listEl.querySelector('[data-ai-model-id="' + focusIdx + '"]');
+        if (inp) inp.focus();
+      }, 0);
+    }
+  }
+
+  function openAIProvModal(i) {
+    var p = i >= 0 ? AIPROV[i] : null;
+    var draft = p ? JSON.parse(JSON.stringify(p)) : { id: 'custom-' + Date.now(), name: '', sub: '', kind: 'api', status: '', statusText: '', custom: true, editable: true, deletable: true, configured: false, maskedKey: '', envKey: '', url: '', urlPlaceholder: 'https://api.example.com/v1', urlHint: '请填写兼容所选协议的 API 地址。', retry: 'default', models: [] };
+    aiProvModalState = { idx: i, draft: draft, editingModel: -1 };
+    var title = document.getElementById('aiProvTitle');
+    var sub = document.getElementById('aiProvSub');
+    var stEl = document.getElementById('aiProvStatus');
+    var stTxt = document.getElementById('aiProvStatusText');
+    var nameField = document.getElementById('aiProvNameField');
+    var nameInput = document.getElementById('aiProvNameInput');
+    if (p) {
+      title.textContent = p.name;
+      sub.textContent = p.sub || ''; sub.style.display = p.sub ? '' : 'none';
+      if (p.status && p.statusText) {
+        stEl.style.display = ''; stEl.className = 'ai-prov-status ' + (p.status === 'err' ? 'err' : 'ok');
+        stEl.querySelector('.ai-prov-dot').className = 'ai-prov-dot' + (p.status === 'err' ? ' err' : '');
+        stTxt.textContent = p.statusText;
+      } else { stEl.style.display = 'none'; stTxt.textContent = ''; }
+      nameField.style.display = 'none'; nameInput.value = '';
+    } else {
+      title.textContent = '添加模型提供商';
+      sub.style.display = 'none'; sub.textContent = '';
+      stEl.style.display = 'none'; stTxt.textContent = '';
+      nameField.style.display = ''; nameInput.value = '';
+    }
+    var keyEl = document.getElementById('aiKeyInput'); keyEl.value = '';
+    var warn = document.getElementById('aiKeyWarn');
+    if (p && p.configured) {
+      keyEl.placeholder = p.maskedKey ? '已配置（' + p.maskedKey + '），留空保持不变' : '已配置，留空保持不变';
+      warn.textContent = ''; warn.style.display = 'none';
+    } else {
+      var env = (p && p.envKey) || '';
+      keyEl.placeholder = '留空使用环境认证' + (env ? '（' + env + '）' : '');
+      warn.textContent = '未检测到环境变量。请填写 API 密钥' + (env ? '，或设置环境变量 ' + env : '') + '。';
+      warn.style.display = '';
+    }
+    var urlEl = document.getElementById('aiUrlInput');
+    urlEl.value = draft.url || '';
+    urlEl.placeholder = draft.urlPlaceholder || 'https://api.example.com/v1';
+    document.getElementById('aiUrlHint').textContent = draft.urlHint || '请填写兼容所选协议的 API 地址。';
+    document.getElementById('aiRetrySelect').value = draft.retry || 'default';
+    var ms = document.getElementById('aiModelsSec'), ad = document.getElementById('aiAdvSec');
+    ms.classList.remove('collapsed'); ad.classList.remove('collapsed');
+    document.getElementById('aiModelsToggle').setAttribute('aria-expanded', 'true');
+    document.getElementById('aiAdvToggle').setAttribute('aria-expanded', 'true');
+    aimRenderModels();
+    var modal = document.getElementById('aiProvModal');
+    modal.classList.add('show'); modal.setAttribute('aria-hidden', 'false');
+    setTimeout(function () {
+      if (modal.classList.contains('show')) { if (p) keyEl.focus(); else nameInput.focus(); }
+    }, 30);
+  }
+
+  function closeAIProvModal() {
+    var modal = document.getElementById('aiProvModal'); if (!modal) return;
+    modal.classList.remove('show'); modal.setAttribute('aria-hidden', 'true');
+    var keyEl = document.getElementById('aiKeyInput'); if (keyEl) keyEl.value = '';
+    aiProvModalState = null;
+  }
+
+  function saveAIProv() {
+    var st = aiProvModalState; if (!st) return;
+    var draft = st.draft;
+    Array.prototype.forEach.call(document.querySelectorAll('#aiModelList [data-ai-model-id]'), function (inp) {
+      var idx = +inp.getAttribute('data-ai-model-id'); if (draft.models[idx]) draft.models[idx].id = inp.value;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#aiModelList [data-ai-model-name]'), function (inp) {
+      var idx = +inp.getAttribute('data-ai-model-name'); if (draft.models[idx]) draft.models[idx].name = inp.value;
+    });
+    var key = document.getElementById('aiKeyInput').value.trim();
+    var url = document.getElementById('aiUrlInput').value.trim();
+    var retry = document.getElementById('aiRetrySelect').value || 'default';
+    if (url && !/^https?:\/\//.test(url)) { toast('API 地址需以 http 或 https 开头'); document.getElementById('aiUrlInput').focus(); return; }
+    var ms = [];
+    var seen = {};
+    var rawModels = draft.models || [];
+    for (var mi = 0; mi < rawModels.length; mi++) {
+      var id = String(rawModels[mi].id || '').trim();
+      var nm = String(rawModels[mi].name || '').trim();
+      if (!id && !nm) continue;
+      if (!id) id = nm;
+      if (!nm) nm = id;
+      if (seen[id]) { toast('模型 ID 不能重复：' + id); return; }
+      seen[id] = true;
+      ms.push({ id: id, name: nm });
+    }
+    if (st.idx < 0) {
+      var nameInput = document.getElementById('aiProvNameInput');
+      var name = nameInput.value.trim();
+      if (!name) { toast('请填写服务商名称'); nameInput.focus(); return; }
+      var rec = { id: 'custom-' + Date.now(), name: name, sub: '', kind: 'api', status: key ? 'ok' : '', statusText: key ? '已配置 API 密钥' : '', custom: true, editable: true, deletable: true, configured: !!key, maskedKey: key ? maskKey(key) : '', envKey: '', url: url, urlPlaceholder: 'https://api.example.com/v1', urlHint: '请填写兼容所选协议的 API 地址。', retry: retry, models: ms };
+      AIPROV.push(rec);
+      AUDIT.unshift({ t: nowT(), acct: '集团管理员', obj: 'AI 服务商 / ' + name, act: '新增服务商', detail: 'API 地址 ' + (url || '使用默认地址') + '；模型 ' + ms.length + ' 个；' + (key ? '密钥脱敏保存' : '尚未配置 API 密钥') });
+      renderAIProv(); renderVerAudit(); closeAIProvModal();
+      toast('已添加模型提供商：' + name + (key ? '，密钥已脱敏保存' : ''));
+      return;
+    }
+    var p = AIPROV[st.idx]; if (!p) { closeAIProvModal(); return; }
+    p.url = url; p.retry = retry; p.models = ms;
+    var detail = 'API 地址 ' + (url || '使用默认地址') + '；模型 ' + ms.length + ' 个；';
+    if (key) {
+      var was = !!p.configured;
+      p.configured = true; p.maskedKey = maskKey(key);
+      if (p.status === 'err' || p.statusText) { p.status = 'ok'; p.statusText = '已配置 API 密钥'; }
+      AUDIT.unshift({ t: nowT(), acct: '集团管理员', obj: 'AI 服务商 / ' + p.name, act: was ? '密钥轮换' : '配置 API 密钥', detail: detail + '密钥脱敏保存' });
+    } else {
+      AUDIT.unshift({ t: nowT(), acct: '集团管理员', obj: 'AI 服务商 / ' + p.name, act: '配置变更', detail: detail + (p.configured ? '密钥未变更' : '尚未配置 API 密钥') });
+    }
+    renderAIProv(); renderVerAudit(); closeAIProvModal();
+    toast(p.name + (p.configured ? ' 配置已保存' + (key ? '，密钥已脱敏保存' : '') : ' 配置已保存，尚未配置 API 密钥') + '，变更写入操作审计');
+  }
+
+  function deleteAIProv(i) {
+    var p = AIPROV[i]; if (!p || !p.deletable) return;
+    AIPROV.splice(i, 1);
+    AUDIT.unshift({ t: nowT(), acct: '集团管理员', obj: 'AI 服务商 / ' + p.name, act: '删除服务商', detail: '移除模型提供商配置，密钥引用同步失效' });
+    renderAIProv(); renderVerAudit();
+    toast('已删除模型提供商：' + p.name + '，变更写入操作审计');
+  }
+
+  document.getElementById('aiProvList').addEventListener('click', function (e) {
+    var ed = e.target.closest ? e.target.closest('[data-ai-edit]') : null;
+    if (ed) { openAIProvModal(+ed.getAttribute('data-ai-edit')); return; }
+    var dl = e.target.closest ? e.target.closest('[data-ai-delete]') : null;
+    if (dl) deleteAIProv(+dl.getAttribute('data-ai-delete'));
+  });
+  document.getElementById('aiProvAdd').addEventListener('click', function () { openAIProvModal(-1); });
+  document.getElementById('aiProvCancel').addEventListener('click', closeAIProvModal);
+  document.getElementById('aiProvSave').addEventListener('click', saveAIProv);
+  document.getElementById('aiProvModal').addEventListener('click', function (e) { if (e.target === this) closeAIProvModal(); });
+  document.getElementById('aiModelsToggle').addEventListener('click', function () {
+    var sec = document.getElementById('aiModelsSec'); var col = sec.classList.toggle('collapsed');
+    this.setAttribute('aria-expanded', col ? 'false' : 'true');
+  });
+  document.getElementById('aiAdvToggle').addEventListener('click', function () {
+    var sec = document.getElementById('aiAdvSec'); var col = sec.classList.toggle('collapsed');
+    this.setAttribute('aria-expanded', col ? 'false' : 'true');
+  });
+  document.getElementById('aiKeyInput').addEventListener('input', function () {
+    var st = aiProvModalState; if (!st) return;
+    var warn = document.getElementById('aiKeyWarn');
+    if (st.draft.configured) { warn.style.display = 'none'; return; }
+    warn.style.display = this.value.trim() ? 'none' : '';
+  });
+  document.getElementById('aiAddModel').addEventListener('click', function () {
+    var st = aiProvModalState; if (!st) return;
+    if (!st.draft.models) st.draft.models = [];
+    st.draft.models.push({ id: '', name: '' });
+    st.editingModel = st.draft.models.length - 1;
+    aimRenderModels(st.editingModel);
+  });
+  document.getElementById('aiModelList').addEventListener('click', function (e) {
+    var st = aiProvModalState; if (!st) return;
+    var t = e.target.closest ? e.target.closest('button') : null; if (!t) return;
+    var i;
+    if (t.hasAttribute('data-ai-model-toggle')) {
+      i = +t.getAttribute('data-ai-model-toggle');
+      st.editingModel = st.editingModel === i ? -1 : i;
+      aimRenderModels(st.editingModel === i ? i : null);
+    } else if (t.hasAttribute('data-ai-model-del')) {
+      i = +t.getAttribute('data-ai-model-del');
+      st.draft.models.splice(i, 1);
+      if (st.editingModel === i) st.editingModel = -1;
+      else if (st.editingModel > i) st.editingModel--;
+      aimRenderModels();
+    } else if (t.hasAttribute('data-ai-model-done')) {
+      st.editingModel = -1;
+      aimRenderModels();
     }
   });
-  document.getElementById('aiProvAdd').addEventListener('click', function () { openProvForm(-1); });
-  document.getElementById('pfSave').addEventListener('click', saveProv);
-  document.getElementById('pfCancel').addEventListener('click', function () { document.getElementById('aiProvForm').style.display = 'none'; provEdit = -1; });
+  document.getElementById('aiModelList').addEventListener('input', function (e) {
+    var st = aiProvModalState; if (!st) return;
+    var t = e.target;
+    if (t.hasAttribute && t.hasAttribute('data-ai-model-id')) {
+      var i = +t.getAttribute('data-ai-model-id'); if (st.draft.models[i]) st.draft.models[i].id = t.value;
+    } else if (t.hasAttribute && t.hasAttribute('data-ai-model-name')) {
+      var j = +t.getAttribute('data-ai-model-name'); if (st.draft.models[j]) st.draft.models[j].name = t.value;
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && aiProvModalState) closeAIProvModal();
+  });
 
   function renderAll() { renderNav(); renderOv(); renderOrg(); renderSync(); renderDs(); renderPerm(); renderTpl(); renderRules(); renderGran(); renderMetricMap(); renderAI(); renderRpt(); renderDuty(); renderVerAudit(); fillTplTargets(); renderSettings(); renderFoot(); }
   function renderFoot() { var vr = document.getElementById('pubVer'); var vt = document.getElementById('pubTime'); if (vr) vr.textContent = pubVer; if (vt) vt.textContent = pubTime; }
