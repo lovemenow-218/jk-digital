@@ -554,7 +554,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
   .np-fin-tab.on { background:rgba(255,216,138,.14); border-color:rgba(255,216,138,.6); box-shadow:0 0 18px rgba(255,216,138,.12); }
   .np-fin-sec { display:none; }
   .np-fin-sec.on { display:block; }
-.np-ai { --ac:#b9a8ff; --ac-rgb:185,168,255; }
+.np-ai { --ac:#ffd88a; --ac-rgb:255,216,138; }
 .np-alerts { --ac:#ff8a98; --ac-rgb:255,138,152; }
 .np-hero { position:relative; margin-top:13px; padding:15px clamp(16px,1.35vw,24px); display:flex; align-items:center; justify-content:space-between; gap:20px; overflow:hidden; border:1px solid rgba(var(--ac-rgb),.36); border-radius:12px; background:linear-gradient(105deg,rgba(8,28,64,.97),rgba(7,23,52,.88) 62%,rgba(var(--ac-rgb),.07)); box-shadow:0 0 24px rgba(0,140,255,.12),inset 0 0 36px rgba(var(--ac-rgb),.035); }
 .np-hero::before { content:''; position:absolute; left:0; top:18px; bottom:18px; width:3px; background:var(--ac); border-radius:0 3px 3px 0; box-shadow:0 0 16px var(--ac); }
@@ -1041,10 +1041,9 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-chat-top strong { color:#e8f7ff; font-size:13px; }
 .np-chat-scroll { flex:1; min-height:0; overflow-y:auto; padding:14px 16px; display:flex; flex-direction:column; gap:11px; }
 .np-msg { max-width:92%; font-size:11.5px; line-height:1.75; }
-.np-msg.user { align-self:flex-end; max-width:76%; padding:8px 11px; border-radius:10px 2px 10px 10px; background:rgba(185,168,255,.16); border:1px solid rgba(185,168,255,.28); color:#eeeaff; }
+.np-msg.user { align-self:flex-end; max-width:76%; padding:8px 11px; border-radius:10px 2px 10px 10px; background:rgba(0,180,235,.14); border:1px solid rgba(0,229,255,.28); color:#e8f8ff; }
 .np-msg.bot { align-self:flex-start; padding:10px 12px; border-radius:2px 10px 10px 10px; border:1px solid rgba(var(--ac-rgb),.19); background:rgba(var(--ac-rgb),.055); color:#cfe7f5; }
-.np-msg.bot .author { display:flex; align-items:center; gap:6px; margin-bottom:4px; color:#bbaaff; font-size:10px; letter-spacing:.4px; font-weight:700; }
-.np-msg.bot .author i { display:inline-flex; width:17px; height:17px; border-radius:5px; align-items:center; justify-content:center; background:linear-gradient(135deg,#b9a8ff,#7469eb); color:#fff; font-size:8.5px; font-style:normal; }
+.np-msg.bot .author { display:flex; align-items:center; gap:6px; margin-bottom:4px; color:#ffd88a; font-size:10.5px; letter-spacing:.4px; font-weight:700; }
 .np-msg.bot p { margin:0 0 5px; } .np-msg.bot p:last-child { margin-bottom:0; }
 .np-msg.bot strong { color:#fff; font-weight:600; }
 .np-msg.bot .np-pill { vertical-align:1px; }
@@ -1054,8 +1053,8 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-src:hover { border-color:#d4f7ff; background:rgba(var(--ac-rgb),.14); }
 .np-chat-input { flex:0 0 auto; display:flex; align-items:center; gap:8px; padding:10px 12px; border-top:1px solid rgba(var(--ac-rgb),.17); background:rgba(4,18,41,.58); }
 .np-chat-input .np-field { flex:1; min-width:0; height:34px; }
-.np-send { appearance:none; cursor:pointer; flex:0 0 auto; height:34px; padding:0 15px; border:1px solid #b9a8ff; border-radius:6px; background:linear-gradient(135deg,#cfc4ff,#8d7cff); color:#180f42; font-family:inherit; font-size:11.5px; font-weight:700; }
-.np-send:hover { box-shadow:0 0 16px rgba(185,168,255,.35); }
+.np-send { appearance:none; cursor:pointer; flex:0 0 auto; height:34px; padding:0 15px; border:1px solid #ffe9b5; border-radius:6px; background:linear-gradient(135deg,#ffe7ad,#f0b957); color:#2b1a00; font-family:inherit; font-size:11.5px; font-weight:700; }
+.np-send:hover { box-shadow:0 0 16px rgba(255,216,138,.35); }
 .np-rule-list { display:flex; flex-direction:column; gap:8px; }
 .np-rule { display:flex; gap:8px; align-items:flex-start; padding-bottom:8px; border-bottom:1px dashed rgba(var(--ac-rgb),.13); font-size:10.6px; line-height:1.65; color:#a9c7d9; }
 .np-rule:last-child { border-bottom:0; padding-bottom:0; }
@@ -5024,7 +5023,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       s.msgs.forEach(function (m) {
         var el = document.createElement('div');
         if (m.who === 'user') { el.className = 'np-msg user'; el.textContent = m.text; }
-        else { el.className = 'np-msg bot'; el.innerHTML = '<div class="author"><i>AI</i>' + m.name + (m.ref ? ' <span class="np-pill" style="font-size:8.5px;margin-left:3px">参考</span>' : '') + '</div>' + m.html; }
+        else { el.className = 'np-msg bot'; el.innerHTML = '<div class="author">' + m.name + (m.ref ? ' <span class="np-pill" style="font-size:8.5px;margin-left:3px">参考</span>' : '') + '</div>' + m.html; }
         chatWrap.appendChild(el);
       });
       chatWrap.scrollTop = chatWrap.scrollHeight;
