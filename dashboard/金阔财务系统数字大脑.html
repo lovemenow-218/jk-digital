@@ -1006,7 +1006,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-quick-row { display:flex; justify-content:flex-start; align-items:center; gap:8px; flex-wrap:nowrap; padding:9px 14px 2px; overflow-x:auto; scrollbar-width:thin; }
 .np-quick-chip { flex:0 0 auto; white-space:nowrap; appearance:none; cursor:pointer; border:1px solid rgba(var(--ac-rgb),.32); background:rgba(var(--ac-rgb),.05); color:#d8ecff; border-radius:14px; padding:5px 12px; font-family:inherit; font-size:11.5px; line-height:1.5; transition:.16s; }
 .np-quick-chip:hover { border-color:var(--ac); background:rgba(var(--ac-rgb),.12); color:#f0fbff; }
-.np-ai-welcome { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; min-height:calc(100vh - 320px); padding:36px 20px 24px; text-align:center; }
+.np-ai-welcome { flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; height:calc(100vh - clamp(54px, 6.8vh, 72px) - 36px); min-height:0; padding:24px 20px; text-align:center; border:1px solid rgba(var(--ac-rgb),.21); border-radius:10px; background:linear-gradient(155deg,rgba(8,27,60,.95),rgba(6,20,44,.92)); box-shadow:0 0 18px rgba(0,140,255,.09),inset 0 0 24px rgba(var(--ac-rgb),.022); overflow:hidden; }
 .np-ai-brand { font-size:26px; font-weight:600; color:#eaf7ff; letter-spacing:3px; }
 .np-ai-sub { max-width:560px; color:#8fb3d4; font-size:12px; line-height:1.7; margin:0; }
 .np-ai-hero { width:min(680px,100%); display:flex; flex-direction:column; gap:12px; text-align:left; }
@@ -1020,12 +1020,6 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-chat > .np-ai-gen-note { flex:0 0 auto; padding:0 12px 9px; background:rgba(4,18,41,.58); }
 .np-emp-select { appearance:none; -webkit-appearance:none; cursor:pointer; border:1px solid rgba(0,229,255,.32); background:rgba(0,229,255,.05); color:#d8ecff; border-radius:10px; padding:6px 8px; font-family:inherit; font-size:11.5px; flex:0 0 auto; }
 .np-chat-input .np-emp-select { padding:5px 6px; }
-.np-ai-recent { width:min(680px,100%); display:flex; flex-direction:column; gap:6px; text-align:left; }
-.np-ai-recent-title { color:#7da4c1; font-size:10.5px; letter-spacing:.4px; }
-.np-ai-recent-item { cursor:pointer; border:1px solid rgba(var(--ac-rgb),.18); background:rgba(var(--ac-rgb),.04); color:#cfe6f7; border-radius:10px; padding:8px 12px; font-size:12px; font-family:inherit; display:flex; justify-content:space-between; align-items:center; gap:10px; text-align:left; }
-.np-ai-recent-item:hover { border-color:rgba(var(--ac-rgb),.45); }
-.np-ai-recent-item .t { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.np-ai-recent-item .m { color:#7da4c1; font-size:10px; flex:0 0 auto; }
 .np-ai-work { display:flex; gap:12px; margin-top:11px; align-items:stretch; }
 .np-ai-work .np-chat { flex:1; min-width:0; max-height:none; height:calc(100vh - clamp(54px, 6.8vh, 72px) - 36px); min-height:0; }
 .np-ai-side { flex:0 0 232px; display:flex; flex-direction:column; gap:9px; min-width:0; }
@@ -4997,20 +4991,18 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       return arr.map(function (s) { return '<button type="button" class="np-ai-session-item' + (AI_STATE.cur && AI_STATE.cur.id === s.id ? ' active' : '') + '" data-sid="' + s.id + '"><span class="t">' + esc(s.title) + '</span><span class="m">' + AI_CONFIG.employees[s.emp].name + ' ' + s.msgs.length + ' 条消息</span></button>'; }).join('');
     }
     function welcomeHTML() {
-      var recents = AI_STATE.sessions.filter(function (s) { return s.msgs.length; }).slice(-3).reverse();
-      var recentHTML = recents.length ? '<div class="np-ai-recent"><div class="np-ai-recent-title">最近对话</div>' + recents.map(function (s) { return '<button type="button" class="np-ai-recent-item" data-sid="' + s.id + '"><span class="t">' + esc(s.title) + '</span><span class="m">' + AI_CONFIG.employees[s.emp].name + '</span></button>'; }).join('') + '</div>' : '';
-      return '<div class="np-ai-welcome"><div class="np-ai-brand">金阔助手</div><p class="np-ai-sub">用自然语言找数、拆解和总结；每个数字回到指标、期间与来源，结论供经营参考。选择 AI 员工后直接提问，或点击输入框上方的快捷指令。</p><div class="np-ai-hero">' + chipsHTML(AI_STATE.emp) + '<div class="np-ai-input-row"><input id="aiInput" class="np-ai-input" type="text" placeholder="输入问题，例如：哪些酒吧利润率低于目标？" autocomplete="off" aria-label="向金阔助手提问"><div class="np-ai-tools">' + empSelectHTML(AI_STATE.emp) + '<button type="button" class="np-send" id="aiSend">发送</button></div></div><div class="np-ai-gen-note">内容由AI生成，请仔细甄别</div></div>' + recentHTML + '</div>';
+      return '<section class="np-ai-welcome" aria-label="金阔助手新对话"><div class="np-ai-brand">金阔助手</div><p class="np-ai-sub">用自然语言找数、拆解和总结；每个数字回到指标、期间与来源，结论供经营参考。选择 AI 员工后直接提问，或点击输入框上方的快捷指令。</p><div class="np-ai-hero">' + chipsHTML(AI_STATE.emp) + '<div class="np-ai-input-row"><input id="aiInput" class="np-ai-input" type="text" placeholder="输入问题，例如：哪些酒吧利润率低于目标？" autocomplete="off" aria-label="向金阔助手提问"><div class="np-ai-tools">' + empSelectHTML(AI_STATE.emp) + '<button type="button" class="np-send" id="aiSend">发送</button></div></div><div class="np-ai-gen-note">内容由AI生成，请仔细甄别</div></div></section>';
     }
     function chatHTML() {
       var emp = AI_STATE.cur ? AI_STATE.cur.emp : AI_STATE.emp;
-      return sidebarHTML('') + '<section class="np-card np-chat"><div class="np-chat-top"><strong>金阔助手</strong></div><div class="np-chat-scroll" id="aiChat"></div>' + chipsHTML(emp) + inputRowHTML(emp) + '<div class="np-ai-gen-note">内容由AI生成，请仔细甄别</div></section>';
+      return '<section class="np-card np-chat"><div class="np-chat-top"><strong>金阔助手</strong></div><div class="np-chat-scroll" id="aiChat"></div>' + chipsHTML(emp) + inputRowHTML(emp) + '<div class="np-ai-gen-note">内容由AI生成，请仔细甄别</div></section>';
     }
     function sidebarHTML(filter) {
       return '<aside class="np-ai-side"><button type="button" class="np-ai-new" id="aiNew">开启新对话</button><input id="aiSearch" class="np-field np-ai-search" type="text" placeholder="搜索历史记录" aria-label="搜索历史记录"><div class="np-ai-sessions" id="aiSessionList">' + sessionListInner(filter) + '</div></aside>';
     }
     function renderView() {
       root.innerHTML = '<div class="np-wrap np np-ai">' + hero('集团入口 03 / 有来源的经营分析', '金阔助手', '用自然语言找数、拆解和总结；每个数字回到指标、期间与来源，结论供经营参考。') +
-        (AI_STATE.cur ? '<div class="np-ai-work">' + chatHTML() + '</div>' : welcomeHTML()) + '</div>';
+        '<div class="np-ai-work">' + sidebarHTML('') + (AI_STATE.cur ? chatHTML() : welcomeHTML()) + '</div></div>';
       bind();
       renderMsgs();
     }
