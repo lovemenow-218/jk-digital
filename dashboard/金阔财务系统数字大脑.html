@@ -504,6 +504,9 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .risk-count.clickable { cursor:pointer; transition:border-color .18s,background .18s,box-shadow .18s; }
 .risk-count.clickable:hover { border-color:rgba(0,229,255,.5); background:rgba(0,229,255,.12); }
 .risk-count.active { border-color:#00e5ff; background:rgba(0,229,255,.16); box-shadow:0 0 10px rgba(0,229,255,.28); }
+.risk-rule-link { margin-left:auto; flex:0 0 auto; cursor:pointer; font-family:inherit; font-size:10px; font-weight:600; letter-spacing:0; line-height:1; padding:4px 8px; border-radius:10px; border:1px dashed rgba(255,216,138,.42); background:rgba(255,216,138,.06); color:#ffd88a; white-space:nowrap; transition:border-color .18s,background .18s,box-shadow .18s; }
+.risk-rule-link b { font-weight:700; color:#ffe9b5; margin-left:2px; font-variant-numeric:tabular-nums; }
+.risk-rule-link:hover, .risk-rule-link.active { border-color:#ffd88a; background:rgba(255,216,138,.15); box-shadow:0 0 8px rgba(255,216,138,.22); }
 .risk-alert-list .alert-item:first-child { margin-top:0; }
 .np-store-tr { cursor:pointer; }
 .np-store-tr:hover td { background:rgba(var(--ac-rgb,0,229,255),.10); }
@@ -1549,11 +1552,11 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 
     <section class="col" id="midCol">
       <div class="kpi-strip">
-        <div class="kpi"><span>总营业额</span><b id="kpiRev">--</b></div>
+        <div class="kpi"><span>营业收入</span><b id="kpiRev">--</b></div>
         <div class="kpi"><span>经营利润</span><b id="kpiProfit">--</b></div>
         <div class="kpi"><span>门店总数</span><b id="kpiStores">--</b></div>
-        <div class="kpi"><span>经营中门店</span><b class="blue" id="kpiActive">--</b></div>
-        <div class="kpi"><span>预算完成率</span><b class="blue">78.6%</b></div>
+        <div class="kpi"><span>现金流</span><b class="blue" id="kpiCash">--</b></div>
+        <div class="kpi"><span>收入目标达成</span><b class="blue" id="kpiGoal">--</b></div>
       </div>
       <div class="map-window" id="mapFrame">
         <div class="map-bg"></div>
@@ -1589,14 +1592,14 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 
     <section class="col" id="rightCol">
       <div class="risk-block panel">
-        <h3>财务经营预警</h3>
+        <h3>财务经营预警<button type="button" class="risk-rule-link" id="riskRuleBtn" aria-pressed="false" title="各业务模块正在触发的规则，点击查看">规则触发 <b id="rcRuleCount">--</b></button></h3>
         <div class="risk-body risk-flex">
-          <div class="risk-counts risk-counts-vert"><div class="risk-count"><b id="rcRed">06</b><span>红色</span></div><div class="risk-count mid"><b id="rcYellow">08</b><span>黄色</span></div><div class="risk-count wait"><b id="rcBlue">16</b><span>蓝色</span></div></div>
-          <div class="risk-alert-list"><div class="alert-item" data-alert="营收异常"><b>营收异常</b><span>酒吧 / 群众青年（泉州店） / 周环比下降 18.4%</span></div>
-          <div class="alert-item level-mid" data-alert="费用超预算"><b>费用超预算</b><span>live house / 梦田（成都店） / 演出成本超预算 12.6%</span></div>
-          <div class="alert-item level-mid" data-alert="利润异常"><b>利润异常</b><span>餐酒 / 民谣集（佛山店） / 食材损耗率偏高</span></div>
-          <div class="alert-item level-info" data-alert="会员储值异常"><b>会员储值异常</b><span>酒吧 / 癸卯兔 / 储值余额波动异常</span></div>
-        </div>
+          <div class="risk-counts risk-counts-vert">
+            <div class="risk-count"><b id="rcRed">--</b><span>红色</span></div>
+            <div class="risk-count mid"><b id="rcYellow">--</b><span>黄色</span></div>
+            <div class="risk-count wait"><b id="rcBlue">--</b><span>蓝色</span></div>
+          </div>
+          <div class="risk-alert-list"></div>
         </div>
       </div>
       <div class="risk-block panel">
@@ -1612,7 +1615,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
         <h3>AI 今日经营洞察</h3>
         <div class="risk-body">
           <div class="insight-sum">本周总营业额保持增长，酒吧与 live house 贡献主要增量；泉州、成都部分门店出现营收与成本偏离，建议优先复盘营销投入与演出成本结构。</div>
-          <div class="insight-link" id="aiReportLink">查看全部 AI 报告 →</div>
+          <div class="insight-link" id="aiReportLink" role="button" tabindex="0">去金阔助手看完整分析 →</div>
         </div>
       </div>
       <div class="risk-block panel">
@@ -1632,12 +1635,6 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 
 <div style="display:none"><div id="barChart"></div><div id="storeChart"></div></div>
 
-<div class="modal-mask" id="bizMask">
-  <div class="modal">
-    <div class="modal-head"><h2 id="bizModalTitle">业务详情</h2><button class="modal-close" data-close="bizMask" aria-label="关闭">×</button></div>
-    <div class="modal-body" id="bizModalBody"></div>
-  </div>
-</div>
 <div class="modal-mask" id="alertMask">
   <div class="modal" style="width:min(720px,90vw)">
     <div class="modal-head"><h2 id="alertModalTitle">预警详情</h2><button class="modal-close" data-close="alertMask" aria-label="关闭">×</button></div>
@@ -1647,83 +1644,8 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 
 <script>
 (function(){
-  var MODULES = ['营业收入','成本费用','营销分析','会员卡','会员经营','库存分析','利润分析','现金流','门店排名'];
-  var RULES = {
-    '酒吧': ['会员卡储值规模与核销率','酒水成本率与损耗','营销活动转化与客单价'],
-    'live house': ['票务收入与上座率','演出成本与场次费用','营销投放与复购率'],
-    '民谣': ['场次收入与客单价','酒水及人力成本','会员复购与活动转化'],
-    '餐酒': ['食材成本率','食材损耗与库存周转','营销活动与客流'],
-    '超市': ['库存周转天数','毛利率与价格带','损耗率与临期商品']
-  };
-  var ALERT = {
-    '营收异常': ['群众青年（泉州店）','周营业额环比下降 18.4%，低于同业务门店均值。','待处理','AI 诊断：结合数据观察，需核查客流、营业时段与营销触达记录。'],
-    '费用超预算': ['梦田（成都店）','演出成本超预算 12.6%，压缩本期利润空间。','处理中','AI 诊断：结合数据观察，建议复核场次报价与场地成本。'],
-    '利润异常': ['民谣集（佛山店）','食材损耗率偏高，利润率低于业务均值。','待处理','AI 诊断：结合数据观察，建议检查采购验收与库存盘点。'],
-    '会员储值异常': ['癸卯兔','储值余额短期波动异常，需核对核销与预收口径。','待处理','AI 诊断：结合数据观察，需核查会员卡台账与对账记录。']
-  };
-  function moneyText(v){ return Number(v||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
   function openModal(id){ document.getElementById(id).classList.add('show'); }
   function closeModal(id){ document.getElementById(id).classList.remove('show'); }
-  window.openBizDetail = function(ri){
-    var r = DATA.regions[ri]; if(!r) return;
-    var rev = parseMoney(r.revenue), cost = round2(rev*0.56), market = round2(rev*0.075), profit = round2(rev*0.22);
-    document.getElementById('bizModalTitle').textContent = r.name + ' 业务经营详情';
-    var h = '';
-    h += '<div class="ov-grid">';
-    h += '<div class="ov-cell"><span>营业额 / 元</span><b>'+r.revenue+'</b></div>';
-    h += '<div class="ov-cell"><span>成本 / 元</span><b>'+moneyText(cost)+'</b></div>';
-    h += '<div class="ov-cell"><span>营销费用 / 元</span><b>'+moneyText(market)+'</b></div>';
-    h += '<div class="ov-cell"><span>利润 / 元</span><b>'+moneyText(profit)+'</b></div></div>';
-    h += '<div class="tabs">'+MODULES.map(function(m,i){ return '<button class="tab'+(i===0?' active':'')+'" data-mod="'+i+'">'+m+'</button>'; }).join('')+'</div>';
-    h += '<div class="tab-content" id="bizTabContent"></div>';
-    h += '<table class="store-table brand-tree"><thead><tr><th>品牌 / 门店</th><th>城市</th><th style="text-align:right">营业额 / 元</th><th style="text-align:right">利润 / 元</th></tr></thead><tbody>';
-    r.brands.forEach(function(b){
-      h += '<tr class="brand-row"><td>'+b.name+'<i class="brand-badge">'+b.storeCount+' 家门店，平均 '+b.avg+'</i></td><td></td><td class="num">'+b.revenue+'</td><td class="num">'+moneyText(round2(parseMoney(b.revenue)*0.22))+'</td></tr>';
-      b.stores.forEach(function(st){
-        h += '<tr><td class="indent">'+st.name+'</td><td>'+st.city+'</td><td class="num">'+st.revenue+'</td><td class="num">'+moneyText(round2(parseMoney(st.revenue)*0.22))+'</td></tr>';
-      });
-    });
-    h += '</tbody></table>';
-    document.getElementById('bizModalBody').innerHTML = h;
-    var body = document.getElementById('bizModalBody');
-    var renderTab = function(idx){
-      var m = MODULES[idx], rules = RULES[r.name] || RULES['酒吧'];
-      var top = [];
-      r.brands.forEach(function(b){ b.stores.forEach(function(st){ top.push([st.name, st.revenue]); }); });
-      top.sort(function(a,b){ return parseMoney(b[1]) - parseMoney(a[1]); });
-      top = top.slice(0,3);
-      var facts = {
-        '营业收入': [['营业额', r.revenue, '原表口径'], ['同店增长', '+6.8%', ''], ['目标达成', '96.2%', '']],
-        '成本费用': [['综合成本率', '56.0%', ''], ['人工成本率', '18.4%', ''], ['房租占比', '9.2%', '']],
-        '营销分析': [['营销费用', moneyText(round2(parseMoney(r.revenue)*0.075)), ''], ['券核销率', '63.4%', ''], ['营销 ROI', '2.3', '']],
-        '会员卡': [['储值余额', moneyText(round2(parseMoney(r.revenue)*0.148)), ''], ['储值消耗率', '41.2%', ''], ['大额充值预警', '2 笔', '']],
-        '会员经营': [['会员总数', '12,860 人', ''], ['近30天活跃', '58.7%', ''], ['复购率', '34.5%', '']],
-        '库存分析': [['库存周转', '6.8 天', ''], ['沽清 SKU', '3 个', ''], ['损耗率', '2.1%', '']],
-        '利润分析': [['经营利润', moneyText(round2(parseMoney(r.revenue)*0.22)), ''], ['利润率', '22.0%', ''], ['边际贡献率', '61.5%', '']],
-        '现金流': [['经营净现金流', moneyText(round2(parseMoney(r.revenue)*0.09)), ''], ['现金安全月数', '2.4 月', ''], ['应收逾期', '31.6 万', '']],
-        '门店排名': null
-      };
-      var t = '<b>'+m+'</b> / '+r.name+' 经营模块';
-      if(m === '会员卡'){ t += '<div class="warn">储值≠营业收入，未消费余额按预收/合同负债管理。</div>'; }
-      if(facts[m]){
-        t += '<div class="ov-grid cols3" style="margin-top:8px">' + facts[m].map(function(f){
-          return '<div class="ov-cell"><span>'+f[2]+'</span><b>'+f[1]+'</b><i style="display:block;font-style:normal;margin-top:2px;font-size:11px;color:#7fb0d4">'+f[0]+'</i></div>';
-        }).join('') + '</div>';
-      } else {
-        t += '<div class="rule-grid" style="margin-top:8px">' + top.map(function(x,i){
-          return '<div class="rule-cell">TOP'+(i+1)+'：'+x[0]+'<br><span style="color:#7fb0d4">营业额 '+x[1]+' 元（原表）</span></div>';
-        }).join('') + '</div>';
-      }
-      t += '<div class="rule-grid"><div class="rule-cell">规则一：'+rules[0]+'</div><div class="rule-cell">规则二：'+rules[1]+'</div><div class="rule-cell">规则三：'+rules[2]+'</div><div class="rule-cell">数据观察：结合历史与预算基线综合判断。</div></div>';
-      body.querySelector('#bizTabContent').innerHTML = t;
-    };
-    renderTab(0);
-    body.querySelectorAll('.tab').forEach(function(btn){ btn.addEventListener('click', function(){
-      body.querySelectorAll('.tab').forEach(function(x){ x.classList.remove('active'); });
-      btn.classList.add('active'); renderTab(+btn.getAttribute('data-mod'));
-    }); });
-    openModal('bizMask');
-  };
   document.addEventListener('click', function(e){
     var wb = e.target.closest && e.target.closest('.np-mod-badge:not(.ok), .np-mod-warn');
     if (wb) {
@@ -1744,34 +1666,30 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
     }
     var rhit = e.target.closest && e.target.closest('.alert-item[data-rule-hit]');
     if (rhit && window.dsbJumpCard) { window.dsbJumpCard(rhit.getAttribute('data-page'), rhit.getAttribute('data-card')); return; }
-    var item = e.target.closest && e.target.closest('.alert-item');
-    if(!item) return;
-    {
-    var k = item.getAttribute('data-alert-title') || item.getAttribute('data-alert'), d;
-    if (item.dataset.entity) { d = [item.dataset.entity, item.dataset.desc, item.dataset.status, item.dataset.diag]; }
-    else { k = item.getAttribute('data-alert'); d = ALERT[k] || ['','','','']; }
-    document.getElementById('alertModalTitle').textContent = k + ' 预警详情';
-    document.getElementById('alertModalBody').innerHTML = ''+
-      '<div class="ov-grid"><div class="ov-cell"><span>问题门店</span><b>'+d[0]+'</b></div><div class="ov-cell"><span>处理状态</span><b>'+d[2]+'</b></div></div>'+
-      '<div class="tab-content" style="margin-top:12px"><b>影响</b><br>'+d[1]+'<br><br><b>AI 诊断</b><br><span class="warn">'+d[3]+'</span></div>';
-    openModal('alertMask');
-    }
+    var arow = e.target.closest && e.target.closest('.alert-item[data-alert-id]');
+    if (arow && window.dsbOpenAlert) { e.preventDefault(); window.dsbOpenAlert(arow.getAttribute('data-alert-id')); return; }
   });
-  document.getElementById('aiReportLink').addEventListener('click', function(){
-    document.getElementById('alertModalTitle').textContent = 'AI 经营报告';
-    document.getElementById('alertModalBody').innerHTML = '<div class="tab-content">本周覆盖营收、利润、成本、营销、资金、会员、库存、财务异常 8 类预警；不同业务按业务规则分别评估：酒吧侧重会员储值/酒水成本/营销，live house 侧重票务/演出成本/上座率，餐酒侧重食材成本/损耗，超市侧重库存周转/毛利/损耗。</div>';
-    openModal('alertMask');
-  });
+  var aiLink = document.getElementById('aiReportLink');
+  if (aiLink) {
+    aiLink.addEventListener('click', function(){ if (window.openNinePage) window.openNinePage('ai'); });
+    aiLink.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (window.openNinePage) window.openNinePage('ai'); } });
+  }
   document.querySelectorAll('[data-close]').forEach(function(btn){ btn.addEventListener('click', function(){ closeModal(btn.getAttribute('data-close')); }); });
-  document.querySelectorAll('.modal-mask').forEach(function(mask){ mask.addEventListener('click', function(e){ if(e.target===mask) closeModal(mask.id); }); });
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ closeModal('bizMask'); closeModal('alertMask'); } });
+  document.querySelectorAll('.modal-mask').forEach(function(mask){ mask.addEventListener('click', function(e){ if (e.target === mask) closeModal(mask.id); }); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { closeModal('alertMask'); } });
   window.addEventListener('load', function(){
-    document.getElementById('kpiRev').textContent = '¥' + (parseMoney(DATA.meta.totalRevenue)/10000).toFixed(0) + '万';
-    document.getElementById('kpiProfit').textContent = '¥' + (parseMoney(DATA.meta.totalRevenue)*0.19/10000).toFixed(0) + '万';
-    document.getElementById('kpiStores').textContent = DATA.meta.totalStores;
-    document.getElementById('kpiActive').textContent = DATA.meta.totalStores;
+    var f = window.dsbHomeFacts ? window.dsbHomeFacts() : null;
+    if (!f) return;
+    function wan(v, d){ return '¥' + Number(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) + '万'; }
+    function set(id, txt){ var el = document.getElementById(id); if (el) el.textContent = txt; }
+    set('kpiRev', wan(f.revWan, 2));
+    set('kpiProfit', wan(f.profitWan, 2));
+    set('kpiStores', f.stores);
+    set('kpiCash', wan(f.cashWan, 1));
+    set('kpiGoal', f.goalAch.toFixed(1) + '%');
   });
 })();
+</script>
 </script>
 <script>
 var DATA = {"meta":{"totalRevenue":"34,102,300.00","totalStores":57,"totalBrands":15,"avgRule":"平均营业额 = 总营业额 ÷ 门店数，保留两位小数","currency":"元","storeRevenueRule":"门店营业额为品牌营业额的拆分，旗下门店营业额之和等于品牌营业额；品牌平均营业额 = 品牌营业额 ÷ 门店数，保留两位小数"},"regions":[{"name":"酒吧","brands":[{"name":"癸卯兔","fake":false,"revenue":"8,642,300.00","avg":"617,307.14","storeCount":14,"stores":[{"name":"群众青年（泉州店）","city":"泉州","lng":118.68,"lat":24.87,"revenue":"850,171.75"},{"name":"群众青年（福州店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"831,355.21"},{"name":"群众青年（宁波店）","city":"宁波","lng":121.55,"lat":29.87,"revenue":"796,477.24"},{"name":"群众青年（郑州店）","city":"郑州","lng":113.63,"lat":34.75,"revenue":"793,063.93"},{"name":"三横一竖（福州店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"771,620.67"},{"name":"群众青年（南京店）","city":"南京","lng":118.8,"lat":32.06,"revenue":"767,639.91"},{"name":"福州第谷","city":"福州","lng":119.3,"lat":26.07,"revenue":"635,697.32"},{"name":"赤红（福州店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"600,041.72"},{"name":"群众青年（南昌店）","city":"南昌","lng":115.86,"lat":28.68,"revenue":"530,227.30"},{"name":"群众青年（海口店）","city":"海口","lng":110.32,"lat":20.04,"revenue":"463,477.51"},{"name":"第三极（福州店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"438,335.63"},{"name":"群众青年（太原店）","city":"太原","lng":112.55,"lat":37.87,"revenue":"398,271.01"},{"name":"群众青年（济南店）","city":"济南","lng":117.12,"lat":36.65,"revenue":"383,160.46"},{"name":"第三极（龙山店）","city":"龙山","lng":109.43,"lat":29.44,"revenue":"382,760.34"}],"rank":1},{"name":"uday","fake":false,"revenue":"5,120,000.00","avg":"640,000.00","storeCount":8,"stores":[{"name":"UDCD2（成都）","city":"成都","lng":104.07,"lat":30.57,"revenue":"842,655.54"},{"name":"UDNJ（南京）","city":"南京","lng":118.8,"lat":32.06,"revenue":"752,895.99"},{"name":"UDCQ（重庆）","city":"重庆","lng":106.55,"lat":29.56,"revenue":"705,884.15"},{"name":"UDWH（武汉）","city":"武汉","lng":114.31,"lat":30.6,"revenue":"695,344.01"},{"name":"UDTJ（天津）","city":"天津","lng":117.2,"lat":39.08,"revenue":"642,430.59"},{"name":"UDHF（合肥）","city":"合肥","lng":117.23,"lat":31.86,"revenue":"584,062.91"},{"name":"UDCS（长沙）","city":"长沙","lng":112.94,"lat":28.23,"revenue":"468,941.84"},{"name":"UDGWD（西安）","city":"西安","lng":108.94,"lat":34.34,"revenue":"427,784.97"}],"rank":2},{"name":"辰色","fake":false,"revenue":"2,860,000.00","avg":"572,000.00","storeCount":5,"stores":[{"name":"青春九厂（合肥店）","city":"合肥","lng":117.23,"lat":31.86,"revenue":"764,918.86"},{"name":"青春九厂（泉州店）","city":"泉州","lng":118.68,"lat":24.87,"revenue":"760,813.01"},{"name":"辰色酒馆（西安钟楼店）","city":"西安","lng":108.94,"lat":34.34,"revenue":"487,998.00"},{"name":"辰色酒馆（成都339店）","city":"成都","lng":104.07,"lat":30.57,"revenue":"478,179.52"},{"name":"青春九厂（厦门店）","city":"厦门","lng":118.09,"lat":24.48,"revenue":"368,090.61"}],"rank":3},{"name":"其他","fake":false,"revenue":"1,480,000.00","avg":"370,000.00","storeCount":4,"stores":[{"name":"彼岸码头","city":"福州","lng":119.3,"lat":26.07,"revenue":"501,460.93"},{"name":"南京乔威尔","city":"南京","lng":118.8,"lat":32.06,"revenue":"423,115.37"},{"name":"啦蹦（建瓯店）","city":"建瓯","lng":118.36,"lat":27.05,"revenue":"314,263.82"},{"name":"G（福州店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"241,159.88"}],"rank":4},{"name":"梦星南","fake":false,"revenue":"780,000.00","avg":"780,000.00","storeCount":1,"stores":[{"name":"洲（贵阳二店）","city":"贵阳","lng":106.63,"lat":26.65,"revenue":"780,000.00"}],"rank":5},{"name":"佩齐","fake":false,"revenue":"520,000.00","avg":"520,000.00","storeCount":1,"stores":[{"name":"佩齐（贵阳店）","city":"贵阳","lng":106.63,"lat":26.65,"revenue":"520,000.00"}],"rank":6}],"revenue":"19,402,300.00","avg":"587,948.48","brandCount":6,"storeCount":33,"rank":1},{"name":"live house","brands":[{"name":"梦田","fake":false,"revenue":"3,680,000.00","avg":"920,000.00","storeCount":4,"stores":[{"name":"梦田（成都店）","city":"成都","lng":104.07,"lat":30.57,"revenue":"1,154,495.30"},{"name":"梦田（贵阳二店）","city":"贵阳","lng":106.63,"lat":26.65,"revenue":"1,014,921.51"},{"name":"梦田（成都二店）","city":"成都","lng":104.07,"lat":30.57,"revenue":"960,225.89"},{"name":"梦田（佛山店）","city":"佛山","lng":113.12,"lat":23.02,"revenue":"550,357.30"}],"rank":1},{"name":"叁两声","fake":false,"revenue":"760,000.00","avg":"760,000.00","storeCount":1,"stores":[{"name":"叁两声（厦门店）","city":"厦门","lng":118.09,"lat":24.48,"revenue":"760,000.00"}],"rank":2}],"revenue":"4,440,000.00","avg":"888,000.00","brandCount":2,"storeCount":5,"rank":2},{"name":"民谣","brands":[{"name":"民谣","fake":false,"revenue":"4,280,000.00","avg":"713,333.33","storeCount":6,"stores":[{"name":"拾叁唐 liveshow（太古仓店）","city":"广州","lng":113.32,"lat":23.13,"revenue":"947,399.97"},{"name":"民谣流域（珠海店）","city":"珠海","lng":113.58,"lat":22.27,"revenue":"895,689.61"},{"name":"拾叁唐 Livehouse（深圳南山店）","city":"深圳","lng":114.06,"lat":22.54,"revenue":"833,891.94"},{"name":"民谣流域城烧烤酒店（长安店）","city":"西安","lng":108.94,"lat":34.34,"revenue":"712,145.15"},{"name":"拾叁唐 Livehouse（深圳南山店）美食","city":"深圳","lng":114.06,"lat":22.54,"revenue":"451,568.41"},{"name":"拾叁唐 Live Show（花城汇店）","city":"广州","lng":113.32,"lat":23.13,"revenue":"439,304.92"}],"rank":1}],"revenue":"4,280,000.00","avg":"713,333.33","brandCount":1,"storeCount":6,"rank":3},{"name":"餐酒","brands":[{"name":"民谣集","fake":false,"revenue":"1,920,000.00","avg":"960,000.00","storeCount":2,"stores":[{"name":"民谣集（佛山店）","city":"佛山","lng":113.12,"lat":23.02,"revenue":"1,291,157.90"},{"name":"民谣集（江苏盐城店）","city":"盐城","lng":120.16,"lat":33.35,"revenue":"628,842.10"}],"rank":1},{"name":"破歌","fake":false,"revenue":"680,000.00","avg":"680,000.00","storeCount":1,"stores":[{"name":"破歌餐饮","city":"福州","lng":119.3,"lat":26.07,"revenue":"680,000.00"}],"rank":2},{"name":"崔小六","fake":false,"revenue":"450,000.00","avg":"450,000.00","storeCount":1,"stores":[{"name":"幺哥泸州菜","city":"泸州","lng":105.44,"lat":28.87,"revenue":"450,000.00"}],"rank":3}],"revenue":"3,050,000.00","avg":"762,500.00","brandCount":3,"storeCount":4,"rank":4},{"name":"超市","brands":[{"name":"邻里优选","fake":true,"revenue":"1,460,000.00","avg":"365,000.00","storeCount":4,"stores":[{"name":"邻里优选（泉州鲤城店）","city":"泉州","lng":118.68,"lat":24.87,"revenue":"451,401.25"},{"name":"邻里优选（福州鼓楼店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"430,127.45"},{"name":"邻里优选（福州仓山店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"362,039.11"},{"name":"邻里优选（厦门思明店）","city":"厦门","lng":118.09,"lat":24.48,"revenue":"216,432.19"}],"rank":1},{"name":"鲜选便利","fake":true,"revenue":"880,000.00","avg":"293,333.33","storeCount":3,"stores":[{"name":"鲜选便利（佛山禅城店）","city":"佛山","lng":113.12,"lat":23.02,"revenue":"355,944.63"},{"name":"鲜选便利（成都武侯店）","city":"成都","lng":104.07,"lat":30.57,"revenue":"351,281.49"},{"name":"鲜选便利（成都高新店）","city":"成都","lng":104.07,"lat":30.57,"revenue":"172,773.88"}],"rank":2},{"name":"优品集市","fake":true,"revenue":"590,000.00","avg":"295,000.00","storeCount":2,"stores":[{"name":"优品集市（广州天河店）","city":"广州","lng":113.32,"lat":23.13,"revenue":"399,714.68"},{"name":"优品集市（深圳南山店）","city":"深圳","lng":114.06,"lat":22.54,"revenue":"190,285.32"}],"rank":3}],"revenue":"2,930,000.00","avg":"325,555.56","brandCount":3,"storeCount":9,"rank":5}]};
@@ -2005,15 +1923,17 @@ function tick() {
 function renderBizCards() {
   var ring = document.getElementById('ring');
   if (!ring) return;
-  var demoProfit = [0.22,0.18,0.20,0.17,0.08];
-  var yoy = ['+12.8%','+9.4%','+15.2%','+7.6%','+5.1%'];
+  var BIZ_PAGE = { '酒吧':'bar', 'live house':'live', '民谣':'folk', '餐酒':'dining', '超市':'market' };
+  var demoProfit = [0.22,0.18,0.20,0.17,0.08]; /* 与定稿业务页净利率一致 */
+  var yoy = ['+4.8%','+6.2%','+3.1%','+4.4%','+5.1%']; /* 前四项取定稿页 OP8 营收总览同比；超市页无同比指标 */
   var rates = ['22.0%','18.0%','20.0%','17.0%','8.0%'];
   var order = DATA.regions.slice().sort(function(a,b){ return parseMoney(b.revenue)-parseMoney(a.revenue); });
   var html = '';
   order.forEach(function(r, pos) {
     var ri = DATA.regions.indexOf(r);
     var profit = round2(parseMoney(r.revenue)*demoProfit[ri]);
-    html += '<div class="r-card biz-card panel" id="rc-'+ri+'" data-ri="'+ri+'" role="button" tabindex="0">';
+    var pageKey = BIZ_PAGE[r.name] || '';
+    html += '<div class="r-card biz-card panel" id="rc-'+ri+'" data-ri="'+ri+'" data-page="'+pageKey+'" role="button" tabindex="0">';
     html += '<div class="biz-top"><span class="biz-no">'+pad(pos+1)+'</span><span class="biz-name">'+r.name+'</span><span class="biz-open">'+r.brandCount+' 个品牌</span></div>';
     html += '<div class="biz-main"><span class="biz-label">营业额 / 元</span><b class="rc-rev biz-rev num">'+r.revenue+'</b></div>';
     html += '<div class="biz-grid">';
@@ -2035,8 +1955,8 @@ function renderBizCards() {
   });
   ring.innerHTML = html;
   ring.querySelectorAll('.biz-card').forEach(function(card){
-    card.addEventListener('click', function(){ window.openBizDetail(+card.getAttribute('data-ri')); });
-    card.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); window.openBizDetail(+card.getAttribute('data-ri')); } });
+    card.addEventListener('click', function(){ var pg = card.getAttribute('data-page'); if (pg && window.openNinePage) window.openNinePage(pg); });
+    card.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); var pg = card.getAttribute('data-page'); if (pg && window.openNinePage) window.openNinePage(pg); } });
   });
 }
 
@@ -2596,64 +2516,67 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   function setupAlertFilter() {
     var counts = Array.prototype.slice.call(document.querySelectorAll('.risk-counts-vert .risk-count'));
     var list = document.querySelector('.risk-alert-list');
-    if(!counts.length || !list || list.dataset.filterInit) return;
+    var ruleBtn = document.getElementById('riskRuleBtn');
+    if(!list || list.dataset.filterInit) return;
     list.dataset.filterInit = '1';
-    var baseHTML = list.innerHTML;
     var LV = { high: 'red', mid: 'yellow', wait: 'blue' };
     function esc(v){ return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
-    function restore(){
-      counts.forEach(function(o){ o.classList.remove('active'); });
-      list.classList.remove('static');
+    var rowsAll = (window.NP_ALERT_ROWS || []).filter(function(r){ return r[12] !== '已关闭'; });
+    var rulesAll = (window.dsbRuleCases && window.dsbRuleCases()) || [];
+    var byLevel = { red: 0, yellow: 0, blue: 0 };
+    rowsAll.forEach(function(r){ if(byLevel[r[1]] != null) byLevel[r[1]]++; });
+    function setc(id, v){ var el = document.getElementById(id); if(el) el.textContent = (v < 10 ? '0' : '') + v; }
+    setc('rcRed', byLevel.red); setc('rcYellow', byLevel.yellow); setc('rcBlue', byLevel.blue); setc('rcRuleCount', rulesAll.length);
+    function rowHTML(r){
+      var cls = r[1] === 'yellow' ? ' level-mid' : (r[1] === 'blue' ? ' level-info' : '');
+      return '<div class="alert-item' + cls + '" data-alert-id="' + esc(r[0]) + '" title="点击进入预警中心查看处置"><b>' + esc(r[2]) + '（' + esc(r[0]) + '）</b><span>' + esc(r[5]) + ' / ' + esc(r[4]) + ' / ' + esc(r[7]) + '</span></div>';
+    }
+    function ruleHTML(w){
+      var cls = w.level === 'yellow' ? ' level-mid' : (w.level === 'blue' ? ' level-info' : '');
+      return '<div class="alert-item' + cls + ' rule-hit" data-rule-hit data-page="' + esc(w.page) + '" data-card="' + esc(w.card) + '" title="点击跳到对应业务模块的预警卡片"><b>' + esc(w.rule) + '</b><span>' + esc(w.label + ' / ' + w.card + ' / ' + w.now) + '</span></div>';
+    }
+    function clearModes(){
+      counts.forEach(function(o){ o.classList.remove('active'); o.setAttribute('aria-pressed','false'); });
+      if (ruleBtn) { ruleBtn.classList.remove('active'); ruleBtn.setAttribute('aria-pressed','false'); }
+      if (list._alertRO) { list._alertRO.disconnect(); list._alertRO = null; }
       delete list.dataset.marquee;
-      list.innerHTML = baseHTML;
+    }
+    function showList(html){
+      clearModes();
+      list.classList.add('static');
+      list.innerHTML = html;
+    }
+    function resetBase(){
+      clearModes();
+      list.classList.remove('static');
+      list.innerHTML = rowsAll.map(rowHTML).join('');
       setupAlertMarquee();
     }
     counts.forEach(function(c){
       var lv = c.classList.contains('mid') ? 'mid' : (c.classList.contains('wait') ? 'wait' : 'high');
-      c.classList.add('clickable');
       c.setAttribute('role','button');
+      c.setAttribute('tabindex','0');
       c.setAttribute('aria-pressed','false');
-      c.addEventListener('click', function(){
-        if(c.classList.contains('active')){ restore(); return; }
-        counts.forEach(function(o){ o.classList.remove('active'); o.setAttribute('aria-pressed','false'); });
-        c.classList.add('active');
-        c.setAttribute('aria-pressed','true');
-        var rulesAll = (window.dsbRuleCases && window.dsbRuleCases()) || [];
-        var firings = rulesAll.filter(function(w){ return w.level === LV[lv]; }).map(function(w){
-          var cls = w.level === 'yellow' ? ' level-mid' : (w.level === 'blue' ? ' level-info' : '');
-          return '<div class="alert-item' + cls + ' rule-hit" data-rule-hit data-page="' + esc(w.page) + '" data-card="' + esc(w.card) + '"><b>' + esc(w.rule) + '（触发中）</b><span>' + esc(w.label + ' / ' + w.card + ' / ' + w.now) + '</span></div>';
-        });
-        var rows = (window.NP_ALERT_ROWS || []).filter(function(r){ return r[1] === LV[lv]; });
-        var track = list.querySelector('.risk-alert-track');
-        if(track) track.remove();
-        list.classList.add('static');
-        list.innerHTML = firings.concat(rows.map(function(r){
-          var cls = r[1] === 'yellow' ? ' level-mid' : (r[1] === 'blue' ? ' level-info' : '');
-          return '<div class="alert-item' + cls + '" data-alert-title="' + esc(r[2]) + '" data-entity="' + esc(r[4]) + '" data-desc="' + esc(r[13]) + '" data-status="' + esc(r[12]) + '" data-diag="责任岗 ' + esc(r[10]) + '；响应时限 ' + esc(r[11]) + '；触发规则 ' + esc(r[15]) + '"><b>' + esc(r[2]) + '（' + esc(r[0]) + '）</b><span>' + esc(r[5]) + ' / ' + esc(r[4]) + ' / ' + esc(r[7]) + '</span></div>';
-        })).join('') || '<div class="alert-item level-info"><b>该级别暂无预警</b><span>再次点击计数卡可返回全部列表</span></div>';
-      });
+      function toggle(){
+        if(c.classList.contains('active')){ resetBase(); return; }
+        var shown = rowsAll.filter(function(r){ return r[1] === LV[lv]; });
+        showList(shown.map(rowHTML).join('') || '<div class="alert-item level-info"><b>该级别暂无在册预警</b><span>再次点击计数卡可返回全部列表</span></div>');
+        c.classList.add('active'); c.setAttribute('aria-pressed','true');
+      }
+      c.addEventListener('click', toggle);
+      c.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); } });
     });
-  }
-  function injectRuleCases() {
-    var list = document.querySelector('.risk-alert-list');
-    if (!list || list.dataset.ruleInit) return;
-    list.dataset.ruleInit = '1';
-    var rules = (window.dsbRuleCases && window.dsbRuleCases()) || [];
-    if (!rules.length) return;
-    var frag = rules.map(function (w) {
-      var cls = w.level === 'yellow' ? ' level-mid' : (w.level === 'blue' ? ' level-info' : '');
-      return '<div class="alert-item' + cls + ' rule-hit" data-rule-hit data-page="' + w.page + '" data-card="' + w.card + '"><b>' + w.rule + '</b><span>' + w.label + ' / ' + w.card + ' / ' + w.now + '</span></div>';
-    }).join('');
-    list.insertAdjacentHTML('afterbegin', frag);
-    var reg = (window.NP_ALERT_ROWS || []).filter(function (r) { return r[12] !== '已关闭'; });
-    var n = { red: 0, yellow: 0, blue: 0 };
-    rules.forEach(function (w) { n[w.level]++; });
-    reg.forEach(function (r) { n[r[1]]++; });
-    var setc = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = (v < 10 ? '0' : '') + v; };
-    setc('rcRed', n.red); setc('rcYellow', n.yellow); setc('rcBlue', n.blue);
+    if (ruleBtn) {
+      ruleBtn.addEventListener('click', function(){
+        if(ruleBtn.classList.contains('active')){ resetBase(); return; }
+        showList(rulesAll.map(ruleHTML).join('') || '<div class="alert-item level-info"><b>当前暂无模块规则触发</b><span>再次点击可返回全部预警</span></div>');
+        ruleBtn.classList.add('active'); ruleBtn.setAttribute('aria-pressed','true');
+      });
+    }
+    resetBase();
+    window.dsbResetHomeAlerts = resetBase;
   }
   document.addEventListener('DOMContentLoaded', function () {
-    injectRuleCases();
     setupAlertFilter();
     setupAlertMarquee();
   });
@@ -2721,52 +2644,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     el._bumpT = setTimeout(function() { el.classList.remove('num-bump'); }, 1250);
   }
 
-  // 新增销售入账：门店、品牌、区域、集团逐级同步，再更新卡片数字与统计图
-  function applySale(it, amt) {
-    var r = DATA.regions[it.ri];
-    var b = r ? r.brands[it.bi] : null;
-    var st = b ? b.stores[it.si] : null;
-    if(!r || !b || !st) return;
-    st.revenue = formatMoney(round2(parseMoney(st.revenue) + amt));
-    var bSum = 0;
-    b.stores.forEach(function(x) { bSum += parseMoney(x.revenue); });
-    b.revenue = formatMoney(round2(bSum));
-    b.avg = formatMoney(round2(parseMoney(b.revenue) / b.storeCount));
-    var rSum = 0;
-    r.brands.forEach(function(x) { rSum += parseMoney(x.revenue); });
-    r.revenue = formatMoney(round2(rSum));
-    r.avg = formatMoney(round2(parseMoney(r.revenue) / r.storeCount));
-    DATA.meta.totalRevenue = formatMoney(round2(parseMoney(DATA.meta.totalRevenue) + amt));
-    it.brandRev = b.revenue;
-
-    var card = document.getElementById('rc-' + it.ri);
-    if(card){
-      var revEl = card.querySelector('.rc-rev');
-      var avgEl = card.querySelector('.rc-meta b');
-      var nB = r.brands.length;
-      var tagEls = card.querySelectorAll('.rc-brands .btag');
-      tagEls.forEach(function(t, ti) {
-        if (ti % nB !== it.bi) return;
-        var em = t.querySelector('em');
-        if (em) { em.textContent = b.revenue; if (ti === it.bi) bumpText(em); }
-      });
-      var dtRev = card.querySelector('.rc-detail .dt-brow[data-bi="' + it.bi + '"] .dt-rev');
-      if(revEl){ revEl.textContent = r.revenue; bumpText(revEl); }
-      if(avgEl){ avgEl.textContent = r.avg; bumpText(avgEl); }
-      if(dtRev){ dtRev.textContent = b.revenue; bumpText(dtRev); }
-      var storeBox = card.querySelectorAll('.rc-detail .dt-stores')[it.bi];
-      var storeRow = storeBox ? storeBox.querySelectorAll('.dt-store')[it.si] : null;
-      var storeRev = storeRow ? storeRow.querySelector('.ds-rev') : null;
-      if(storeRev){
-        storeRev.textContent = st.revenue;
-        if(storeBox.classList.contains('show')) bumpText(storeRev);
-      }
-    }
-    renderDonut();
-    renderBar();
-    try { window.dispatchEvent(new Event('dsb-sale')); } catch (e) {}
-  }
-
+  // 实时销售仅作为展示动效（销售弹窗、订单卡、点位高亮），不改写任何报表口径，保证首页与各业务页/财务中心取数一致。
   // 新增销售入账：金额口径同方案二（品牌营业额 x (0.0015 + 随机 x 0.004)，四舍五入到分），同时驱动地图点位、销售弹窗、订单卡与指标卡
   function triggerSale() {
     if(!allStores.length) return;
@@ -2774,7 +2652,6 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var it = allStores[i], b = it.b;
     if(!b) return;
     var amt = round2(parseMoney(b.revenue) * (0.0015 + Math.random() * 0.004));
-    applySale(it, amt);
     var now = new Date();
     var stampDate = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
     var stampTime = pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
@@ -3865,6 +3742,8 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var finGoalBrandBiz = 'all', finGoalStoreBiz = 'all';
     var finExpBrandBiz = 'all', finExpStoreBiz = 'all';
   /* 经营目标：固定目标版本（单位 0.01 万元）；基准营收取页面加载时的原表数据，后续销售入账只改变实际达成 */
+  var FIN_CASH = 864, FIN_MIN_CASH = 500, FIN_SHORT_DEBT = 1053, FIN_CASH_BURN = 240;
+  var FIN_DIRECT_COST = 1517.63, FIN_OP_EXPENSE = 1244.60;
   var FIN_GOAL_TOTAL_UNITS = 433900; /* 月度收入目标 4,339.00 万元 */
   var FIN_GOAL_PROFIT_WAN = 820.00;
   var FIN_GOAL_BIZ_RATE = { '酒吧': 82.4, 'live house': 74.6, '民谣': 76.1, '餐酒': 80.3, '超市': 68.9 };
@@ -3976,12 +3855,11 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var FIN_MONTH_REV_SAMPLE = [3042.50, 3128.80, 3186.40, 3260.50, 3334.20, finRevWan];
     var FIN_PRIOR_YEAR_DEC_REV = 2986.40;
     var FIN_PRIOR_YEAR_DEC_PROFIT = 426.30;
-    var FIN_CASH = 864, FIN_MIN_CASH = 500, FIN_SHORT_DEBT = 1053, FIN_CASH_BURN = 240;
     var FIN_MATURITY_WALL = [186, 524, 762];
     var FIN_CASH_FORECAST = [864, 842, 820, 797, 773, 747, 718, 688, 656, 621, 584, 542, 486];
     var FIN_OPENING_BUDGET = 2800, FIN_SPENT_BUDGET = 1926, FIN_CONTINGENCY = 168;
     var FIN_OPEX_BUDGET = { labor: 590.00, rent: 275.00, other: 335.00, total: 1200.00 };
-    var finDirectCost = 1517.63, finOpExpense = 1244.60, finCostTotal = round2(finDirectCost + finOpExpense);
+    var finDirectCost = FIN_DIRECT_COST, finOpExpense = FIN_OP_EXPENSE, finCostTotal = round2(finDirectCost + finOpExpense);
     var finProfit = round2(finRevWan - finCostTotal), finContribution = round2(finRevWan - finDirectCost);
     var finContributionRate = finRevWan ? finContribution / finRevWan * 100 : 0;
     var finCostRate = finRevWan ? finCostTotal / finRevWan * 100 : 0;
@@ -5379,7 +5257,9 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   function renderAlerts() {
     var raw = ALERT_RAW;
     var names = { red: '红色', yellow: '黄色', blue: '蓝色' };
-    var state = { level: 'all', q: '', selected: 'A01' };
+    var pick = window.__dsbAlertPick || null;
+    window.__dsbAlertPick = null;
+    var state = { level: 'all', q: '', selected: (pick && raw.some(function (r) { return r[0] === pick; })) ? pick : 'A01' };
     var alerts = raw.map(function (r) {
       var a = { id: r[0], level: r[1], cat: r[2], title: r[3], entity: r[4], biz: r[5], time: r[6], value: r[7], threshold: r[8], dev: r[9], owner: r[10], due: r[11], status: r[12], evidence: r[13], trend: r[14], rule: r[15], overdue: r[0] === 'A02' || r[0] === 'A03' };
       a.timeline = [{ time: a.time, text: '规则「' + a.rule + '」触发，已通知责任岗 ' + a.owner }];
@@ -5522,6 +5402,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     if (app) app.classList.remove('nine-open');
     document.querySelectorAll('.nine-tab[data-page]').forEach(function (t) { t.classList.remove('active'); t.removeAttribute('aria-current'); });
     activeKey = null; document.title = originalTitle; root.scrollTop = 0;
+    if (window.dsbResetHomeAlerts) window.dsbResetHomeAlerts();
   }
   window.addEventListener('dsb-sale', function () {
     if (activeKey !== 'finance') return;
@@ -5624,6 +5505,17 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     setTimeout(function () { target.classList.remove('np-mod-flash'); }, 2600);
   };
   window.openNinePage = openPage;
+  window.dsbOpenAlert = function (id) { window.__dsbAlertPick = id || null; openPage('alerts'); };
+  /* 首页 KPI 与财务中心同口径：营业收入/经营利润/现金流/收入目标达成 都从同一份定稿数据计算 */
+  window.dsbHomeFacts = function () {
+    var finTotalRev = 0;
+    DATA_REF.regions.forEach(function (r) { r.brands.forEach(function (b) { finTotalRev += parseNum(b.revenue); }); });
+    var finRevWan = finTotalRev / 10000;
+    var finProfit = round2(finRevWan - (FIN_DIRECT_COST + FIN_OP_EXPENSE));
+    var goal = finGoalTree();
+    var goalAch = goal.target ? Math.round(finTotalRev / 100) / goal.target * 100 : 0;
+    return { revWan: finRevWan, profitWan: finProfit, cashWan: FIN_CASH, goalAch: goalAch, stores: DATA_REF.meta.totalStores };
+  };
 })();
 
 </script>
