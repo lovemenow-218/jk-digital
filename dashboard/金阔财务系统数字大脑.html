@@ -1028,7 +1028,6 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-ai-work { display:flex; gap:12px; margin-top:11px; align-items:stretch; }
 .np-ai-work .np-chat { flex:1; min-width:0; max-height:none; height:calc(100vh - 83px); min-height:0; }
 .np-ai-side { flex:0 0 232px; display:flex; flex-direction:column; gap:9px; min-width:0; }
-.np-ai-side-title { color:#8fb3d4; font-size:11px; letter-spacing:.4px; }
 .np-ai-new { cursor:pointer; border:1px solid rgba(0,229,255,.4); background:rgba(0,229,255,.1); color:#e8f7ff; border-radius:10px; padding:8px 10px; font-family:inherit; font-size:12px; }
 .np-ai-search { height:32px; }
 .np-ai-sessions { flex:1; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:6px; }
@@ -1036,11 +1035,9 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-ai-session-item.active { border-color:rgba(0,229,255,.55); background:rgba(0,229,255,.1); }
 .np-ai-session-item .t { display:block; color:#e2f3ff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .np-ai-session-item .m { color:#7da4c1; font-size:10px; }
-.np-ai-side-note { color:#61809b; font-size:9.5px; line-height:1.6; }
 .np-chat { display:flex; flex-direction:column; min-height:500px; height:calc(100vh - 308px); max-height:700px; padding:0; }
 .np-chat-top { flex:0 0 auto; display:flex; justify-content:space-between; align-items:center; gap:10px; padding:11px 15px; border-bottom:1px solid rgba(var(--ac-rgb),.17); background:rgba(var(--ac-rgb),.035); }
 .np-chat-top strong { color:#e8f7ff; font-size:13px; }
-.np-chat-top small { display:block; color:#7da4c1; font-size:9.5px; margin-top:1px; }
 .np-chat-scroll { flex:1; min-height:0; overflow-y:auto; padding:14px 16px; display:flex; flex-direction:column; gap:11px; }
 .np-msg { max-width:92%; font-size:11.5px; line-height:1.75; }
 .np-msg.user { align-self:flex-end; max-width:76%; padding:8px 11px; border-radius:10px 2px 10px 10px; background:rgba(185,168,255,.16); border:1px solid rgba(185,168,255,.28); color:#eeeaff; }
@@ -4996,22 +4993,20 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     function sessionListInner(filter) {
       var f = (filter || '').toLowerCase();
       var arr = AI_STATE.sessions.filter(function (s) { return s.msgs.length && (!f || s.title.toLowerCase().indexOf(f) >= 0 || AI_CONFIG.employees[s.emp].name.toLowerCase().indexOf(f) >= 0); }).slice().reverse();
-      if (!arr.length) return '<div class="np-ai-side-note">还没有历史会话，发送第一条消息后自动保存。</div>';
+      if (!arr.length) return '';
       return arr.map(function (s) { return '<button type="button" class="np-ai-session-item' + (AI_STATE.cur && AI_STATE.cur.id === s.id ? ' active' : '') + '" data-sid="' + s.id + '"><span class="t">' + esc(s.title) + '</span><span class="m">' + AI_CONFIG.employees[s.emp].name + ' ' + s.msgs.length + ' 条消息</span></button>'; }).join('');
     }
     function welcomeHTML() {
       var recents = AI_STATE.sessions.filter(function (s) { return s.msgs.length; }).slice(-3).reverse();
-      var recentHTML = recents.length ? '<div class="np-ai-recent"><div class="np-ai-recent-title">历史会话</div>' + recents.map(function (s) { return '<button type="button" class="np-ai-recent-item" data-sid="' + s.id + '"><span class="t">' + esc(s.title) + '</span><span class="m">' + AI_CONFIG.employees[s.emp].name + '</span></button>'; }).join('') + '</div>' : '';
+      var recentHTML = recents.length ? '<div class="np-ai-recent"><div class="np-ai-recent-title">最近对话</div>' + recents.map(function (s) { return '<button type="button" class="np-ai-recent-item" data-sid="' + s.id + '"><span class="t">' + esc(s.title) + '</span><span class="m">' + AI_CONFIG.employees[s.emp].name + '</span></button>'; }).join('') + '</div>' : '';
       return '<div class="np-ai-welcome"><div class="np-ai-brand">金阔助手</div><p class="np-ai-sub">用自然语言找数、拆解和总结；每个数字回到指标、期间与来源，结论供经营参考。选择 AI 员工后直接提问，或点击输入框上方的快捷指令。</p><div class="np-ai-hero">' + chipsHTML(AI_STATE.emp) + '<div class="np-ai-input-row"><input id="aiInput" class="np-ai-input" type="text" placeholder="输入问题，例如：哪些酒吧利润率低于目标？" autocomplete="off" aria-label="向金阔助手提问"><div class="np-ai-tools">' + empSelectHTML(AI_STATE.emp) + '<button type="button" class="np-send" id="aiSend">发送</button></div></div><div class="np-ai-gen-note">内容由AI生成，请仔细甄别</div></div>' + recentHTML + '</div>';
     }
     function chatHTML() {
-      var s = AI_STATE.cur;
-      var emp = s ? s.emp : AI_STATE.emp;
-      var tags = pill('推演口径', 'neutral') + pill('当前会话', 'neutral');
-      return sidebarHTML('') + '<section class="np-card np-chat"><div class="np-chat-top"><div><strong>金阔助手</strong><small>' + (s ? esc(s.title) + '，当前员工：' + AI_CONFIG.employees[emp].name : '当前范围：集团总部 / 全业务 / 57 家门店') + '</small></div><div class="np-tags">' + tags + '</div></div><div class="np-chat-scroll" id="aiChat"></div>' + chipsHTML(emp) + inputRowHTML(emp) + '</section>';
+      var emp = AI_STATE.cur ? AI_STATE.cur.emp : AI_STATE.emp;
+      return sidebarHTML('') + '<section class="np-card np-chat"><div class="np-chat-top"><strong>金阔助手</strong></div><div class="np-chat-scroll" id="aiChat"></div>' + chipsHTML(emp) + inputRowHTML(emp) + '</section>';
     }
     function sidebarHTML(filter) {
-      return '<aside class="np-ai-side"><div class="np-ai-side-title">会话</div><button type="button" class="np-ai-new" id="aiNew">开启新对话</button><input id="aiSearch" class="np-field np-ai-search" type="text" placeholder="搜索历史会话" aria-label="搜索历史会话"><div class="np-ai-sessions" id="aiSessionList">' + sessionListInner(filter) + '</div><div class="np-ai-side-note">会话暂存于本页，正式版将按账号独立保存到服务端，并按账号隔离。</div></aside>';
+      return '<aside class="np-ai-side"><button type="button" class="np-ai-new" id="aiNew">开启新对话</button><input id="aiSearch" class="np-field np-ai-search" type="text" placeholder="搜索历史记录" aria-label="搜索历史记录"><div class="np-ai-sessions" id="aiSessionList">' + sessionListInner(filter) + '</div></aside>';
     }
     function renderView() {
       root.innerHTML = '<div class="np-wrap np np-ai">' + hero('集团入口 03 / 有来源的经营分析', '金阔助手', '用自然语言找数、拆解和总结；每个数字回到指标、期间与来源，结论供经营参考。') +
