@@ -1350,6 +1350,12 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-goal-line b em { font-style:normal; color:#ffd88a; font-weight:600; font-size:9.8px; }
 .op8-goal-box .np-track { height:6px; margin:5px 0 4px; border-radius:3px; }
 .op8-goal-sub { color:#7099b7; font-size:9.6px; line-height:1.5; }
+.op8-hr-grid { display:grid; grid-template-columns:minmax(300px,1fr) minmax(380px,1.55fr); gap:14px; align-items:stretch; }
+.op8-hr-side { min-width:0; display:flex; flex-direction:column; gap:8px; }
+.op8-hr-side .np-fact b { font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.op8-flag { display:inline-flex; align-items:center; height:18px; padding:0 6px; border-radius:4px; font-size:9.5px; color:#ffd88a; border:1px solid rgba(255,216,138,.35); background:rgba(69,48,15,.30); white-space:nowrap; }
+.op8-flag.ok { color:#7dffef; border-color:rgba(125,255,239,.25); background:rgba(125,255,239,.05); }
+.op8-hr-table th, .op8-hr-table td { white-space:nowrap; }
 .op8-ov-periods { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-top:auto; }
 .op8-ov-period { min-width:0; padding:5px 6px; border:1px solid rgba(var(--ac-rgb),.1); border-radius:5px; background:rgba(var(--ac-rgb),.035); }
 .op8-ov-period span { display:block; color:#7ea7c5; font-size:9px; line-height:1.4; }
@@ -3036,7 +3042,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
 
   /* ===== 四业态统一八大经营模块（经营大屏） ===== */
   var OP8_RANGE_FACTORS = { '今日': 0.038, '昨日': 0.035, '本周': 0.24, '本月': 1 };
-  var OP8_MODULES = ['营收总览', '商品营收', '时段营收', '区域台桌', '销售渠道分析', '会员储值', '营销费用', '利润分析'];
+  var OP8_MODULES = ['营收总览', '商品营收', '时段营收', '区域台桌', '销售渠道分析', '会员储值', '营销费用', '利润分析', '人效'];
   var OP8_PALETTE = ['#00e5ff', '#2b8cff', '#7dffef', '#ffd88a', '#b9a8ff', '#ff9d8a', '#9aa8ff'];
   var OP8_TREND = [0.84, 0.865, 0.885, 0.90, 0.875, 0.915, 0.935, 0.905, 0.945, 0.96, 0.978, 1];
 
@@ -3076,6 +3082,22 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       channelNote: '线上平台佣金高于线下；渠道毛利贡献仍以会员复购与自然到店为主，团购渠道重点看核销后的净贡献。',
       member: { new: 1284, active: 8620, lost: 486, rechargeRate: 0.065, consumeRate: 0.0505, balanceRate: 0.148, repeat: 0.416, arrival: 0.642, memberTicket: 412, nonTicket: 328, highValue: 0.124 },
       marketing: { expenseRate: 0.068, discountRate: 0.106, giftRate: 0.028, freeRate: 0.012, cac: 38, period: [100, 138, 112], campaigns: [{ n: '私域会员券', w: 0.28, roi: 2.62, redeem: 0.724 }, { n: '达人探店', w: 0.34, roi: 2.10, redeem: 0.681 }, { n: '公域投放', w: 0.24, roi: 1.81, redeem: 0.584 }, { n: '异业合作', w: 0.14, roi: 2.34, redeem: 0.612 }] },
+      resell: { units: 1286, rate: 0.184, ticket: 216 },
+      hr: {
+        groups: [{ n: '营销组', count: 28, attend: 26, perRev: 32600, commission: 86200 }, { n: '服务组', count: 96, attend: 26, perRev: 12800, commission: 21400 }, { n: '吧台出品组', count: 34, attend: 27, perRev: 9600, commission: 9800 }, { n: '安保保洁组', count: 22, attend: 26, perRev: 0, commission: 0 }],
+        list: [
+        { name: '陈志强', group: '营销组', role: '营销经理', attend: 26, sales: 268000, comm: 11700, resell: 34, gift: 0.062, flag: '' },
+        { name: '李雪', group: '营销组', role: '营销主管', attend: 27, sales: 236000, comm: 10400, resell: 29, gift: 0.054, flag: '' },
+        { name: '王浩', group: '营销组', role: '营销专员', attend: 24, sales: 201000, comm: 8800, resell: 26, gift: 0.048, flag: '' },
+        { name: '赵婷婷', group: '营销组', role: '营销专员', attend: 26, sales: 178000, comm: 7800, resell: 31, gift: 0.071, flag: '赠送比偏高' },
+        { name: '刘成', group: '营销组', role: '营销专员', attend: 25, sales: 154000, comm: 6800, resell: 18, gift: 0.038, flag: '' },
+        { name: '孙悦', group: '服务组', role: '区域服务员', attend: 26, sales: 96000, comm: 4200, resell: 12, gift: 0.026, flag: '' },
+        { name: '周颖', group: '服务组', role: '卡座服务员', attend: 27, sales: 88000, comm: 3900, resell: 11, gift: 0.031, flag: '' },
+        { name: '吴俊', group: '服务组', role: '包间服务员', attend: 25, sales: 76000, comm: 3300, resell: 9, gift: 0.022, flag: '' },
+        { name: '林小满', group: '服务组', role: '散台服务员', attend: 26, sales: 62000, comm: 2700, resell: 8, gift: 0.018, flag: '' },
+        { name: '郑凯', group: '营销组', role: '营销专员', attend: 22, sales: 26000, comm: 1100, resell: 2, gift: 0.058, flag: '连续 7 天零新客' }
+        ]
+      },
       expMix: [['人力', 0.454], ['房租场地', 0.220], ['能耗', 0.109], ['其他费用', 0.217]]
     },
     live: {
@@ -3110,6 +3132,20 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       channelNote: '合作票务平台核销到场率 81.6%，低于整体 88.9%；建议复核退票与核销口径，并提高自营票务占比。',
       member: { new: 1246, active: 5320, lost: 318, rechargeRate: 0.036, consumeRate: 0.029, balanceRate: 0.062, repeat: 0.296, arrival: 0.586, memberTicket: 286, nonTicket: 218, highValue: 0.092 },
       marketing: { expenseRate: 0.054, discountRate: 0.086, giftRate: 0.021, freeRate: 0.008, cac: 32, period: [100, 146, 118], campaigns: [{ n: '自营预售', w: 0.30, roi: 2.45, redeem: 0.782 }, { n: '合作票务推广', w: 0.34, roi: 1.72, redeem: 0.694 }, { n: '短视频达人', w: 0.22, roi: 1.58, redeem: 0.612 }, { n: '现场活动', w: 0.14, roi: 2.18, redeem: 0.648 }] },
+      resell: { units: 402, rate: 0.121, ticket: 168 },
+      hr: {
+        groups: [{ n: '营销组', count: 12, attend: 24, perRev: 32600, commission: 46800 }, { n: '场务组', count: 16, attend: 24, perRev: 8800, commission: 6200 }, { n: '吧台出品组', count: 14, attend: 25, perRev: 7600, commission: 5400 }, { n: '安保保洁组', count: 10, attend: 24, perRev: 0, commission: 0 }],
+        list: [
+        { name: '高翔', group: '营销组', role: '营销经理', attend: 24, sales: 268000, comm: 11800, resell: 18, gift: 0.058, flag: '' },
+        { name: '何静', group: '营销组', role: '营销主管', attend: 25, sales: 236000, comm: 10400, resell: 16, gift: 0.049, flag: '' },
+        { name: '罗彬', group: '营销组', role: '票务推广', attend: 24, sales: 201000, comm: 8800, resell: 12, gift: 0.041, flag: '' },
+        { name: '唐雨欣', group: '营销组', role: '营销专员', attend: 23, sales: 178000, comm: 7800, resell: 11, gift: 0.052, flag: '' },
+        { name: '许诺', group: '营销组', role: '达人合作', attend: 22, sales: 154000, comm: 6800, resell: 9, gift: 0.066, flag: '赠送比偏高' },
+        { name: '冯磊', group: '场务组', role: '舞台监督', attend: 25, sales: 96000, comm: 4200, resell: 6, gift: 0.018, flag: '' },
+        { name: '韩雪', group: '场务组', role: '场务专员', attend: 24, sales: 88000, comm: 3900, resell: 5, gift: 0.015, flag: '' },
+        { name: '蒋涛', group: '营销组', role: '营销专员', attend: 21, sales: 46000, comm: 2000, resell: 3, gift: 0.044, flag: '连续 7 天零新客' }
+        ]
+      },
       expMix: [['人力', 0.385], ['房租场地', 0.223], ['能耗', 0.069], ['其他费用', 0.323]]
     },
     folk: {
@@ -3144,6 +3180,20 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       channelNote: '按各渠道实收与佣金率折算。',
       member: { new: 968, active: 4380, lost: 352, rechargeRate: 0.041, consumeRate: 0.030, balanceRate: 0.082, repeat: 0.348, arrival: 0.612, memberTicket: 176, nonTicket: 142, highValue: 0.104 },
       marketing: { expenseRate: 0.062, discountRate: 0.098, giftRate: 0.024, freeRate: 0.010, cac: 34, period: [100, 134, 109], campaigns: [{ n: '私域会员券', w: 0.26, roi: 2.28, redeem: 0.708 }, { n: '达人探店', w: 0.30, roi: 1.64, redeem: 0.642 }, { n: '平台团购推广', w: 0.28, roi: 1.56, redeem: 0.586 }, { n: '驻唱主题活动', w: 0.16, roi: 2.02, redeem: 0.574 }] },
+      resell: { units: 318, rate: 0.142, ticket: 132 },
+      hr: {
+        groups: [{ n: '营销组', count: 8, attend: 26, perRev: 21400, commission: 18600 }, { n: '服务组', count: 18, attend: 26, perRev: 8600, commission: 6800 }, { n: '吧台出品组', count: 9, attend: 27, perRev: 7200, commission: 3600 }, { n: '场地运营组', count: 6, attend: 26, perRev: 0, commission: 0 }],
+        list: [
+        { name: '沈梦洁', group: '营销组', role: '营销主管', attend: 26, sales: 158000, comm: 6900, resell: 14, gift: 0.046, flag: '' },
+        { name: '苏文博', group: '营销组', role: '营销专员', attend: 26, sales: 132000, comm: 5800, resell: 11, gift: 0.038, flag: '' },
+        { name: '郝云', group: '营销组', role: '驻唱对接', attend: 25, sales: 119000, comm: 5200, resell: 9, gift: 0.041, flag: '' },
+        { name: '马啸', group: '营销组', role: '营销专员', attend: 24, sales: 96000, comm: 4200, resell: 7, gift: 0.055, flag: '二销率偏低' },
+        { name: '邱婷', group: '服务组', role: '卡座服务员', attend: 26, sales: 74000, comm: 3300, resell: 6, gift: 0.022, flag: '' },
+        { name: '尹哲', group: '服务组', role: '散台服务员', attend: 26, sales: 68000, comm: 3000, resell: 5, gift: 0.019, flag: '' },
+        { name: '白露', group: '服务组', role: '包间服务员', attend: 25, sales: 61000, comm: 2700, resell: 4, gift: 0.026, flag: '' },
+        { name: '秦朗', group: '营销组', role: '营销专员', attend: 22, sales: 38000, comm: 1700, resell: 2, gift: 0.048, flag: '连续 7 天零新客' }
+        ]
+      },
       expMix: [['人力', 0.443], ['房租场地', 0.222], ['能耗', 0.074], ['其他费用', 0.261]]
     },
     dining: {
@@ -3178,6 +3228,20 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       channelNote: '平台团购实收低、净贡献薄；重点看核销后的净毛利与新客转化，不只看 GMV。',
       member: { new: 1040, active: 5760, lost: 410, rechargeRate: 0.048, consumeRate: 0.036, balanceRate: 0.095, repeat: 0.452, arrival: 0.668, memberTicket: 146, nonTicket: 112, highValue: 0.134 },
       marketing: { expenseRate: 0.058, discountRate: 0.118, giftRate: 0.026, freeRate: 0.014, cac: 41, period: [100, 142, 121], campaigns: [{ n: '平台团购推广', w: 0.36, roi: 1.66, redeem: 0.618 }, { n: '达人探店', w: 0.24, roi: 1.48, redeem: 0.542 }, { n: '私域会员券', w: 0.26, roi: 2.74, redeem: 0.746 }, { n: '节日套餐活动', w: 0.14, roi: 2.12, redeem: 0.582 }] },
+      resell: { units: 586, rate: 0.163, ticket: 96 },
+      hr: {
+        groups: [{ n: '营销组', count: 9, attend: 26, perRev: 16800, commission: 14200 }, { n: '楼面服务组', count: 32, attend: 26, perRev: 9200, commission: 7400 }, { n: '厨房出品组', count: 21, attend: 27, perRev: 0, commission: 0 }, { n: '收银保洁组', count: 7, attend: 26, perRev: 0, commission: 0 }],
+        list: [
+        { name: '严浩', group: '营销组', role: '营销经理', attend: 26, sales: 96000, comm: 4200, resell: 12, gift: 0.036, flag: '' },
+        { name: '童雅', group: '营销组', role: '营销主管', attend: 26, sales: 88000, comm: 3900, resell: 10, gift: 0.033, flag: '' },
+        { name: '万强', group: '营销组', role: '团购运营', attend: 25, sales: 76000, comm: 3300, resell: 9, gift: 0.028, flag: '' },
+        { name: '姚思思', group: '营销组', role: '营销专员', attend: 24, sales: 66000, comm: 2900, resell: 8, gift: 0.042, flag: '' },
+        { name: '颜可', group: '楼面服务组', role: '区域领班', attend: 26, sales: 52000, comm: 2300, resell: 6, gift: 0.018, flag: '' },
+        { name: '潘越', group: '楼面服务组', role: '服务员', attend: 26, sales: 44000, comm: 1900, resell: 5, gift: 0.015, flag: '' },
+        { name: '贾玲', group: '楼面服务组', role: '服务员', attend: 25, sales: 41000, comm: 1800, resell: 5, gift: 0.021, flag: '' },
+        { name: '石磊', group: '营销组', role: '营销专员', attend: 21, sales: 24000, comm: 1000, resell: 2, gift: 0.047, flag: '连续 7 天零新客' }
+        ]
+      },
       expMix: [['人力', 0.410], ['房租场地', 0.220], ['能耗', 0.086], ['其他费用', 0.284]]
     }
   };
@@ -3300,6 +3364,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
           opFact(p.turnLabel, p.turnValue, 'good') +
         '</div>' +
         '<div class="op8-decomp"><b>量价拆解：</b>' + p.visitorLabel + ' × ' + p.ticketLabel + ' ≈ 营业收入；环比差异中，客流贡献 <b>' + opSgn(p.momVol, 1).replace('%', 'pp') + '</b>、客单贡献 <b>' + opSgn(p.momPrice, 1).replace('%', 'pp') + '</b>。</div>' +
+        '<div class="op8-decomp"><b>二销：</b>首次消费或首次团购核销后 30 分钟内再次下单/核销（演示样值）——二销单量 <b>' + nf(p.resell.units) + '</b> · 二销率 <b>' + opP(p.resell.rate) + '</b> · 二销客单 <b>' + opY(p.resell.ticket, 0) + '</b></div>' +
       '</div>' +
     '</div>';
     return op8Card('01', '营收总览', '目标达成 ' + opP(p.ach), body);
@@ -3559,6 +3624,41 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     return op8Card('08', '利润分析', '净利率 ' + opP(p.netMargin), body);
   }
 
+  function op8Staff(ctx) {
+    var c = ctx, p = c.cfg, hr = p.hr;
+    if (!hr || !hr.list) return '';
+    var sumSales = hr.list.reduce(function (a, s) { return a + s.sales; }, 0) || 1;
+    var totalComm = hr.list.reduce(function (a, s) { return a + s.comm; }, 0);
+    var avgAttend = Math.round(hr.list.reduce(function (a, s) { return a + s.attend; }, 0) / hr.list.length);
+    var rows = hr.list.map(function (s) {
+      var flag = s.flag ? '<span class="op8-flag">' + esc(s.flag) + '</span>' : '<span class="op8-flag ok">正常</span>';
+      return '<tr><td><b>' + esc(s.name) + '</b></td><td>' + esc(s.group) + '</td><td>' + esc(s.role) + '</td>' +
+        '<td class="n">' + s.attend + '</td><td class="n">' + opY(s.sales, 0) + '</td><td class="n">' + opP(s.sales / sumSales, 0) + '</td>' +
+        '<td class="n">' + opY(s.comm, 0) + '</td><td class="n">' + s.resell + '</td><td class="n">' + opP(s.gift) + '</td><td>' + flag + '</td></tr>';
+    }).join('');
+    var gFacts = hr.groups.map(function (g) {
+      return opFact(g.n, g.count + ' 人', '', '出勤 ' + g.attend + ' 天 · 人均营收 ' + (g.perRev ? opY(g.perRev, 0) : '—') + ' · 提成合计 ' + opW(g.commission, 1));
+    }).join('');
+    var body = '<div class="op8-hr-grid">' +
+      '<div class="op8-hr-side">' +
+        '<div class="np-kicker">组别统计（本期 · 演示样值）</div>' +
+        '<div class="np-facts two np-mt6">' + gFacts + '</div>' +
+        '<div class="np-facts two np-mt6">' +
+          opFact('名单提成合计', opW(totalComm, 1), 'acc') +
+          opFact('出勤天数均值', avgAttend + ' 天', '') +
+          opFact('在册名单', nf(hr.list.length) + ' 人', '') +
+          opFact('组别数', nf(hr.groups.length) + ' 组', '') +
+        '</div>' +
+        '<div class="np-callout warn">名单与数值均为演示样值，接入考勤与提成数据后替换；按 2026-12-29 口径，本模块显示员工真实姓名。</div>' +
+      '</div>' +
+      '<div>' +
+        '<div class="op8-sku-head"><b>员工名单与业绩（演示名单，接入后替换）</b></div>' +
+        '<div class="np-table-scroll"><table class="op8-hr-table"><thead><tr><th>姓名</th><th>组别</th><th>岗位</th><th class="n">出勤（天）</th><th class="n">销售额</th><th class="n">占比</th><th class="n">提成</th><th class="n">二销（单）</th><th class="n">赠送比</th><th>标记</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '</div>' +
+    '</div>';
+    return op8Card('09', '人效', '名单提成合计 ' + opW(totalComm, 1), body);
+  }
+
   function renderOp8(key) {
     var cfg = OP8[key];
     if (!cfg) return;
@@ -3566,7 +3666,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var fin = op8Finance(cfg, ctx.rev);
     var body = timebar(key) + op8Kpis(ctx, fin) +
       op8Overview(ctx, fin) + op8Product(ctx, fin) + op8Time(ctx) + op8Area(ctx) +
-      op8Channel(ctx) + op8Member(ctx) + op8Marketing(ctx) + op8Profit(ctx, fin);
+      op8Channel(ctx) + op8Member(ctx) + op8Marketing(ctx) + op8Profit(ctx, fin) + op8Staff(ctx);
     root.innerHTML = '<div class="np-wrap np np-' + key + ' np-op8" data-op8-page="' + key + '">' + body + '</div>';
   }
 
