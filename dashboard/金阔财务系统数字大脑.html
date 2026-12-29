@@ -5565,7 +5565,20 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   /* ===== 模块卡预警：规则与阈值配置在管理后台，前端只消费触发结果 ===== */
   var MOD_WARN = {
     bar: {
-      '商品营收': { level:'red', rule:'鸡尾酒品类毛利率低于 50%', now:'鸡尾酒品类毛利率 46.2%', act:'价盘与赠饮结构排查' },
+      '营收总览': [
+        { level:'blue', rule:'台桌消费时长偏离正常时段（阈值待确认）', now:'周五六平均台桌时长 186 分钟', act:'低消与开场时段复核' },
+        { level:'yellow', rule:'折扣与赠送成本占比超限（阈值待确认）', now:'本周折扣赠送成本占比 9.8%', act:'赠饮审批与折扣归属核对' }
+      ],
+      '商品营收': [
+        { level:'red', rule:'鸡尾酒品类毛利率低于 50%', now:'鸡尾酒品类毛利率 46.2%', act:'价盘与赠饮结构排查' },
+        { level:'yellow', rule:'本桌无消费但存在寄存取出（阈值待确认）', now:'当日命中 2 单', act:'寄存取出与本桌消费关联核查' },
+        { level:'blue', rule:'存酒存取异常（阈值待确认）', now:'存酒取出较存入高 12.4%', act:'存酒台账与寄存单核对' },
+        { level:'blue', rule:'SKU 连续七天零动销（阈值待确认）', now:'当前 23 个 SKU 零动销', act:'滞销清单与陈列调整' },
+        { level:'yellow', rule:'单日赠送量偏大（阈值待确认）', now:'本周最大单日赠送 ¥4,860', act:'赠送审批单与活动归属核对' },
+        { level:'yellow', rule:'存酒临近到期且盘点差异超标（阈值待确认）', now:'盘点差异率 6.2%', act:'盘点复盘与临期处理' },
+        { level:'blue', rule:'酒水库存周转偏慢（阈值待确认）', now:'酒水库存周转 58 天', act:'订货量与促销清货复核' },
+        { level:'blue', rule:'单品售价低于常规售价（酒水×售价与营业额不平）（阈值待确认）', now:'当日命中 1 个 SKU', act:'价盘与收银记录核对' }
+      ],
       '区域台桌': { level:'blue', rule:'周五六台位利用率低于 70%', now:'周五六利用率 66.4%', act:'卡座最低消费与开场时段复核' }
     },
     live: {
@@ -5595,18 +5608,26 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       var h3 = c.querySelector('.np-card-h h3');
       if (!h || !h3 || c.dataset.modWarned) continue;
       var s = conf[h3.textContent.trim()] || null;
+      var list = s ? (Array.isArray(s) ? s : [s]) : null;
       c.dataset.modWarned = '1';
       c.classList.remove('np-mod-glow', 'lv-red', 'lv-yellow', 'lv-blue');
-      if (s) c.classList.add('np-mod-glow', 'lv-' + s.level);
+      var worst = null, rank = { red: 3, yellow: 2, blue: 1 };
+      if (list) {
+        list.forEach(function (it) { if (!worst || rank[it.level] > rank[worst]) worst = it.level; });
+        c.classList.add('np-mod-glow', 'lv-' + worst);
+      }
       var b = document.createElement('span');
-      b.className = 'np-mod-badge ' + (s ? s.level : 'ok');
-      b.textContent = s ? (s.level === 'red' ? '红色预警' : (s.level === 'yellow' ? '黄色预警' : '蓝色预警')) : '正常';
+      b.className = 'np-mod-badge ' + (worst || 'ok');
+      b.textContent = worst ? (worst === 'red' ? '红色预警' : (worst === 'yellow' ? '黄色预警' : '蓝色预警')) : '正常';
       h.appendChild(b);
-      if (s) {
-        var w = document.createElement('div');
-        w.className = 'np-mod-warn ' + s.level;
-        w.innerHTML = '<em>' + s.rule + '</em><b>' + s.now + '</b><span>分析动作：' + s.act + '</span>';
-        h.insertAdjacentElement('afterend', w);
+      if (list) {
+        for (var wi = list.length - 1; wi >= 0; wi--) {
+          var it = list[wi];
+          var w = document.createElement('div');
+          w.className = 'np-mod-warn ' + it.level;
+          w.innerHTML = '<em>' + it.rule + '</em><b>' + it.now + '</b><span>分析动作：' + it.act + '</span>';
+          h.insertAdjacentElement('afterend', w);
+        }
       }
     }
   }

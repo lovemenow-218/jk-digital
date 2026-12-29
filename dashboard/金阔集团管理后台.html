@@ -481,7 +481,16 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     { id: 'R05', name: '民谣确认场次达成率低于 90%', scope: '民谣 / 确认问题清单', target: '业务线（民谣）', cmp: '低于阈值', win: '当周', dir: 'low', y: 90, o: 85, r: 80, now: 87.5, unit: '%', bind: '通用模板', owner: '排期主管', sla: '周会跟进', ver: 'v1.0', hits: 4, on: true },
     { id: 'R06', name: '餐酒损耗率高于 3.2%', scope: '餐酒 / 成本损耗与保本', target: '门店（餐酒）', cmp: '高于阈值', win: '当月', dir: 'high', y: 2.8, o: 3.2, r: 4.0, now: 3.6, unit: '%', bind: '通用模板', owner: '后厨主管', sla: '当日处置', ver: 'v1.2', hits: 6, on: true },
     { id: 'R07', name: '超市库存周转天数高于 60 天', scope: '超市 / 库存与周转', target: '业务线（超市）', cmp: '高于阈值', win: '滚动 7 天', dir: 'high', y: 55, o: 58, r: 60, now: 64, unit: ' 天', bind: '通用模板', owner: '库存主管', sla: '2 小时', ver: 'v1.5', hits: 9, on: true },
-    { id: 'R08', name: '财务预算落后 5 个点以上', scope: '财务中心 / 预算执行', target: '集团', cmp: '低于阈值', win: '当月', dir: 'high', y: 5, o: 8, r: 12, now: 6.3, unit: ' 点', bind: '通用模板', owner: '财务分析', sla: '周会跟进', ver: 'v1.1', hits: 8, on: true }
+    { id: 'R08', name: '财务预算落后 5 个点以上', scope: '财务中心 / 预算执行', target: '集团', cmp: '低于阈值', win: '当月', dir: 'high', y: 5, o: 8, r: 12, now: 6.3, unit: ' 点', bind: '通用模板', owner: '财务分析', sla: '周会跟进', ver: 'v1.1', hits: 8, on: true },
+    { id: 'R09', name: '台桌消费时长偏离正常时段', scope: '酒吧 / 营收总览', target: '业务线（酒吧）', cmp: '偏离基线', win: '当日', dir: 'high', y: 45, o: 60, r: 75, now: 186, unit: ' 分钟', bind: '页面覆盖（酒吧/营收总览）', owner: '值班经理', sla: '周会跟进', ver: 'v1.6', hits: 0, on: false },
+    { id: 'R10', name: '折扣与赠送成本占比超限', scope: '酒吧 / 营收总览', target: '业务线（酒吧）', cmp: '高于阈值', win: '当周', dir: 'high', y: 5, o: 8, r: 10, now: 9.8, unit: '%', bind: '页面覆盖（酒吧/营收总览）', owner: '陈琳', sla: '当日处置', ver: 'v1.6', hits: 0, on: false },
+    { id: 'R11', name: '本桌无消费但存在寄存取出', scope: '酒吧 / 商品营收', target: '门店（酒吧）', cmp: '异常组合计数', win: '当日', dir: 'high', y: 1, o: 2, r: 3, now: 2, unit: ' 单', bind: '页面覆盖（酒吧/商品营收）', owner: '值班经理', sla: '当日处置', ver: 'v1.6', hits: 0, on: false },
+    { id: 'R12', name: '存酒存取差异异常', scope: '酒吧 / 商品营收', target: '门店（酒吧）', cmp: '高于阈值', win: '当日', dir: 'high', y: 10, o: 15, r: 20, now: 12.4, unit: '%', bind: '页面覆盖（酒吧/商品营收）', owner: '值班经理', sla: '当日处置', ver: 'v1.6', hits: 0, on: false },
+    { id: 'R13', name: 'SKU 连续七天零动销', scope: '酒吧 / 商品营收', target: '门店（酒吧）', cmp: '连续天数', win: '滚动 7 天', dir: 'high', y: 5, o: 6, r: 7, now: 23, unit: ' 个', bind: '页面覆盖（酒吧/商品营收）', owner: '库存主管', sla: '周会跟进', ver: 'v1.6', hits: 0, on: false },
+    { id: 'R14', name: '单日赠送量偏大', scope: '酒吧 / 商品营收', target: '门店（酒吧）', cmp: '高于阈值', win: '当日', dir: 'high', y: 2000, o: 3000, r: 5000, now: 4860, unit: ' 元', bind: '页面覆盖（酒吧/商品营收）', owner: '陈琳', sla: '当日处置', ver: 'v1.6', hits: 0, on: false },
+    { id: 'R15', name: '存酒临近到期且盘点差异超标', scope: '酒吧 / 商品营收', target: '门店（酒吧）', cmp: '高于阈值', win: '当日', dir: 'high', y: 3, o: 5, r: 8, now: 6.2, unit: '%', bind: '页面覆盖（酒吧/商品营收）', owner: '库存主管', sla: '当日处置', ver: 'v1.6', hits: 0, on: false },
+    { id: 'R16', name: '酒水库存周转偏慢', scope: '酒吧 / 商品营收', target: '业务线（酒吧）', cmp: '高于阈值', win: '滚动 7 天', dir: 'high', y: 45, o: 55, r: 65, now: 58, unit: ' 天', bind: '页面覆盖（酒吧/商品营收）', owner: '库存主管', sla: '周会跟进', ver: 'v1.6', hits: 0, on: false },
+    { id: 'R17', name: '单品售价低于常规售价（酒水数量×售价与营业额不平）', scope: '酒吧 / 商品营收', target: '门店（酒吧）', cmp: '金额不平计数', win: '当日', dir: 'high', y: 1, o: 2, r: 3, now: 1, unit: ' 个', bind: '页面覆盖（酒吧/商品营收）', owner: '陈琳', sla: '当日处置', ver: 'v1.6', hits: 0, on: false }
   ];
   var FIRES = [
     { t: '12-24 15:20', rule: 'R07 超市库存周转', obj: '超市', val: '64 天', lv: 'red', st: '待接单', who: '库存主管' },
@@ -574,6 +583,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     { d: '12-26', t: '09:00 - 18:00', who: '王磊', esc: '升级至集团管理员' }
   ];
   var VERS = [
+    { v: 'v1.6', d: '2026-12-29 17:58', txt: '登记 JK 口述新增 9 条规则 R09–R17（台桌消费时长、折扣赠送失控、寄存无消费、存酒异常、七天零动销、赠送量大、存酒临期与盘点差异、库存周转、单品售价低于常规）；阈值全部为待确认草稿，未下发，业务方确认后正式启用', who: '集团管理员' },
     { v: 'v1.5', d: '2026-12-24 15:40', txt: '库存周转红线 60 天确认下发，新增首页预警联动计数', who: '集团管理员' },
     { v: 'v1.4', d: '2026-12-22 14:05', txt: '酒吧毛利率黄线 55、橙线 52、红线 50，酒水成本口径并入调拨出库', who: '财务分析' },
     { v: 'v1.3', d: '2026-12-20 09:30', txt: '单场成本超预算红线 100%，超线场次直接进入红色通道', who: '场次主办' },
