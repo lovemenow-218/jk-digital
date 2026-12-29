@@ -3445,7 +3445,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         '<div class="np-callout">毛利双口径：本卡 = 会员结账价毛利；实际 = 实收毛利（已扣券与折扣，演示样值按 92% 系数测算）。</div>' +
       '</div>' +
     '</div>';
-    function vf(i, j) { return 0.85 + ((i * 7 + j * 13) % 7) / 20; }
+    function vf(i, j) { return 0.85 + ((i * 5 + j * 11 + i * j) % 7) / 20; }
     var topSkus = p.skus.slice(0, 5);
     var topChans = p.channels.slice().sort(function (a, b) { return b.share - a.share; }).slice(0, 4);
     var sumTop = topSkus.reduce(function (a, s) { return a + s[3]; }, 0) || 1;
