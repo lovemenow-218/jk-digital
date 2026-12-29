@@ -1438,6 +1438,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-area-mix { margin-top:2px; color:#5f87a3; font-size:9.3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .op8-ol-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
 .op8-ol-block { border:1px solid rgba(120,180,220,.14); border-radius:10px; padding:10px 12px; background:rgba(10,26,44,.35); min-width:0; }
+.op8-pd-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
 .op8-area-card .np-track { height:5px; margin-top:7px; border-radius:3px; }
 .op8-region-layout { display:grid; grid-template-columns:minmax(0,1.58fr) minmax(270px,.72fr); gap:16px; align-items:start; }
 .op8-inline-bar { display:inline-flex; align-items:center; gap:7px; vertical-align:middle; }
@@ -3060,6 +3061,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       netMargin: 0.22, ach: 0.962, mom: 0.063, yoy: 0.048, momVol: 0.041, momPrice: 0.022,
       staff: 420, areaSqm: 12800, holidayIndex: 1.36, alcoholShare: 0.691, guestsPerTable: 4,
       online: { showRate: 0.86, openDate: '2023-05-18', commLiquor: 0.021 },
+      packages: [['卡座低消套餐', 1288, 520], ['洋酒畅饮双人套餐', 988, 388], ['啤酒狂欢 6 人套餐', 1588, 690], ['鸡尾酒拼盘套餐', 688, 268], ['香槟尊享套餐', 2688, 1180]],
       ticket: 168, tableTicket: 1286, turnLabel: '翻台率', turnValue: '1.86 次',
       visitorLabel: '接待人次', ticketLabel: '客单价', tableLabel: '桌均消费',
       openLabel: '开台率', ticketWord: '桌均', areaUnit: '台桌', weekendRate: 0.664, vacant: 18, vacantUnit: '桌次', vacantLabel: '空置超 30 分钟',
@@ -3114,6 +3116,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       netMargin: 0.18, ach: 0.934, mom: 0.081, yoy: 0.062, momVol: 0.052, momPrice: 0.029,
       staff: 112, areaSqm: 5100, holidayIndex: 1.42, ticketShare: 0.605, checkin: 0.889, showCount: 46, guestsPerTable: 2,
       online: { showRate: 0.89, openDate: '2022-11-26', commLiquor: 0.016 },
+      packages: [['演出双人套票', 598, 268], ['卡座低消果盘套餐', 388, 152], ['现场烤串拼盘套餐', 268, 104], ['周边纪念礼包', 198, 76], ['VIP 包厢套餐', 3888, 1680]],
       ticket: 651, tableTicket: 38130, turnLabel: '场均售罄率', turnValue: '89.4%',
       visitorLabel: '到场人次', ticketLabel: '综合客单', tableLabel: '场均现场消费',
       openLabel: '上座率', ticketWord: '客单', areaUnit: '区域点位', weekendRate: 0.816, vacant: 46, vacantUnit: '席次', vacantLabel: '空置超 30 分钟',
@@ -3163,6 +3166,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       netMargin: 0.20, ach: 0.875, mom: 0.042, yoy: 0.031, momVol: 0.028, momPrice: 0.014,
       staff: 140, areaSqm: 4200, holidayIndex: 1.34, alcoholShare: 0.54, guestsPerTable: 3,
       online: { showRate: 0.84, openDate: '2024-03-08', commLiquor: 0.019 },
+      packages: [['驻唱双人餐', 268, 102], ['烤鱼畅饮套餐', 388, 158], ['卡座低消套餐', 860, 360], ['民谣之夜套票', 328, 132], ['果盘小吃拼盘', 158, 56]],
       ticket: 152, tableTicket: 520, turnLabel: '翻台率', turnValue: '1.32 次',
       visitorLabel: '接待人次', ticketLabel: '客单价', tableLabel: '桌均消费',
       openLabel: '开台率', ticketWord: '桌均', areaUnit: '台桌', weekendRate: 0.708, vacant: 9, vacantUnit: '桌次', vacantLabel: '空置超 30 分钟',
@@ -3212,6 +3216,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       netMargin: 0.17, ach: 0.928, mom: 0.055, yoy: 0.044, momVol: 0.036, momPrice: 0.019,
       staff: 168, areaSqm: 3600, holidayIndex: 1.30, guestsPerTable: 4,
       online: { showRate: 0.90, openDate: '2021-09-30', commLiquor: 0.014 },
+      packages: [['商务包间套餐', 1280, 536], ['双人精选套餐', 398, 158], ['家庭四人餐', 688, 286], ['下午茶双人套餐', 168, 62], ['宴请八人套餐', 2388, 1010]],
       ticket: 126, tableTicket: 346, turnLabel: '翻台率', turnValue: '1.72 次',
       visitorLabel: '接待人次', ticketLabel: '客单价', tableLabel: '桌均消费',
       openLabel: '开台率', ticketWord: '桌均', areaUnit: '台桌', weekendRate: 0.781, vacant: 12, vacantUnit: '桌次', vacantLabel: '空置超 30 分钟',
@@ -3413,11 +3418,13 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       var amt = rev * s[3], profit = amt * s[2], units = Math.max(1, Math.round(amt / s[4]));
       topShare += s[3];
       var cls = s[2] < 0.5 ? 'bad' : (s[2] >= 0.65 ? 'good' : '');
+      var realGm = s[2] * 0.92, realProfit = amt * realGm;
       skuRows += '<tr><td><span class="np-rank-no ' + (i < 3 ? 'top' : '') + '">' + (i + 1) + '</span></td>' +
         '<td><b class="op8-sku-name" title="' + esc(s[0]) + '">' + esc(s[0]) + '</b></td>' +
         '<td><span class="op8-sku-cat">' + esc(s[1]) + '</span></td>' +
-        '<td class="n">' + nf(units) + '</td><td class="n">' + opW(amt, 1) + '</td><td class="n">' + opW(profit, 1) + '</td>' +
-        '<td class="n ' + cls + '">' + opP(s[2]) + '</td></tr>';
+        '<td class="n">' + nf(units) + '</td><td class="n">' + opW(amt, 1) + '</td>' +
+        '<td class="n">' + opW(profit, 1) + '</td><td class="n ' + cls + '">' + opP(s[2]) + '</td>' +
+        '<td class="n">' + opW(realProfit, 1) + '</td><td class="n">' + opP(realGm) + '</td></tr>';
     });
     var slowCls = p.ops.slow > 15 ? 'warn' : '';
     var body = '<div class="op8-mix-grid">' +
@@ -3428,13 +3435,56 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
           opIFact('动销率', opP(p.ops.moving)) +
           opIFact('滞销 SKU', p.ops.slow + ' 个', slowCls) +
           opIFact('套餐 / 搭售占比', opP(p.ops.bundle)) +
+          opIFact('库存量（营业库存快照）', nf(Math.round(980 + p.ops.slow * 42)) + ' SKU', '') +
+          opIFact('营销现抽占营销额', opP(p.marketing.expenseRate * 1.8), '') +
         '</div>' +
       '</div>' +
       '<div class="op8-mix-right">' +
         '<div class="op8-sku-head"><b>SKU 排行 TOP20</b></div>' +
-        '<div class="op8-sku-scroll" tabindex="0" aria-label="' + p.label + 'SKU 排行 TOP20"><table><thead><tr><th>#</th><th>商品 / SKU</th><th>品类</th><th class="n">销量</th><th class="n">销售额</th><th class="n">毛利额</th><th class="n">毛利率</th></tr></thead><tbody>' + skuRows + '</tbody></table></div>' +
+        '<div class="op8-sku-scroll" tabindex="0" aria-label="' + p.label + 'SKU 排行 TOP20"><table><thead><tr><th>#</th><th>商品 / SKU</th><th>品类</th><th class="n">销量</th><th class="n">销售额</th><th class="n">本卡毛利额</th><th class="n">本卡毛利率</th><th class="n">实际毛利额</th><th class="n">实际毛利率</th></tr></thead><tbody>' + skuRows + '</tbody></table></div>' +
+        '<div class="np-callout">毛利双口径：本卡 = 会员结账价毛利；实际 = 实收毛利（已扣券与折扣，演示样值按 92% 系数测算）。</div>' +
       '</div>' +
     '</div>';
+    function vf(i, j) { return 0.85 + ((i * 7 + j * 13) % 7) / 20; }
+    var topSkus = p.skus.slice(0, 5);
+    var topChans = p.channels.slice().sort(function (a, b) { return b.share - a.share; }).slice(0, 4);
+    var sumTop = topSkus.reduce(function (a, s) { return a + s[3]; }, 0) || 1;
+    var slots3 = (p.heat && p.heat.slots) || [];
+    var sumW3 = slots3.reduce(function (s, x) { return s + x.w; }, 0) || 1;
+    var chRows = topChans.map(function (ch, j) {
+      return '<tr><td><b>' + ch.n + '</b></td>' + topSkus.slice(0, 3).map(function (s, i) {
+        return '<td class="n">' + opW(rev * ch.share * (s[3] / sumTop) * vf(i, j), 1) + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+    var slotRows3 = topSkus.map(function (s, i) {
+      var units = Math.max(1, Math.round(rev * s[3] / s[4]));
+      return '<tr><td><b>' + esc(s[0]) + '</b></td>' + slots3.map(function (sl, j) {
+        return '<td class="n">' + nf(Math.round(units * sl.w / sumW3 * vf(i, j))) + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+    var areaRows3 = topSkus.map(function (s, i) {
+      return '<tr><td><b>' + esc(s[0]) + '</b></td>' + p.areas.map(function (a, j) {
+        return '<td class="n">' + opP(Math.min(0.9, a.share * vf(i, j))) + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+    var likeTags = cats.slice().sort(function (a, b) { return b.w - a.w; }).slice(0, 5).map(function (x) {
+      return '<span class="np-tag ok">' + x.n + ' ' + opP(x.w / totalW) + '</span>';
+    }).join('') + topSkus.slice(0, 3).map(function (s) { return '<span class="np-tag">' + esc(s[0]) + '</span>'; }).join('');
+    var pkRows = '', pkSumP = 0, pkSumC = 0;
+    (p.packages || []).forEach(function (k) {
+      var gm = (k[1] - k[2]) / k[1];
+      pkSumP += k[1]; pkSumC += k[2];
+      pkRows += '<tr><td><b>' + k[0] + '</b></td><td class="n">' + opY(k[1], 0) + '</td><td class="n">' + opY(k[2], 0) + '</td><td class="n">' + opY(k[1] - k[2], 0) + '</td><td class="n ' + (gm >= 0.6 ? 'good' : 'warn') + '">' + opP(gm) + '</td></tr>';
+    });
+    var pkGm = pkSumP > 0 ? (pkSumP - pkSumC) / pkSumP : 0;
+    var pdHTML =
+      '<div class="op8-ol-block"><div class="op8-mini-title">TOP SKU 渠道对比（万元，演示样值）</div><div class="np-table-scroll"><table><thead><tr><th>渠道</th>' + topSkus.slice(0, 3).map(function (s) { return '<th class="n">' + esc(s[0]) + '</th>'; }).join('') + '</tr></thead><tbody>' + chRows + '</tbody></table></div></div>' +
+      '<div class="op8-ol-block"><div class="op8-mini-title">TOP SKU 分时段销量（演示样值）</div><div class="np-table-scroll"><table><thead><tr><th>SKU</th>' + slots3.map(function (s) { return '<th class="n">' + s.n + '</th>'; }).join('') + '</tr></thead><tbody>' + slotRows3 + '</tbody></table></div></div>' +
+      '<div class="op8-ol-block"><div class="op8-mini-title">区域销售喜好（SKU 渠道分布，演示样值）</div><div class="np-table-scroll"><table><thead><tr><th>SKU</th>' + p.areas.map(function (a) { return '<th class="n">' + a.n + '</th>'; }).join('') + '</tr></thead><tbody>' + areaRows3 + '</tbody></table></div></div>' +
+      '<div class="op8-ol-block"><div class="op8-mini-title">客人喜好（品类与 SKU 喜好标签，演示样值）</div><div class="op8-rfm-tags">' + likeTags + '</div><div class="np-callout">汇总统计按 SPU 口径，明细按 SKU。</div></div>' +
+      '<div class="op8-ol-block"><div class="op8-mini-title">套餐毛利分析（综合毛利率 ' + opP(pkGm) + '，演示样值）</div><div class="np-table-scroll"><table><thead><tr><th>套餐</th><th class="n">售价</th><th class="n">酒水成本</th><th class="n">毛利额</th><th class="n">毛利率</th></tr></thead><tbody>' + pkRows + '</tbody></table></div></div>' +
+      '<div class="op8-ol-block"><div class="op8-mini-title">价格调整与营业额联动（当日，演示样值）</div><div class="op8-promo-line"><span>新增套餐 <b>2</b> 个</span><span>涨价 SKU <b>5</b> 个</span><span>下调 SKU <b>3</b> 个</span><span>调整前后当日营业额 <b>+3.2%</b></span></div><div class="np-callout">价格变更日志接入后按真实日志统计。</div></div>';
+    body += '<div class="op8-pd-grid">' + pdHTML + '</div>';
     return op8Card('02', '商品营收', 'TOP20 覆盖 ' + opP(topShare), body);
   }
 
