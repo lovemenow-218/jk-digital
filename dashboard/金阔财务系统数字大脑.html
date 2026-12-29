@@ -375,10 +375,6 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 @media (min-width: 2200px) {
   .board { grid-template-columns:minmax(0,20fr) minmax(0,58fr) minmax(0,22fr); }
 }
-/* 桌面横屏：右侧留出助手浮钮的独立通道，三列上下边界仍保持严格对齐 */
-@media (orientation: landscape) and (min-width: 981px) {
-  .board { padding-right: calc(clamp(10px,1vw,18px) + 66px); }
-}
 .col { min-width:0; min-height:0; }
 .panel { position:relative; background:rgba(8,25,60,.94); border:1px solid rgba(0,229,255,.35); border-radius:10px;
   box-shadow:0 0 18px rgba(0,140,255,.18),inset 0 0 20px rgba(0,140,255,.07); }
@@ -418,7 +414,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .kpi { min-width:0; padding:clamp(7px,.85vh,12px) clamp(7px,.6vw,11px); border-radius:8px; background:rgba(8,25,60,.94); border:1px solid rgba(0,229,255,.35);
   box-shadow:0 0 14px rgba(0,140,255,.16),inset 0 0 16px rgba(0,140,255,.07); text-align:center; }
 .kpi span { display:block; font-size:clamp(9px,.68vw,11px); color:#7fb0d4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.kpi b { display:block; margin-top:2px; font-size:clamp(13px,1.155vw,20px); color:#7dffef; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
+.kpi b { display:block; margin-top:2px; font-size:clamp(14px,1.25vw,21px); color:#7dffef; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
 .kpi small { display:block; font-size:9px; color:#ffd88a; }
 #midCol .map-window { display:block; flex:1 1 auto; height:auto; min-height:0; border-radius:10px; --inset-h:min(38%,150px); }
 .mid-bottom { flex:0 0 clamp(118px,16.5vh,166px); min-height:0; display:grid; grid-template-columns:1fr 1.15fr; gap:clamp(7px,.7vw,12px); pointer-events:auto; }
@@ -431,6 +427,8 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 #rightCol { display:flex; flex-direction:column; gap:clamp(7px,.8vh,11px); pointer-events:auto; min-height:0; }
 #rightCol .risk-block h3 { padding-top:clamp(6px,.7vh,9px); padding-bottom:clamp(4px,.5vh,7px); font-size:clamp(12.5px,.95vw,15px); }
 #rightCol .risk-body { padding:clamp(5px,.6vh,8px) clamp(10px,.9vw,15px) clamp(5px,.6vh,8px); }
+#rightCol .risk-block:last-child .risk-body { padding-right: calc(clamp(10px,.9vw,15px) + 46px); }
+#homeMemberList .goal-row { gap: 6px; }
 #rightCol .risk-block:nth-child(1) { flex:1.08 1 0; }
 #rightCol .risk-block:nth-child(2) { flex:1.15 1 0; }
 #rightCol .risk-block:nth-child(3) { flex:0.68 1 0; }
@@ -5895,7 +5893,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     }
     var rep = agg.active ? agg.repW / agg.active * 100 : 0;
     var bal = agg.active ? agg.balW / agg.active * 100 : 0;
-    var mhtml = '<div class="goal-row head"><span class="g-name">业态</span><span class="g-num">活跃会员</span><span class="g-num">本月新增</span><span class="g-num">30日复购</span><span class="g-num">储值余额占比</span></div>';
+    var mhtml = '<div class="goal-row head"><span class="g-name">业态</span><span class="g-num">活跃会员</span><span class="g-num">本月新增</span><span class="g-num">30日复购</span><span class="g-num">储值占比</span></div>';
     mhtml += mrows.map(function (r) {
       return '<div class="goal-row" data-page="' + r.page + '" data-card="' + r.card + '" tabindex="0" role="button" aria-label="查看' + r.name + r.card + '模块"><span class="g-name">' + r.name + '</span><span class="g-num">' + group(r.active) + '</span><span class="g-num">' + group(r.fresh) + '</span><span class="g-num">' + pct1(r.repeat) + '</span><span class="g-num">' + pct1(r.balance) + '</span></div>';
     }).join('');
