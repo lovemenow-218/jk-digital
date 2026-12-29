@@ -424,7 +424,9 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .mid-bottom .cbody { padding:0 clamp(6px,.5vw,10px) clamp(5px,.6vh,8px); }
 
 /* 右：风险中心 */
-#rightCol { display:flex; flex-direction:column; gap:clamp(7px,.8vh,11px); pointer-events:auto; min-height:0; }
+#rightCol { display:flex; flex-direction:column; gap:clamp(7px,.8vh,11px); pointer-events:auto; min-height:0; padding-bottom:46px; }
+#rightCol .risk-block h3 { padding-top:clamp(5px,.6vh,8px); padding-bottom:clamp(3px,.45vh,6px); }
+#rightCol .risk-body { padding-top:clamp(4px,.5vh,7px); padding-bottom:clamp(4px,.5vh,7px); }
 #rightCol .risk-block:nth-child(1) { flex:1.2 1 0; }
 #rightCol .risk-block:nth-child(2) { flex:1.3 1 0; }
 #rightCol .risk-block:nth-child(3) { flex:0.72 1 0; }
@@ -455,7 +457,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .insight-note { margin-top:5px; padding:5px 7px; border-radius:5px; background:rgba(255,190,90,.08); color:#ffd88a; font-size:clamp(9px,.68vw,11px); line-height:1.45; }
 .insight-link { display:inline-block; margin-top:6px; color:#00e5ff; font-size:clamp(10px,.75vw,12px); cursor:pointer; border-bottom:1px dashed rgba(0,229,255,.5); }
 .goal-list { display:flex; flex-direction:column; }
-.goal-row { display:flex; align-items:center; gap:6px; padding:clamp(2px,.3vh,3.5px) 6px; font-size:clamp(9.5px,.72vw,11.5px); color:#bcdff5; border-radius:4px; }
+.goal-row { display:flex; align-items:center; gap:6px; padding:0 6px; line-height:1.35; font-size:clamp(9.5px,.72vw,11.5px); color:#bcdff5; border-radius:4px; }
 .goal-row + .goal-row { border-top:1px dashed rgba(0,229,255,.12); }
 .goal-row .g-name { flex:0 0 clamp(56px,4.6vw,78px); color:#d8f2ff; }
 .goal-row .g-num { flex:1; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
@@ -465,7 +467,6 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .goal-row[data-page] { cursor:pointer; }
 .goal-row[data-page]:hover { background:rgba(0,229,255,.09); }
 .goal-row[data-page]:focus-visible { outline:1px solid rgba(0,229,255,.6); }
-.goal-foot { margin-top:2px; padding-top:3px; border-top:1px dashed rgba(0,229,255,.14); font-size:clamp(9px,.66vw,10.5px); color:rgba(255,255,255,.42); letter-spacing:.5px; line-height:1.45; }
 
 /* 业务详情 / 预警详情浮层 */
 .modal-mask { position:fixed; inset:0; z-index:9000; display:none; align-items:center; justify-content:center; background:rgba(2,8,22,.78); backdrop-filter:blur(3px); }
@@ -1624,7 +1625,6 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
         <h3>收入目标达成</h3>
         <div class="risk-body">
           <div class="goal-list" id="homeGoalList"></div>
-          <div class="goal-foot">目标口径与财务中心一致（万元）；点业态行直达对应业务页</div>
         </div>
       </div>
       <div class="risk-block panel">
@@ -1638,7 +1638,6 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
         <h3>会员与储值</h3>
         <div class="risk-body">
           <div class="goal-list" id="homeMemberList"></div>
-          <div class="goal-foot">与业务页「会员储值」模块同源（超市未接入）；点业态行直达对应模块</div>
         </div>
       </div>
     </section>
@@ -3815,6 +3814,9 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   }
 
   window.dsbOp8Cfg = OP8; /* 首页「会员与储值」卡与业务页八大模块共用同一份配置 */
+  /* 超市独立零售口径：新增会员 2,046、会员复购率 39.6% 沿用超市页「促销、会员与渠道」原值；活跃会员、储值余额占比为补齐首页「会员与储值」行的演示样值，与超市页同源展示 */
+  var MARKET_MEMBER = { active: 9860, 'new': 2046, repeat: 0.396, balanceRate: 0.058 };
+  window.dsbMarketMember = MARKET_MEMBER;
   function renderOp8(key) {
     var cfg = OP8[key];
     if (!cfg) return;
@@ -3858,7 +3860,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       card('s3', '采购、供应商与损耗', 'P0 / 盘点差异不是全部损耗', '', '<div class="np-facts two"><div class="np-fact"><span>本期采购额</span><b>¥1,864万</b></div><div class="np-fact"><span>到货及时率</span><b>92.6%</b></div><div class="np-fact"><span>退货率</span><b>1.4%</b></div><div class="np-fact warn"><span>损耗率</span><b>1.8%</b></div><div class="np-fact"><span>盘点差异</span><b>¥3.6万</b></div><div class="np-fact"><span>供应商数</span><b>68家</b></div></div>') +
       '</div><div class="np-layout">' +
       card('s7', '品类经营明细', 'P0 / 不带夜场指标', '销售额 = 营业额 × 品类占比', '<div class="np-table-scroll"><table><thead><tr><th>品类</th><th class="n">销售额</th><th class="n">毛利率</th><th class="n">动销率</th><th class="n">库存天数</th><th>信号</th></tr></thead><tbody>' + catRows + '</tbody></table></div><div class="np-callout warn">生鲜贡献 26% 销售额但毛利率仅 16.8%、库存 64 天且缺货率高：先核查损耗、订货与品类角色，不能只看销量。表中品类占比推算之和对应原表总营业额。</div>') +
-      card('s5', '促销、会员与渠道', 'P1 / 促销看净贡献，不只看 GMV', '', '<div class="np-facts"><div class="np-fact"><span>促销销售占比</span><b>18.6%</b></div><div class="np-fact"><span>折扣折让率</span><b>3.4%</b></div><div class="np-fact"><span>会员销售占比</span><b>57.2%</b></div><div class="np-fact"><span>会员复购率</span><b>39.6%</b></div><div class="np-fact good"><span>会员客单</span><b>¥86.4</b></div><div class="np-fact"><span>新增会员</span><b>2,046</b></div></div><div class="np-divider"></div><table><thead><tr><th>活动</th><th class="n">增量销售</th><th class="n">净贡献</th></tr></thead><tbody><tr><td>周二会员日</td><td class="n">¥18.6万</td><td class="n good">¥4.8万</td></tr><tr><td>满减券包</td><td class="n">¥12.4万</td><td class="n warn">¥1.6万</td></tr><tr><td>到家平台满减</td><td class="n">¥8.8万</td><td class="n warn">¥0.9万</td></tr></tbody></table>') +
+      card('s5', '促销、会员与渠道', 'P1 / 促销看净贡献，不只看 GMV', '', '<div class="np-facts"><div class="np-fact"><span>促销销售占比</span><b>18.6%</b></div><div class="np-fact"><span>折扣折让率</span><b>3.4%</b></div><div class="np-fact"><span>会员销售占比</span><b>57.2%</b></div><div class="np-fact"><span>会员复购率</span><b>' + (MARKET_MEMBER.repeat * 100).toFixed(1) + '%</b></div><div class="np-fact good"><span>会员客单</span><b>¥86.4</b></div><div class="np-fact"><span>新增会员</span><b>' + MARKET_MEMBER['new'].toLocaleString('en-US') + '</b></div><div class="np-fact"><span>活跃会员</span><b>' + MARKET_MEMBER.active.toLocaleString('en-US') + ' 人</b></div><div class="np-fact"><span>储值余额占比</span><b>' + (MARKET_MEMBER.balanceRate * 100).toFixed(1) + '%</b></div></div><div class="np-divider"></div><table><thead><tr><th>活动</th><th class="n">增量销售</th><th class="n">净贡献</th></tr></thead><tbody><tr><td>周二会员日</td><td class="n">¥18.6万</td><td class="n good">¥4.8万</td></tr><tr><td>满减券包</td><td class="n">¥12.4万</td><td class="n warn">¥1.6万</td></tr><tr><td>到家平台满减</td><td class="n">¥8.8万</td><td class="n warn">¥0.9万</td></tr></tbody></table>') +
       '</div><div class="np-layout">' +
       card('s7', '品牌与门店规模对比', 'P1 / 先核实面积、商圈和业态', '仅展示原表可核实的营业额', brandSummaryTable('超市') + '<div class="np-bar-list" style="margin-top:8px">' + storeRows + '</div>') +
       card('s5', '人效、补货与缺货机会', 'P1 / 缺货损失必须标注估算假设', '', '<div class="np-facts"><div class="np-fact acc"><span>人均营业收入</span><b>¥22,800</b></div><div class="np-fact"><span>全职占比</span><b>76%</b></div><div class="np-fact"><span>工时利用率</span><b>81.6%</b></div><div class="np-fact"><span>补货及时率</span><b>88.2%</b></div><div class="np-fact warn"><span>缺货 SKU</span><b>54个</b></div><div class="np-fact warn"><span>估算缺货损失</span><b>¥8.4万</b><small>按同类替代率假设</small></div></div><div class="np-callout">缺货损失是估算，不等于确定未成交；需说明假设的替代率与可售天数，并保留人工复核。</div>') +
@@ -5857,14 +5859,20 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       var m = c.member;
       agg.active += m.active; agg.fresh += m['new'];
       agg.repW += m.repeat * m.active; agg.balW += m.balanceRate * m.active;
-      mrows.push({ name: c.label, page: k, active: m.active, fresh: m['new'], repeat: m.repeat * 100, balance: m.balanceRate * 100 });
+      mrows.push({ name: c.label, page: k, card: '会员储值', active: m.active, fresh: m['new'], repeat: m.repeat * 100, balance: m.balanceRate * 100 });
     });
+    if (window.dsbMarketMember) {
+      var mm = window.dsbMarketMember;
+      agg.active += mm.active; agg.fresh += mm['new'];
+      agg.repW += mm.repeat * mm.active; agg.balW += mm.balanceRate * mm.active;
+      mrows.push({ name: '超市', page: 'market', card: '促销、会员与渠道', active: mm.active, fresh: mm['new'], repeat: mm.repeat * 100, balance: mm.balanceRate * 100 });
+    }
     var rep = agg.active ? agg.repW / agg.active * 100 : 0;
     var bal = agg.active ? agg.balW / agg.active * 100 : 0;
     var mhtml = '<div class="goal-row head"><span class="g-name">业态</span><span class="g-num">活跃会员</span><span class="g-num">本月新增</span><span class="g-num">30日复购</span><span class="g-num">储值余额占比</span></div>' +
-      '<div class="goal-row group"><span class="g-name">四业态合计</span><span class="g-num">' + group(agg.active) + '</span><span class="g-num">' + group(agg.fresh) + '</span><span class="g-num">' + pct1(rep) + '</span><span class="g-num">' + pct1(bal) + '</span></div>';
+      '<div class="goal-row group"><span class="g-name">五业态合计</span><span class="g-num">' + group(agg.active) + '</span><span class="g-num">' + group(agg.fresh) + '</span><span class="g-num">' + pct1(rep) + '</span><span class="g-num">' + pct1(bal) + '</span></div>';
     mhtml += mrows.map(function (r) {
-      return '<div class="goal-row" data-page="' + r.page + '" data-card="会员储值" tabindex="0" role="button" aria-label="查看' + r.name + '会员储值模块"><span class="g-name">' + r.name + '</span><span class="g-num">' + group(r.active) + '</span><span class="g-num">' + group(r.fresh) + '</span><span class="g-num">' + pct1(r.repeat) + '</span><span class="g-num">' + pct1(r.balance) + '</span></div>';
+      return '<div class="goal-row" data-page="' + r.page + '" data-card="' + r.card + '" tabindex="0" role="button" aria-label="查看' + r.name + r.card + '模块"><span class="g-name">' + r.name + '</span><span class="g-num">' + group(r.active) + '</span><span class="g-num">' + group(r.fresh) + '</span><span class="g-num">' + pct1(r.repeat) + '</span><span class="g-num">' + pct1(r.balance) + '</span></div>';
     }).join('');
     memEl.innerHTML = mhtml;
     bindJump(memEl);
