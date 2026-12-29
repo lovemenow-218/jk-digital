@@ -453,10 +453,18 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .insight-sum { font-size:clamp(10px,.78vw,12.5px); color:#d8f2ff; line-height:1.55; }
 .insight-note { margin-top:5px; padding:5px 7px; border-radius:5px; background:rgba(255,190,90,.08); color:#ffd88a; font-size:clamp(9px,.68vw,11px); line-height:1.45; }
 .insight-link { display:inline-block; margin-top:6px; color:#00e5ff; font-size:clamp(10px,.75vw,12px); cursor:pointer; border-bottom:1px dashed rgba(0,229,255,.5); }
-.todo-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; }
-.todo { padding:5px 6px; border-radius:5px; background:rgba(0,229,255,.07); border:1px solid rgba(0,229,255,.18); text-align:center; }
-.todo b { display:block; color:#7dffef; font-size:clamp(13px,1vw,17px); }
-.todo span { font-size:9px; color:#7fb0d4; white-space:nowrap; }
+.goal-list { display:flex; flex-direction:column; }
+.goal-row { display:flex; align-items:center; gap:6px; padding:clamp(3px,.42vh,5px) 6px; font-size:clamp(9.5px,.72vw,11.5px); color:#bcdff5; border-radius:4px; }
+.goal-row + .goal-row { border-top:1px dashed rgba(0,229,255,.12); }
+.goal-row .g-name { flex:0 0 clamp(56px,4.6vw,78px); color:#d8f2ff; }
+.goal-row .g-num { flex:1; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.goal-row.head { color:#7fb0d4; font-size:clamp(9px,.66vw,10.5px); }
+.goal-row.head .g-name { color:#7fb0d4; }
+.goal-row.group { color:#ffd88a; }
+.goal-row[data-page] { cursor:pointer; }
+.goal-row[data-page]:hover { background:rgba(0,229,255,.09); }
+.goal-row[data-page]:focus-visible { outline:1px solid rgba(0,229,255,.6); }
+.goal-foot { margin-top:5px; padding-top:5px; border-top:1px dashed rgba(0,229,255,.14); font-size:clamp(9px,.66vw,10.5px); color:rgba(255,255,255,.42); letter-spacing:.5px; line-height:1.5; }
 
 /* 业务详情 / 预警详情浮层 */
 .modal-mask { position:fixed; inset:0; z-index:9000; display:none; align-items:center; justify-content:center; background:rgba(2,8,22,.78); backdrop-filter:blur(3px); }
@@ -1608,12 +1616,10 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
         </div>
       </div>
       <div class="risk-block panel">
-        <h3>资金及财务风险</h3>
+        <h3>收入目标达成</h3>
         <div class="risk-body">
-          <div class="risk-row"><span>收银与订单对账差异</span><b>4 笔</b></div>
-          <div class="risk-row"><span>应收账款逾期</span><b>31.6 万</b></div>
-          <div class="risk-row"><span>门店现金流异常</span><b>3 店</b></div>
-          <div class="risk-row"><span>会员卡余额异常变化</span><b>2 店</b></div>
+          <div class="goal-list" id="homeGoalList"></div>
+          <div class="goal-foot">目标口径与财务中心一致（万元）；点业态行直达对应业务页</div>
         </div>
       </div>
       <div class="risk-block panel">
@@ -1624,14 +1630,10 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
         </div>
       </div>
       <div class="risk-block panel">
-        <h3>总部待办 / 数据健康</h3>
+        <h3>会员与储值</h3>
         <div class="risk-body">
-          <div class="todo-grid">
-            <div class="todo"><b>06</b><span>待审核报销</span></div>
-            <div class="todo"><b>04</b><span>未完成对账</span></div>
-            <div class="todo"><b>02</b><span>未完成月结</span></div>
-            <div class="todo"><b>01</b><span>同步异常门店</span></div>
-          </div>
+          <div class="goal-list" id="homeMemberList"></div>
+          <div class="goal-foot">与业务页「会员储值」模块同源（超市未接入）；点业态行直达对应模块</div>
         </div>
       </div>
     </section>
@@ -1661,9 +1663,9 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
         document.getElementById('alertModalTitle').textContent = cs.pageName + ' ' + cs.card + ' 预警详情';
         var lvlName = { red: '红色', yellow: '黄色', blue: '蓝色' }[cs.level] || '蓝色';
         document.getElementById('alertModalBody').innerHTML = ''+
-            '<div class="np-alert-detail-top"><div class="np-alert-id">'+cs.pageName+' / '+cs.card+'</div><div class="np-tags"><span class="np-lvl '+cs.level+'">'+lvlName+'预警</span></div></div>'+
+            '<div class="np-alert-detail-top"><div class="np-tags"><span class="np-lvl '+cs.level+'">'+lvlName+'预警</span></div></div>'+
             '<div class="np-evidence np-mt12"><div><span>当前值</span><b>'+cs.now+'</b></div><div><span>触发方式</span><b>规则自动触发</b></div><div><span>数据口径</span><b>推演</b></div></div>'+
-            '<div class="np-callout np-mt12" style="display:block"><p style="margin:0 0 5px"><strong>触发规则</strong>：'+cs.rule+'。</p><p style="margin:0 0 5px"><strong>分析动作</strong>：'+cs.act+'。</p><p style="margin:0">预警由规则自动触发，只做查看，不派单；老板知会后线下通知对应门店与岗位。</p></div>'+
+            '<div class="np-callout np-mt12" style="display:block"><p style="margin:0 0 5px"><strong>触发规则</strong>：'+cs.rule+'。</p><p style="margin:0"><strong>分析动作</strong>：'+cs.act+'。</p></div>'+
             '<div style="margin-top:10px"><a href="javascript:void(0)" id="dsbGoAlerts" style="color:#00e5ff">前往预警中心查看 →</a></div>';
         openModal('alertMask');
         var goA = document.getElementById('dsbGoAlerts');
@@ -3052,7 +3054,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     bar: {
       biz: '酒吧', label: '酒吧', accent: '#00e5ff', rgb: '0,229,255',
       netMargin: 0.22, ach: 0.962, mom: 0.063, yoy: 0.048, momVol: 0.041, momPrice: 0.022,
-      staff: 420, areaSqm: 12800, holidayIndex: 1.36, alcoholShare: 0.691,
+      staff: 420, areaSqm: 12800, holidayIndex: 1.36, alcoholShare: 0.691, guestsPerTable: 4,
       ticket: 168, tableTicket: 1286, turnLabel: '翻台率', turnValue: '1.86 次',
       visitorLabel: '接待人次', ticketLabel: '客单价', tableLabel: '桌均消费',
       openLabel: '开台率', ticketWord: '桌均', areaUnit: '台桌', weekendRate: 0.664, vacant: 18, vacantUnit: '桌次', vacantLabel: '空置超 30 分钟',
@@ -3072,10 +3074,10 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       ops: { moving: 0.648, slow: 23, bundle: 0.214 },
       heat: { slots: [{ n: '18–20', w: 0.08, h: 2 }, { n: '20–22', w: 0.19, h: 2 }, { n: '22–00', w: 0.31, h: 2 }, { n: '00–01', w: 0.29, h: 1 }, { n: '01–03', w: 0.13, h: 2 }], combo: '洋酒 / 鸡尾酒' },
       areas: [
-        { n: '吧台', share: 0.16, units: 16, open: 0.78, turn: 2.6, ticket: 268 }, { n: '散台', share: 0.18, units: 24, open: 0.72, turn: 2.1, ticket: 312 },
-        { n: '卡座', share: 0.46, units: 24, open: 0.66, turn: 1.18, ticket: 1286 }, { n: '包间', share: 0.20, units: 6, open: 0.54, turn: 0.82, ticket: 2680 }
+        { n: 'A 区', share: 0.46, units: 24, open: 0.66, turn: 1.18, ticket: 1286, mix: [['卡座', 16], ['散台', 8]] }, { n: 'B 区', share: 0.18, units: 24, open: 0.72, turn: 2.1, ticket: 312, mix: [['散台', 12], ['吧台', 12]] },
+        { n: '大厅', share: 0.16, units: 16, open: 0.78, turn: 2.6, ticket: 268, mix: [['吧台', 4], ['卡座', 8], ['散台', 4]] }, { n: '舞池侧', share: 0.20, units: 6, open: 0.54, turn: 0.82, ticket: 2680, mix: [['包间', 6]] }
       ],
-      areaNote: '黄金场卡座贡献最高，但开台率仅 66%、周五六台位利用率 66.4%：优先复核卡座低消门槛与开场时段排位。',
+      areaNote: 'A 区卡座贡献最高，但开台率仅 66%、周五六台位利用率 66.4%：优先复核卡座低消门槛与开场时段排位。分区为场内位置分区（A 区 / B 区等），台型为散台 / 卡座 / 包间 / 吧台。',
       channels: [
         { n: '自然到店', share: 0.28, comm: 0.0, gm: 0.62, newRate: 0.30 }, { n: '会员复购', share: 0.27, comm: 0.02, gm: 0.66, newRate: 0.10 },
         { n: '协议客户', share: 0.12, comm: 0.03, gm: 0.58, newRate: 0.08 }, { n: '抖音团购', share: 0.15, comm: 0.12, gm: 0.52, newRate: 0.55 },
@@ -3105,7 +3107,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     live: {
       biz: 'live house', label: 'Live House', accent: '#8cb9ff', rgb: '140,185,255',
       netMargin: 0.18, ach: 0.934, mom: 0.081, yoy: 0.062, momVol: 0.052, momPrice: 0.029,
-      staff: 112, areaSqm: 5100, holidayIndex: 1.42, ticketShare: 0.605, checkin: 0.889, showCount: 46,
+      staff: 112, areaSqm: 5100, holidayIndex: 1.42, ticketShare: 0.605, checkin: 0.889, showCount: 46, guestsPerTable: 2,
       ticket: 651, tableTicket: 38130, turnLabel: '场均售罄率', turnValue: '89.4%',
       visitorLabel: '到场人次', ticketLabel: '综合客单', tableLabel: '场均现场消费',
       openLabel: '上座率', ticketWord: '客单', areaUnit: '区域点位', weekendRate: 0.816, vacant: 46, vacantUnit: '席次', vacantLabel: '空置超 30 分钟',
@@ -3122,8 +3124,8 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       ops: { moving: 0.612, slow: 14, bundle: 0.285 },
       heat: { slots: [{ n: '18–19', w: 0.06, h: 1 }, { n: '19–20', w: 0.15, h: 1 }, { n: '20–21', w: 0.15, h: 1 }, { n: '21–22', w: 0.25, h: 1 }, { n: '22–23', w: 0.27, h: 1 }, { n: '23–00', w: 0.12, h: 1 }], combo: '现场酒水 / 周边套餐' },
       areas: [
-        { n: '内场站席', share: 0.44, units: 480, open: 0.89, turn: 1.00, ticket: 168 }, { n: '卡座区', share: 0.28, units: 68, open: 0.76, turn: 1.18, ticket: 780 },
-        { n: '二层看台', share: 0.17, units: 96, open: 0.64, turn: 0.90, ticket: 238 }, { n: '吧台区', share: 0.11, units: 32, open: 0.58, turn: 2.10, ticket: 226 }
+        { n: '主舞台区', share: 0.44, units: 480, open: 0.89, turn: 1.00, ticket: 168, mix: [['站席', 480]] }, { n: '侧场卡座区', share: 0.28, units: 68, open: 0.76, turn: 1.18, ticket: 780, mix: [['卡座', 68]] },
+        { n: '二层看台区', share: 0.17, units: 96, open: 0.64, turn: 0.90, ticket: 238, mix: [['看台席', 96]] }, { n: '吧台区', share: 0.11, units: 32, open: 0.58, turn: 2.10, ticket: 226, mix: [['吧台席', 32]] }
       ],
       areaNote: '卡座区贡献最高但上座率 76%，二层看台仅 64%：建议按演出类型开放分区票价并优化散场动线。',
       channels: [
@@ -3153,7 +3155,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     folk: {
       biz: '民谣', label: '民谣', accent: '#ffd07c', rgb: '255,208,124',
       netMargin: 0.20, ach: 0.875, mom: 0.042, yoy: 0.031, momVol: 0.028, momPrice: 0.014,
-      staff: 140, areaSqm: 4200, holidayIndex: 1.34, alcoholShare: 0.54,
+      staff: 140, areaSqm: 4200, holidayIndex: 1.34, alcoholShare: 0.54, guestsPerTable: 3,
       ticket: 152, tableTicket: 520, turnLabel: '翻台率', turnValue: '1.32 次',
       visitorLabel: '接待人次', ticketLabel: '客单价', tableLabel: '桌均消费',
       openLabel: '开台率', ticketWord: '桌均', areaUnit: '台桌', weekendRate: 0.708, vacant: 9, vacantUnit: '桌次', vacantLabel: '空置超 30 分钟',
@@ -3170,8 +3172,8 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       ops: { moving: 0.576, slow: 18, bundle: 0.168 },
       heat: { slots: [{ n: '17–19', w: 0.16, h: 2 }, { n: '19–21', w: 0.35, h: 2 }, { n: '21–23', w: 0.31, h: 2 }, { n: '23–01', w: 0.18, h: 2 }], combo: '酒水 / 驻唱套餐' },
       areas: [
-        { n: '驻唱前区', share: 0.42, units: 88, open: 0.74, turn: 1.30, ticket: 520 }, { n: '卡座区', share: 0.30, units: 36, open: 0.69, turn: 1.12, ticket: 860 },
-        { n: '包间', share: 0.16, units: 6, open: 0.55, turn: 0.82, ticket: 2200 }, { n: '散台', share: 0.12, units: 24, open: 0.71, turn: 1.92, ticket: 360 }
+        { n: '舞台前区', share: 0.42, units: 88, open: 0.74, turn: 1.30, ticket: 520, mix: [['散台', 64], ['卡座', 24]] }, { n: '卡座区', share: 0.30, units: 36, open: 0.69, turn: 1.12, ticket: 860, mix: [['卡座', 36]] },
+        { n: '包间区', share: 0.16, units: 6, open: 0.55, turn: 0.82, ticket: 2200, mix: [['包间', 6]] }, { n: '散台区', share: 0.12, units: 24, open: 0.71, turn: 1.92, ticket: 360, mix: [['散台', 24]] }
       ],
       areaNote: '驻唱前区贡献最高且靠近舞台。',
       channels: [
@@ -3201,7 +3203,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     dining: {
       biz: '餐酒', label: '餐酒', accent: '#ffa075', rgb: '255,160,117',
       netMargin: 0.17, ach: 0.928, mom: 0.055, yoy: 0.044, momVol: 0.036, momPrice: 0.019,
-      staff: 96, areaSqm: 2200, holidayIndex: 1.30, foodTheoretical: 0.308, foodActual: 0.342,
+      staff: 96, areaSqm: 2200, holidayIndex: 1.30, foodTheoretical: 0.308, foodActual: 0.342, guestsPerTable: 4,
       ticket: 126, tableTicket: 346, turnLabel: '翻台率', turnValue: '1.72 次',
       visitorLabel: '接待人次', ticketLabel: '客单价', tableLabel: '桌均消费',
       openLabel: '开台率', ticketWord: '桌均', areaUnit: '台桌', weekendRate: 0.781, vacant: 12, vacantUnit: '桌次', vacantLabel: '空置超 30 分钟',
@@ -3218,8 +3220,8 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       ops: { moving: 0.664, slow: 11, bundle: 0.236 },
       heat: { slots: [{ n: '11–13', w: 0.13, h: 2 }, { n: '13–15', w: 0.09, h: 2 }, { n: '17–19', w: 0.20, h: 2 }, { n: '19–21', w: 0.38, h: 2 }, { n: '21–23', w: 0.20, h: 2 }], combo: '菜品 / 酒水' },
       areas: [
-        { n: '大厅散台', share: 0.42, units: 42, open: 0.82, turn: 2.10, ticket: 286 }, { n: '靠窗卡座', share: 0.24, units: 18, open: 0.76, turn: 1.60, ticket: 520 },
-        { n: '包间', share: 0.22, units: 8, open: 0.61, turn: 1.05, ticket: 1280 }, { n: '吧台', share: 0.12, units: 14, open: 0.52, turn: 1.70, ticket: 245 }
+        { n: '大厅区', share: 0.42, units: 42, open: 0.82, turn: 2.10, ticket: 286, mix: [['散台', 42]] }, { n: '靠窗区', share: 0.24, units: 18, open: 0.76, turn: 1.60, ticket: 520, mix: [['卡座', 18]] },
+        { n: '包间区', share: 0.22, units: 8, open: 0.61, turn: 1.05, ticket: 1280, mix: [['包间', 8]] }, { n: '吧台区', share: 0.12, units: 14, open: 0.52, turn: 1.70, ticket: 245, mix: [['吧台位', 14]] }
       ],
       areaNote: '晚市大厅散台翻台最高；包间桌均 ¥1,280 但开台率仅 61%，建议区分商务宴请与日常预订，提高包间利用率。',
       channels: [
@@ -3366,7 +3368,8 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
           opFact(p.turnLabel, p.turnValue, 'good') +
         '</div>' +
         '<div class="op8-decomp"><b>量价拆解：</b>' + p.visitorLabel + ' × ' + p.ticketLabel + ' ≈ 营业收入；环比差异中，客流贡献 <b>' + opSgn(p.momVol, 1).replace('%', 'pp') + '</b>、客单贡献 <b>' + opSgn(p.momPrice, 1).replace('%', 'pp') + '</b>。</div>' +
-        '<div class="op8-decomp"><b>二销：</b>首次消费或首次团购核销后 30 分钟内再次下单/核销（演示样值）——二销单量 <b>' + nf(p.resell.units) + '</b> · 二销率 <b>' + opP(p.resell.rate) + '</b> · 二销客单 <b>' + opY(p.resell.ticket, 0) + '</b></div>' +
+        '<div class="op8-decomp"><b>二销：</b>首次消费或首次团购核销后 30 分钟内再次下单/核销（演示样值）——二销单量 <b>' + nf(p.resell.units) + '</b>，二销率 <b>' + opP(p.resell.rate) + '</b>，二销客单 <b>' + opY(p.resell.ticket, 0) + '</b></div>' +
+        (p.hr && p.hr.list ? '<div class="op8-decomp"><b>提成占比：</b>业绩提成合计 ÷ 门店总营收（演示样值）——提成合计 <b>' + opW(p.hr.list.reduce(function (a, s) { return a + s.comm; }, 0), 1) + '</b>，占营收 <b>' + opP(p.hr.list.reduce(function (a, s) { return a + s.comm; }, 0) / rev) + '</b></div>' : '') +
       '</div>' +
     '</div>';
     return op8Card('01', '营收总览', '目标达成 ' + opP(p.ach), body);
@@ -3661,6 +3664,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     return op8Card('09', '人效', '名单提成合计 ' + opW(totalComm, 1), body);
   }
 
+  window.dsbOp8Cfg = OP8; /* 首页「会员与储值」卡与业务页八大模块共用同一份配置 */
   function renderOp8(key) {
     var cfg = OP8[key];
     if (!cfg) return;
@@ -5585,6 +5589,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   window.openNinePage = openPage;
   window.dsbOpenAlert = function (id) { window.__dsbAlertPick = id || null; openPage('alerts'); };
   /* 首页 KPI 与财务中心同口径：营业收入/经营利润/现金流/收入目标达成 都从同一份定稿数据计算 */
+  window.dsbGoalTree = finGoalTree; /* 首页「收入目标达成」卡与财务中心共用同一份目标树 */
   window.dsbHomeFacts = function () {
     var finTotalRev = 0;
     DATA_REF.regions.forEach(function (r) { r.brands.forEach(function (b) { finTotalRev += parseNum(b.revenue); }); });
@@ -5625,6 +5630,74 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
 </div>
 <script>
 (function () {
+/* 首页右列第2/4张卡：收入目标达成 与 会员与储值（口径与财务中心/业务模块同源，点击直达；不留第二套静态数字） */
+(function () {
+  var PAGE_BY_NAME = { '酒吧': 'bar', 'live house': 'live', '民谣': 'folk', '餐酒': 'dining', '超市': 'market' };
+  function num(x) { return parseFloat(String(x).replace(/,/g, '')) || 0; }
+  function wan1(n) { return n.toFixed(1); }
+  function pct1(n) { return n.toFixed(1) + '%'; }
+  function group(n) { return n.toLocaleString('en-US'); }
+  function revWanOf(name) {
+    var rs = (window.DATA && window.DATA.regions) || [];
+    for (var i = 0; i < rs.length; i++) {
+      if (rs[i].name !== name) continue;
+      var sum = 0;
+      (rs[i].brands || []).forEach(function (b) { sum += num(b.revenue); });
+      return sum / 10000;
+    }
+    return 0;
+  }
+  function bindJump(el) {
+    if (!el) return;
+    function fire(row) {
+      if (row && window.dsbJumpCard) window.dsbJumpCard(row.getAttribute('data-page'), row.getAttribute('data-card'));
+    }
+    el.addEventListener('click', function (e) { fire(e.target.closest && e.target.closest('.goal-row[data-page]')); });
+    el.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var row = e.target.closest && e.target.closest('.goal-row[data-page]');
+      if (row) { e.preventDefault(); fire(row); }
+    });
+  }
+  var goalEl = document.getElementById('homeGoalList');
+  if (goalEl && window.dsbGoalTree && window.dsbHomeFacts) {
+    var tree = window.dsbGoalTree();
+    var facts = window.dsbHomeFacts();
+    var rows = (tree.children || []).map(function (c) {
+      var act = revWanOf(c.name), gap = c.target - act;
+      return { name: c.name, target: c.target, act: act, gap: gap, ach: c.target ? act / c.target * 100 : 0 };
+    }).sort(function (a, b) { return b.gap - a.gap; });
+    var html = '<div class="goal-row head"><span class="g-name">业态</span><span class="g-num">目标</span><span class="g-num">实际</span><span class="g-num">缺口</span><span class="g-num">达成率</span></div>' +
+      '<div class="goal-row group"><span class="g-name">集团</span><span class="g-num">' + wan1(tree.target) + '</span><span class="g-num">' + wan1(facts.revWan) + '</span><span class="g-num">' + wan1(tree.target - facts.revWan) + '</span><span class="g-num">' + pct1(facts.goalAch) + '</span></div>';
+    html += rows.map(function (r) {
+      return '<div class="goal-row" data-page="' + (PAGE_BY_NAME[r.name] || '') + '" tabindex="0" role="button" aria-label="查看' + r.name + '经营页"><span class="g-name">' + r.name + '</span><span class="g-num">' + wan1(r.target) + '</span><span class="g-num">' + wan1(r.act) + '</span><span class="g-num">' + wan1(r.gap) + '</span><span class="g-num">' + pct1(r.ach) + '</span></div>';
+    }).join('');
+    goalEl.innerHTML = html;
+    bindJump(goalEl);
+  }
+  var memEl = document.getElementById('homeMemberList');
+  if (memEl && window.dsbOp8Cfg) {
+    var keys = ['bar', 'live', 'folk', 'dining'];
+    var agg = { active: 0, fresh: 0, repW: 0, balW: 0 }, mrows = [];
+    keys.forEach(function (k) {
+      var c = window.dsbOp8Cfg[k];
+      if (!c || !c.member) return;
+      var m = c.member;
+      agg.active += m.active; agg.fresh += m['new'];
+      agg.repW += m.repeat * m.active; agg.balW += m.balanceRate * m.active;
+      mrows.push({ name: c.label, page: k, active: m.active, fresh: m['new'], repeat: m.repeat * 100, balance: m.balanceRate * 100 });
+    });
+    var rep = agg.active ? agg.repW / agg.active * 100 : 0;
+    var bal = agg.active ? agg.balW / agg.active * 100 : 0;
+    var mhtml = '<div class="goal-row head"><span class="g-name">业态</span><span class="g-num">活跃会员</span><span class="g-num">本月新增</span><span class="g-num">30日复购</span><span class="g-num">储值余额占比</span></div>' +
+      '<div class="goal-row group"><span class="g-name">四业态合计</span><span class="g-num">' + group(agg.active) + '</span><span class="g-num">' + group(agg.fresh) + '</span><span class="g-num">' + pct1(rep) + '</span><span class="g-num">' + pct1(bal) + '</span></div>';
+    mhtml += mrows.map(function (r) {
+      return '<div class="goal-row" data-page="' + r.page + '" data-card="会员储值" tabindex="0" role="button" aria-label="查看' + r.name + '会员储值模块"><span class="g-name">' + r.name + '</span><span class="g-num">' + group(r.active) + '</span><span class="g-num">' + group(r.fresh) + '</span><span class="g-num">' + pct1(r.repeat) + '</span><span class="g-num">' + pct1(r.balance) + '</span></div>';
+    }).join('');
+    memEl.innerHTML = mhtml;
+    bindJump(memEl);
+  }
+})();
   var CHAT_ENABLED = true; /* 对话权限开关：false = 只读分析，隐藏输入与快捷问题 */
   var NAME = { home: '集团总览', bar: '酒吧', live: 'live house', folk: '民谣', dining: '餐酒', market: '超市', rank: '经营分析', finance: '财务中心', ai: '金阔助手', alerts: '预警中心' };
   var BIZ = { bar: '酒吧', live: 'live house', folk: '民谣', dining: '餐酒', market: '超市' };
