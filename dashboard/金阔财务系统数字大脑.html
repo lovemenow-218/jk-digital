@@ -55,9 +55,9 @@ h1 { margin:0; font-size:clamp(20px,2vw,34px); font-weight:700; letter-spacing:c
 .corner.tr{top:-1px;right:-1px;border-top:2px solid #00e5ff;border-right:2px solid #00e5ff;border-top-right-radius:10px}
 .corner.bl{bottom:-1px;left:-1px;border-bottom:2px solid #00e5ff;border-left:2px solid #00e5ff;border-bottom-left-radius:10px}
 .corner.br{bottom:-1px;right:-1px;border-bottom:2px solid #00e5ff;border-right:2px solid #00e5ff;border-bottom-right-radius:10px}
-.panel-title { position:relative; display:flex; align-items:center; padding:clamp(7px,.8vh,10px) clamp(9px,.8vw,14px) clamp(5px,.6vh,8px);
+.panel-title { position:relative; display:flex; align-items:center; gap:7px; padding:clamp(7px,.8vh,10px) clamp(9px,.8vw,14px) clamp(5px,.6vh,8px);
   font-size:clamp(12px,.92vw,15px); letter-spacing:1px; color:#e4f6ff; font-weight:700; white-space:nowrap; }
-.panel-title::before { content:''; position:absolute; left:0; top:22%; bottom:22%; width:3px; background:#00e5ff; box-shadow:0 0 12px #00e5ff; }
+.panel-title::before { content:''; flex:0 0 auto; width:3px; height:14px; border-radius:2px; background:#00e5ff; box-shadow:0 0 12px #00e5ff; }
 .panel-title::after { content:''; position:absolute; left:0; right:10px; bottom:0; height:1px; background:linear-gradient(90deg,rgba(0,229,255,0.45),transparent); }
 
 /* 区域卡片（顶部第 1 行；展开明细向下浮在地图与图表之上） */
@@ -375,6 +375,10 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 @media (min-width: 2200px) {
   .board { grid-template-columns:minmax(0,20fr) minmax(0,58fr) minmax(0,22fr); }
 }
+/* 桌面横屏：右侧留出助手浮钮的独立通道，三列上下边界仍保持严格对齐 */
+@media (orientation: landscape) and (min-width: 981px) {
+  .board { padding-right: calc(clamp(10px,1vw,18px) + 66px); }
+}
 .col { min-width:0; min-height:0; }
 .panel { position:relative; background:rgba(8,25,60,.94); border:1px solid rgba(0,229,255,.35); border-radius:10px;
   box-shadow:0 0 18px rgba(0,140,255,.18),inset 0 0 20px rgba(0,140,255,.07); }
@@ -414,7 +418,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .kpi { min-width:0; padding:clamp(7px,.85vh,12px) clamp(7px,.6vw,11px); border-radius:8px; background:rgba(8,25,60,.94); border:1px solid rgba(0,229,255,.35);
   box-shadow:0 0 14px rgba(0,140,255,.16),inset 0 0 16px rgba(0,140,255,.07); text-align:center; }
 .kpi span { display:block; font-size:clamp(9px,.68vw,11px); color:#7fb0d4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.kpi b { display:block; margin-top:2px; font-size:clamp(14px,1.25vw,21px); color:#7dffef; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
+.kpi b { display:block; margin-top:2px; font-size:clamp(13px,1.155vw,20px); color:#7dffef; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
 .kpi small { display:block; font-size:9px; color:#ffd88a; }
 #midCol .map-window { display:block; flex:1 1 auto; height:auto; min-height:0; border-radius:10px; --inset-h:min(38%,150px); }
 .mid-bottom { flex:0 0 clamp(118px,16.5vh,166px); min-height:0; display:grid; grid-template-columns:1fr 1.15fr; gap:clamp(7px,.7vw,12px); pointer-events:auto; }
@@ -424,13 +428,13 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .mid-bottom .cbody { padding:0 clamp(6px,.5vw,10px) clamp(5px,.6vh,8px); }
 
 /* 右：风险中心 */
-#rightCol { display:flex; flex-direction:column; gap:clamp(7px,.8vh,11px); pointer-events:auto; min-height:0; padding-bottom:46px; }
-#rightCol .risk-block h3 { padding-top:clamp(5px,.6vh,8px); padding-bottom:clamp(3px,.45vh,6px); }
-#rightCol .risk-body { padding-top:clamp(4px,.5vh,7px); padding-bottom:clamp(4px,.5vh,7px); }
-#rightCol .risk-block:nth-child(1) { flex:1.2 1 0; }
-#rightCol .risk-block:nth-child(2) { flex:1.3 1 0; }
-#rightCol .risk-block:nth-child(3) { flex:0.72 1 0; }
-#rightCol .risk-block:nth-child(4) { flex:1.15 1 0; }
+#rightCol { display:flex; flex-direction:column; gap:clamp(7px,.8vh,11px); pointer-events:auto; min-height:0; }
+#rightCol .risk-block h3 { padding-top:clamp(6px,.7vh,9px); padding-bottom:clamp(4px,.5vh,7px); font-size:clamp(12.5px,.95vw,15px); }
+#rightCol .risk-body { padding:clamp(5px,.6vh,8px) clamp(10px,.9vw,15px) clamp(5px,.6vh,8px); }
+#rightCol .risk-block:nth-child(1) { flex:1.08 1 0; }
+#rightCol .risk-block:nth-child(2) { flex:1.15 1 0; }
+#rightCol .risk-block:nth-child(3) { flex:0.68 1 0; }
+#rightCol .risk-block:nth-child(4) { flex:1.24 1 0; }
 .risk-body { scrollbar-width:thin; scrollbar-color:rgba(0,229,255,.35) transparent; }
 .risk-body::-webkit-scrollbar { width:4px; }
 .risk-body::-webkit-scrollbar-thumb { background:rgba(0,229,255,.3); border-radius:2px; }
@@ -456,16 +460,17 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .insight-sum { font-size:clamp(10px,.78vw,12.5px); color:#d8f2ff; line-height:1.55; }
 .insight-note { margin-top:5px; padding:5px 7px; border-radius:5px; background:rgba(255,190,90,.08); color:#ffd88a; font-size:clamp(9px,.68vw,11px); line-height:1.45; }
 .insight-link { display:inline-block; margin-top:6px; color:#00e5ff; font-size:clamp(10px,.75vw,12px); cursor:pointer; border-bottom:1px dashed rgba(0,229,255,.5); }
-.goal-list { display:flex; flex-direction:column; }
-.goal-row { display:flex; align-items:center; gap:6px; padding:0 6px; line-height:1.35; font-size:clamp(9.5px,.72vw,11.5px); color:#bcdff5; border-radius:4px; }
-.goal-row + .goal-row { border-top:1px dashed rgba(0,229,255,.12); }
-.goal-row .g-name { flex:0 0 clamp(56px,4.6vw,78px); color:#d8f2ff; }
-.goal-row .g-num { flex:1; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
-.goal-row.head { color:#7fb0d4; font-size:clamp(9px,.66vw,10.5px); }
+.goal-list { display:grid; height:100%; grid-template-rows:auto repeat(6,minmax(0,1fr)); row-gap:2px; }
+.goal-row { display:flex; align-items:center; gap:8px; padding:0 7px; line-height:1.35; font-size:clamp(10px,.76vw,12.5px); color:#c7e4f7; border-radius:5px; transition:background .16s,color .16s; }
+.goal-row.head { color:#7fb0d4; font-size:clamp(9.5px,.72vw,11.5px); font-weight:600; letter-spacing:.35px; }
 .goal-row.head .g-name { color:#7fb0d4; }
-.goal-row.group { color:#ffd88a; }
+.goal-row.group { color:#ffd88a; font-weight:700; background:rgba(255,216,138,.055); }
+.goal-row.group .g-name { color:#ffd88a; }
+.goal-row .g-name { flex:0 0 clamp(58px,4.4vw,74px); color:#d8f2ff; font-weight:500; white-space:nowrap; }
+.goal-row .g-num { flex:1; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
 .goal-row[data-page] { cursor:pointer; }
-.goal-row[data-page]:hover { background:rgba(0,229,255,.09); }
+.goal-row[data-page]:hover { background:rgba(0,229,255,.11); color:#f0fbff; }
+.goal-row[data-page]:hover .g-name { color:#fff; }
 .goal-row[data-page]:focus-visible { outline:1px solid rgba(0,229,255,.6); }
 
 /* 业务详情 / 预警详情浮层 */
@@ -1622,13 +1627,13 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
         </div>
       </div>
       <div class="risk-block panel">
-        <h3>收入目标达成</h3>
+        <h3>收入目标</h3>
         <div class="risk-body">
           <div class="goal-list" id="homeGoalList"></div>
         </div>
       </div>
       <div class="risk-block panel">
-        <h3>AI 今日经营洞察</h3>
+        <h3>今日经营洞察</h3>
         <div class="risk-body">
           <div class="insight-sum">本周总营业额保持增长，酒吧与 live house 贡献主要增量；泉州、成都部分门店出现营收与成本偏离，建议优先复盘营销投入与演出成本结构。</div>
           <div class="insight-link" id="aiReportLink" role="button" tabindex="0">去金阔助手看完整分析 →</div>
@@ -5762,7 +5767,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   window.openNinePage = openPage;
   window.dsbOpenAlert = function (id) { window.__dsbAlertPick = id || null; openPage('alerts'); };
   /* 首页 KPI 与财务中心同口径：营业收入/经营利润/现金流/收入目标达成 都从同一份定稿数据计算 */
-  window.dsbGoalTree = finGoalTree; /* 首页「收入目标达成」卡与财务中心共用同一份目标树 */
+  window.dsbGoalTree = finGoalTree; /* 首页「收入目标」卡与财务中心共用同一份目标树 */
   window.dsbHomeFacts = function () {
     var finTotalRev = 0;
     DATA_REF.regions.forEach(function (r) { r.brands.forEach(function (b) { finTotalRev += parseNum(b.revenue); }); });
@@ -5803,7 +5808,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
 </div>
 <script>
 (function () {
-/* 首页右列第2/4张卡：收入目标达成 与 会员与储值（口径与财务中心/业务模块同源，点击直达；不留第二套静态数字） */
+/* 首页右列第2/4张卡：收入目标 与 会员与储值（口径与财务中心/业务模块同源，点击直达；不留第二套静态数字） */
 (function () {
   var PAGE_BY_NAME = { '酒吧': 'bar', 'live house': 'live', '民谣': 'folk', '餐酒': 'dining', '超市': 'market' };
   function num(x) { return parseFloat(String(x).replace(/,/g, '')) || 0; }
@@ -5869,11 +5874,11 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     }
     var rep = agg.active ? agg.repW / agg.active * 100 : 0;
     var bal = agg.active ? agg.balW / agg.active * 100 : 0;
-    var mhtml = '<div class="goal-row head"><span class="g-name">业态</span><span class="g-num">活跃会员</span><span class="g-num">本月新增</span><span class="g-num">30日复购</span><span class="g-num">储值余额占比</span></div>' +
-      '<div class="goal-row group"><span class="g-name">五业态合计</span><span class="g-num">' + group(agg.active) + '</span><span class="g-num">' + group(agg.fresh) + '</span><span class="g-num">' + pct1(rep) + '</span><span class="g-num">' + pct1(bal) + '</span></div>';
+    var mhtml = '<div class="goal-row head"><span class="g-name">业态</span><span class="g-num">活跃会员</span><span class="g-num">本月新增</span><span class="g-num">30日复购</span><span class="g-num">储值余额占比</span></div>';
     mhtml += mrows.map(function (r) {
       return '<div class="goal-row" data-page="' + r.page + '" data-card="' + r.card + '" tabindex="0" role="button" aria-label="查看' + r.name + r.card + '模块"><span class="g-name">' + r.name + '</span><span class="g-num">' + group(r.active) + '</span><span class="g-num">' + group(r.fresh) + '</span><span class="g-num">' + pct1(r.repeat) + '</span><span class="g-num">' + pct1(r.balance) + '</span></div>';
     }).join('');
+    mhtml += '<div class="goal-row group"><span class="g-name">合计</span><span class="g-num">' + group(agg.active) + '</span><span class="g-num">' + group(agg.fresh) + '</span><span class="g-num">' + pct1(rep) + '</span><span class="g-num">' + pct1(bal) + '</span></div>';
     memEl.innerHTML = mhtml;
     bindJump(memEl);
   }
