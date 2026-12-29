@@ -1307,17 +1307,17 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-mod-badge.yellow, .np-mod-badge.blue, .np-mod-badge.red { cursor:pointer; transition:filter .2s; }
 .np-mod-badge.yellow:hover, .np-mod-badge.blue:hover, .np-mod-badge.red:hover { filter:brightness(1.15); }
 .np-mod-badge .np-mod-cnt { font-weight:800; font-variant-numeric:tabular-nums; }
-.np-warn-list { display:flex; flex-direction:column; gap:8px; }
-.np-warn-item { display:flex; align-items:center; gap:10px; padding:9px 11px; border-radius:8px; border:1px solid; font-size:12px; flex-wrap:wrap; }
+.np-warn-list { display:flex; flex-direction:column; gap:10px; }
+.np-warn-item { padding:10px 12px; border-radius:8px; border:1px solid; font-size:12px; }
 .np-warn-item.red { color:#ffb3b3; background:rgba(255,71,87,.10); border-color:rgba(255,71,87,.32); }
 .np-warn-item.yellow { color:#ffe2a8; background:rgba(255,193,7,.08); border-color:rgba(255,193,7,.28); }
 .np-warn-item.blue { color:#a9c8ff; background:rgba(140,185,255,.09); border-color:rgba(140,185,255,.30); }
-.np-warn-item em { font-style:normal; font-weight:700; flex:0 0 auto; }
-.np-warn-item b { flex:0 0 auto; color:#fff; }
-.np-warn-item .np-lvl { flex:0 0 auto; }
-.np-warn-item .np-warn-act { margin-left:auto; color:rgba(213,234,248,.62); font-size:11px; }
-.np-warn-sum { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px; font-size:11.5px; color:#a9c8e8; }
-.np-warn-sum .np-lvl { height:20px; padding:0 7px; }
+.np-warn-top { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.np-warn-top em { font-style:normal; font-weight:700; }
+.np-warn-item .np-evidence { margin-top:8px; gap:6px; }
+.np-warn-item .np-evidence div { padding:5px 7px; border-color:rgba(140,185,255,.16); background:rgba(140,185,255,.05); }
+.np-warn-item .np-evidence b { font-size:12px; }
+.np-warn-item .np-callout { margin-top:8px; padding:6px 9px; font-size:11px; border-left-color:currentColor; background:rgba(4,16,37,.35); color:#c6e2f2; }
 .alert-item.level-warn { border-left-color:#ffc107; background:rgba(255,193,7,.08); }
 .alert-item.level-warn b { color:#f6e2b6; }
 .np-mod-flash { animation:np-mod-flash 2.6s ease; }
@@ -1673,19 +1673,14 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
         var rank = { red: 3, yellow: 2, blue: 1 };
         var nm = { red: '红色', yellow: '黄色', blue: '蓝色' };
         var list = cs.list.slice().sort(function (a, b) { return (rank[b.level] || 0) - (rank[a.level] || 0); });
-        var cnt = { red: 0, yellow: 0, blue: 0 };
-        list.forEach(function (it) { if (cnt[it.level] != null) cnt[it.level]++; });
-        var head = '<div class="np-warn-sum"><span>共 <b>' + list.length + '</b> 条预警，按严重程度从高到低排列</span>' +
-            (cnt.red ? '<span class="np-lvl red">红色 ' + cnt.red + '</span>' : '') +
-            (cnt.yellow ? '<span class="np-lvl yellow">黄色 ' + cnt.yellow + '</span>' : '') +
-            (cnt.blue ? '<span class="np-lvl blue">蓝色 ' + cnt.blue + '</span>' : '') + '</div>';
         var items = list.map(function (it) {
           return '<div class="np-warn-item ' + it.level + '">' +
-            '<span class="np-lvl ' + it.level + '">' + (nm[it.level] || '蓝色') + '</span>' +
-            '<em>' + it.rule + '</em><b>' + it.now + '</b>' +
-            '<span class="np-warn-act">分析动作：' + it.act + '</span></div>';
+            '<div class="np-warn-top"><span class="np-lvl ' + it.level + '">' + (nm[it.level] || '蓝色') + '</span>' +
+            '<em>' + it.rule + '</em></div>' +
+            '<div class="np-evidence"><div><span>当前值</span><b>' + it.now + '</b></div><div><span>触发方式</span><b>规则自动触发</b></div><div><span>数据口径</span><b>推演</b></div></div>' +
+            '<div class="np-callout" style="display:block"><p style="margin:0"><strong>分析动作</strong>：' + it.act + '。</p></div></div>';
         }).join('');
-        document.getElementById('alertModalBody').innerHTML = head + '<div class="np-warn-list">' + items + '</div>' +
+        document.getElementById('alertModalBody').innerHTML = '<div class="np-warn-list">' + items + '</div>' +
             '<div style="margin-top:12px"><a href="javascript:void(0)" id="dsbGoAlerts" style="color:#00e5ff">前往预警中心查看 →</a></div>';
         openModal('alertMask');
         var goA = document.getElementById('dsbGoAlerts');
