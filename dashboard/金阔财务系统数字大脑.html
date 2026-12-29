@@ -1215,9 +1215,9 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-emp { border:1px solid rgba(0,229,255,.32); background:rgba(0,229,255,.05); color:#d8ecff; border-radius:14px; padding:5px 14px; font-size:12px; cursor:pointer; }
 .np-emp.active { background:rgba(0,229,255,.22); color:#fff; border-color:rgba(0,229,255,.72); }
 /* ===== 金阔助手 悬浮入口与对话弹层 ===== */
-.assistant-fab { position:fixed; right:22px; bottom:22px; z-index:90; display:flex; align-items:center; height:48px; width:48px; padding:0; border-radius:50%; justify-content:center; cursor:grab; touch-action:none; user-select:none; font-family:inherit; font-size:13px; font-weight:700; letter-spacing:1px; color:#03223d; background:linear-gradient(135deg,#52f3ff,#00bce7); border:1px solid rgba(255,255,255,.35); box-shadow:0 8px 24px rgba(0,180,220,.45),0 2px 8px rgba(0,10,30,.4); transition:transform .18s,box-shadow .18s; }
+.assistant-fab { position:fixed; right:22px; bottom:22px; z-index:90; display:flex; align-items:center; height:52px; width:52px; padding:0; border-radius:50%; justify-content:center; cursor:grab; touch-action:none; user-select:none; font-family:inherit; font-size:13px; font-weight:700; letter-spacing:1px; color:#d9f6ff; background:radial-gradient(circle at 50% 38%, #123a6b, #061430 72%); border:1px solid rgba(255,255,255,.22); box-shadow:0 6px 18px rgba(0,10,30,.5); transition:transform .18s,box-shadow .18s; }
 .assistant-fab:hover { transform:translateY(-2px); box-shadow:0 12px 30px rgba(0,200,240,.55),0 2px 10px rgba(0,10,30,.4); }
-.fab-avatar { width:32px; height:32px; border-radius:50%; overflow:hidden; flex:0 0 auto; background:radial-gradient(circle at 50% 38%, #123a6b, #061430 72%); box-shadow:0 0 0 1.5px rgba(255,255,255,.28), 0 0 10px rgba(0,229,255,.45); }
+.fab-avatar { width:46px; height:46px; border-radius:50%; overflow:hidden; flex:0 0 auto; background:transparent; box-shadow:none; }
 .fab-avatar svg { width:100%; height:100%; display:block; animation:mascotFloat 3.4s ease-in-out infinite; }
 .assistant-fab .m-eyes { animation:mBlink 4.6s infinite; transform-origin:center; transform-box:fill-box; }
 .fab-avatar .m-star { animation:mTwinkle 2.8s ease-in-out infinite; }
@@ -5519,12 +5519,12 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       return { id: r[0], level: r[1], cat: r[2], title: r[3], entity: r[4], biz: r[5], time: r[6], value: r[7], threshold: r[8], dev: r[9], evidence: r[10], trend: r[11], rule: r[12] };
     });
     var levels = [{ v: 'all', t: '全部 22' }, { v: 'red', t: '红色 3' }, { v: 'yellow', t: '黄色 7' }, { v: 'blue', t: '蓝色 12' }];
-      var body = hero('集团入口 04 / 预警中心', '预警中心', '预警由规则自动触发，只给老板看，不做接单与销项。看完线下通知对应门店与岗位跟进。每条预警都带证据口径与阈值版本，不把推算当结论。') +
+      var body = hero('集团入口 04 / 预警中心', '预警中心', '红色当天必看，黄色当日看趋势，蓝色周会扫一眼。') +
       '<div class="np-alert-kpis">' +
       [['有效预警', '22', '规则自动触发', 'blue'], ['红色', '3', '当天必看', 'red'], ['黄色', '7', '当日看趋势', 'yellow'], ['蓝色', '12', '周会扫一眼', 'blue'], ['覆盖业态', '5', '酒吧/live house/民谣/餐酒/超市', 'teal'], ['本周新增', '18', '截至 12-18', 'teal']].map(function (k) { return '<div class="np-akpi ' + k[3] + '"><span>' + k[0] + '</span><b>' + k[1] + '</b><small>' + k[2] + '</small></div>'; }).join('') +
       '</div>' +
       '<div class="np-alert-layout"><section class="np-card"><div class="np-alert-tools"><div class="np-filter-group"><div class="np-select">' + levels.map(function (l) { return '<button type="button" class="np-choice lvl-filter' + (l.v === 'all' ? ' active' : '') + '" data-level="' + l.v + '">' + l.t + '</button>'; }).join('') + '</div></div><input class="np-field" id="alertSearch" type="search" placeholder="搜索对象、预警、业态" aria-label="搜索预警" autocomplete="off"></div><div class="np-alert-list" id="alertList"></div></section><section class="np-card np-alert-detail" id="alertDetail"></section></div>' +
-      '<div class="np-section-title">红黄蓝怎么读 <small>只读口径，不派单</small></div><div class="np-response-grid"><div class="np-response"><h4>红色（当天必看）</h4><p>现金、收入与合规类偏差先看：核对证据与阈值版本，判断是偶发还是系统性偏差。涉及费用超支先核实是否已审批，不能直接对外定性。</p><div class="np-tags">' + pill('先看证据', '') + pill('看趋势', 'warn') + pill('线下知会', 'bad') + '</div></div><div class="np-response"><h4>黄色（当日看趋势）</h4><p>定位到业务、门店和时间段，看趋势与明细，确认偏差是否扩大；需要跟进的线下知会对应负责人。</p><div class="np-tags">' + pill('定位', '') + pill('趋势', 'warn') + pill('线下知会', '') + '</div></div><div class="np-response"><h4>蓝色（周会扫一眼）</h4><p>周会清单里扫一眼，跟踪趋势与结构变化，判断是否需要转黄。长期无改善时先校数据口径，再谈调阈值。</p><div class="np-tags">' + pill('趋势', '') + pill('复盘', 'warn') + pill('观察', '') + '</div></div></div>' +
+      '<div class="np-section-title">红黄蓝怎么读</div><div class="np-response-grid"><div class="np-response"><h4>红色（当天必看）</h4><p>现金、收入与合规类偏差先看：核对证据与阈值版本，判断是偶发还是系统性偏差。涉及费用超支先核实是否已审批，不能直接对外定性。</p><div class="np-tags">' + pill('先看证据', '') + pill('看趋势', 'warn') + '</div></div><div class="np-response"><h4>黄色（当日看趋势）</h4><p>定位到业务、门店和时间段，看趋势与明细，确认偏差是否扩大；需要跟进的转到对应负责人。</p><div class="np-tags">' + pill('定位', '') + pill('趋势', 'warn') + '</div></div><div class="np-response"><h4>蓝色（周会扫一眼）</h4><p>周会清单里扫一眼，跟踪趋势与结构变化，判断是否需要转黄。长期无改善时先校数据口径，再谈调阈值。</p><div class="np-tags">' + pill('趋势', '') + pill('复盘', 'warn') + pill('观察', '') + '</div></div></div>' +
       '<div class="np-layout">' +
       card('s7', '规则与阈值配置', 'RULES / 阈值版本与来源', '阈值随业务与季节校正', '<div class="np-table-scroll"><table><thead><tr><th>规则</th><th class="n">当前阈值</th><th class="n">版本 / 生效</th><th>数据来源</th><th class="n">近30天触发</th></tr></thead><tbody><tr><td>营收周环比异常下滑</td><td class="n">≤ -15%</td><td class="n">v1.3 / 12-01</td><td>门店业务数据</td><td class="n">4次</td></tr><tr><td>演出成本超预算</td><td class="n">≤ 100% 预算</td><td class="n">v1.1 / 11-20</td><td>演出业务数据</td><td class="n">2次</td></tr><tr><td>现金短债覆盖</td><td class="n">≥ 1.00倍</td><td class="n">v2.0 / 12-10</td><td>资金口径数据</td><td class="n">1次</td></tr><tr><td>食材损耗率超目标</td><td class="n">≤ 3.2%</td><td class="n">v1.5 / 12-05</td><td>供应链数据</td><td class="n">6次</td></tr><tr><td>高峰出餐等待超时</td><td class="n">≤ 20分钟</td><td class="n">v1.0 / 11-15</td><td>门店运营数据</td><td class="n">5次</td></tr></tbody></table></div>') +
       card('s5', '预警数据说明', 'ONDATA / 来源与口径', '规则自动触发 无人工派单', '<div class="np-facts"><div class="np-fact"><span>预警触发</span><b>规则自动计算</b></div><div class="np-fact"><span>派单</span><b>无</b></div><div class="np-fact"><span>通知方式</span><b>老板线下知会</b></div><div class="np-fact"><span>阈值维护</span><b>管理后台规则库</b></div></div><div class="np-rule-list"><div class="np-rule"><em>红</em><div>当天查看并线下知会对应门店与岗位。</div></div><div class="np-rule"><em>黄</em><div>纳入当日复盘，看趋势与明细。</div></div><div class="np-rule"><em>蓝</em><div>进入周会清单，不推送即时消息。</div></div></div>') +
@@ -5532,7 +5532,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       card('s6', '预警分析', 'STATS / 本周统计', '按业态分布', '<div class="np-facts"><div class="np-fact acc"><span>本周新增</span><b>18条</b></div><div class="np-fact"><span>酒吧</span><b>8条</b></div><div class="np-fact"><span>超市</span><b>5条</b></div><div class="np-fact"><span>live house</span><b>4条</b></div></div>') +
       card('s6', '根因与知识沉淀', 'REVIEW / 复盘案例', '结论确认后入知识库', '<div class="np-rule-list"><div class="np-rule"><em>案例1</em><div>泉州店营收下滑：待核查渠道、活动与排班；初判方向为排班缺口叠加活动退坡（未证实）。</div></div><div class="np-rule"><em>案例2</em><div>梦田演出成本超支：嘉宾艺人费未录入预算版本，流程缺口待补。</div></div><div class="np-rule"><em>沉淀</em><div>复盘结论进入知识库并挂到规则与门店，避免同类问题重复触发。</div></div></div>') +
       '</div>' +
-      '<div class="np-section-title">预警阅读边界 <small>老板知会后线下跟进，结果不在本页记录</small></div>' + roadmap(['阈值必须按业务、规模、店龄与旺季校正', '预警规则需有版本与生效日期，按管理后台规则库下发', '每条预警保留触发证据与时间快照', '数据疑点先核原始口径，再看业务', '预警只读展示，不派单、不销项、不做超时统计', '重大风险线下升级，不在页面内操作'])
+      '<div class="np-section-title">预警规则管理 <small>阈值版本与生效日期按管理后台规则库下发</small></div>' + roadmap(['阈值必须按业务、规模、店龄与旺季校正', '预警规则需有版本与生效日期，按管理后台规则库下发', '每条预警保留触发证据与时间快照'])
     root.innerHTML = '<div class="np-wrap np np-alerts">' + body + '</div>';
     var list = root.querySelector('#alertList'), detail = root.querySelector('#alertDetail');
     function getA(id) { return alerts.filter(function (a) { return a.id === id; })[0]; }
@@ -5553,7 +5553,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       detail.innerHTML = '<div class="np-alert-detail-top"><div class="np-alert-id">' + a.id + ' / ' + esc(a.cat) + '</div><div class="np-tags"><span class="np-lvl ' + a.level + '">' + names[a.level] + '预警</span></div></div><h3 class="np-alert-title">' + esc(a.title) + '</h3><div class="np-alert-sub">' + esc(a.entity) + ' / ' + esc(a.biz) + ' / ' + esc(a.time) + '</div>' +
         '<div class="np-evidence"><div><span>当前值</span><b>' + esc(a.value) + '</b></div><div><span>预设阈值</span><b>' + esc(a.threshold) + '</b></div><div><span>偏差</span><b>' + esc(a.dev) + '</b></div></div>' +
         '<div class="np-trend-box"><h4>近 6 期趋势<small>用于说明走势，不是因果结论</small></h4>' + spark(a.trend, color, { h: 64, label: a.title + '近6期趋势' }) + '</div>' +
-        '<div class="np-detail-fields"><div class="np-df"><span>触发时间</span><b>' + esc(a.time) + '</b></div><div class="np-df"><span>业务 / 对象</span><b>' + esc(a.biz) + ' / ' + esc(a.entity) + '</b></div><div class="np-df"><span>数据快照</span><b>推演口径</b></div><div class="np-df"><span>跟进方式</span><b>老板知会后线下通知</b></div></div>' +
+        '<div class="np-detail-fields"><div class="np-df"><span>触发时间</span><b>' + esc(a.time) + '</b></div><div class="np-df"><span>业务 / 对象</span><b>' + esc(a.biz) + ' / ' + esc(a.entity) + '</b></div><div class="np-df"><span>数据快照</span><b>推演口径</b></div></div>' +
         '<div class="np-callout">规则：' + esc(a.rule) + '。证据：' + esc(a.evidence) + ' 阈值与规则以确认版本为准。</div>';
     }
     root.querySelectorAll('.lvl-filter').forEach(function (b) { b.addEventListener('click', function () { state.level = b.getAttribute('data-level'); root.querySelectorAll('.lvl-filter').forEach(function (x) { x.classList.toggle('active', x === b); }); drawList(); }); });
@@ -5924,7 +5924,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     return '<p>' + pill('原表') + '集团本期营业额 <strong>¥' + wan(total()) + '</strong>，15 品牌 / 57 门店；酒吧贡献 56.9%、live house 12.9%、民谣 12.5%、餐酒 8.9%、超市 8.5%。</p>'
       + '<p>' + pill('推演') + '对比上一周期集团整体 +5.7%（推演口径）；进入具体业务页后，这里换成该业务与上一周期的对比。</p>';
   }
-  function alertHtml(key) { return '<p>' + pill('预警') + ' ' + alertInfo(key) + '</p><p>' + pill('口径') + '明细与阈值版本请进「预警中心」查看，预警只读，不派单。</p>'; }
+  function alertHtml(key) { return '<p>' + pill('预警') + ' ' + alertInfo(key) + '</p>'; }
   function marginHtml(key) {
     var sc = scopeOf(key);
     if (sc && sc.level !== 'overview' && BIZ[key]) return '<p>' + pill('推演') + '「' + escT(sc.name) + '」经营利润率约 <strong>' + MARGIN[key] + '</strong>（推演口径，暂沿用' + BIZ[key] + '整体推演）。</p><p>' + pill('口径') + '利润率、费用与保本均为待确认口径，确认后以财务版本为准。</p>';
