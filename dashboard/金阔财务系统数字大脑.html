@@ -1304,23 +1304,26 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-mod-badge.red { color:#ff9d9d; background:rgba(255,71,87,.14); border:1px solid rgba(255,71,87,.40); }
 .np-mod-badge.red::before { background:#ff4757; box-shadow:0 0 10px rgba(255,71,87,.80); animation:np-mod-pulse 1.6s infinite; }
 @keyframes np-mod-pulse { 0%,100% { opacity:1; } 50% { opacity:.35; } }
-.np-mod-warn { display:flex; align-items:center; gap:10px; margin:10px 0 2px; padding:9px 12px; border-radius:8px; font-size:12px; border:1px solid; flex-wrap:wrap; }
-.np-mod-warn.red { color:#ffb3b3; background:rgba(255,71,87,.10); border-color:rgba(255,71,87,.32); }
-.np-mod-warn.yellow { color:#ffe2a8; background:rgba(255,193,7,.08); border-color:rgba(255,193,7,.28); }
 .np-mod-badge.blue { color:#a9c8ff; background:rgba(140,185,255,.14); border:1px solid rgba(140,185,255,.40); }
 .np-mod-badge.blue::before { background:#5f8dff; box-shadow:0 0 9px rgba(95,141,255,.75); }
 .np-mod-badge.yellow, .np-mod-badge.blue, .np-mod-badge.red { cursor:pointer; transition:filter .2s; }
 .np-mod-badge.yellow:hover, .np-mod-badge.blue:hover, .np-mod-badge.red:hover { filter:brightness(1.15); }
-.np-mod-warn.blue { color:#a9c8ff; background:rgba(140,185,255,.09); border-color:rgba(140,185,255,.30); }
-.np-mod-warn { cursor:pointer; }
-.np-mod-warn:hover { filter:brightness(1.1); }
+.np-mod-badge .np-mod-cnt { font-weight:800; font-variant-numeric:tabular-nums; }
+.np-warn-list { display:flex; flex-direction:column; gap:8px; }
+.np-warn-item { display:flex; align-items:center; gap:10px; padding:9px 11px; border-radius:8px; border:1px solid; font-size:12px; flex-wrap:wrap; }
+.np-warn-item.red { color:#ffb3b3; background:rgba(255,71,87,.10); border-color:rgba(255,71,87,.32); }
+.np-warn-item.yellow { color:#ffe2a8; background:rgba(255,193,7,.08); border-color:rgba(255,193,7,.28); }
+.np-warn-item.blue { color:#a9c8ff; background:rgba(140,185,255,.09); border-color:rgba(140,185,255,.30); }
+.np-warn-item em { font-style:normal; font-weight:700; flex:0 0 auto; }
+.np-warn-item b { flex:0 0 auto; color:#fff; }
+.np-warn-item .np-lvl { flex:0 0 auto; }
+.np-warn-item .np-warn-act { margin-left:auto; color:rgba(213,234,248,.62); font-size:11px; }
+.np-warn-sum { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px; font-size:11.5px; color:#a9c8e8; }
+.np-warn-sum .np-lvl { height:20px; padding:0 7px; }
 .alert-item.level-warn { border-left-color:#ffc107; background:rgba(255,193,7,.08); }
 .alert-item.level-warn b { color:#f6e2b6; }
 .np-mod-flash { animation:np-mod-flash 2.6s ease; }
 @keyframes np-mod-flash { 0%,100% { box-shadow:0 0 0 rgba(0,229,255,0); } 12%,72% { box-shadow:0 0 0 2px rgba(0,229,255,.55), 0 0 28px rgba(0,229,255,.32); } }
-.np-mod-warn em { font-style:normal; font-weight:700; flex:0 0 auto; }
-.np-mod-warn b { flex:0 0 auto; color:#fff; }
-.np-mod-warn span { margin-left:auto; color:rgba(213,234,248,.62); font-size:11px; }
 /* ===== 四业态统一八大经营模块（经营大屏） ===== */
 .np-op8 .np-kpis { margin-top:10px; }
 .np-op8 .op8-mod { margin-top:11px; padding:15px 18px 13px; scroll-margin-top:10px; }
@@ -1331,7 +1334,6 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-head-meta { margin-left:auto; display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:6px; }
 .op8-tag { display:inline-flex; align-items:center; height:22px; padding:0 8px; border:1px solid rgba(var(--ac-rgb),.24); border-radius:4px; color:#a5cfe8; background:rgba(var(--ac-rgb),.05); font-size:10px; white-space:nowrap; }
 .np-op8 .np-mod-badge { margin-left:2px; }
-.np-op8 .np-mod-warn { margin:-2px 0 11px; padding:8px 11px; font-size:11.4px; }
 .np-card.np-mod-glow { --glow: rgba(255,193,7,.30); animation: npModGlow 2.2s ease-in-out infinite; }
 .np-card.np-mod-glow.lv-red { --glow: rgba(255,71,87,.38); }
 .np-card.np-mod-glow.lv-blue { --glow: rgba(95,141,255,.30); }
@@ -1663,19 +1665,30 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
   function openModal(id){ document.getElementById(id).classList.add('show'); }
   function closeModal(id){ document.getElementById(id).classList.remove('show'); }
   document.addEventListener('click', function(e){
-    var wb = e.target.closest && e.target.closest('.np-mod-badge:not(.ok), .np-mod-warn');
+    var wb = e.target.closest && e.target.closest('.np-mod-badge:not(.ok)');
     if (wb) {
       var cardEl = wb.closest('.np-card');
       var h3el = cardEl ? cardEl.querySelector('.np-card-h h3') : null;
       var cs = (h3el && window.dsbWarnCase) ? window.dsbWarnCase(h3el.textContent.trim()) : null;
-      if (cs) {
+      if (cs && cs.list && cs.list.length) {
         document.getElementById('alertModalTitle').textContent = cs.pageName + ' ' + cs.card + ' 预警详情';
-        var lvlName = { red: '红色', yellow: '黄色', blue: '蓝色' }[cs.level] || '蓝色';
-        document.getElementById('alertModalBody').innerHTML = ''+
-            '<div class="np-alert-detail-top"><div class="np-tags"><span class="np-lvl '+cs.level+'">'+lvlName+'预警</span></div></div>'+
-            '<div class="np-evidence np-mt12"><div><span>当前值</span><b>'+cs.now+'</b></div><div><span>触发方式</span><b>规则自动触发</b></div><div><span>数据口径</span><b>推演</b></div></div>'+
-            '<div class="np-callout np-mt12" style="display:block"><p style="margin:0 0 5px"><strong>触发规则</strong>：'+cs.rule+'。</p><p style="margin:0"><strong>分析动作</strong>：'+cs.act+'。</p></div>'+
-            '<div style="margin-top:10px"><a href="javascript:void(0)" id="dsbGoAlerts" style="color:#00e5ff">前往预警中心查看 →</a></div>';
+        var rank = { red: 3, yellow: 2, blue: 1 };
+        var nm = { red: '红色', yellow: '黄色', blue: '蓝色' };
+        var list = cs.list.slice().sort(function (a, b) { return (rank[b.level] || 0) - (rank[a.level] || 0); });
+        var cnt = { red: 0, yellow: 0, blue: 0 };
+        list.forEach(function (it) { if (cnt[it.level] != null) cnt[it.level]++; });
+        var head = '<div class="np-warn-sum"><span>共 <b>' + list.length + '</b> 条预警，按严重程度从高到低排列</span>' +
+            (cnt.red ? '<span class="np-lvl red">红色 ' + cnt.red + '</span>' : '') +
+            (cnt.yellow ? '<span class="np-lvl yellow">黄色 ' + cnt.yellow + '</span>' : '') +
+            (cnt.blue ? '<span class="np-lvl blue">蓝色 ' + cnt.blue + '</span>' : '') + '</div>';
+        var items = list.map(function (it) {
+          return '<div class="np-warn-item ' + it.level + '">' +
+            '<span class="np-lvl ' + it.level + '">' + (nm[it.level] || '蓝色') + '</span>' +
+            '<em>' + it.rule + '</em><b>' + it.now + '</b>' +
+            '<span class="np-warn-act">分析动作：' + it.act + '</span></div>';
+        }).join('');
+        document.getElementById('alertModalBody').innerHTML = head + '<div class="np-warn-list">' + items + '</div>' +
+            '<div style="margin-top:12px"><a href="javascript:void(0)" id="dsbGoAlerts" style="color:#00e5ff">前往预警中心查看 →</a></div>';
         openModal('alertMask');
         var goA = document.getElementById('dsbGoAlerts');
         if (goA) goA.addEventListener('click', function(){ closeModal('alertMask'); if (window.dsbJumpCard) window.dsbJumpCard('alerts', null); });
@@ -5625,17 +5638,12 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       }
       var b = document.createElement('span');
       b.className = 'np-mod-badge ' + (worst || 'ok');
-      b.textContent = worst ? (worst === 'red' ? '红色预警' : (worst === 'yellow' ? '黄色预警' : '蓝色预警')) : '正常';
+      b.innerHTML = worst
+        ? ((worst === 'red' ? '红色预警' : (worst === 'yellow' ? '黄色预警' : '蓝色预警')) +
+           (list.length > 1 ? '<span class="np-mod-cnt">' + list.length + '</span>' : ''))
+        : '正常';
+      b.title = list ? ('本模块共 ' + list.length + ' 条预警，点击按严重程度查看') : '本模块暂无预警';
       h.appendChild(b);
-      if (list) {
-        for (var wi = list.length - 1; wi >= 0; wi--) {
-          var it = list[wi];
-          var w = document.createElement('div');
-          w.className = 'np-mod-warn ' + it.level;
-          w.innerHTML = '<em>' + it.rule + '</em><b>' + it.now + '</b><span>分析动作：' + it.act + '</span>';
-          h.insertAdjacentElement('afterend', w);
-        }
-      }
     }
   }
 
@@ -5736,21 +5744,34 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   if (brand) { brand.id = 'brandHome'; brand.setAttribute('role', 'button'); brand.setAttribute('tabindex', '0'); brand.title = '回到原方案7总览'; brand.addEventListener('click', goHome); }
   /* ===== 首页预警联动与卡片跳转 ===== */
   var RULE_PAGE_LABEL = { bar:'酒吧', live:'live house', folk:'民谣', dining:'餐酒', market:'超市', finance:'财务中心' };
+  function modWarnList(pageKey, cardTitle) {
+    var conf = MOD_WARN[pageKey] || {};
+    var s = conf[cardTitle];
+    if (!s) return null;
+    return Array.isArray(s) ? s : [s];
+  }
+  var WARN_RANK = { red: 3, yellow: 2, blue: 1 };
+  function worstLevel(list) {
+    var worst = null;
+    (list || []).forEach(function (it) { if (!worst || (WARN_RANK[it.level] || 0) > (WARN_RANK[worst] || 0)) worst = it.level; });
+    return worst;
+  }
   window.dsbRuleCases = function () {
     var out = [];
     Object.keys(MOD_WARN).forEach(function (pk) {
       Object.keys(MOD_WARN[pk]).forEach(function (ct) {
-        var w = MOD_WARN[pk][ct];
-        out.push({ page: pk, label: RULE_PAGE_LABEL[pk], card: ct, level: w.level, rule: w.rule, now: w.now, act: w.act });
+        var list = modWarnList(pk, ct) || [];
+        list.forEach(function (w) {
+          out.push({ page: pk, label: RULE_PAGE_LABEL[pk], card: ct, level: w.level, rule: w.rule, now: w.now, act: w.act });
+        });
       });
     });
     return out;
   };
   window.dsbWarnCase = function (cardTitle) {
-    var conf = MOD_WARN[activeKey] || {};
-    var w = conf[cardTitle];
-    if (!w) return null;
-    return { pageName: RULE_PAGE_LABEL[activeKey] || pageTitles[activeKey] || '', card: cardTitle, level: w.level, rule: w.rule, now: w.now, act: w.act };
+    var list = modWarnList(activeKey, cardTitle);
+    if (!list || !list.length) return null;
+    return { pageName: RULE_PAGE_LABEL[activeKey] || pageTitles[activeKey] || '', card: cardTitle, level: worstLevel(list), list: list };
   };
   window.dsbJumpCard = function (pageKey, cardTitle) {
     openPage(pageKey);
