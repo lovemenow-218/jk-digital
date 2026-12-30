@@ -1385,6 +1385,16 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-ov-side { min-width:0; display:flex; flex-direction:column; gap:8px; }
 .op8-decomp { padding:7px 9px; border-left:2px solid var(--ac); border-radius:0 5px 5px 0; background:rgba(var(--ac-rgb),.055); color:#a8cee3; font-size:10px; line-height:1.62; }
 .op8-decomp b { color:#e4f7ff; font-weight:600; }
+.op8-ov-extra { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:14px; margin-top:12px; }
+.op8-ov-extra-blk { min-width:0; padding:10px 12px 11px; border:1px solid rgba(var(--ac-rgb),.14); border-radius:8px; background:rgba(4,18,41,.30); }
+.op8-ov-extra-h { display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
+.op8-ov-extra-h b { color:#dff4ff; font-size:11.5px; font-weight:650; }
+.op8-ov-extra-h small { color:#6f99b8; font-size:9.4px; }
+.op8-ov-chips { display:flex; flex-wrap:wrap; gap:6px; }
+.op8-ov-chip { display:inline-flex; align-items:center; gap:5px; height:22px; padding:0 8px; border:1px solid rgba(var(--ac-rgb),.16); border-radius:4px; background:rgba(var(--ac-rgb),.05); font-size:10px; color:#cfe9f7; white-space:nowrap; }
+.op8-ov-chip i { width:8px; height:8px; border-radius:2px; flex:none; }
+.op8-ov-chip b { color:#e9faff; font-weight:600; font-variant-numeric:tabular-nums; }
+.op8-ov-chip small { color:#7ea7c5; font-size:9.4px; }
 
 /* 02 商品营收 */
 .op8-mix-grid { display:grid; grid-template-columns:minmax(330px,.82fr) minmax(0,1.38fr); gap:16px; align-items:start; }
@@ -1521,6 +1531,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
   .op8-profit-grid > .op8-store-rank { grid-column:1 / -1; }
   .op8-area-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .op8-inline-facts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .op8-ov-extra { grid-template-columns:1fr; }
 }
 @media (max-width:820px) {
   .op8-overview-grid, .op8-member-grid, .op8-profit-grid { grid-template-columns:1fr; }
@@ -3381,15 +3392,31 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var visitors = Math.max(1, Math.round(rev / p.ticket));
     var acq = op8Acq(ctx);
     var goalFill = p.ach < 0.9 ? 'warn' : 'ok';
+    var dayTarget = target / 30;
+    var dayAch = p.dayAch != null ? p.dayAch : Math.min(1.02, Math.max(0.55, p.ach - 0.006));
+    var wkMom = p.mom * 0.5 + 0.005, wkYoy = p.yoy * 0.8 + 0.004, yrYoy = p.yoy * 1.15 + 0.003;
+    var catWk = p.mom * 0.45 + 0.004, chWk = p.mom * 0.38 + 0.006;
+    var totalCatW = p.cats.reduce(function (a, x) { return a + x.w; }, 0) || 100;
+    var catChips = p.cats.map(function (x, i) {
+      return '<span class="op8-ov-chip"><i style="background:' + OP8_PALETTE[i % OP8_PALETTE.length] + '"></i>' + esc(x.n) + ' <b>' + opW(rev * x.w / totalCatW, 1) + '</b><small>' + opP(x.w / totalCatW) + '</small></span>';
+    }).join('');
+    var onSum = 0;
+    var chChips = p.channels.map(function (ch) {
+      var online = /抖音|美团|点评|线上|平台|票务|达人|团购|外卖|私域/.test(ch.n);
+      if (online) onSum += ch.share;
+      return '<span class="op8-ov-chip"><i style="background:' + (online ? '#7dffef' : '#2b8cff') + '"></i>' + esc(ch.n) + ' <b>' + opW(rev * ch.share, 1) + '</b><small>' + opP(ch.share) + '</small></span>';
+    }).join('');
+    chChips += '<span class="op8-ov-chip"><i style="background:#8cb9ff"></i>线上合计 <b>' + opW(rev * onSum, 1) + '</b><small>' + opP(onSum) + '</small></span><span class="op8-ov-chip"><i style="background:#9aa8ff"></i>线下合计 <b>' + opW(rev * (1 - onSum), 1) + '</b><small>' + opP(1 - onSum) + '</small></span>';
     var body = '<div class="op8-overview-grid">' +
       '<div class="op8-ov-main">' +
         '<div class="op8-ov-label"><span>营业收入</span></div>' +
         '<div class="op8-ov-big">' + opY(rev, 2) + '</div>' +
         '<div class="op8-ov-badges"><span class="op8-ov-badge up">环比 ' + opSgn(p.mom) + '</span><span class="op8-ov-badge up">同比 ' + opSgn(p.yoy) + '</span><span class="op8-ov-badge neutral">' + c.scopeDesc + '</span></div>' +
         '<div class="op8-goal-box">' +
-          '<div class="op8-goal-line"><span>目标达成率</span><b>' + opP(p.ach) + (p.ach < 0.9 ? ' <em>低于 90%</em>' : '') + '</b></div>' +
+          '<div class="op8-goal-line"><span>日目标营收与日达成率</span><b>' + opP(dayAch) + '</b></div>' +
+          '<div class="op8-goal-line"><span>月目标营收及月达标率</span><b>' + opP(p.ach) + (p.ach < 0.9 ? ' <em>低于 90%</em>' : '') + '</b></div>' +
           '<div class="np-track"><i class="np-fill ' + goalFill + '" style="width:' + Math.min(100, p.ach * 100).toFixed(1) + '%"></i></div>' +
-          '<div class="op8-goal-sub">目标营收 ' + opW(target, 1) + '，' + (gap >= 0 ? '距目标 ' + opW(gap, 1) : '超目标 ' + opW(-gap, 1)) + '</div>' +
+          '<div class="op8-goal-sub">日目标 ' + opW(dayTarget, 1) + '（按月目标均摊，演示样值），月目标 ' + opW(target, 1) + '，' + (gap >= 0 ? '距目标 ' + opW(gap, 1) : '超目标 ' + opW(-gap, 1)) + '</div>' +
         '</div>' +
         '<div class="op8-ov-periods">' + periodHTML + '</div>' +
       '</div>' +
@@ -3406,9 +3433,20 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
           opFact('新客首到人数', nf(acq.firstArrive) + ' 人次', 'acc') +
           opFact('私域预约订台数', nf(acq.privateBook) + ' 次', '') +
         '</div>' +
+        '<div class="op8-decomp"><b>周、月、年（同比、环比）差异拆解：</b>周环比 ' + opSgn(wkMom, 1) + ' / 同比 ' + opSgn(wkYoy, 1) + '；月环比 ' + opSgn(p.mom, 1) + ' / 同比 ' + opSgn(p.yoy, 1) + '；年累计同比 ' + opSgn(yrYoy, 1) + '（演示样值）</div>' +
         '<div class="op8-decomp"><b>量价拆解：</b>' + p.visitorLabel + ' × ' + p.ticketLabel + ' ≈ 营业收入；环比差异中，客流贡献 <b>' + opSgn(p.momVol, 1).replace('%', 'pp') + '</b>、客单贡献 <b>' + opSgn(p.momPrice, 1).replace('%', 'pp') + '</b>。</div>' +
         '<div class="op8-decomp"><b>二销：</b>首次消费或首次团购核销后 30 分钟内再次下单/核销（演示样值）——二销单量 <b>' + nf(p.resell.units) + '</b>，二销率 <b>' + opP(p.resell.rate) + '</b>，二销客单 <b>' + opY(p.resell.ticket, 0) + '</b></div>' +
         (p.hr && p.hr.list ? '<div class="op8-decomp"><b>提成占比：</b>业绩提成合计 ÷ 门店总营收（演示样值）——提成合计 <b>' + opW(p.hr.list.reduce(function (a, s) { return a + s.comm; }, 0), 1) + '</b>，占营收 <b>' + opP(p.hr.list.reduce(function (a, s) { return a + s.comm; }, 0) / rev) + '</b></div>' : '') +
+      '</div>' +
+    '</div>';
+    body += '<div class="op8-ov-extra">' +
+      '<div class="op8-ov-extra-blk">' +
+        '<div class="op8-ov-extra-h"><b>营收商品各类金额、占比</b><small>周环比 ' + opSgn(catWk, 1) + ' / 月环比 ' + opSgn(p.mom, 1) + '（演示样值）</small></div>' +
+        '<div class="op8-ov-chips">' + catChips + '</div>' +
+      '</div>' +
+      '<div class="op8-ov-extra-blk">' +
+        '<div class="op8-ov-extra-h"><b>营收渠道金额、占比</b><small>线上 / 自来客 / 营销邀约，周环比 ' + opSgn(chWk, 1) + '（演示样值）</small></div>' +
+        '<div class="op8-ov-chips">' + chChips + '</div>' +
       '</div>' +
     '</div>';
     return op8Card('01', '营收总览', '目标达成 ' + opP(p.ach), body);
@@ -5580,7 +5618,11 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     bar: {
       '营收总览': [
         { level:'blue', rule:'台桌消费时长偏离正常时段（阈值待确认）', now:'周五六平均台桌时长 186 分钟', act:'低消与开场时段复核' },
-        { level:'yellow', rule:'折扣与赠送成本占比超限（阈值待确认）', now:'本周折扣赠送成本占比 9.8%', act:'赠饮审批与折扣归属核对' }
+        { level:'yellow', rule:'折扣与赠送成本占比超限（阈值待确认）', now:'本周折扣赠送成本占比 9.8%', act:'赠饮审批与折扣归属核对' },
+        { level:'blue', rule:'节假日错位、季节因素影响营收（阈值待确认）', now:'本月节假日错位影响测算 -2.1%（演示样值）', act:'节假日及季节等原因归因：工作日下滑、节假日错位、淡季、雨季、高温、重大节庆分流、周边活动抽流' },
+        { level:'blue', rule:'价格敏感影响评估（阈值待确认）', now:'客单价敏感系数待标定（演示样值）', act:'价盘与客群承受度试算' },
+        { level:'blue', rule:'收入预期偏弱（阈值待确认）', now:'客单价环比 -0.8pp（演示样值）', act:'需求侧归因按月复核' },
+        { level:'blue', rule:'非刚需消费收缩（阈值待确认）', now:'客流环比 -1.2%、客单价环比 +0.3%（演示样值）', act:'竞争与替代冲击排查：同商圈内卷、跨业态替代、即时零售冲击、其他娱乐分流、低价内卷' }
       ],
       '商品营收': [
         { level:'red', rule:'鸡尾酒品类毛利率低于 50%', now:'鸡尾酒品类毛利率 46.2%', act:'价盘与赠饮结构排查' },
@@ -5595,13 +5637,31 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '区域台桌': { level:'blue', rule:'周五六台位利用率低于 70%', now:'周五六利用率 66.4%', act:'卡座最低消费与开场时段复核' }
     },
     live: {
+      '营收总览': [
+        { level:'blue', rule:'节假日错位、季节因素影响营收（阈值待确认）', now:'本月节假日错位影响测算 -2.4%（演示样值）', act:'节假日及季节等原因归因：工作日下滑、节假日错位、淡季、雨季、高温、重大节庆分流、周边活动抽流' },
+        { level:'blue', rule:'价格敏感影响评估（阈值待确认）', now:'票价敏感系数待标定（演示样值）', act:'票档与客群承受度试算' },
+        { level:'blue', rule:'收入预期偏弱（阈值待确认）', now:'客单价环比 -1.1pp（演示样值）', act:'需求侧归因按月复核' },
+        { level:'blue', rule:'非刚需消费收缩（阈值待确认）', now:'到场人次环比 -2.0%、客单价环比 +0.4%（演示样值）', act:'竞争与替代冲击排查：同商圈内卷、跨业态替代、即时零售冲击、其他娱乐分流、低价内卷' }
+      ],
       '销售渠道分析': { level:'blue', rule:'合作票务渠道核销到场率低于 85%', now:'核销到场率 81.6%', act:'退票与核销口径复核' },
       '利润分析': { level:'red', rule:'个别场次专属成本超预算 100%', now:'本周最高超预算 108%', act:'嘉宾艺人费录入预算版本核查' }
     },
     folk: {
-      '营收总览': { level:'blue', rule:'目标达成率低于 90%', now:'本月达成率 87.5%', act:'形态确认后按月复核' }
+      '营收总览': [
+        { level:'blue', rule:'目标达成率低于 90%', now:'本月达成率 87.5%', act:'形态确认后按月复核' },
+        { level:'blue', rule:'节假日错位、季节因素影响营收（阈值待确认）', now:'本月节假日错位影响测算 -1.8%（演示样值）', act:'节假日及季节等原因归因：工作日下滑、节假日错位、淡季、雨季、高温、重大节庆分流、周边活动抽流' },
+        { level:'blue', rule:'价格敏感影响评估（阈值待确认）', now:'票价敏感系数待标定（演示样值）', act:'票档与客群承受度试算' },
+        { level:'blue', rule:'收入预期偏弱（阈值待确认）', now:'客单价环比 -0.6pp（演示样值）', act:'需求侧归因按月复核' },
+        { level:'blue', rule:'非刚需消费收缩（阈值待确认）', now:'到场人次环比 -1.5%、客单价环比 +0.2%（演示样值）', act:'竞争与替代冲击排查：同商圈内卷、跨业态替代、即时零售冲击、其他娱乐分流、低价内卷' }
+      ]
     },
     dining: {
+      '营收总览': [
+        { level:'blue', rule:'节假日错位、季节因素影响营收（阈值待确认）', now:'本月节假日错位影响测算 -1.5%（演示样值）', act:'节假日及季节等原因归因：工作日下滑、节假日错位、淡季、雨季、高温、重大节庆分流、周边活动抽流' },
+        { level:'blue', rule:'价格敏感影响评估（阈值待确认）', now:'菜价敏感系数待标定（演示样值）', act:'菜价与客群承受度试算' },
+        { level:'blue', rule:'收入预期偏弱（阈值待确认）', now:'客单价环比 -0.9pp（演示样值）', act:'需求侧归因按月复核' },
+        { level:'blue', rule:'非刚需消费收缩（阈值待确认）', now:'客流环比 -1.0%、客单价环比 +0.2%（演示样值）', act:'竞争与替代冲击排查：同商圈内卷、跨业态替代、即时零售冲击、其他娱乐分流、低价内卷' }
+      ],
       '利润分析': { level:'yellow', rule:'食材损耗率高于 3.2%', now:'本周损耗率 3.6%', act:'生鲜验收与损耗口径复核' }
     },
     market: {
