@@ -1529,13 +1529,26 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-pd-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
 .op8-pd-bridge { margin-top:9px; }
 .op8-like-chart { display:grid; grid-template-columns:minmax(126px,.72fr) minmax(0,1.48fr); gap:14px; align-items:center; margin-top:9px; }
-.op8-like-pie { width:min(100%,156px); aspect-ratio:1; justify-self:center; border-radius:50%; box-shadow:0 0 18px rgba(var(--ac-rgb),.14),inset 0 0 0 1px rgba(255,255,255,.08); }
+.op8-like-donut { position:relative; width:min(100%,156px); aspect-ratio:1; justify-self:center; }
+.op8-like-donut svg { width:100%; height:100%; display:block; filter:drop-shadow(0 0 12px rgba(var(--ac-rgb),.16)); }
+.op8-like-seg { stroke:#071832; stroke-width:1.6; stroke-linejoin:round; cursor:pointer; transition:filter .15s,transform .15s; transform-origin:80px 80px; }
+.op8-like-seg.on { filter:brightness(1.2); transform:scale(1.035); }
+.op8-like-hole { fill:#071832; stroke:rgba(0,229,255,.14); stroke-width:1; pointer-events:none; }
+.op8-like-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 30px; text-align:center; pointer-events:none; }
+.op8-like-center b { color:#f0fbff; font-size:15px; line-height:1.15; font-weight:700; font-variant-numeric:tabular-nums; }
+.op8-like-center small { color:#8cb7d3; font-size:9px; margin-top:3px; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .op8-like-bars { display:flex; flex-direction:column; gap:5px; min-width:0; }
-.op8-like-row { display:grid; grid-template-columns:7px minmax(0,1fr) minmax(42px,86px) 46px; align-items:center; gap:6px; color:var(--op8-c-body); font-size:var(--op8-f-body); }
+.op8-like-row { display:grid; grid-template-columns:7px minmax(0,1fr) minmax(42px,86px) 46px; align-items:center; gap:6px; color:var(--op8-c-body); font-size:var(--op8-f-body); cursor:pointer; }
 .op8-like-row i { width:7px; height:7px; border-radius:50%; }
 .op8-like-row span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .op8-like-row .np-track { height:6px; }
 .op8-like-row b { color:#e2f6ff; text-align:right; font-weight:600; font-variant-numeric:tabular-nums; }
+.op8-like-row.hot { color:#e8fbff; }
+.op8-like-row.hot span { color:#e8fbff; }
+.op8-like-row.hot b { color:#aef6ff; }
+.op8-like-tip { position:fixed; z-index:9999; display:none; align-items:center; gap:10px; max-width:240px; padding:6px 10px; border:1px solid rgba(0,229,255,.45); border-radius:6px; background:rgba(7,24,50,.96); box-shadow:0 6px 20px rgba(0,0,0,.45); color:#dff4ff; font-size:10.5px; pointer-events:none; white-space:nowrap; }
+.op8-like-tip.show { display:flex; }
+.op8-like-tip b { color:#7dffef; font-variant-numeric:tabular-nums; }
 .op8-area-card .np-track { height:5px; margin-top:7px; border-radius:3px; }
 .op8-region-layout { display:grid; grid-template-columns:minmax(0,1.58fr) minmax(270px,.72fr); gap:16px; align-items:start; }
 .op8-inline-bar { display:inline-flex; align-items:center; gap:7px; vertical-align:middle; }
@@ -3856,18 +3869,28 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var likeSum = likeItems.reduce(function (a, x) { return a + x.v; }, 0) || 1;
     var likeMax = likeItems.reduce(function (a, x) { return Math.max(a, x.v); }, 1);
     var likePalette = OP8_PALETTE.concat(['#5ee0b0', '#f2a3d6']);
-    var likePos = 0, likeStops = [], likeRows = '';
+    var likePos = 0, likeSvg = '', likeRows = '';
     likeItems.forEach(function (x, i) {
       var col = i < 9 ? likePalette[i] : '#6f8ca8';
-      var pct = x.v / likeSum;
-      likeStops.push(col + ' ' + likePos.toFixed(2) + '% ' + (likePos + pct * 100).toFixed(2) + '%');
-      likePos += pct * 100;
-      likeRows += '<div class="op8-like-row"><i style="background:' + col + '"></i>' +
+      var pct = x.v / likeSum, pText = opP(pct, 2);
+      var a0 = -Math.PI / 2 + likePos * Math.PI * 2;
+      var a1 = -Math.PI / 2 + (likePos + pct) * Math.PI * 2;
+      likePos += pct;
+      var large = (a1 - a0) > Math.PI ? 1 : 0, ro = 74, ri = 47, cx = 80, cy = 80;
+      var d = 'M' + (cx + ro * Math.cos(a0)).toFixed(2) + ' ' + (cy + ro * Math.sin(a0)).toFixed(2) +
+        ' A' + ro + ' ' + ro + ' 0 ' + large + ' 1 ' + (cx + ro * Math.cos(a1)).toFixed(2) + ' ' + (cy + ro * Math.sin(a1)).toFixed(2) +
+        ' L' + (cx + ri * Math.cos(a1)).toFixed(2) + ' ' + (cy + ri * Math.sin(a1)).toFixed(2) +
+        ' A' + ri + ' ' + ri + ' 0 ' + large + ' 0 ' + (cx + ri * Math.cos(a0)).toFixed(2) + ' ' + (cy + ri * Math.sin(a0)).toFixed(2) + ' Z';
+      likeSvg += '<path class="op8-like-seg' + (i === 0 ? ' on' : '') + '" data-like-i="' + i + '" data-like-n="' + esc(x.n) + '" data-like-p="' + pText + '" d="' + d + '" fill="' + col + '"></path>';
+      likeRows += '<div class="op8-like-row' + (i === 0 ? ' hot' : '') + '" data-like-i="' + i + '"><i style="background:' + col + '"></i>' +
         '<span title="' + esc(x.n) + '">' + esc(x.n) + '</span>' +
         '<div class="np-track"><span class="np-fill" style="width:' + (x.v / likeMax * 100).toFixed(2) + '%;background:' + col + ';box-shadow:none"></span></div>' +
-        '<b>' + opP(pct, 2) + '</b></div>';
+        '<b>' + pText + '</b></div>';
     });
-    var likeHTML = '<div class="op8-like-chart"><div class="op8-like-pie" style="background:conic-gradient(' + likeStops.join(',') + ')" role="img" aria-label="' + p.label + '客人喜好扇形图"></div><div class="op8-like-bars">' + likeRows + '</div></div>';
+    var likeHTML = '<div class="op8-like-chart"><div class="op8-like-donut" role="img" aria-label="' + p.label + '客人喜好扇形图">' +
+      '<svg viewBox="0 0 160 160">' + likeSvg + '<circle class="op8-like-hole" cx="80" cy="80" r="47"></circle></svg>' +
+      '<div class="op8-like-center"><b>' + opP(likeItems[0].v / likeSum, 2) + '</b><small>' + esc(likeItems[0].n) + '</small></div></div>' +
+      '<div class="op8-like-bars">' + likeRows + '</div></div>';
     var pkRows = '', pkSumP = 0, pkSumC = 0;
     (p.packages || []).forEach(function (k) {
       var gm = (k[1] - k[2]) / k[1];
@@ -6696,6 +6719,51 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     window.openNinePage = function () { var r = orig.apply(this, arguments); schedule(); return r; };
   }
   update();
+})();
+</script>
+<script>
+(function () {
+  var tip = document.createElement('div');
+  tip.className = 'op8-like-tip';
+  document.body.appendChild(tip);
+  function clear(chart) {
+    if (!chart) return;
+    chart.__likeHover = -1;
+    var segs = chart.querySelectorAll('.op8-like-seg');
+    var rows = chart.querySelectorAll('.op8-like-row');
+    for (var i = 0; i < segs.length; i++) segs[i].classList.toggle('on', segs[i].getAttribute('data-like-i') === '0');
+    for (var j = 0; j < rows.length; j++) rows[j].classList.toggle('hot', rows[j].getAttribute('data-like-i') === '0');
+    var c = chart.querySelector('.op8-like-center');
+    if (c && segs[0]) {
+      c.querySelector('b').textContent = segs[0].getAttribute('data-like-p');
+      c.querySelector('small').textContent = segs[0].getAttribute('data-like-n');
+    }
+    tip.classList.remove('show');
+  }
+  document.addEventListener('mousemove', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('.op8-like-seg, .op8-like-row') : null;
+    var chart = t ? t.closest('.op8-like-chart') : null;
+    if (!chart) { if (tip.classList.contains('show')) clear(document.querySelector('.op8-like-chart')); return; }
+    var i = +t.getAttribute('data-like-i');
+    if (chart.__likeHover !== i) {
+      chart.__likeHover = i;
+      var segs = chart.querySelectorAll('.op8-like-seg');
+      var rows = chart.querySelectorAll('.op8-like-row');
+      for (var k = 0; k < segs.length; k++) segs[k].classList.toggle('on', +segs[k].getAttribute('data-like-i') === i);
+      for (var m = 0; m < rows.length; m++) rows[m].classList.toggle('hot', +rows[m].getAttribute('data-like-i') === i);
+      var c = chart.querySelector('.op8-like-center');
+      if (c) {
+        c.querySelector('b').textContent = t.getAttribute('data-like-p');
+        c.querySelector('small').textContent = t.getAttribute('data-like-n');
+      }
+      tip.innerHTML = '<span>' + t.getAttribute('data-like-n') + '</span><b>' + t.getAttribute('data-like-p') + '</b>';
+    }
+    var x = Math.max(6, Math.min(window.innerWidth - 250, e.clientX + 14));
+    var y = Math.max(6, Math.min(window.innerHeight - 40, e.clientY + 14));
+    tip.style.left = x + 'px';
+    tip.style.top = y + 'px';
+    tip.classList.add('show');
+  });
 })();
 </script>
 </body>
