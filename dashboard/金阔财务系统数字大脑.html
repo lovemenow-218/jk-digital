@@ -3333,7 +3333,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         { n: '协议客户', share: 0.12, comm: 0.03, gm: 0.58, newRate: 0.08 }, { n: '抖音团购', share: 0.15, comm: 0.12, gm: 0.52, newRate: 0.55 },
         { n: '美团 / 点评', share: 0.12, comm: 0.08, gm: 0.55, newRate: 0.48 }, { n: '其他线上', share: 0.06, comm: 0.10, gm: 0.50, newRate: 0.52 }
       ],
-      channelNote: '线上平台佣金高于线下；渠道毛利贡献仍以会员复购与自然到店为主，团购渠道重点看核销后的净贡献。',
+      channelNote: '',
       member: { new: 1284, active: 8620, lost: 486, rechargeRate: 0.065, consumeRate: 0.0505, balanceRate: 0.148, repeat: 0.416, arrival: 0.642, memberTicket: 412, nonTicket: 328, highValue: 0.124 },
       marketing: { expenseRate: 0.068, discountRate: 0.106, giftRate: 0.028, freeRate: 0.012, cac: 38, period: [100, 138, 112], campaigns: [{ n: '私域会员券', w: 0.28, roi: 2.62, redeem: 0.724 }, { n: '达人探店', w: 0.34, roi: 2.10, redeem: 0.681 }, { n: '公域投放', w: 0.24, roi: 1.81, redeem: 0.584 }, { n: '异业合作', w: 0.14, roi: 2.34, redeem: 0.612 }] },
       resell: { units: 1286, rate: 0.184, ticket: 216 },
@@ -4120,7 +4120,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '<div class="op8-share-legend">' + legend + '</div>' +
       '<div class="op8-channel-grid">' +
         '<div class="np-table-scroll"><table><thead><tr><th>渠道</th><th class="n">营业收入</th><th class="n">占比</th><th class="n">佣金成本</th><th class="n">渠道毛利</th><th class="n">渠道毛利率</th><th class="n">新客占比</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-        '<div class="op8-side"><div class="op8-hero-facts">' + facts + '</div><div class="np-callout">' + p.channelNote + '</div></div>' +
+        '<div class="op8-side"><div class="op8-hero-facts">' + facts + '</div>' + (p.channelNote ? '<div class="np-callout">' + p.channelNote + '</div>' : '') + '</div>' +
       '</div>' +
       '<div class="op8-ol-grid">' + onlineHTML + offlineHTML + '</div>';
     return op8Card('05', '销售渠道分析', '综合佣金率 ' + opP(wComm), body);
@@ -4135,7 +4135,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var facts = opFact('新增会员', nf(nNew) + ' 人', 'acc') + opFact('活跃会员', nf(nActive) + ' 人', '') + opFact('流失会员', nf(nLost) + ' 人', 'warn') +
       opFact('本期充值', opW(recharge, 1), '') + opFact('实际消耗', opW(consume, 1), 'good') + opFact('期末未耗余额', opW(balance, 1), 'warn', '待履约负债');
     var nSleep1 = Math.round(nLost * 0.45), nSleep2 = Math.round(nLost * 0.30), nSleep3 = Math.max(0, nLost - nSleep1 - nSleep2);
-    var sleepRows = [['沉睡 30–60 天未到店', nSleep1], ['沉睡 60–90 天未到店', nSleep2], ['沉睡 90 天以上未到店', nSleep3]].map(function (x) {
+    var sleepRows = [['沉睡 30 天', nSleep1], ['沉睡 60 天', nSleep2], ['沉睡 90 天', nSleep3]].map(function (x) {
       var wgt = nLost > 0 ? x[1] / nLost * 100 : 0;
       return '<div class="op8-funnel-row"><span>' + x[0] + '</span><span class="np-track"><i class="np-fill grey" style="width:' + wgt.toFixed(1) + '%"></i></span><b>' + nf(x[1]) + ' 人</b></div>';
     }).join('');
@@ -4149,7 +4149,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var body = '<div class="op8-member-grid">' +
       '<div><div class="np-kicker">会员规模与储值变动（本期）</div><div class="np-facts two np-mt6">' + facts + '</div></div>' +
       '<div><div class="np-kicker">储值—到店—复购漏斗</div><div class="op8-funnel">' + funnelRows + '</div><div class="op8-rfm-tags"><span class="np-tag ok">高价值会员 ' + opP(m.highValue) + '</span><span class="np-tag pending">待唤醒 ' + nf(nLost) + ' 人</span></div><div class="op8-sleep"><div class="op8-mini-title">沉睡客户分层（30/60/90 天未到店）</div>' + sleepRows + '</div></div>' +
-      '<div><div class="np-kicker">会员 / 非会员客单对比</div><div class="op8-ticket-compare">' + ticketRows + '</div><div class="np-callout warn">充值额 ≠ 营业收入；期末未耗余额为预收 / 合同负债，待履约，不确认为当期收入。</div></div>' +
+      '<div><div class="np-kicker">会员 / 非会员客单对比</div><div class="op8-ticket-compare">' + ticketRows + '</div></div>' +
     '</div>';
     return op8Card('06', '会员储值', '30日复购 ' + opP(m.repeat), body);
   }
@@ -4255,10 +4255,9 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
           opFact('在册名单', nf(hr.list.length) + ' 人', '') +
           opFact('组别数', nf(hr.groups.length) + ' 组', '') +
         '</div>' +
-        '<div class="np-callout warn">名单与数值为推演值，接入考勤与提成数据后替换；按 2026-12-29 口径，本模块显示员工真实姓名。</div>' +
       '</div>' +
       '<div>' +
-        '<div class="op8-sku-head"><b>员工名单与业绩（接入后替换）</b></div>' +
+        '<div class="op8-sku-head"><b>员工名单与业绩</b></div>' +
         '<div class="np-table-scroll"><table class="op8-hr-table"><thead><tr><th>姓名</th><th>组别</th><th>岗位</th><th class="n">出勤（天）</th><th class="n">销售额</th><th class="n">占比</th><th class="n">提成</th><th class="n">二销（单）</th><th class="n">赠送比</th><th>标记</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
       '</div>' +
     '</div>';
