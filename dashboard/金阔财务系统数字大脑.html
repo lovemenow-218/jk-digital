@@ -404,8 +404,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .bizm-bhead b { font-size:14px; color:#eaffff; }
 .bizm-rank { width:18px; height:18px; border-radius:4px; background:rgba(0,229,255,.14); border:1px solid rgba(0,229,255,.35); color:#7dffef; font-size:11px; display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; }
 .bizm-fake { font-size:10px; color:#ffd88a; border:1px dashed rgba(255,216,138,.5); border-radius:8px; padding:1px 7px; }
-.bizm-cnt { color:#7fb0d4; font-size:11px; }
-.bizm-mets { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-bottom:8px; }
+.bizm-mets { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; margin-bottom:8px; }
 .bizm-met { padding:7px 9px; border-radius:6px; background:rgba(8,30,70,.6); border:1px solid rgba(0,229,255,.14); }
 .bizm-met span { display:block; font-size:10px; color:#7fb0d4; }
 .bizm-met b { display:block; margin-top:2px; font-size:clamp(13px,1vw,16px); color:#7dffef; font-variant-numeric:tabular-nums; }
@@ -2176,12 +2175,14 @@ function renderBizCards() {
       var bRate = Math.max(0.02, baseRate[ri] + ((bi % 5) - 2) * 0.008);
       var bProfit = parseMoney(b.revenue) * bRate;
       h += '<div class="bizm-brand">';
-      h += '<div class="bizm-bhead"><span class="bizm-rank">' + b.rank + '</span><b>' + b.name + '</b>' + (b.fake ? '<span class="bizm-fake">示例</span>' : '') + '<span class="bizm-cnt">' + b.storeCount + ' 家门店 · 平均营业额 ' + b.avg + '</span></div>';
+      h += '<div class="bizm-bhead"><span class="bizm-rank">' + b.rank + '</span><b>' + b.name + '</b>' + (b.fake ? '<span class="bizm-fake">示例</span>' : '') + '</div>';
       h += '<div class="bizm-mets">';
       h += '<div class="bizm-met real"><span>营业额</span><b>' + b.revenue + '</b></div>';
       h += '<div class="bizm-met"><span>同比</span><b>' + yoyStr(bYoy) + '</b></div>';
       h += '<div class="bizm-met"><span>经营利润</span><b>' + money(bProfit) + '</b></div>';
       h += '<div class="bizm-met"><span>利润率</span><b>' + (bRate * 100).toFixed(1) + '%</b></div>';
+      h += '<div class="bizm-met"><span>门店数</span><b>' + b.storeCount + '</b></div>';
+      h += '<div class="bizm-met"><span>平均营业额</span><b>' + b.avg + '</b></div>';
       h += '</div>';
       h += '<table class="bizm-stores"><thead><tr><th>门店</th><th>城市</th><th class="num">营业额</th><th class="num">同比</th><th class="num">经营利润</th><th class="num">利润率</th></tr></thead><tbody>';
       b.stores.forEach(function(st, si){
