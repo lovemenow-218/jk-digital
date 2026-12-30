@@ -1,130 +1,139 @@
 {
- "session-417e2596-c11e-493e-a2a9-cdb178031f84": {
-  "title": "数据大屏是否需要后台管理",
-  "created": 1797776209993,
-  "last": 1797776283043,
-  "userCount": 1,
-  "bytes": 84407
- },
- "session-68e1eb66-0e60-42d9-af85-b5493aeca78c": {
-  "title": "修复截图报错与推送403",
-  "created": 1797729889589,
-  "last": 1797736411907,
-  "userCount": 2,
-  "bytes": 4718113
- },
- "session-ee55caad-0d91-4a66-8688-85687067f6b0": {
-  "title": "对话迁移及推送与界面问题",
-  "created": 1797693832518,
-  "last": 1797759806630,
-  "userCount": 8,
-  "bytes": 2301098
- },
- "session-f84a1ab7-58b0-4dfb-9590-a6e8b58bb882": {
-  "title": "修复推送403并新增品牌门店切换",
-  "created": 1797737583643,
-  "last": 1797780892041,
-  "userCount": 11,
-  "bytes": 8888412
- },
- "session-e7bdea18-c48d-428b-aade-64195f9417bd": {
-  "title": "如果你要做的是一个多门店",
-  "created": 1794281788071,
-  "last": 1798111440000,
-  "userCount": 100,
-  "bytes": 32915262
- },
- "session-cac3a0e6-8884-4bb2-974f-6d6e89db7b3d": {
-  "title": "修复对话错误提示问题",
-  "created": 1797990554633,
-  "last": 1798011764977,
-  "userCount": 7,
-  "bytes": 5153610
- },
- "session-cfebfb57-8eb6-4190-9cc9-7a1c38560625": {
-  "title": "GitHub中的Word文件能否直接查看",
-  "created": 1798008952139,
-  "last": 1798100381296,
-  "userCount": 17,
-  "bytes": 7055216
- },
- "session-3a318723-89c3-44b6-94ab-389576672a0e": {
-  "title": "金阔大屏KPI五卡定案/预警红黄蓝三级",
-  "created": 1798075939384,
-  "last": 1798534047869,
-  "userCount": 142,
-  "bytes": 8035383
- },
- "session-ddacb655-c98f-4996-a2e9-f888e317f3c4": {
-  "title": "金阔助手agent与后台配置定位",
-  "created": 1798441862009,
-  "last": 1798451928476,
-  "userCount": 50,
-  "bytes": 8480496
- },
- "session-55f1f722-33eb-4015-a3b9-564d14232554": {
-  "title": "整理文字段落并上传仓库",
-  "created": 1798442881041,
-  "last": 1798548647282,
-  "userCount": 67,
-  "bytes": 5569707,
-  "sha256_12": "3e7dd3c7659d"
- },
- "session-9d0b1c21-a81a-4650-8397-e8c5cbb58321": {
-  "title": "修改驾驶舱标签名及AI配置",
-  "created": 1798463439496,
-  "last": 1798467138841,
-  "userCount": 9,
-  "bytes": 763226
- },
- "session-df6e9a4b-016f-4359-9bba-3892366370ae": {
-  "title": "金阔助手八大模块开发与页面调整",
-  "created": 1798349062343,
-  "last": 1798469413152,
-  "userCount": 67,
-  "bytes": 5824170
- },
- "session-f2529e2b-23a6-4536-81de-6877bead5b27": {
-  "title": "调整首页模块及后续细节优化",
-  "created": 1798467498330,
-  "last": 1798552226128,
-  "userCount": 34,
-  "bytes": 2851021
- },
- "session-4c7a60b8-1287-424b-8c59-5a7ddf9bc0a3.jsonl": {
-  "bytes": 3682066,
-  "sha256_12": "fd1a59303d44"
- },
- "session-48ed98c2-7307-4660-8099-b63d0eee923b": {
-  "title": "预警模块闪烁与undefined数据修复",
-  "created": 1798550143833,
-  "last": 1798551912578,
-  "userCount": 21,
-  "bytes": 742142
- },
- "session-f5237c6a-f23a-4c10-85db-d0adfa7fb181": {
-  "title": "仓库拉取、归因方案、规则表、字段表、核对提示词与千问本地目录问答",
-  "created": 1798611866296,
-  "last": 1798615886976,
-  "userCount": 10,
-  "bytes": 1851130,
-  "sha256_12": "a66d39f54bd2"
- },
- "session-262f48b2-ac61-4c40-8f29-9c19b0d7e516": {
-  "title": "酒吧页调整并同步其他门店",
-  "created": 1798598100000,
-  "last": 1798617700000,
-  "userCount": 12,
-  "bytes": 5940236,
-  "sha256_12": "a827b16a10ad"
- },
- "session-782789b7-53e8-4347-a9f3-79ff95e0870f": {
-  "title": "定位数字大屏项目（千问 Go 会话）",
-  "created": 1798616090590,
-  "last": 1798618244590,
-  "userCount": 14,
-  "bytes": 4564792,
-  "sha256_12": "543021059876",
-  "source": "qianwen-go"
- }
+  "session-417e2596-c11e-493e-a2a9-cdb178031f84": {
+    "title": "数据大屏是否需要后台管理",
+    "created": 1797776209993,
+    "last": 1797776283043,
+    "userCount": 1,
+    "bytes": 84407
+  },
+  "session-68e1eb66-0e60-42d9-af85-b5493aeca78c": {
+    "title": "修复截图报错与推送403",
+    "created": 1797729889589,
+    "last": 1797736411907,
+    "userCount": 2,
+    "bytes": 4718113
+  },
+  "session-ee55caad-0d91-4a66-8688-85687067f6b0": {
+    "title": "对话迁移及推送与界面问题",
+    "created": 1797693832518,
+    "last": 1797759806630,
+    "userCount": 8,
+    "bytes": 2301098
+  },
+  "session-f84a1ab7-58b0-4dfb-9590-a6e8b58bb882": {
+    "title": "修复推送403并新增品牌门店切换",
+    "created": 1797737583643,
+    "last": 1797780892041,
+    "userCount": 11,
+    "bytes": 8888412
+  },
+  "session-e7bdea18-c48d-428b-aade-64195f9417bd": {
+    "title": "如果你要做的是一个多门店",
+    "created": 1794281788071,
+    "last": 1798111440000,
+    "userCount": 100,
+    "bytes": 32915262
+  },
+  "session-cac3a0e6-8884-4bb2-974f-6d6e89db7b3d": {
+    "title": "修复对话错误提示问题",
+    "created": 1797990554633,
+    "last": 1798011764977,
+    "userCount": 7,
+    "bytes": 5153610
+  },
+  "session-cfebfb57-8eb6-4190-9cc9-7a1c38560625": {
+    "title": "GitHub中的Word文件能否直接查看",
+    "created": 1798008952139,
+    "last": 1798100381296,
+    "userCount": 17,
+    "bytes": 7055216
+  },
+  "session-3a318723-89c3-44b6-94ab-389576672a0e": {
+    "title": "金阔大屏KPI五卡定案/预警红黄蓝三级",
+    "created": 1798075939384,
+    "last": 1798534047869,
+    "userCount": 142,
+    "bytes": 8035383
+  },
+  "session-ddacb655-c98f-4996-a2e9-f888e317f3c4": {
+    "title": "金阔助手agent与后台配置定位",
+    "created": 1798441862009,
+    "last": 1798451928476,
+    "userCount": 50,
+    "bytes": 8480496
+  },
+  "session-55f1f722-33eb-4015-a3b9-564d14232554": {
+    "title": "整理文字段落并上传仓库",
+    "created": 1798442881041,
+    "last": 1798548647282,
+    "userCount": 67,
+    "bytes": 5569707,
+    "sha256_12": "3e7dd3c7659d"
+  },
+  "session-9d0b1c21-a81a-4650-8397-e8c5cbb58321": {
+    "title": "修改驾驶舱标签名及AI配置",
+    "created": 1798463439496,
+    "last": 1798467138841,
+    "userCount": 9,
+    "bytes": 763226
+  },
+  "session-df6e9a4b-016f-4359-9bba-3892366370ae": {
+    "title": "金阔助手八大模块开发与页面调整",
+    "created": 1798349062343,
+    "last": 1798469413152,
+    "userCount": 67,
+    "bytes": 5824170
+  },
+  "session-f2529e2b-23a6-4536-81de-6877bead5b27": {
+    "title": "调整首页模块及后续细节优化",
+    "created": 1798467498330,
+    "last": 1798552226128,
+    "userCount": 34,
+    "bytes": 2851021
+  },
+  "session-4c7a60b8-1287-424b-8c59-5a7ddf9bc0a3.jsonl": {
+    "bytes": 3682066,
+    "sha256_12": "fd1a59303d44"
+  },
+  "session-48ed98c2-7307-4660-8099-b63d0eee923b": {
+    "title": "预警模块闪烁与undefined数据修复",
+    "created": 1798550143833,
+    "last": 1798551912578,
+    "userCount": 21,
+    "bytes": 742142
+  },
+  "session-f5237c6a-f23a-4c10-85db-d0adfa7fb181": {
+    "title": "仓库拉取、归因方案、规则表、字段表、核对提示词与千问本地目录问答",
+    "created": 1798611866296,
+    "last": 1798615886976,
+    "userCount": 10,
+    "bytes": 1851130,
+    "sha256_12": "a66d39f54bd2"
+  },
+  "session-262f48b2-ac61-4c40-8f29-9c19b0d7e516": {
+    "title": "酒吧页调整并同步其他门店",
+    "created": 1798598100000,
+    "last": 1798617700000,
+    "userCount": 12,
+    "bytes": 5940236,
+    "sha256_12": "a827b16a10ad"
+  },
+  "session-782789b7-53e8-4347-a9f3-79ff95e0870f": {
+    "title": "定位数字大屏项目（千问 Go 会话）",
+    "created": 1798616090590,
+    "last": 1798618244590,
+    "userCount": 14,
+    "bytes": 4564792,
+    "sha256_12": "543021059876",
+    "source": "qianwen-go"
+  },
+  "session-0bf98da8-31b5-4bc5-a8cd-c917f56cab94": {
+    "title": "客人喜好改扇形图与横向统计图",
+    "created": 1798619292214,
+    "last": 1798619407471,
+    "userCount": 1,
+    "bytes": 417093,
+    "sha256_12": "79246fae8cd7",
+    "source": "workbuddy"
+  }
 }
