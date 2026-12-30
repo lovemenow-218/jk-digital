@@ -1473,7 +1473,6 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-drawer th { text-align:left; color:#7ea7c5; font-weight:600; padding:5px 6px; border-bottom:1px solid rgba(0,229,255,.2); white-space:nowrap; }
 .op8-drawer td { padding:5px 6px; border-bottom:1px dashed rgba(0,229,255,.1); color:#cfe6f7; font-variant-numeric:tabular-nums; }
 .op8-drawer th.num, .op8-drawer td.num { text-align:right; white-space:nowrap; }
-.op8-drawer-note { margin-top:12px; padding:8px 10px; border-radius:6px; background:rgba(255,216,138,.06); border:1px solid rgba(255,216,138,.2); color:#e8d5ae; font-size:10px; line-height:1.6; }
 
 /* 02 商品营收 */
 .op8-mix-grid { display:grid; grid-template-columns:minmax(330px,.82fr) minmax(0,1.38fr); gap:16px; align-items:start; }
@@ -6199,7 +6198,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     }
     function secHTML(h, inner) { return '<div class="op8-drawer-sec"><h4>' + h + '</h4>' + inner + '</div>'; }
     var isDim = M === 'rev' || M === 'channel' || M === 'cat' || M === 'slot';
-    var secSum = '', secBridge = '', secLocate = '', secDetail = '', note1 = '';
+    var secSum = '', secBridge = '', secLocate = '', secDetail = '';
     if (isDim) {
       var baseCur = M === 'rev' ? rev : dim[2].reduce(function (a, x) { return a + x.cur; }, 0);
       var basePrev = M === 'rev' ? prevRev : dim[2].reduce(function (a, x) { return a + x.prev; }, 0);
@@ -6210,12 +6209,10 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         var wVol = Math.abs(cmpVol) + Math.abs(cmpPrice) > 0 ? Math.abs(cmpVol) / (Math.abs(cmpVol) + Math.abs(cmpPrice)) : 0.5;
         var volAmt = diff * wVol, priceAmt = diff * (1 - wVol), otherAmt = diff - volAmt - priceAmt;
         bItems = [{ label: '客流变化影响', val: volAmt }, { label: '客单价变化影响', val: priceAmt }, { label: '结构与其他', val: otherAmt }];
-        note1 = '三项影响之和等于总差额 ' + signAmt(diff) + '（' + opSgn(cmpRate) + '），按现有配置确定性推导。';
       } else {
         var upSum = 0, downSum = 0;
         dim[2].forEach(function (x) { var d = x.cur - x.prev; if (d >= 0) upSum += d; else downSum += d; });
         bItems = [{ label: '上升项合计', val: upSum }, { label: '下降项合计', val: downSum }];
-        note1 = '两项之和等于该维度总差额 ' + signAmt(baseDiff) + '，按现有配置确定性推导。';
       }
       secBridge = bridgeHTML('对比期', opShort(basePrev), bItems, '本期', opShort(baseCur));
       var rows = dim[2].map(function (it) {
@@ -6246,7 +6243,6 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         return '<tr><td>' + esc(it.n) + '</td><td class="num">' + opW(it.cur, 1) + '</td><td class="num">' + opW(it.prev, 1) + '</td><td class="num">' + signAmt(d) + '</td><td class="num">' + (contrib >= 0 ? '+' : '-') + Math.abs(contrib).toFixed(1) + '%</td></tr>';
       }).join('');
       secLocate = tbl(['营收渠道', '本期金额', '对比期金额', '增减额', '对增减贡献'], chRows);
-      note1 = (M === 'day' ? '日目标按月目标÷30 折算' : '周期目标按月目标×筛选周期折算') + '；达成率差额按目标变化与实际完成两因子确定性拆分，渠道贡献按互斥渠道口径。';
     } else if (M === 'ticket') {
       function dv(i, k) { return Math.sin(i * 2.1 + k * 1.7) * 0.016; }
       var chT = bd.chItems.map(function (it, i) {
@@ -6271,7 +6267,6 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         return '<tr><td>' + esc(x.n) + '</td><td class="num">' + opY(x.t1, 1) + '</td><td class="num">' + opY(x.t0, 1) + '</td><td class="num">' + signNum(x.t1 - x.t0, 1, '元') + '</td><td class="num">' + nf(Math.round(x.v1)) + '</td><td class="num">' + opW(x.v1 * x.t1, 1) + '</td></tr>';
       }).join('');
       secLocate = tbl(['营收渠道', '本期客单价', '对比期客单价', '差额', '本期客流', '本期金额'], tRows);
-      note1 = '各渠道客单价按配置因子确定性推导，按营收份额加权的客单价恰等于本期客单价；结构影响与自身水平影响之和等于总差额 ' + signNum(p.ticket - cmpTicket, 1, '元') + '。渠道客流按渠道金额÷渠道客单价折算。桌均消费按原表口径独立配置，不随客单价联动。';
     } else if (M === 'table') {
       var dT = p.tableTicket - cmpTable;
       var tickEff = (p.ticket - cmpTicket) * (p.guestsPerTable || 2);
@@ -6285,7 +6280,6 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         '<tr><td>' + p.turnLabel + '</td><td class="num">' + p.turnValue + '</td><td class="num">' + turnPrev.toFixed(2) + (turnUnit ? ' ' + turnUnit : '') + '</td><td class="num">' + tFmt(turnCur - turnPrev) + '</td></tr>'
       ].join('');
       secLocate = tbl(['相关指标', '本期', '对比期', '差额'], relRows);
-      note1 = '客单价变化影响按客单价差额×桌均人数（' + (p.guestsPerTable || 2) + ' 人/桌）折算，其余计入结构与其他，两项之和等于总差额 ' + signNum(dT, 1, '元') + '。';
     } else if (M === 'visitors') {
       var vRows = bd.chItems.map(function (it) { return { n: it.n, v1: Math.round(it.cur / p.ticket), v0: Math.round(it.prev / cmpTicket) }; });
       var sum1 = vRows.reduce(function (a, x) { return a + x.v1; }, 0), sum0 = vRows.reduce(function (a, x) { return a + x.v0; }, 0);
@@ -6302,7 +6296,6 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         return '<tr><td>' + esc(x.n) + '</td><td class="num">' + nf(x.v1) + '</td><td class="num">' + nf(x.v0) + '</td><td class="num">' + signNum(d, 0, '人次') + '</td><td class="num">' + (contrib >= 0 ? '+' : '-') + Math.abs(contrib).toFixed(1) + '%</td></tr>';
       }).join('');
       secLocate = tbl(['营收渠道', '本期人次', '对比期人次', '增减', '对总增减贡献'], vRowsHtml);
-      note1 = '接待人次按营收÷客单价折算；渠道影响按互斥渠道口径拆分，两项之和等于总差额 ' + signNum(vDiff, 0, '人次') + '。';
     } else if (M === 'turn') {
       var tDiff = turnCur - turnPrev;
       var turnBridgeFmt = function (v) { return signNum(v, 2, turnUnit ? ' ' + turnUnit : ''); };
@@ -6313,7 +6306,6 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         return '<tr><td>' + esc(it.n) + '</td><td class="num">' + opP(s1, 1) + '</td><td class="num">' + opP(s0, 1) + '</td><td class="num">' + signPp((s1 - s0) * 100) + '</td><td class="num">' + (s1 * turnCur).toFixed(2) + (turnUnit ? ' ' + turnUnit : '') + '</td></tr>';
       }).join('');
       secLocate = tbl(['日内时段', '本期营收占比', '对比期营收占比', '占比变化', '时段贡献'], slRows);
-      note1 = '对比期' + p.turnLabel + '按客流变化的一半折算，两项影响各占一半；时段贡献按时段营收占比×本期' + p.turnLabel + '折算。';
     }
     var tabs = isDim ? '<span class="op8-cmp-group">' + dims.map(function (x) {
       return '<button type="button" class="op8-cmp-btn' + (x[0] === dim[0] ? ' active' : '') + '" data-dim="' + x[0] + '">' + x[1] + '</button>';
@@ -6322,10 +6314,8 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '<div class="op8-drawer-meta"><span>本期 <b>' + esc(pr.label) + '</b></span><span>' + esc(cmpLabel) + ' <b>' + esc(cmpTextOf(cmp)) + '</b></span><span class="op8-cmp-group">' + cmpBtns + '</span></div>' +
       secHTML('本期与对比期', secSum) +
       secHTML('差额桥', secBridge) +
-      '<div class="op8-drawer-note">' + note1 + '</div>' +
       secHTML('差异定位' + tabs, secLocate) +
-      (secDetail ? secHTML('底层明细', secDetail) : '') +
-      '<div class="op8-drawer-note">金额按原表月度口径折算，年粒度仅显示较上年。渠道结构按互斥渠道口径展示，线上、自来客、营销邀约三者不互斥，不相加求占比。</div>';
+      (secDetail ? secHTML('底层明细', secDetail) : '');
   }
   function openPage(key, keepScroll) {
     if (!renderers[key]) return;
