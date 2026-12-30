@@ -1465,6 +1465,14 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-ol-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
 .op8-ol-block { border:1px solid rgba(120,180,220,.14); border-radius:10px; padding:10px 12px; background:rgba(10,26,44,.35); min-width:0; }
 .op8-pd-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+.op8-like-chart { display:grid; grid-template-columns:minmax(126px,.72fr) minmax(0,1.48fr); gap:14px; align-items:center; margin-top:9px; }
+.op8-like-pie { width:min(100%,156px); aspect-ratio:1; justify-self:center; border-radius:50%; box-shadow:0 0 18px rgba(var(--ac-rgb),.14),inset 0 0 0 1px rgba(255,255,255,.08); }
+.op8-like-bars { display:flex; flex-direction:column; gap:5px; min-width:0; }
+.op8-like-row { display:grid; grid-template-columns:7px minmax(0,1fr) minmax(42px,86px) 46px; align-items:center; gap:6px; color:#9ec4dd; font-size:10px; }
+.op8-like-row i { width:7px; height:7px; border-radius:50%; }
+.op8-like-row span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.op8-like-row .np-track { height:6px; }
+.op8-like-row b { color:#e2f6ff; text-align:right; font-weight:600; font-variant-numeric:tabular-nums; }
 .op8-area-card .np-track { height:5px; margin-top:7px; border-radius:3px; }
 .op8-region-layout { display:grid; grid-template-columns:minmax(0,1.58fr) minmax(270px,.72fr); gap:16px; align-items:start; }
 .op8-inline-bar { display:inline-flex; align-items:center; gap:7px; vertical-align:middle; }
@@ -3641,9 +3649,27 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         return '<td class="n">' + opP(Math.min(0.9, a.share * vf(i, j))) + '</td>';
       }).join('') + '</tr>';
     }).join('');
-    var likeTags = cats.slice().sort(function (a, b) { return b.w - a.w; }).slice(0, 5).map(function (x) {
-      return '<span class="np-tag ok">' + x.n + ' ' + opP(x.w / totalW) + '</span>';
-    }).join('') + topSkus.slice(0, 3).map(function (s) { return '<span class="np-tag">' + esc(s[0]) + '</span>'; }).join('');
+    var likeUnits = p.skus.map(function (s) {
+      return { n: s[0], v: Math.max(1, Math.round(rev * s[3] / s[4])) };
+    }).sort(function (a, b) { return b.v - a.v; });
+    var likeItems = likeUnits.slice(0, 9);
+    var likeRest = likeUnits.slice(9).reduce(function (a, x) { return a + x.v; }, 0);
+    likeItems.push({ n: '其他', v: likeRest });
+    var likeSum = likeItems.reduce(function (a, x) { return a + x.v; }, 0) || 1;
+    var likeMax = likeItems.reduce(function (a, x) { return Math.max(a, x.v); }, 1);
+    var likePalette = OP8_PALETTE.concat(['#5ee0b0', '#f2a3d6']);
+    var likePos = 0, likeStops = [], likeRows = '';
+    likeItems.forEach(function (x, i) {
+      var col = i < 9 ? likePalette[i] : '#6f8ca8';
+      var pct = x.v / likeSum;
+      likeStops.push(col + ' ' + likePos.toFixed(2) + '% ' + (likePos + pct * 100).toFixed(2) + '%');
+      likePos += pct * 100;
+      likeRows += '<div class="op8-like-row"><i style="background:' + col + '"></i>' +
+        '<span title="' + esc(x.n) + '">' + esc(x.n) + '</span>' +
+        '<div class="np-track"><span class="np-fill" style="width:' + (x.v / likeMax * 100).toFixed(2) + '%;background:' + col + ';box-shadow:none"></span></div>' +
+        '<b>' + opP(pct, 2) + '</b></div>';
+    });
+    var likeHTML = '<div class="op8-like-chart"><div class="op8-like-pie" style="background:conic-gradient(' + likeStops.join(',') + ')" role="img" aria-label="' + p.label + '客人喜好扇形图"></div><div class="op8-like-bars">' + likeRows + '</div></div>';
     var pkRows = '', pkSumP = 0, pkSumC = 0;
     (p.packages || []).forEach(function (k) {
       var gm = (k[1] - k[2]) / k[1];
@@ -3655,7 +3681,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '<div class="op8-ol-block"><div class="op8-mini-title">TOP SKU 渠道对比（万元）</div><div class="np-table-scroll"><table><thead><tr><th>渠道</th>' + topSkus.slice(0, 3).map(function (s) { return '<th class="n">' + esc(s[0]) + '</th>'; }).join('') + '</tr></thead><tbody>' + chRows + '</tbody></table></div></div>' +
       '<div class="op8-ol-block"><div class="op8-mini-title">TOP SKU 分时段销量</div><div class="np-table-scroll"><table><thead><tr><th>SKU</th>' + slots3.map(function (s) { return '<th class="n">' + s.n + '</th>'; }).join('') + '</tr></thead><tbody>' + slotRows3 + '</tbody></table></div></div>' +
       '<div class="op8-ol-block"><div class="op8-mini-title">区域销售喜好（SKU 渠道分布）</div><div class="np-table-scroll"><table><thead><tr><th>SKU</th>' + p.areas.map(function (a) { return '<th class="n">' + a.n + '</th>'; }).join('') + '</tr></thead><tbody>' + areaRows3 + '</tbody></table></div></div>' +
-      '<div class="op8-ol-block"><div class="op8-mini-title">客人喜好（品类与 SKU 喜好标签）</div><div class="op8-rfm-tags">' + likeTags + '</div></div>' +
+      '<div class="op8-ol-block"><div class="op8-mini-title">客人喜好</div>' + likeHTML + '</div>' +
       '<div class="op8-ol-block"><div class="op8-mini-title">套餐毛利分析（综合毛利率 ' + opP(pkGm) + '）</div><div class="np-table-scroll"><table><thead><tr><th>套餐</th><th class="n">售价</th><th class="n">酒水成本</th><th class="n">毛利额</th><th class="n">毛利率</th></tr></thead><tbody>' + pkRows + '</tbody></table></div></div>' +
       '<div class="op8-ol-block"><div class="op8-mini-title">价格调整与营业额联动（当日）</div><div class="op8-promo-line"><span>新增套餐 <b>2</b> 个</span><span>涨价 SKU <b>5</b> 个</span><span>下调 SKU <b>3</b> 个</span><span>调整前后当日营业额 <b>+3.2%</b></span></div><div class="np-callout">价格变更日志接入后按真实日志统计。</div></div>';
     body += '<div class="op8-pd-grid">' + pdHTML + '</div>';
