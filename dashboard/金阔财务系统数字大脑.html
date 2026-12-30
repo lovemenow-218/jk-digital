@@ -1380,8 +1380,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-chart { flex:1; display:flex; align-items:center; min-height:0; }
 .op8-chart svg { display:block; width:100%; height:auto; max-height:220px; }
 .op8-ov-side { min-width:0; display:flex; flex-direction:column; gap:8px; }
-.op8-decomp { padding:7px 9px; border-left:2px solid var(--ac); border-radius:0 5px 5px 0; background:rgba(var(--ac-rgb),.055); color:#a8cee3; font-size:10px; line-height:1.62; }
-.op8-decomp b { color:#e4f7ff; font-weight:600; }
+.op8-facts-decomp { margin-top:7px; }
 .op8-ov-extra { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:12px; }
 .op8-ov-extra-blk { min-width:0; padding:10px 12px 11px; border:1px solid rgba(var(--ac-rgb),.14); border-radius:8px; background:rgba(4,18,41,.30); }
 .op8-ov-extra-h { display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
@@ -3470,10 +3469,18 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
           opFact('新客首到人数', nf(acq.firstArrive) + ' 人次', 'acc') +
           opFact('私域预约订台数', nf(acq.privateBook) + ' 次', '') +
         '</div>' +
-        '<div class="op8-decomp"><b>周、月、年（同比、环比）差异拆解：</b>周环比 ' + opSgn(wkMom, 1) + ' / 同比 ' + opSgn(wkYoy, 1) + '；月环比 ' + opSgn(p.mom, 1) + ' / 同比 ' + opSgn(p.yoy, 1) + '；年累计同比 ' + opSgn(yrYoy, 1) + '</div>' +
-        '<div class="op8-decomp"><b>量价拆解：</b>' + p.visitorLabel + ' × ' + p.ticketLabel + ' ≈ 营业收入；环比差异中，客流贡献 <b>' + opSgn(p.momVol, 1).replace('%', 'pp') + '</b>、客单贡献 <b>' + opSgn(p.momPrice, 1).replace('%', 'pp') + '</b>。</div>' +
-        '<div class="op8-decomp"><b>二销：</b>首次消费或首次团购核销后 30 分钟内再次下单/核销——二销单量 <b>' + nf(p.resell.units) + '</b>，二销率 <b>' + opP(p.resell.rate) + '</b>，二销客单 <b>' + opY(p.resell.ticket, 0) + '</b></div>' +
-        (p.hr && p.hr.list ? '<div class="op8-decomp"><b>提成占比：</b>业绩提成合计 ÷ 门店总营收——提成合计 <b>' + opW(p.hr.list.reduce(function (a, s) { return a + s.comm; }, 0), 1) + '</b>，占营收 <b>' + opP(p.hr.list.reduce(function (a, s) { return a + s.comm; }, 0) / rev) + '</b></div>' : '') +
+        '<div class="op8-facts-2 op8-facts-decomp">' +
+          opFact('周环比', opSgn(wkMom, 1), 'acc', '同比 ' + opSgn(wkYoy, 1)) +
+          opFact('月环比', opSgn(p.mom, 1), 'acc', '同比 ' + opSgn(p.yoy, 1)) +
+          opFact('年累计同比', opSgn(yrYoy, 1), '') +
+          opFact('客流贡献（环比）', opSgn(p.momVol, 1).replace('%', 'pp'), '') +
+          opFact('客单贡献（环比）', opSgn(p.momPrice, 1).replace('%', 'pp'), '') +
+          opFact('二销单量', nf(p.resell.units), '') +
+          opFact('二销率', opP(p.resell.rate), 'good') +
+          opFact('二销客单', opY(p.resell.ticket, 0), '') +
+          (p.hr && p.hr.list ? opFact('业绩提成', opW(p.hr.list.reduce(function (a, s) { return a + s.comm; }, 0), 1), 'acc') : '') +
+          (p.hr && p.hr.list ? opFact('提成占营收', opP(p.hr.list.reduce(function (a, s) { return a + s.comm; }, 0) / rev), '') : '') +
+        '</div>' +
       '</div>' +
     '</div>';
     var cmbLegend = '<span class="op8-legend"><span><i style="background:' + p.accent + '"></i>本期</span><span><i style="background:#7daace"></i>上期</span><span><i style="background:#7dffef"></i>环比</span><span><i style="background:#ffd88a"></i>同比</span></span>';
