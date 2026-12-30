@@ -3771,11 +3771,11 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       bars + lines + barLbls + xlabels + '</svg>';
   }
 
-  function op8Delta(cur, prev, mode, label) {
+  function op8Delta(cur, prev, mode, label, local) {
     if (!prev) return '<span class="op8-delta flat">待接入</span>';
     var d = mode === 'pp' ? (cur - prev) * 100 : (cur / prev - 1) * 100;
     var cls = d > 0.05 ? 'up' : (d < -0.05 ? 'down' : 'flat');
-    return '<span class="op8-delta ' + cls + '" data-cmp-toggle title="点击切换环比与同比">' + (label ? esc(label) : '') + (d >= 0 ? '+' : '-') + Math.abs(d).toFixed(1) + (mode === 'pp' ? 'pp' : '%') + '</span>';
+    return '<span class="op8-delta ' + cls + '" data-cmp-toggle' + (local ? ' data-cmp-local="' + esc(local) + '"' : '') + ' title="' + (local ? '点击切换本卡环比与同比' : '点击切换环比与同比') + '">' + (label ? esc(label) : '') + (d >= 0 ? '+' : '-') + Math.abs(d).toFixed(1) + (mode === 'pp' ? 'pp' : '%') + '</span>';
   }
   function op8PctDelta(v, mode, label, local) {
     var cls = v > 0.0005 ? 'up' : (v < -0.0005 ? 'down' : 'flat');
@@ -3822,16 +3822,18 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   }
   function op8Overview(ctx, fin) {
     var c = ctx, p = c.cfg, rev = c.rev, pr = c.pr || periodRange(c.key, c.range || '本月');
-    var cmp = pr.cmp, cmpRate = cmp === 'yoy' ? p.yoy : p.mom;
-    var cmpVol = cmp === 'yoy' ? p.momVol * 0.85 : p.momVol;
-    var cmpPrice = cmp === 'yoy' ? p.momPrice * 0.9 : p.momPrice;
-    var localVolCmp = c.range === '本年' ? 'yoy' : ((LOCAL_CMP[c.key] && LOCAL_CMP[c.key].vol) || cmp);
-    var localPriceCmp = c.range === '本年' ? 'yoy' : ((LOCAL_CMP[c.key] && LOCAL_CMP[c.key].price) || cmp);
-    var localCmpVol = localVolCmp === 'yoy' ? p.momVol * 0.85 : p.momVol;
-    var localCmpPrice = localPriceCmp === 'yoy' ? p.momPrice * 0.9 : p.momPrice;
-    var localVolLabel = c.range === '本年' ? '较上年' : (localVolCmp === 'yoy' ? '同比' : '环比');
-    var localPriceLabel = c.range === '本年' ? '较上年' : (localPriceCmp === 'yoy' ? '同比' : '环比');
-    var prevRev = rev / (1 + cmpRate);
+    var cmp = pr.cmp;
+    var baseVol = cmp === 'yoy' ? p.momVol * 0.85 : p.momVol;
+    var basePrice = cmp === 'yoy' ? p.momPrice * 0.9 : p.momPrice;
+    function cardCmp(field) {
+      if (c.range === '本年') return 'yoy';
+      return (LOCAL_CMP[c.key] && LOCAL_CMP[c.key][field]) || cmp;
+    }
+    function cardLabel(field) { return c.range === '本年' ? '较上年' : (cardCmp(field) === 'yoy' ? '同比' : '环比'); }
+    function cardRate(field) { return cardCmp(field) === 'yoy' ? p.yoy : p.mom; }
+    function cardVol(field) { return cardCmp(field) === 'yoy' ? p.momVol * 0.85 : p.momVol; }
+    function cardPrice(field) { return cardCmp(field) === 'yoy' ? p.momPrice * 0.9 : p.momPrice; }
+    var prevRev = rev / (1 + cardRate('rev'));
     var target = c.monthRev / p.ach;
     var gap = target - rev;
     var vals = OP8_TREND.map(function (k) { return rev * k / 10000; });
@@ -3864,27 +3866,30 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var periodTarget = target * periodDays / 30;
     var periodAch = rev / periodTarget;
     goalFill = periodAch < 0.9 ? 'warn' : 'ok';
-    var cmpDayAch = dayAch / (1 + cmpRate);
-    var cmpPeriodAch = periodAch / (1 + cmpRate);
-    var cmpTicket = p.ticket / (1 + cmpPrice), cmpTable = p.tableTicket / (1 + cmpPrice), cmpVisitors = visitors / (1 + cmpVol);
+    var dayCmpAch = dayAch / (1 + cardRate('goalDay'));
+    var periodCmpAch = periodAch / (1 + cardRate('goalMonth'));
+    var revRate = cardRate('rev'), revLabel = cardLabel('rev');
+    var cmpTicket = p.ticket / (1 + cardPrice('ticket')), cmpTable = p.tableTicket / (1 + cardPrice('table')), cmpVisitors = visitors / (1 + cardVol('visitors'));
+    var contribVol = cardVol('vol'), contribVolLabel = cardLabel('vol');
+    var contribPrice = cardPrice('price'), contribPriceLabel = cardLabel('price');
     var bd = op8Breakdown(c);
     var body = '<div class="op8-overview-grid">' +
       '<div class="op8-ov-main">' +
         '<div class="op8-ov-label"><span>营业收入</span><button type="button" class="op8-decomp-btn op8-detail-ico" data-open-drawer="rev" aria-label="查看明细" title="查看明细">' + OP8_DETAIL_ICON + '</button></div>' +
-        '<div class="op8-ov-big">' + opY(rev, 2) + '<span class="op8-delta ' + (cmpRate >= 0 ? 'up' : 'down') + '" data-cmp-toggle title="点击切换环比与同比">' + esc(pr.cmpLabel) + opSgn(cmpRate) + '</span></div>' +
+        '<div class="op8-ov-big">' + opY(rev, 2) + '<span class="op8-delta ' + (revRate >= 0 ? 'up' : 'down') + '" data-cmp-toggle data-cmp-local="rev" title="点击切换本卡环比与同比">' + esc(revLabel) + opSgn(revRate) + '</span></div>' +
         '<div class="op8-ov-badges"><span class="op8-ov-badge neutral">差额 ' + (rev >= prevRev ? '+' : '-') + opW(Math.abs(rev - prevRev), 1) + '</span><span class="op8-ov-badge neutral">' + c.scopeDesc + '</span></div>' +
         '<div class="op8-goal-cards">' +
           '<div class="op8-goal-card">' +
             '<span>日目标达成</span>' +
             '<button type="button" class="op8-decomp-btn op8-detail-ico op8-card-detail" data-open-drawer="day" aria-label="查看明细" title="查看明细">' + OP8_DETAIL_ICON + '</button>' +
-            '<b>' + opP(dayAch) + op8PctDelta(dayAch - cmpDayAch, 'pp', pr.cmpLabel) + '</b>' +
+            '<b>' + opP(dayAch) + op8PctDelta(dayAch - dayCmpAch, 'pp', cardLabel('goalDay'), 'goalDay') + '</b>' +
             '<div class="np-track"><i class="np-fill ' + (dayAch < 0.9 ? 'warn' : 'ok') + '" style="width:' + Math.min(100, dayAch * 100).toFixed(1) + '%"></i></div>' +
             '<small>日均目标 ' + opW(dayTarget, 1) + ' / 日均实际 ' + opW(dayActual, 1) + '</small>' +
           '</div>' +
           '<div class="op8-goal-card">' +
             '<span>月目标达标</span>' +
             '<button type="button" class="op8-decomp-btn op8-detail-ico op8-card-detail" data-open-drawer="month" aria-label="查看明细" title="查看明细">' + OP8_DETAIL_ICON + '</button>' +
-            '<b>' + opP(periodAch) + op8PctDelta(periodAch - cmpPeriodAch, 'pp', pr.cmpLabel) + '</b>' +
+            '<b>' + opP(periodAch) + op8PctDelta(periodAch - periodCmpAch, 'pp', cardLabel('goalMonth'), 'goalMonth') + '</b>' +
             '<div class="np-track"><i class="np-fill ' + goalFill + '" style="width:' + Math.min(100, periodAch * 100).toFixed(1) + '%"></i></div>' +
             '<small>折算目标 ' + opW(periodTarget, 1) + ' / 实际 ' + opW(rev, 1) + '</small>' +
           '</div>' +
@@ -3897,16 +3902,16 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '</div>' +
       '<div class="op8-ov-side">' +
         '<div class="op8-facts-2">' +
-          opFactD(p.ticketLabel, opY(p.ticket, 0) + op8Delta(p.ticket, cmpTicket, '', pr.cmpLabel), 'acc', 'ticket') +
-          opFactD(p.tableLabel, opY(p.tableTicket, 0) + op8Delta(p.tableTicket, cmpTable, '', pr.cmpLabel), '', 'table') +
-          opFactD(p.visitorLabel, nf(visitors) + ' 人次' + op8Delta(visitors, cmpVisitors, '', pr.cmpLabel), '', 'visitors') +
-          opFactD(p.turnLabel, p.turnValue + op8PctDelta(cmpVol * 0.5, '', pr.cmpLabel), 'good', 'turn') +
+          opFactD(p.ticketLabel, opY(p.ticket, 0) + op8Delta(p.ticket, cmpTicket, '', cardLabel('ticket'), 'ticket'), 'acc', 'ticket') +
+          opFactD(p.tableLabel, opY(p.tableTicket, 0) + op8Delta(p.tableTicket, cmpTable, '', cardLabel('table'), 'table'), '', 'table') +
+          opFactD(p.visitorLabel, nf(visitors) + ' 人次' + op8Delta(visitors, cmpVisitors, '', cardLabel('visitors'), 'visitors'), '', 'visitors') +
+          opFactD(p.turnLabel, p.turnValue + op8PctDelta(cardVol('turn') * 0.5, '', cardLabel('turn'), 'turn'), 'good', 'turn') +
           opFact('新客首到人数', nf(acq.firstArrive) + ' 人次', 'acc') +
           opFact('私域预约订台数', nf(acq.privateBook) + ' 次', '') +
         '</div>' +
         '<div class="op8-facts-2 op8-facts-decomp">' +
-          opFact('客流贡献', opSgn(localCmpVol, 1).replace('%', 'pp') + op8PctDelta(localCmpVol, 'pp', localVolLabel, 'vol'), 'op8-fact-contrib') +
-          opFact('客单贡献', opSgn(localCmpPrice, 1).replace('%', 'pp') + op8PctDelta(localCmpPrice, 'pp', localPriceLabel, 'price'), 'op8-fact-contrib') +
+          opFact('客流贡献', opSgn(baseVol, 1).replace('%', 'pp') + op8PctDelta(contribVol, 'pp', contribVolLabel, 'vol'), 'op8-fact-contrib') +
+          opFact('客单贡献', opSgn(basePrice, 1).replace('%', 'pp') + op8PctDelta(contribPrice, 'pp', contribPriceLabel, 'price'), 'op8-fact-contrib') +
           opFact('二销单量', nf(p.resell.units), '') +
           opFact('二销率', opP(p.resell.rate), 'good') +
           opFact('二销客单', opY(p.resell.ticket, 0), '') +
@@ -3924,8 +3929,8 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       : finTrendChart([{ vals: bd.trendItems.map(function (x) { return x.cur / 10000; }), color: p.accent, dotR: 2.2 }, { vals: bd.trendItems.map(function (x) { return x.prev / 10000; }), color: 'rgba(125,170,206,.55)', dotR: 1.8, dots: false }], { w: 560, h: 225, left: 44, right: 16, top: 22, bottom: 34, months: bd.trendItems.map(function (x) { return x.n; }), fmtY: function (v) { return nf(v, 0); }, aria: '分时段日期趋势图' });
     var attrStrip = '<div class="op8-attr-strip"><span class="op8-attr-lbl">关键归因</span>' +
       ['节假日错位与季节因素', '价格敏感', '收入预期偏弱', '非刚需消费收缩'].map(function (t) { return '<span class="op8-attr-tag"><i></i>' + t + '</span>'; }).join('') +
-      '<span class="op8-attr-tag">客流贡献 <b>' + localVolLabel + opSgn(localCmpVol, 1).replace('%', 'pp') + '</b></span>' +
-      '<span class="op8-attr-tag">客单贡献 <b>' + localPriceLabel + opSgn(localCmpPrice, 1).replace('%', 'pp') + '</b></span>' +
+      '<span class="op8-attr-tag">客流贡献 <b>' + contribVolLabel + opSgn(contribVol, 1).replace('%', 'pp') + '</b></span>' +
+      '<span class="op8-attr-tag">客单贡献 <b>' + contribPriceLabel + opSgn(contribPrice, 1).replace('%', 'pp') + '</b></span>' +
     '</div>';
     body += '<div class="op8-ov-extra">' +
       '<div class="op8-ov-extra-blk">' +
@@ -6519,12 +6524,6 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       var localCur = (LOCAL_CMP[activeKey] && LOCAL_CMP[activeKey][localField]) || localPr.cmp;
       if (!LOCAL_CMP[activeKey]) LOCAL_CMP[activeKey] = {};
       LOCAL_CMP[activeKey][localField] = localCur === 'yoy' ? 'mom' : 'yoy';
-      openPage(activeKey, true);
-      return;
-    }
-    var cmpToggle = e.target.closest && e.target.closest('[data-cmp-toggle]');
-    if (cmpToggle && activeKey && OP8[activeKey] && RANGE[activeKey] !== '本年') {
-      COMPARE[activeKey] = (COMPARE[activeKey] || 'mom') === 'yoy' ? 'mom' : 'yoy';
       openPage(activeKey, true);
       return;
     }
