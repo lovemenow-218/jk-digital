@@ -80,16 +80,16 @@
   "session-df6e9a4b-016f-4359-9bba-3892366370ae": {
     "title": "金阔助手八大模块开发与页面调整",
     "created": 1798349062343,
-    "last": 1798469413152,
+    "last": 1798634193064,
     "userCount": 67,
-    "bytes": 5824170
+    "bytes": 5824253
   },
   "session-f2529e2b-23a6-4536-81de-6877bead5b27": {
     "title": "调整首页模块及后续细节优化",
     "created": 1798467498330,
-    "last": 1798552226128,
-    "userCount": 34,
-    "bytes": 2851021
+    "last": 1798637915579,
+    "userCount": 41,
+    "bytes": 3193246
   },
   "session-4c7a60b8-1287-424b-8c59-5a7ddf9bc0a3.jsonl": {
     "bytes": 3682066,
@@ -98,9 +98,9 @@
   "session-48ed98c2-7307-4660-8099-b63d0eee923b": {
     "title": "预警模块闪烁与undefined数据修复",
     "created": 1798550143833,
-    "last": 1798551912578,
-    "userCount": 21,
-    "bytes": 742142
+    "last": 1798634199943,
+    "userCount": 25,
+    "bytes": 819537
   },
   "session-f5237c6a-f23a-4c10-85db-d0adfa7fb181": {
     "title": "仓库拉取、归因方案、规则表、字段表、核对提示词与千问本地目录问答",
@@ -157,7 +157,7 @@
   "session-4064b273-d327-4d32-947f-9669c177fa45": {
     "title": "价格调整卡明细询问与涨跌堆叠条",
     "created": 1798623060000,
-    "last": "2026-12-30T21:00:00+08:00",
+    "last": 1798623776107,
     "userCount": 4,
     "bytes": 1004429,
     "sha256_12": "4fad2bb26455",
