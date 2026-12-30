@@ -1385,16 +1385,11 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-ov-side { min-width:0; display:flex; flex-direction:column; gap:8px; }
 .op8-decomp { padding:7px 9px; border-left:2px solid var(--ac); border-radius:0 5px 5px 0; background:rgba(var(--ac-rgb),.055); color:#a8cee3; font-size:10px; line-height:1.62; }
 .op8-decomp b { color:#e4f7ff; font-weight:600; }
-.op8-ov-extra { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:14px; margin-top:12px; }
+.op8-ov-extra { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:12px; }
 .op8-ov-extra-blk { min-width:0; padding:10px 12px 11px; border:1px solid rgba(var(--ac-rgb),.14); border-radius:8px; background:rgba(4,18,41,.30); }
 .op8-ov-extra-h { display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
 .op8-ov-extra-h b { color:#dff4ff; font-size:11.5px; font-weight:650; }
 .op8-ov-extra-h small { color:#6f99b8; font-size:9.4px; }
-.op8-ov-chips { display:flex; flex-wrap:wrap; gap:6px; }
-.op8-ov-chip { display:inline-flex; align-items:center; gap:5px; height:22px; padding:0 8px; border:1px solid rgba(var(--ac-rgb),.16); border-radius:4px; background:rgba(var(--ac-rgb),.05); font-size:10px; color:#cfe9f7; white-space:nowrap; }
-.op8-ov-chip i { width:8px; height:8px; border-radius:2px; flex:none; }
-.op8-ov-chip b { color:#e9faff; font-weight:600; font-variant-numeric:tabular-nums; }
-.op8-ov-chip small { color:#7ea7c5; font-size:9.4px; }
 
 /* 02 商品营收 */
 .op8-mix-grid { display:grid; grid-template-columns:minmax(330px,.82fr) minmax(0,1.38fr); gap:16px; align-items:start; }
@@ -3365,6 +3360,57 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     return { showRate: showRate, book: book, visitors: visitors, firstArrive: firstArrive, privateBook: privateBook, privateNew: privateNew, unitsTurn: unitsTurn };
   }
 
+  function op8ComboChart(items, opt) {
+    opt = opt || {};
+    var w = opt.w || 880, h = opt.h || 235, left = 50, right = 46, top = 30, bottom = 46;
+    var pw = w - left - right, ph = h - top - bottom;
+    var n = items.length;
+    if (!n) return '';
+    var barZone = ph * 0.52;
+    var curColor = opt.accent || '#4aa3e0';
+    var mx = 0;
+    items.forEach(function (it) { mx = Math.max(mx, it.cur, it.prev); });
+    if (mx <= 0) mx = 1;
+    var mag = Math.pow(10, Math.floor(Math.log(mx / 4 || 1) / Math.LN10));
+    var barMax = Math.ceil(mx / mag) * mag;
+    function by(v) { return top + ph - (v / barMax) * barZone; }
+    function ly(v) { var c = Math.max(-0.2, Math.min(0.2, v)); return top + 14 + (0.2 - c) / 0.4 * (ph * 0.27 - 14); }
+    function cx(i) { return left + i * (pw / n) + (pw / n) / 2; }
+    var grid = [0, 1, 2, 3, 4].map(function (k) {
+      var t = barMax * k / 4;
+      var y = by(t).toFixed(1);
+      return '<line x1="' + left + '" y1="' + y + '" x2="' + (w - right) + '" y2="' + y + '" stroke="rgba(125,170,206,.12)"/><text x="' + (left - 7) + '" y="' + (by(t) + 3.5).toFixed(1) + '" text-anchor="end" fill="#729dbb" font-size="9.5">' + (t / 10000 >= 1 ? (t / 10000).toFixed(0) + '万' : '0') + '</text>';
+    }).join('');
+    grid += [['+20%', 0.2], ['0', 0], ['-20%', -0.2]].map(function (a) {
+      return '<text x="' + (w - right + 6) + '" y="' + (ly(a[1]) + 3.5).toFixed(1) + '" fill="#5f8aa8" font-size="8.8">' + a[0] + '</text>';
+    }).join('');
+    var gw = pw / n;
+    var bw = Math.min(34, gw * 0.26);
+    var bars = '', barLbls = '', xlabels = '';
+    items.forEach(function (it, i) {
+      var c = cx(i);
+      var x1 = c - bw - 1.5, x2 = c + 1.5;
+      var h1 = Math.max(1.5, barZone * it.cur / barMax), h2 = Math.max(1.5, barZone * it.prev / barMax);
+      bars += '<rect x="' + x1.toFixed(1) + '" y="' + (top + ph - h1).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h1.toFixed(1) + '" rx="2" fill="' + curColor + '" opacity=".82"/>';
+      bars += '<rect x="' + x2.toFixed(1) + '" y="' + (top + ph - h2).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h2.toFixed(1) + '" rx="2" fill="rgba(125,170,206,.30)"/>';
+      var hTop = Math.max(h1, h2);
+      var valTxt = (it.cur / 10000 >= 100 ? (it.cur / 10000).toFixed(0) : (it.cur / 10000).toFixed(1)) + '万';
+      barLbls += '<text x="' + c.toFixed(1) + '" y="' + (top + ph - hTop - 5).toFixed(1) + '" text-anchor="middle" fill="#9fd4f2" font-size="8.6">' + valTxt + '</text>';
+      xlabels += '<text x="' + c.toFixed(1) + '" y="' + (h - 29) + '" text-anchor="middle" fill="#759fbd" font-size="9.5">' + esc(it.n) + '</text>';
+      xlabels += '<text x="' + c.toFixed(1) + '" y="' + (h - 14) + '" text-anchor="middle" fill="#6f99b8" font-size="8.6">占比 ' + opP(it.pct, 1) + '</text>';
+    });
+    function cmbLine(vals, color, dy) {
+      var pts = vals.map(function (v, i) { return cx(i).toFixed(1) + ',' + ly(v).toFixed(1); }).join(' ');
+      var dots = vals.map(function (v, i) { return '<circle cx="' + cx(i).toFixed(1) + '" cy="' + ly(v).toFixed(1) + '" r="2.4" fill="' + color + '" stroke="#071b3a" stroke-width="1"/>'; }).join('');
+      var labs = vals.map(function (v, i) { return '<text x="' + cx(i).toFixed(1) + '" y="' + (ly(v) + dy).toFixed(1) + '" text-anchor="middle" fill="' + color + '" font-size="8.8" font-weight="600">' + opSgn(v, 1) + '</text>'; }).join('');
+      return '<polyline points="' + pts + '" fill="none" stroke="' + color + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' + dots + labs;
+    }
+    var lines = cmbLine(items.map(function (it) { return it.mom; }), '#7dffef', -6) + cmbLine(items.map(function (it) { return it.yoy; }), '#ffd88a', 12);
+    return '<svg class="fin-line-chart op8-cmb-chart" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(opt.aria || '组合图') + '">' + grid +
+      '<line x1="' + left + '" y1="' + top + '" x2="' + left + '" y2="' + (top + ph) + '" stroke="rgba(125,170,206,.2)"/><line x1="' + left + '" y1="' + (top + ph) + '" x2="' + (w - right) + '" y2="' + (top + ph) + '" stroke="rgba(125,170,206,.2)"/>' +
+      bars + lines + barLbls + xlabels + '</svg>';
+  }
+
   function op8Overview(ctx, fin) {
     var c = ctx, p = c.cfg, rev = c.rev;
     var target = rev / p.ach;
@@ -3395,18 +3441,28 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var dayTarget = target / 30;
     var dayAch = p.dayAch != null ? p.dayAch : Math.min(1.02, Math.max(0.55, p.ach - 0.006));
     var wkMom = p.mom * 0.5 + 0.005, wkYoy = p.yoy * 0.8 + 0.004, yrYoy = p.yoy * 1.15 + 0.003;
-    var catWk = p.mom * 0.45 + 0.004, chWk = p.mom * 0.38 + 0.006;
     var totalCatW = p.cats.reduce(function (a, x) { return a + x.w; }, 0) || 100;
-    var catChips = p.cats.map(function (x, i) {
-      return '<span class="op8-ov-chip"><i style="background:' + OP8_PALETTE[i % OP8_PALETTE.length] + '"></i>' + esc(x.n) + ' <b>' + opW(rev * x.w / totalCatW, 1) + '</b><small>' + opP(x.w / totalCatW) + '</small></span>';
-    }).join('');
-    var onSum = 0;
-    var chChips = p.channels.map(function (ch) {
-      var online = /抖音|美团|点评|线上|平台|票务|达人|团购|外卖|私域/.test(ch.n);
-      if (online) onSum += ch.share;
-      return '<span class="op8-ov-chip"><i style="background:' + (online ? '#7dffef' : '#2b8cff') + '"></i>' + esc(ch.n) + ' <b>' + opW(rev * ch.share, 1) + '</b><small>' + opP(ch.share) + '</small></span>';
-    }).join('');
-    chChips += '<span class="op8-ov-chip"><i style="background:#8cb9ff"></i>线上合计 <b>' + opW(rev * onSum, 1) + '</b><small>' + opP(onSum) + '</small></span><span class="op8-ov-chip"><i style="background:#9aa8ff"></i>线下合计 <b>' + opW(rev * (1 - onSum), 1) + '</b><small>' + opP(1 - onSum) + '</small></span>';
+    function dv(i, k) { return Math.sin(i * 2.1 + k * 1.7) * 0.016; }
+    var catItems = p.cats.map(function (x, i) {
+      var cur = rev * x.w / totalCatW;
+      var mom = Math.max(-0.2, Math.min(0.2, p.mom + (i % 2 ? 1 : -1) * 0.022 + dv(i, 1) * 1.6));
+      var yoy = Math.max(-0.2, Math.min(0.2, p.yoy + (i % 2 ? -1 : 1) * 0.028 + dv(i, 2) * 1.6));
+      return { n: x.n, cur: cur, prev: cur / (1 + mom), mom: mom, yoy: yoy, pct: x.w / totalCatW };
+    });
+    var chItems = p.channels.map(function (ch, i) {
+      var cur = rev * ch.share;
+      var mom = Math.max(-0.2, Math.min(0.2, p.mom + (i % 2 ? 1 : -1) * 0.022 + dv(i + 3, 1) * 1.6));
+      var yoy = Math.max(-0.2, Math.min(0.2, p.yoy + (i % 2 ? -1 : 1) * 0.028 + dv(i + 3, 2) * 1.6));
+      return { n: ch.n, cur: cur, prev: cur / (1 + mom), mom: mom, yoy: yoy, pct: ch.share };
+    });
+    var ovSlots = (p.heat && p.heat.slots) || [];
+    var sumSlotW = ovSlots.reduce(function (a, s) { return a + s.w; }, 0) || 1;
+    var slotItems = ovSlots.map(function (sl, i) {
+      var cur = rev * sl.w / sumSlotW;
+      var mom = Math.max(-0.2, Math.min(0.2, p.mom + (i % 2 ? 1 : -1) * 0.022 + dv(i + 7, 1) * 1.6));
+      var yoy = Math.max(-0.2, Math.min(0.2, p.yoy + (i % 2 ? -1 : 1) * 0.028 + dv(i + 7, 2) * 1.6));
+      return { n: sl.n, cur: cur, prev: cur / (1 + mom), mom: mom, yoy: yoy, pct: sl.w / sumSlotW };
+    });
     var body = '<div class="op8-overview-grid">' +
       '<div class="op8-ov-main">' +
         '<div class="op8-ov-label"><span>营业收入</span></div>' +
@@ -3439,14 +3495,19 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         (p.hr && p.hr.list ? '<div class="op8-decomp"><b>提成占比：</b>业绩提成合计 ÷ 门店总营收（演示样值）——提成合计 <b>' + opW(p.hr.list.reduce(function (a, s) { return a + s.comm; }, 0), 1) + '</b>，占营收 <b>' + opP(p.hr.list.reduce(function (a, s) { return a + s.comm; }, 0) / rev) + '</b></div>' : '') +
       '</div>' +
     '</div>';
+    var cmbLegend = '<span class="op8-legend"><span><i style="background:' + p.accent + '"></i>本期</span><span><i style="background:#7daace"></i>上期</span><span><i style="background:#7dffef"></i>环比</span><span><i style="background:#ffd88a"></i>同比</span></span>';
     body += '<div class="op8-ov-extra">' +
       '<div class="op8-ov-extra-blk">' +
-        '<div class="op8-ov-extra-h"><b>营收商品各类金额、占比</b><small>周环比 ' + opSgn(catWk, 1) + ' / 月环比 ' + opSgn(p.mom, 1) + '（演示样值）</small></div>' +
-        '<div class="op8-ov-chips">' + catChips + '</div>' +
+        '<div class="op8-ov-extra-h"><b>分时段营收波动特征</b>' + cmbLegend + '</div>' +
+        '<div class="op8-chart">' + op8ComboChart(slotItems, { aria: '分时段营收波动特征组合图', accent: p.accent, w: 560, h: 225 }) + '</div>' +
       '</div>' +
       '<div class="op8-ov-extra-blk">' +
-        '<div class="op8-ov-extra-h"><b>营收渠道金额、占比</b><small>线上 / 自来客 / 营销邀约，周环比 ' + opSgn(chWk, 1) + '（演示样值）</small></div>' +
-        '<div class="op8-ov-chips">' + chChips + '</div>' +
+        '<div class="op8-ov-extra-h"><b>营收商品各类金额、占比</b>' + cmbLegend + '</div>' +
+        '<div class="op8-chart">' + op8ComboChart(catItems, { aria: '营收商品各类金额占比组合图', accent: p.accent, w: 560, h: 225 }) + '</div>' +
+      '</div>' +
+      '<div class="op8-ov-extra-blk">' +
+        '<div class="op8-ov-extra-h"><b>营收渠道金额、占比</b>' + cmbLegend + '</div>' +
+        '<div class="op8-chart">' + op8ComboChart(chItems, { aria: '营收渠道金额占比组合图', accent: p.accent, w: 560, h: 225 }) + '</div>' +
       '</div>' +
     '</div>';
     return op8Card('01', '营收总览', '目标达成 ' + opP(p.ach), body);
