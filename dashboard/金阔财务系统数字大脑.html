@@ -397,6 +397,25 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
   border-radius:6px; background:linear-gradient(135deg,#00e5ff,#0a6fd6); color:#02142c; font-weight:800; font-size:clamp(11px,.85vw,14px); }
 .biz-name { flex:1; min-width:0; font-size:clamp(14px,1.1vw,18px); font-weight:700; color:#ecfaff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .biz-open { font-size:clamp(9px,.68vw,11px); color:#7fb0d4; border:1px solid rgba(0,229,255,.3); border-radius:4px; padding:2px 6px; }
+.biz-open { appearance:none; cursor:pointer; font-family:inherit; background:rgba(8,30,70,.6); transition:border-color .18s,background .18s,color .18s; }
+.biz-open:hover, .biz-open:focus-visible { border-color:#00e5ff; color:#eaffff; background:rgba(0,229,255,.14); }
+.bizm-note { font-size:11px; color:#ffd88a; margin-bottom:10px; }
+.bizm-brand { margin-bottom:12px; padding:10px 12px; border-radius:8px; background:rgba(0,229,255,.05); border:1px solid rgba(0,229,255,.16); }
+.bizm-bhead { display:flex; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap; }
+.bizm-bhead b { font-size:14px; color:#eaffff; }
+.bizm-rank { width:18px; height:18px; border-radius:4px; background:rgba(0,229,255,.14); border:1px solid rgba(0,229,255,.35); color:#7dffef; font-size:11px; display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; }
+.bizm-fake { font-size:10px; color:#ffd88a; border:1px dashed rgba(255,216,138,.5); border-radius:8px; padding:1px 7px; }
+.bizm-cnt { color:#7fb0d4; font-size:11px; }
+.bizm-mets { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-bottom:8px; }
+.bizm-met { padding:7px 9px; border-radius:6px; background:rgba(8,30,70,.6); border:1px solid rgba(0,229,255,.14); }
+.bizm-met span { display:block; font-size:10px; color:#7fb0d4; }
+.bizm-met b { display:block; margin-top:2px; font-size:clamp(13px,1vw,16px); color:#7dffef; font-variant-numeric:tabular-nums; }
+.bizm-met.real b { color:#eaffff; }
+.bizm-stores { width:100%; border-collapse:collapse; font-size:12px; }
+.bizm-stores th { text-align:left; color:#7fb0d4; font-weight:600; padding:4px 8px; border-bottom:1px solid rgba(0,229,255,.22); white-space:nowrap; }
+.bizm-stores td { padding:4px 8px; border-bottom:1px dashed rgba(0,229,255,.12); color:#cfe6f7; }
+.bizm-stores td.num, .bizm-stores th.num { text-align:right; font-variant-numeric:tabular-nums; }
+.bizm-stores tr:last-child td { border-bottom:none; }
 .biz-main { margin-top:clamp(4px,.5vh,7px); display:flex; align-items:baseline; gap:7px; }
 .biz-label { font-size:clamp(9px,.7vw,11px); color:#7fb0d4; white-space:nowrap; }
 .biz-card .rc-rev { margin:0; font-size:clamp(18px,1.55vw,26px); color:#7dffef; line-height:1.15; }
@@ -1660,6 +1679,13 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
   </div>
 </div>
 
+<div class="modal-mask" id="bizMask">
+  <div class="modal" style="width:min(960px,92vw)">
+    <div class="modal-head"><h2 id="bizModalTitle">品牌与门店</h2><button class="modal-close" data-close="bizMask" aria-label="关闭">×</button></div>
+    <div class="modal-body" id="bizModalBody"></div>
+  </div>
+</div>
+
 <script>
 (function(){
   function openModal(id){ document.getElementById(id).classList.add('show'); }
@@ -1700,7 +1726,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
   }
   document.querySelectorAll('[data-close]').forEach(function(btn){ btn.addEventListener('click', function(){ closeModal(btn.getAttribute('data-close')); }); });
   document.querySelectorAll('.modal-mask').forEach(function(mask){ mask.addEventListener('click', function(e){ if (e.target === mask) closeModal(mask.id); }); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { closeModal('alertMask'); } });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { closeModal('alertMask'); closeModal('bizMask'); } });
   window.addEventListener('load', function(){
     var f = window.dsbHomeFacts ? window.dsbHomeFacts() : null;
     if (!f) return;
@@ -1965,7 +1991,7 @@ function renderBizCards() {
     var profit = round2(parseMoney(r.revenue)*demoProfit[ri]);
     var pageKey = BIZ_PAGE[r.name] || '';
     html += '<div class="r-card biz-card panel" id="rc-'+ri+'" data-ri="'+ri+'" data-page="'+pageKey+'" role="button" tabindex="0">';
-    html += '<div class="biz-top"><span class="biz-no">'+pad(pos+1)+'</span><span class="biz-name">'+r.name+'</span><span class="biz-open">'+r.brandCount+' 个品牌</span></div>';
+    html += '<div class="biz-top"><span class="biz-no">'+pad(pos+1)+'</span><span class="biz-name">'+r.name+'</span><button type="button" class="biz-open" data-biz-ri="'+ri+'" title="查看该业务全部品牌与门店">'+r.brandCount+' 个品牌</button></div>';
     html += '<div class="biz-main"><span class="biz-label">营业额 / 元</span><b class="rc-rev biz-rev num">'+r.revenue+'</b></div>';
     html += '<div class="biz-grid">';
     html += '<div><span>同比</span><b class="demo-num">'+yoy[ri]+'</b></div>';
@@ -1985,8 +2011,45 @@ function renderBizCards() {
     html += '</div></div>';
   });
   ring.innerHTML = html;
+  function yoyStr(v){ return (v >= 0 ? '+' : '') + v.toFixed(1) + '%'; }
+  function money(v){ return '¥' + formatMoney(round2(v)); }
+  function openBizPopup(ri){
+    var r = DATA.regions[ri];
+    if (!r) return;
+    var yoyBase = [4.8, 6.2, 3.1, 4.4, 5.1];
+    var baseRate = [0.22, 0.18, 0.20, 0.17, 0.08];
+    var h = '<div class="bizm-note">营业额为原表数据；同比、经营利润、利润率为推算样值（按业态定稿口径确定性推导），待品牌级实际数据接入后替换。</div>';
+    r.brands.forEach(function(b, bi){
+      var bYoy = yoyBase[ri] + ((bi % 5) - 2) * 0.4;
+      var bRate = Math.max(0.02, baseRate[ri] + ((bi % 5) - 2) * 0.008);
+      var bProfit = parseMoney(b.revenue) * bRate;
+      h += '<div class="bizm-brand">';
+      h += '<div class="bizm-bhead"><span class="bizm-rank">' + b.rank + '</span><b>' + b.name + '</b>' + (b.fake ? '<span class="bizm-fake">示例</span>' : '') + '<span class="bizm-cnt">' + b.storeCount + ' 家门店 · 平均营业额 ' + b.avg + '</span></div>';
+      h += '<div class="bizm-mets">';
+      h += '<div class="bizm-met real"><span>营业额（原表）</span><b>' + b.revenue + '</b></div>';
+      h += '<div class="bizm-met"><span>同比（推算）</span><b>' + yoyStr(bYoy) + '</b></div>';
+      h += '<div class="bizm-met"><span>经营利润（推算）</span><b>' + money(bProfit) + '</b></div>';
+      h += '<div class="bizm-met"><span>利润率（推算）</span><b>' + (bRate * 100).toFixed(1) + '%</b></div>';
+      h += '</div>';
+      h += '<table class="bizm-stores"><thead><tr><th>门店</th><th>城市</th><th class="num">营业额（原表）</th><th class="num">同比（推算）</th><th class="num">经营利润（推算）</th><th class="num">利润率（推算）</th></tr></thead><tbody>';
+      b.stores.forEach(function(st, si){
+        var sYoy = bYoy + ((si % 5) - 2) * 0.3;
+        var sRate = Math.max(0.01, bRate + ((si % 5) - 2) * 0.005);
+        var sProfit = parseMoney(st.revenue) * sRate;
+        h += '<tr><td>' + st.name + '</td><td>' + st.city + '</td><td class="num">' + st.revenue + '</td><td class="num">' + yoyStr(sYoy) + '</td><td class="num">' + money(sProfit) + '</td><td class="num">' + (sRate * 100).toFixed(1) + '%</td></tr>';
+      });
+      h += '</tbody></table></div>';
+    });
+    document.getElementById('bizModalTitle').textContent = r.name + ' 品牌与门店';
+    document.getElementById('bizModalBody').innerHTML = h;
+    document.getElementById('bizMask').classList.add('show');
+  }
+  ring.querySelectorAll('.biz-open').forEach(function(btn){
+    btn.addEventListener('click', function(e){ e.stopPropagation(); openBizPopup(+btn.getAttribute('data-biz-ri')); });
+    btn.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); openBizPopup(+btn.getAttribute('data-biz-ri')); } });
+  });
   ring.querySelectorAll('.biz-card').forEach(function(card){
-    card.addEventListener('click', function(){ var pg = card.getAttribute('data-page'); if (pg && window.openNinePage) window.openNinePage(pg); });
+    card.addEventListener('click', function(e){ if (e.target.closest && e.target.closest('.biz-open')) return; var pg = card.getAttribute('data-page'); if (pg && window.openNinePage) window.openNinePage(pg); });
     card.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); var pg = card.getAttribute('data-page'); if (pg && window.openNinePage) window.openNinePage(pg); } });
   });
 }
