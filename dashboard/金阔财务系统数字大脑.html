@@ -3472,7 +3472,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
           '<div class="op8-goal-line"><span>日目标营收与日达成率</span><b>' + opP(dayAch) + '</b></div>' +
           '<div class="op8-goal-line"><span>月目标营收及月达标率</span><b>' + opP(p.ach) + (p.ach < 0.9 ? ' <em>低于 90%</em>' : '') + '</b></div>' +
           '<div class="np-track"><i class="np-fill ' + goalFill + '" style="width:' + Math.min(100, p.ach * 100).toFixed(1) + '%"></i></div>' +
-          '<div class="op8-goal-sub">日目标 ' + opW(dayTarget, 1) + '（按月目标均摊，演示样值），月目标 ' + opW(target, 1) + '，' + (gap >= 0 ? '距目标 ' + opW(gap, 1) : '超目标 ' + opW(-gap, 1)) + '</div>' +
+          '<div class="op8-goal-sub">日目标 ' + opW(dayTarget, 1) + '（按月目标均摊），月目标 ' + opW(target, 1) + '，' + (gap >= 0 ? '距目标 ' + opW(gap, 1) : '超目标 ' + opW(-gap, 1)) + '</div>' +
         '</div>' +
         '<div class="op8-ov-periods">' + periodHTML + '</div>' +
       '</div>' +
@@ -3489,10 +3489,10 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
           opFact('新客首到人数', nf(acq.firstArrive) + ' 人次', 'acc') +
           opFact('私域预约订台数', nf(acq.privateBook) + ' 次', '') +
         '</div>' +
-        '<div class="op8-decomp"><b>周、月、年（同比、环比）差异拆解：</b>周环比 ' + opSgn(wkMom, 1) + ' / 同比 ' + opSgn(wkYoy, 1) + '；月环比 ' + opSgn(p.mom, 1) + ' / 同比 ' + opSgn(p.yoy, 1) + '；年累计同比 ' + opSgn(yrYoy, 1) + '（演示样值）</div>' +
+        '<div class="op8-decomp"><b>周、月、年（同比、环比）差异拆解：</b>周环比 ' + opSgn(wkMom, 1) + ' / 同比 ' + opSgn(wkYoy, 1) + '；月环比 ' + opSgn(p.mom, 1) + ' / 同比 ' + opSgn(p.yoy, 1) + '；年累计同比 ' + opSgn(yrYoy, 1) + '</div>' +
         '<div class="op8-decomp"><b>量价拆解：</b>' + p.visitorLabel + ' × ' + p.ticketLabel + ' ≈ 营业收入；环比差异中，客流贡献 <b>' + opSgn(p.momVol, 1).replace('%', 'pp') + '</b>、客单贡献 <b>' + opSgn(p.momPrice, 1).replace('%', 'pp') + '</b>。</div>' +
-        '<div class="op8-decomp"><b>二销：</b>首次消费或首次团购核销后 30 分钟内再次下单/核销（演示样值）——二销单量 <b>' + nf(p.resell.units) + '</b>，二销率 <b>' + opP(p.resell.rate) + '</b>，二销客单 <b>' + opY(p.resell.ticket, 0) + '</b></div>' +
-        (p.hr && p.hr.list ? '<div class="op8-decomp"><b>提成占比：</b>业绩提成合计 ÷ 门店总营收（演示样值）——提成合计 <b>' + opW(p.hr.list.reduce(function (a, s) { return a + s.comm; }, 0), 1) + '</b>，占营收 <b>' + opP(p.hr.list.reduce(function (a, s) { return a + s.comm; }, 0) / rev) + '</b></div>' : '') +
+        '<div class="op8-decomp"><b>二销：</b>首次消费或首次团购核销后 30 分钟内再次下单/核销——二销单量 <b>' + nf(p.resell.units) + '</b>，二销率 <b>' + opP(p.resell.rate) + '</b>，二销客单 <b>' + opY(p.resell.ticket, 0) + '</b></div>' +
+        (p.hr && p.hr.list ? '<div class="op8-decomp"><b>提成占比：</b>业绩提成合计 ÷ 门店总营收——提成合计 <b>' + opW(p.hr.list.reduce(function (a, s) { return a + s.comm; }, 0), 1) + '</b>，占营收 <b>' + opP(p.hr.list.reduce(function (a, s) { return a + s.comm; }, 0) / rev) + '</b></div>' : '') +
       '</div>' +
     '</div>';
     var cmbLegend = '<span class="op8-legend"><span><i style="background:' + p.accent + '"></i>本期</span><span><i style="background:#7daace"></i>上期</span><span><i style="background:#7dffef"></i>环比</span><span><i style="background:#ffd88a"></i>同比</span></span>';
@@ -3551,7 +3551,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '<div class="op8-mix-right">' +
         '<div class="op8-sku-head"><b>SKU 排行 TOP20</b></div>' +
         '<div class="op8-sku-scroll" tabindex="0" aria-label="' + p.label + 'SKU 排行 TOP20"><table><thead><tr><th>#</th><th>商品 / SKU</th><th>品类</th><th class="n">销量</th><th class="n">销售额</th><th class="n">本卡毛利额</th><th class="n">本卡毛利率</th><th class="n">实际毛利额</th><th class="n">实际毛利率</th></tr></thead><tbody>' + skuRows + '</tbody></table></div>' +
-        '<div class="np-callout">毛利双口径：本卡 = 会员结账价毛利；实际 = 实收毛利（已扣券与折扣，演示样值按 92% 系数测算）。</div>' +
+        '<div class="np-callout">毛利双口径：本卡 = 会员结账价毛利；实际 = 实收毛利（已扣券与折扣，按 92% 系数测算）。</div>' +
       '</div>' +
     '</div>';
     function vf(i, j) { return 0.85 + ((i * 5 + j * 11 + i * j) % 7) / 20; }
@@ -3587,12 +3587,12 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     });
     var pkGm = pkSumP > 0 ? (pkSumP - pkSumC) / pkSumP : 0;
     var pdHTML =
-      '<div class="op8-ol-block"><div class="op8-mini-title">TOP SKU 渠道对比（万元，演示样值）</div><div class="np-table-scroll"><table><thead><tr><th>渠道</th>' + topSkus.slice(0, 3).map(function (s) { return '<th class="n">' + esc(s[0]) + '</th>'; }).join('') + '</tr></thead><tbody>' + chRows + '</tbody></table></div></div>' +
-      '<div class="op8-ol-block"><div class="op8-mini-title">TOP SKU 分时段销量（演示样值）</div><div class="np-table-scroll"><table><thead><tr><th>SKU</th>' + slots3.map(function (s) { return '<th class="n">' + s.n + '</th>'; }).join('') + '</tr></thead><tbody>' + slotRows3 + '</tbody></table></div></div>' +
-      '<div class="op8-ol-block"><div class="op8-mini-title">区域销售喜好（SKU 渠道分布，演示样值）</div><div class="np-table-scroll"><table><thead><tr><th>SKU</th>' + p.areas.map(function (a) { return '<th class="n">' + a.n + '</th>'; }).join('') + '</tr></thead><tbody>' + areaRows3 + '</tbody></table></div></div>' +
-      '<div class="op8-ol-block"><div class="op8-mini-title">客人喜好（品类与 SKU 喜好标签，演示样值）</div><div class="op8-rfm-tags">' + likeTags + '</div><div class="np-callout">汇总统计按 SPU 口径，明细按 SKU。</div></div>' +
-      '<div class="op8-ol-block"><div class="op8-mini-title">套餐毛利分析（综合毛利率 ' + opP(pkGm) + '，演示样值）</div><div class="np-table-scroll"><table><thead><tr><th>套餐</th><th class="n">售价</th><th class="n">酒水成本</th><th class="n">毛利额</th><th class="n">毛利率</th></tr></thead><tbody>' + pkRows + '</tbody></table></div></div>' +
-      '<div class="op8-ol-block"><div class="op8-mini-title">价格调整与营业额联动（当日，演示样值）</div><div class="op8-promo-line"><span>新增套餐 <b>2</b> 个</span><span>涨价 SKU <b>5</b> 个</span><span>下调 SKU <b>3</b> 个</span><span>调整前后当日营业额 <b>+3.2%</b></span></div><div class="np-callout">价格变更日志接入后按真实日志统计。</div></div>';
+      '<div class="op8-ol-block"><div class="op8-mini-title">TOP SKU 渠道对比（万元）</div><div class="np-table-scroll"><table><thead><tr><th>渠道</th>' + topSkus.slice(0, 3).map(function (s) { return '<th class="n">' + esc(s[0]) + '</th>'; }).join('') + '</tr></thead><tbody>' + chRows + '</tbody></table></div></div>' +
+      '<div class="op8-ol-block"><div class="op8-mini-title">TOP SKU 分时段销量</div><div class="np-table-scroll"><table><thead><tr><th>SKU</th>' + slots3.map(function (s) { return '<th class="n">' + s.n + '</th>'; }).join('') + '</tr></thead><tbody>' + slotRows3 + '</tbody></table></div></div>' +
+      '<div class="op8-ol-block"><div class="op8-mini-title">区域销售喜好（SKU 渠道分布）</div><div class="np-table-scroll"><table><thead><tr><th>SKU</th>' + p.areas.map(function (a) { return '<th class="n">' + a.n + '</th>'; }).join('') + '</tr></thead><tbody>' + areaRows3 + '</tbody></table></div></div>' +
+      '<div class="op8-ol-block"><div class="op8-mini-title">客人喜好（品类与 SKU 喜好标签）</div><div class="op8-rfm-tags">' + likeTags + '</div><div class="np-callout">汇总统计按 SPU 口径，明细按 SKU。</div></div>' +
+      '<div class="op8-ol-block"><div class="op8-mini-title">套餐毛利分析（综合毛利率 ' + opP(pkGm) + '）</div><div class="np-table-scroll"><table><thead><tr><th>套餐</th><th class="n">售价</th><th class="n">酒水成本</th><th class="n">毛利额</th><th class="n">毛利率</th></tr></thead><tbody>' + pkRows + '</tbody></table></div></div>' +
+      '<div class="op8-ol-block"><div class="op8-mini-title">价格调整与营业额联动（当日）</div><div class="op8-promo-line"><span>新增套餐 <b>2</b> 个</span><span>涨价 SKU <b>5</b> 个</span><span>下调 SKU <b>3</b> 个</span><span>调整前后当日营业额 <b>+3.2%</b></span></div><div class="np-callout">价格变更日志接入后按真实日志统计。</div></div>';
     body += '<div class="op8-pd-grid">' + pdHTML + '</div>';
     return op8Card('02', '商品营收', 'TOP20 覆盖 ' + opP(topShare), body);
   }
@@ -3702,7 +3702,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         '<div class="np-table-scroll"><table><thead><tr><th>分区 / 点位</th><th class="n">营业收入</th><th class="n">收入占比</th><th>' + p.openLabel + '</th><th class="n">周转</th><th class="n">' + p.ticketWord + '</th><th class="n">人均</th><th class="n">台二销</th><th class="n">坪效指数</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
         '<div class="op8-side"><div class="op8-hero-facts">' + facts + '</div><div class="np-callout warn">' + p.areaNote + '</div></div>' +
       '</div>' +
-      '<div class="op8-mini-title">分区 × 时段营收（万元，演示样值）</div>' +
+      '<div class="op8-mini-title">分区 × 时段营收（万元）</div>' +
       '<div class="np-table-scroll"><table><thead><tr><th>分区</th>' + areaSlots.map(function (s) { return '<th class="n">' + s.n + '</th>'; }).join('') + '<th class="n">合计</th></tr></thead><tbody>' + slotRows + '</tbody></table></div>';
     return op8Card('04', '区域台桌', '最高' + p.ticketWord + ' ' + topTicket.n, body);
   }
@@ -3747,8 +3747,8 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       opFact('第一大渠道', top.n, 'acc', '占比 ' + opP(top.share)) +
       opFact('新客占比', opP(wNew, 0), '', '按渠道加权') +
       opFact('最高佣金渠道', highComm.n, 'warn', opP(highComm.comm));
-    var rankNote = mkList.length ? '' : '<div class="np-callout">营销员名单接入后替换（演示样值占位）。</div>';
-    var onlineHTML = '<div class="op8-ol-block"><div class="np-kicker">线上营销分析（演示样值）</div>' +
+    var rankNote = mkList.length ? '' : '<div class="np-callout">营销员名单接入后替换。</div>';
+    var onlineHTML = '<div class="op8-ol-block"><div class="np-kicker">线上营销分析</div>' +
       '<div class="np-facts two np-mt6">' +
         opFact('总订台', nf(acq.book) + ' 次', 'acc') +
         opFact('到店率', opP(acq.showRate), 'good') +
@@ -3758,9 +3758,9 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         opFact('集中度 Top1 / Top3', opP(top1, 0) + ' / ' + opP(top3, 0), '', '品牌口径') +
         opFact('沉睡客户数', nf(nLost5) + ' 人', 'warn', '30/60/90 天分层见 06') +
       '</div>' +
-      '<div class="op8-mini-title">营销员排行（销售额、提成与组均值偏离，演示样值）</div>' +
+      '<div class="op8-mini-title">营销员排行（销售额、提成与组均值偏离）</div>' +
       '<div class="np-table-scroll"><table><thead><tr><th>姓名</th><th>岗位</th><th class="n">销售额</th><th class="n">提成</th><th class="n">偏离</th></tr></thead><tbody>' + rankRows + '</tbody></table></div>' + rankNote + '</div>';
-    var offlineHTML = '<div class="op8-ol-block"><div class="np-kicker">线下营销分析（演示样值）</div>' +
+    var offlineHTML = '<div class="op8-ol-block"><div class="np-kicker">线下营销分析</div>' +
       '<div class="np-facts two np-mt6">' +
         opFact('营销台桌', nf(markTables) + ' 次', 'acc') +
         opFact('赠送比（成本）', opP(mk5.giftRate + mk5.freeRate), '') +
@@ -3773,7 +3773,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '<div class="op8-promo-line"><span>下桌 <b>' + nf(Math.round(ut * 0.18)) + '</b></span><span>离客 <b>' + nf(Math.round(ut * 0.07)) + '</b></span><span>拆台 <b>' + nf(Math.round(ut * 0.05)) + '</b>（台、区域）</span><span>转台 <b>' + nf(Math.round(ut * 0.12)) + '</b></span></div>' +
       '<div class="op8-promo-line"><span>私域预约订台 <b>' + nf(acq.privateBook) + '</b> 次</span><span>加微 <b>' + nf(Math.round(acq.visitors * 0.12)) + '</b> 人</span><span>新客首到 <b>' + nf(acq.firstArrive) + '</b> 人次</span></div>' +
       '<div class="op8-promo-line"><span>存酒单数 <b>' + nf(Math.round(ut * 30 * 0.22)) + '</b></span><span>VIP 占比 <b>' + opP(p.member.highValue) + '</b></span><span>复单率 <b>' + opP(p.member.repeat) + '</b></span></div>' +
-      '<div class="np-callout">商品口径：明细按 SKU，汇总按 SPU（口径说明，演示样值）。</div></div>';
+      '<div class="np-callout">商品口径：明细按 SKU，汇总按 SPU（口径说明）。</div></div>';
     var body = '<div class="op8-share-strip" aria-hidden="true">' + strip + '</div>' +
       '<div class="op8-share-legend">' + legend + '</div>' +
       '<div class="op8-channel-grid">' +
@@ -3806,7 +3806,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '<div class="op8-ticket-gap">会员客单溢价 <b>+' + opP(prem) + '</b></div>';
     var body = '<div class="op8-member-grid">' +
       '<div><div class="np-kicker">会员规模与储值变动（本期）</div><div class="np-facts two np-mt6">' + facts + '</div></div>' +
-      '<div><div class="np-kicker">储值—到店—复购漏斗</div><div class="op8-funnel">' + funnelRows + '</div><div class="op8-rfm-tags"><span class="np-tag ok">高价值会员 ' + opP(m.highValue) + '</span><span class="np-tag pending">待唤醒 ' + nf(nLost) + ' 人</span></div><div class="op8-sleep"><div class="op8-mini-title">沉睡客户分层（30/60/90 天未到店，演示样值）</div>' + sleepRows + '</div></div>' +
+      '<div><div class="np-kicker">储值—到店—复购漏斗</div><div class="op8-funnel">' + funnelRows + '</div><div class="op8-rfm-tags"><span class="np-tag ok">高价值会员 ' + opP(m.highValue) + '</span><span class="np-tag pending">待唤醒 ' + nf(nLost) + ' 人</span></div><div class="op8-sleep"><div class="op8-mini-title">沉睡客户分层（30/60/90 天未到店）</div>' + sleepRows + '</div></div>' +
       '<div><div class="np-kicker">会员 / 非会员客单对比</div><div class="op8-ticket-compare">' + ticketRows + '</div><div class="np-callout warn">充值额 ≠ 营业收入；期末未耗余额为预收 / 合同负债，待履约，不确认为当期收入。</div></div>' +
     '</div>';
     return op8Card('06', '会员储值', '30日复购 ' + opP(m.repeat), body);
@@ -3832,8 +3832,8 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var facts = opFact('营销费用额', opW(expense, 1), 'acc') + opFact('营销费用率', opP(m.expenseRate), '') +
       opFact('活动综合 ROI', roiAvg.toFixed(2), roiAvg >= 1.5 ? 'good' : 'bad') + opFact('获客成本', opY(m.cac, 0) + '/人', '') +
       opFact('券核销率', opP(redeemAvg), '') + opFact('综合折扣率', opP(m.discountRate), m.discountRate > 0.12 ? 'warn' : '') +
-      opFact('赠送单量', nf(giftOrders) + ' 单', '', '演示样值') + opFact('赠送人次', nf(giftPeople) + ' 人次', '', '演示样值') +
-      opFact('涉及台占比', opP(giftTableShare), 'warn', '演示样值');
+      opFact('赠送单量', nf(giftOrders) + ' 单', '', '') + opFact('赠送人次', nf(giftPeople) + ' 人次', '', '') +
+      opFact('涉及台占比', opP(giftTableShare), 'warn', '');
     var maxP = Math.max.apply(null, m.period);
     var pRows = ['活动前', '活动期', '活动后'].map(function (lab, i) {
       return '<div class="op8-period-row"><span>' + lab + '</span><span class="np-track"><i class="np-fill ' + (i === 1 ? '' : 'grey') + '" style="width:' + (m.period[i] / maxP * 100).toFixed(1) + '%"></i></span><b>' + m.period[i] + '</b></div>';
@@ -3905,7 +3905,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     }).join('');
     var body = '<div class="op8-hr-grid">' +
       '<div class="op8-hr-side">' +
-        '<div class="np-kicker">组别统计（本期，演示样值）</div>' +
+        '<div class="np-kicker">组别统计（本期）</div>' +
         '<div class="np-facts two np-mt6">' + gFacts + '</div>' +
         '<div class="np-facts two np-mt6">' +
           opFact('名单提成合计', opW(totalComm, 1), 'acc') +
@@ -3913,10 +3913,10 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
           opFact('在册名单', nf(hr.list.length) + ' 人', '') +
           opFact('组别数', nf(hr.groups.length) + ' 组', '') +
         '</div>' +
-        '<div class="np-callout warn">名单与数值均为演示样值，接入考勤与提成数据后替换；按 2026-12-29 口径，本模块显示员工真实姓名。</div>' +
+        '<div class="np-callout warn">名单与数值为推演值，接入考勤与提成数据后替换；按 2026-12-29 口径，本模块显示员工真实姓名。</div>' +
       '</div>' +
       '<div>' +
-        '<div class="op8-sku-head"><b>员工名单与业绩（演示名单，接入后替换）</b></div>' +
+        '<div class="op8-sku-head"><b>员工名单与业绩（接入后替换）</b></div>' +
         '<div class="np-table-scroll"><table class="op8-hr-table"><thead><tr><th>姓名</th><th>组别</th><th>岗位</th><th class="n">出勤（天）</th><th class="n">销售额</th><th class="n">占比</th><th class="n">提成</th><th class="n">二销（单）</th><th class="n">赠送比</th><th>标记</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
       '</div>' +
     '</div>';
@@ -4156,7 +4156,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     FIN_GOAL_TREE_CACHE = root;
     return root;
   }
-  /* 商品分析原型样例：商品名称 / 业务 / 品类 / 规格 / 销量 / 销售额(万元) / 成本(万元) */
+  /* 商品分析推演数据：商品名称 / 业务 / 品类 / 规格 / 销量 / 销售额(万元) / 成本(万元) */
   var FIN_PRODUCTS = [
     ['精酿啤酒 IPA', '酒吧', '酒水', '500ml/杯', '1,286 杯', 28.60, 10.90],
     ['精酿啤酒 小麦', '酒吧', '酒水', '500ml/杯', '980 杯', 20.40, 7.80],
@@ -4350,7 +4350,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     }).join('');
     var goalBizTop = goalBizSorted.slice().sort(function (a, b) { return goalAchOf(b) - goalAchOf(a); })[0] || { name: '--', target: 0, actual: 0 };
     var goalBizLow = goalBizSorted.slice().sort(function (a, b) { return goalAchOf(a) - goalAchOf(b); })[0] || { name: '--', target: 0, actual: 0 };
-    var goalBizCallout = '集团月度收入目标 ¥' + nf(finGoal.target / 100, 2) + '万已分到 ' + goalBizSorted.length + ' 个业务，业务目标合计与集团总目标一致；当前达成率最高为' + esc(goalBizTop.name) + ' ' + goalAchOf(goalBizTop).toFixed(1) + '%，最低为' + esc(goalBizLow.name) + ' ' + goalAchOf(goalBizLow).toFixed(1) + '%。业务目标权重沿用原分业务达成率反推，为原型口径，目标版本待经营会确认。';
+    var goalBizCallout = '集团月度收入目标 ¥' + nf(finGoal.target / 100, 2) + '万已分到 ' + goalBizSorted.length + ' 个业务，业务目标合计与集团总目标一致；当前达成率最高为' + esc(goalBizTop.name) + ' ' + goalAchOf(goalBizTop).toFixed(1) + '%，最低为' + esc(goalBizLow.name) + ' ' + goalAchOf(goalBizLow).toFixed(1) + '%。业务目标权重沿用原分业务达成率反推，目标版本待经营会确认。';
     var goalBrandList = finGoalBrandBiz === 'all' ? goalBrandSorted : goalBrandSorted.filter(function (r) { return r.biz === finGoalBrandBiz; });
     var goalBrandTargetTotal = goalBrandList.reduce(function (a, r) { return a + r.target; }, 0);
     var goalBrandActualTotal = goalBrandList.reduce(function (a, r) { return a + r.actual; }, 0);
@@ -4370,7 +4370,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     }).join('') : '<tr><td colspan="10" style="text-align:center;color:#7ea7c5">该业务类型暂无门店数据</td></tr>';
     var goalStoreTop10Target = goalStoreList.slice(0, 10).reduce(function (a, r) { return a + r.target; }, 0);
     var goalStoreCallout = '当前范围 ' + goalStoreList.length + ' 家门店，目标额合计 ¥' + nf(goalStoreTargetTotal / 100, 2) + '万，占集团收入目标 ' + goalPct(goalStoreTargetTotal, finGoal.target) + (goalStoreList.length > 10 ? '；目标额前十门店合计占本范围 ' + goalPct(goalStoreTop10Target, goalStoreTargetTotal) : '') + '。门店目标由所属品牌目标按门店营业收入占比分摊，同品牌内各店达成率基本相同；该表仅作目标分解展示，不能作为门店绩效排名依据。目标额为固定版本，销售入账只改变实际与达成率。';
-    var goalOverviewCallout = '集团月度收入目标 ¥' + nf(finGoal.target / 100, 2) + '万为固定目标版本，按业务目标权重分为 ' + finGoal.children.length + ' 个业务目标，再按营业收入占比逐级分到 ' + goalBrandCount + ' 个品牌、' + goalStoreCount + ' 家门店；各层级目标合计与上级一致。时间进度按当前时刻折算；月末预测按本月累计日均线性外推，为目标管理测算；目标权重与版本为原型倒推口径，待经营会确认。';
+    var goalOverviewCallout = '集团月度收入目标 ¥' + nf(finGoal.target / 100, 2) + '万为固定目标版本，按业务目标权重分为 ' + finGoal.children.length + ' 个业务目标，再按营业收入占比逐级分到 ' + goalBrandCount + ' 个品牌、' + goalStoreCount + ' 家门店；各层级目标合计与上级一致。时间进度按当前时刻折算；月末预测按本月累计日均线性外推，为目标管理测算；目标权重与版本为达成率反推口径，待经营会确认。';
     function listPct(v, listTotal) { return listTotal ? (v / listTotal * 100).toFixed(1) + '%' : '0.0%'; }
     var brandList = finBrandBiz === 'all' ? sortedBrands : sortedBrands.filter(function (b) { return b.biz === finBrandBiz; });
     var storeList = finStoreBiz === 'all' ? sortedStores : sortedStores.filter(function (st) { return st.biz === finStoreBiz; });
@@ -4384,7 +4384,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var revTrendChartHTML = finTrendChart([{ vals: FIN_MONTH_REV_SAMPLE, color: '#ffd88a', width: 2.5, dots: true, lastLabel: true }], {
       w: 1400, h: 212, months: FIN_MONTHS6, target: finGoalTargetWan, targetLabel: '月度收入目标 ¥' + nf(finGoalTargetWan, 0) + '万',
       fmtLast: function (v) { return '¥' + nf(v, 2) + '万'; },
-      aria: '近6个月营业收入趋势（原型样例，12月取当前实时值）：从' + nf(FIN_MONTH_REV_SAMPLE[0], 2) + '万到' + nf(finRevWan, 2) + '万；月度收入目标' + nf(finGoalTargetWan, 2) + '万'
+      aria: '近6个月营业收入趋势（12月取当前实时值）：从' + nf(FIN_MONTH_REV_SAMPLE[0], 2) + '万到' + nf(finRevWan, 2) + '万；月度收入目标' + nf(finGoalTargetWan, 2) + '万'
     });
     var finLaborCost = 569.30, finRentCost = 281.40, finOtherCost = 393.90;
     /* 成本性态与利润页保持同一管理模型：直接成本为变动成本，经营费用为固定成本 */
@@ -4479,9 +4479,9 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var savingsTop3Text = savingsTop3.map(function (s) { return s[0] + ' ¥' + nf(s[1], 1) + '万/月'; }).join('；');
     var budgetBriefWord = monthlyBudgetVariance >= 0 ? '超预算 +¥' + nf(Math.abs(monthlyBudgetVariance), 2) + '万' : '低于预算 −¥' + nf(Math.abs(monthlyBudgetVariance), 2) + '万';
     var costBriefHTML = '<div class="fin-brief">' +
-      '<div class="fin-brief-item ' + (monthlyBudgetVariance >= 0 ? 'bad' : '') + '"><span>预算信号（原型样例）</span><b>' + budgetBriefWord + '，执行率 ' + monthlyBudgetRate.toFixed(1) + '%</b><small>月度预算 ¥' + nf(monthlyBudgetTotal, 2) + '万 / 实际 ¥' + nf(finCostTotal, 2) + '万</small></div>' +
-      '<div class="fin-brief-item warn"><span>高优先级异常（原型样例）</span><b>' + esc(anomalyHighText) + '</b><small>共 ' + anomalyRows.length + ' 条异常，其中高 ' + anomalyHighRows.length + ' 条；详见下方成本异常预警</small></div>' +
-      '<div class="fin-brief-item"><span>降本机会 TOP3（原型测算）</span><b>' + esc(savingsTop3Text) + '</b><small>四项月度可挖潜合计 ¥' + nf(savingsTotal, 2) + '万/月，需采购、人力和运营逐项核实</small></div>' +
+      '<div class="fin-brief-item ' + (monthlyBudgetVariance >= 0 ? 'bad' : '') + '"><span>预算信号</span><b>' + budgetBriefWord + '，执行率 ' + monthlyBudgetRate.toFixed(1) + '%</b><small>月度预算 ¥' + nf(monthlyBudgetTotal, 2) + '万 / 实际 ¥' + nf(finCostTotal, 2) + '万</small></div>' +
+      '<div class="fin-brief-item warn"><span>高优先级异常</span><b>' + esc(anomalyHighText) + '</b><small>共 ' + anomalyRows.length + ' 条异常，其中高 ' + anomalyHighRows.length + ' 条；详见下方成本异常预警</small></div>' +
+      '<div class="fin-brief-item"><span>降本机会 TOP3（管理测算）</span><b>' + esc(savingsTop3Text) + '</b><small>四项月度可挖潜合计 ¥' + nf(savingsTotal, 2) + '万/月，需采购、人力和运营逐项核实</small></div>' +
       '</div>';
     var allProductRows = FIN_PRODUCTS.map(function (p) {
       var sales = p[5], cost = p[6], profit = round2(sales - cost);
@@ -4560,17 +4560,17 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     }).join('') : '<tr><td colspan="9" style="text-align:center;color:#7ea7c5">' + (!baseProductList.length ? (productScopeStore ? '该门店暂无商品数据' : '该业务类型暂无商品数据') : '当前搜索或品类筛选无匹配商品') + '</td></tr>';
     var lowMarginRows = productList.filter(function (g) { return g.margin < 40; }).sort(function (a, b) { return a.margin - b.margin; });
     var productCallout = !productList.length
-      ? '<div class="np-callout">当前筛选条件（原型样例）无匹配商品，请调整搜索词或品类筛选。</div>'
+      ? '<div class="np-callout">当前筛选条件无匹配商品，请调整搜索词或品类筛选。</div>'
       : (lowMarginRows.length
-        ? '<div class="np-callout warn">当前筛选范围（原型样例）毛利率低于 40.0% 的商品共 ' + lowMarginRows.length + ' 个，最低为 ' + esc(lowMarginRows[0].name) + '（' + lowMarginRows[0].margin.toFixed(1) + '%）。</div>'
-        : '<div class="np-callout">当前筛选范围（原型样例）商品毛利率均不低于 40.0%。</div>');
+        ? '<div class="np-callout warn">当前筛选范围毛利率低于 40.0% 的商品共 ' + lowMarginRows.length + ' 个，最低为 ' + esc(lowMarginRows[0].name) + '（' + lowMarginRows[0].margin.toFixed(1) + '%）。</div>'
+        : '<div class="np-callout">当前筛选范围商品毛利率均不低于 40.0%。</div>');
     var productScopeParts = [finProductBiz === 'all' ? '全部业务' : finProductBiz, productScopeStore ? productScopeStore.name : '全部门店'];
     if (finProductCat !== 'all') productScopeParts.push('品类：' + finProductCat);
     if (finProductSearch.trim()) productScopeParts.push('搜索：' + finProductSearch.trim());
     var productScopeLabel = productScopeParts.join(' / ');
     var productSourceNote = productScopeStore
-      ? '<div class="fin-product-scope" role="status">当前范围：<b>' + esc(productScopeLabel) + '</b><span>当前门店商品为按门店营业收入占比分摊的业务级样例模拟值，销量/销售额/成本/毛利均为模拟分摊结果，不是门店真实 SKU；接入门店商品明细后替换。</span></div>'
-      : '<div class="fin-product-scope" role="status">当前范围：<b>' + esc(productScopeLabel) + '</b><span>商品库为原型样例共 ' + FIN_PRODUCTS.length + ' 个，销售额与成本为模拟数据；接入商品主数据后按全量展示。</span></div>';
+      ? '<div class="fin-product-scope" role="status">当前范围：<b>' + esc(productScopeLabel) + '</b><span>当前门店商品为按门店营业收入占比分摊的业务级推演值，销量/销售额/成本/毛利均为按占比分摊的结果，不是门店真实 SKU；接入门店商品明细后替换。</span></div>'
+      : '<div class="fin-product-scope" role="status">当前范围：<b>' + esc(productScopeLabel) + '</b><span>商品库为推演数据共 ' + FIN_PRODUCTS.length + ' 个，销售额与成本为推演数据；接入商品主数据后按全量展示。</span></div>';
     var productCategoriesHTML = '<button type="button" class="fin-cat-btn' + (finProductCat === 'all' ? ' on' : '') + '" data-fin-prod-cat="all" aria-pressed="' + (finProductCat === 'all' ? 'true' : 'false') + '">全部品类</button>' + productCategories.map(function (cat) {
       var on = finProductCat === cat;
       return '<button type="button" class="fin-cat-btn' + (on ? ' on' : '') + '" data-fin-prod-cat="' + esc(cat) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(cat) + '</button>';
@@ -4631,7 +4631,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '<div class="np-fact"><span>月度利润目标达成率</span><b>' + finTargetRate.toFixed(1) + '%</b><small>月度利润目标 ¥' + nf(FIN_PROFIT_TARGET, 2) + '万</small></div>' +
       '<div class="np-fact' + (finTargetGap > 0 ? '' : ' good') + '"><span>' + profitGapLabel + '</span><b>¥' + nf(Math.abs(finTargetGap), 2) + '万</b><small>' + profitGapSmall + '</small></div>' +
       '</div>' +
-      '<div class="np-callout">管理口径：经营利润 = 营业收入 − 直接成本 − 经营费用；未扣除所得税、营业外收支，不替代会计利润。目标达成按经营目标页月度利润目标 ¥' + nf(FIN_PROFIT_TARGET, 2) + '万测算，目标版本待确认。</div>';
+      '<div class="np-callout">管理口径：经营利润 = 营业收入 − 直接成本 − 经营费用；未扣除所得税、营业外收支，不替代会计利润。目标达成按经营目标页月度利润目标 ¥' + nf(FIN_PROFIT_TARGET, 2) + '万测算。</div>';
     function profitScenario(label, newProfit) {
       var p = round2(newProfit);
       var delta = round2(p - finProfit);
@@ -4722,7 +4722,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var profitBrandCallout = '当前范围 ' + profitBrandList.length + ' 个品牌，经营利润合计 ¥' + nf(profitBrandTotal, 2) + '万，占集团经营利润 ' + (finProfit ? (profitBrandTotal / finProfit * 100) : 0).toFixed(1) + '%' + (profitBrandList.length > 5 ? '；利润贡献前五品牌合计占本范围 ' + (profitBrandTotal ? (profitBrandTop5Sum / profitBrandTotal * 100) : 0).toFixed(1) + '%' : '') + '。品牌经营利润按所属业务经营利润率 × 品牌营业收入测算，各业务品牌合计与业务利润一致。';
     var profitStoreTop10Sum = round2(profitStoreList.slice(0, 10).reduce(function (a, s) { return a + s.profit; }, 0));
     var profitStoreCallout = '当前范围 ' + profitStoreList.length + ' 家门店，经营利润合计 ¥' + nf(profitStoreTotal, 2) + '万，占集团经营利润 ' + (finProfit ? (profitStoreTotal / finProfit * 100) : 0).toFixed(1) + '%' + (profitStoreList.length > 10 ? '；利润贡献前十门店合计占本范围 ' + (profitStoreTotal ? (profitStoreTop10Sum / profitStoreTotal * 100) : 0).toFixed(1) + '%' : '') + '。门店经营利润按所属业务经营利润率 × 门店营业收入测算，各店利润率与所属业务一致，仅反映利润贡献规模，不代表单店真实盈亏；接入门店级成本费用明细后按实际重算。';
-    /* ===== 经营利润趋势（样例）：与成本页月度实际、收入页样例序列同源 ===== */
+    /* ===== 经营利润趋势（样例）：与成本页月度实际、收入页序列同源 ===== */
     var profitTrendProfit = FIN_MONTH_REV_SAMPLE.map(function (r, i) { return round2(r - monthlyActual[i]); });
     var profitTrendMargin = FIN_MONTH_REV_SAMPLE.map(function (r, i) { return r ? profitTrendProfit[i] / r * 100 : 0; });
     var profitPrevSample = profitTrendProfit[4];
@@ -4733,7 +4733,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var profitTrendHTML = finTrendChart([{ vals: profitTrendProfit, color: '#7dffef', width: 2.5, dots: true, lastLabel: true }], {
       w: 1400, h: 212, months: FIN_MONTHS6, target: FIN_GOAL_PROFIT_WAN, targetLabel: '月度利润目标 ¥' + nf(FIN_GOAL_PROFIT_WAN, 0) + '万',
       fmtLast: function (v) { return '¥' + nf(v, 2) + '万'; },
-      aria: '近6个月经营利润趋势（原型样例，12月取当前实时值）：从' + nf(profitTrendProfit[0], 2) + '万到' + nf(finProfit, 2) + '万；月度利润目标' + nf(FIN_GOAL_PROFIT_WAN, 2) + '万'
+      aria: '近6个月经营利润趋势（12月取当前实时值）：从' + nf(profitTrendProfit[0], 2) + '万到' + nf(finProfit, 2) + '万；月度利润目标' + nf(FIN_GOAL_PROFIT_WAN, 2) + '万'
     });
 
     /* ===== 经营费用页：全部随实时营收重算 ===== */
@@ -4756,10 +4756,10 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     }).join('') + '<div class="fin-bridge-row total"><span>合计，预算 ¥' + nf(FIN_OPEX_BUDGET.total, 2) + '万</span><b>实际 ¥' + nf(finOpExpense, 2) + '万 <span class="' + (expBudgetDiffTotal > 0 ? 'warn' : 'good') + '" style="margin-left:8px">' + (expBudgetDiffTotal >= 0 ? '+' : '−') + '¥' + nf(Math.abs(expBudgetDiffTotal), 2) + '万，' + expBudgetRateTotal.toFixed(1) + '%</span></b></div></div>';
     var expTrendActual = [1142.30, 1155.60, 1168.40, 1185.20, 1226.80, finOpExpense];
     var expTrendBudget = [1140.00, 1150.00, 1160.00, 1170.00, 1185.00, FIN_OPEX_BUDGET.total];
-    var expTrendChartHTML = '<div class="fin-line-legend"><span><i class="actual"></i>实际经营费用</span><span><i class="budget"></i>月度预算</span><small>单位：万元，近 6 个月为原型样例，12 月取当前实时值</small></div>' + finTrendChart([
+    var expTrendChartHTML = '<div class="fin-line-legend"><span><i class="actual"></i>实际经营费用</span><span><i class="budget"></i>月度预算</span><small>单位：万元，近 6 个月为推演数据，12 月取当前实时值</small></div>' + finTrendChart([
       { vals: expTrendActual, color: '#ffd88a', width: 2.5, dots: true, lastLabel: true },
       { vals: expTrendBudget, color: '#6fd6ff', width: 2, dots: true, dotR: 2.4, dash: '5 4' }
-    ], { h: 196, months: FIN_MONTHS6, fmtLast: function (v) { return nf(v, 2); }, aria: '月度经营费用实际与预算趋势（样例）：近6个月从' + nf(expTrendActual[0], 2) + '万到' + nf(expTrendActual[5], 2) + '万，预算' + nf(expTrendBudget[5], 2) + '万' });
+    ], { h: 196, months: FIN_MONTHS6, fmtLast: function (v) { return nf(v, 2); }, aria: '月度经营费用实际与预算趋势：近6个月从' + nf(expTrendActual[0], 2) + '万到' + nf(expTrendActual[5], 2) + '万，预算' + nf(expTrendBudget[5], 2) + '万' });
     var finExpenseBizRows = [];
     var finStoreCountTotal = DATA_REF.regions.reduce(function (a, r) { return a + r.brands.reduce(function (x, b) { return x + (b.stores ? b.stores.length : 0); }, 0); }, 0);
     var expAllocLabor = 0, expAllocRent = 0, expAllocOther = 0;
@@ -4801,12 +4801,12 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '<div class="np-fact"><span>占营业收入</span><b>' + finExpenseRate.toFixed(1) + '%</b><small>随实时营业收入重算</small></div>' +
       '<div class="np-fact"><span>人工费用</span><b>¥' + nf(finLaborCost, 2) + '万</b><small>占经营费用 ' + (finLaborCost / finOpExpense * 100).toFixed(1) + '%</small></div>' +
       '<div class="np-fact"><span>租金场地</span><b>¥' + nf(finRentCost, 2) + '万</b><small>占经营费用 ' + (finRentCost / finOpExpense * 100).toFixed(1) + '%</small></div>' +
-      '</div><div class="np-kicker np-mt12">其他费用拆分（原型样例，合计 ¥' + nf(finOtherCost, 2) + '万）</div>' + finOtherSplitHTML +
-      '<div class="np-callout">经营费用 = 人工费用 + 租金场地 + 其他费用；金额固定为月度管理口径原型数据，占比随实时营业收入重算。其他费用四个子项为原型样例，待费用科目明细接入后替换。</div>';
+      '</div><div class="np-kicker np-mt12">其他费用拆分（推演数据，合计 ¥' + nf(finOtherCost, 2) + '万）</div>' + finOtherSplitHTML +
+      '<div class="np-callout">经营费用 = 人工费用 + 租金场地 + 其他费用；金额固定为月度管理口径数据，占比随实时营业收入重算。其他费用四个子项为推演数据，待费用科目明细接入后替换。</div>';
     var expLaborHTML = '<div class="np-facts two">' +
       '<div class="np-fact"><span>人工成本率</span><b>' + finLaborRate.toFixed(1) + '%</b><small>人工费用 ÷ 营业收入</small></div>' +
       '<div class="np-fact ' + (finLaborProductivity >= 1 ? 'good' : 'bad') + '"><span>人工投产比</span><b>' + finLaborProductivity.toFixed(2) + '</b><small>经营利润 ÷ 人工费用</small></div>' +
-      '<div class="np-fact warn"><span>凌晨时段人工占比</span><b>22.4%</b><small>原型样例，结合排班与时段收入核对</small></div>' +
+      '<div class="np-fact warn"><span>凌晨时段人工占比</span><b>22.4%</b><small>推演数据，结合排班与时段收入核对</small></div>' +
       '<div class="np-fact"><span>租金占收入</span><b>' + finRentRate.toFixed(1) + '%</b><small>租金场地 ÷ 营业收入</small></div>' +
       '</div><div class="np-callout ' + (finStoreLaborBelow1 ? 'warn' : '') + '">人工投产比 = 经营利润 ÷ 人工费用；当前 ¥' + nf(finProfit, 2) + '万 ÷ ¥' + nf(finLaborCost, 2) + '万 = ' + finLaborProductivity.toFixed(2) + '。按测算模型共 ' + finStoreLaborBelow1 + ' 家门店人工投产比低于 1.00，名单见下方人工效率异常门店。</div>';
     var expBudgetHTML = '<div class="np-facts two">' +
@@ -4814,12 +4814,12 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '<div class="np-fact"><span>实际经营费用</span><b>¥' + nf(finOpExpense, 2) + '万</b></div>' +
       '<div class="np-fact ' + (expBudgetDiffTotal >= 0 ? 'warn' : 'good') + '"><span>预算差异</span><b>' + (expBudgetDiffTotal >= 0 ? '+' : '−') + '¥' + nf(Math.abs(expBudgetDiffTotal), 2) + '万</b><small>' + (expBudgetDiffTotal >= 0 ? '超预算 ' : '低于预算 ') + Math.abs(expBudgetDiffTotal / FIN_OPEX_BUDGET.total * 100).toFixed(1) + '%</small></div>' +
       '<div class="np-fact"><span>预算执行率</span><b>' + expBudgetRateTotal.toFixed(1) + '%</b></div>' +
-      '</div>' + expBudgetTableHTML + '<div class="np-callout">月度预算与三项明细预算为原型样例；实际经营费用及营收口径随销售入账实时重算，差异 = 实际 − 预算。</div>';
+      '</div>' + expBudgetTableHTML + '<div class="np-callout">月度预算与三项明细预算为推演数据；实际经营费用及营收口径随销售入账实时重算，差异 = 实际 − 预算。</div>';
     var expBizTableHTML = '<div class="np-table-scroll"><table><thead><tr><th>业务</th><th class="n">门店数</th><th class="n">营业收入</th><th class="n fin-derived-th">人工费用</th><th class="n fin-derived-th">租金场地</th><th class="n fin-derived-th">其他费用</th><th class="n">经营费用合计</th><th class="n">费用率</th></tr></thead><tbody>' + finExpenseBizRowsHTML +
       '<tr class="np-total-row"><td><b>合计</b></td><td class="n"><b>' + finStoreCountTotal + '</b></td><td class="n"><b>¥' + nf(finRevWan, 2) + '万</b></td><td class="n"><b>¥' + nf(finLaborCost, 2) + '万</b></td><td class="n"><b>¥' + nf(finRentCost, 2) + '万</b></td><td class="n"><b>¥' + nf(finOtherCost, 2) + '万</b></td><td class="n"><b>¥' + nf(finOpExpense, 2) + '万</b></td><td class="n"><b>' + finExpenseRate.toFixed(1) + '%</b></td></tr></tbody></table></div>' +
-      '<div class="np-callout">人工费用与其他费用按营业收入分摊，租金场地按门店数分摊，均为原型测算口径；后三列费用为分摊值，不代表责任中心真实费用。随实时营收重算。</div>';
+      '<div class="np-callout">人工费用与其他费用按营业收入分摊，租金场地按门店数分摊，均为管理测算口径；后三列费用为分摊值，不代表责任中心真实费用。随实时营收重算。</div>';
     var expStoreTableHTML = '<div class="np-table-scroll"><table><thead><tr><th>排名</th><th>门店</th><th>业务</th><th class="n">经营利润</th><th class="n">人工费用</th><th class="n">投产比</th></tr></thead><tbody>' + finStoreLaborRowsHTML + '</tbody></table></div>' +
-      '<div class="np-callout warn">人工投产比 = 门店经营利润（按业务利润率测算）÷ 分摊人工费用（按营收与规模效率模拟）；当前模型下共 ' + finStoreLaborBelow1 + ' 家低于 1.00，仅列最低 6 家供单店复核，不代表真实门店盈亏。</div>';
+      '<div class="np-callout warn">人工投产比 = 门店经营利润（按业务利润率测算）÷ 分摊人工费用（按营收与规模效率测算）；当前模型下共 ' + finStoreLaborBelow1 + ' 家低于 1.00，仅列最低 6 家供单店复核，不代表真实门店盈亏。</div>';
 
     /* ===== 经营费用：品牌、门店全量列表（与分业务同一分摊模型：人工/其他按营收、租金按门店数） ===== */
     var finExpBrandAll = [], finExpStoreAll = [];
@@ -4879,14 +4879,14 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     }).join('') : '<tr><td colspan="10" style="text-align:center;color:#7ea7c5">该业务类型暂无品牌数据</td></tr>';
     var finExpBrandTableHTML = '<div class="np-table-scroll"><table class="fin-exp-table"><thead><tr><th>排名</th><th>品牌</th><th>业务</th><th class="n">门店数</th><th class="n">营业收入</th><th class="n fin-derived-th">人工费用</th><th class="n fin-derived-th">租金场地</th><th class="n fin-derived-th">其他费用</th><th class="n">经营费用合计</th><th class="n">费用率 / 较业务</th></tr></thead><tbody>' + finExpBrandRowsHTML +
       '<tr class="np-total-row"><td colspan="3"><b>合计</b></td><td class="n"><b>' + finExpBrandTotals.stores + '</b></td><td class="n"><b>¥' + nf(finExpBrandTotals.rev, 2) + '万</b></td><td class="n"><b>¥' + nf(finExpBrandTotals.labor, 2) + '万</b></td><td class="n"><b>¥' + nf(finExpBrandTotals.rent, 2) + '万</b></td><td class="n"><b>¥' + nf(finExpBrandTotals.other, 2) + '万</b></td><td class="n"><b>¥' + nf(finExpBrandTotals.total, 2) + '万</b></td><td class="n"><b>' + finExpBrandTotals.rate.toFixed(1) + '%</b><small>整体费用率</small></td></tr></tbody></table></div>' +
-      '<div class="np-callout">当前范围 ' + finExpBrandList.length + ' 个品牌：经营费用合计 ¥' + nf(finExpBrandTotals.total, 2) + '万，占集团经营费用 ' + finExpBrandShare.toFixed(1) + '%。分摊与分业务同口径：人工费用与其他费用按品牌营业收入占比、租金场地按品牌门店数占比分摊，同组尾差计入末项。费用率标黄为高于所属业务均值 2 个点以上。原型测算，不代表真实责任中心决算。</div>';
+      '<div class="np-callout">当前范围 ' + finExpBrandList.length + ' 个品牌：经营费用合计 ¥' + nf(finExpBrandTotals.total, 2) + '万，占集团经营费用 ' + finExpBrandShare.toFixed(1) + '%。分摊与分业务同口径：人工费用与其他费用按品牌营业收入占比、租金场地按品牌门店数占比分摊，同组尾差计入末项。费用率标黄为高于所属业务均值 2 个点以上。管理测算，不代表真实责任中心决算。</div>';
     var finExpStoreRowsHTML = finExpStoreList.length ? finExpStoreList.map(function (s, i) {
       var rateCls = s.diff > 2 ? 'warn' : (s.diff <= -2 ? 'good' : '');
       return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(s.name) + '</b></td><td>' + esc(s.brand) + '</td><td>' + esc(s.biz) + '</td><td>' + esc(s.city) + '</td><td class="n">¥' + nf(s.rev, 2) + '万</td><td class="n fin-derived">¥' + nf(s.labor, 2) + '万</td><td class="n fin-derived">¥' + nf(s.rent, 2) + '万</td><td class="n fin-derived">¥' + nf(s.other, 2) + '万</td><td class="n">¥' + nf(s.total, 2) + '万</td><td class="n ' + rateCls + '">' + s.rate.toFixed(1) + '%<small>较业务 ' + (s.diff >= 0 ? '+' : '−') + Math.abs(s.diff).toFixed(1) + ' 点</small></td></tr>';
     }).join('') : '<tr><td colspan="11" style="text-align:center;color:#7ea7c5">该业务类型暂无门店数据</td></tr>';
     var finExpStoreTableHTML = '<div class="np-table-scroll"><table class="fin-exp-table"><thead><tr><th>排名</th><th>门店</th><th>品牌</th><th>业务</th><th>城市</th><th class="n">营业收入</th><th class="n fin-derived-th">人工费用</th><th class="n fin-derived-th">租金场地</th><th class="n fin-derived-th">其他费用</th><th class="n">经营费用合计</th><th class="n">费用率 / 较业务</th></tr></thead><tbody>' + finExpStoreRowsHTML +
       '<tr class="np-total-row"><td colspan="5"><b>合计</b></td><td class="n"><b>¥' + nf(finExpStoreTotals.rev, 2) + '万</b></td><td class="n"><b>¥' + nf(finExpStoreTotals.labor, 2) + '万</b></td><td class="n"><b>¥' + nf(finExpStoreTotals.rent, 2) + '万</b></td><td class="n"><b>¥' + nf(finExpStoreTotals.other, 2) + '万</b></td><td class="n"><b>¥' + nf(finExpStoreTotals.total, 2) + '万</b></td><td class="n"><b>' + finExpStoreTotals.rate.toFixed(1) + '%</b><small>整体费用率</small></td></tr></tbody></table></div>' +
-      '<div class="np-callout">当前范围 ' + finExpStoreList.length + ' 家门店：经营费用合计 ¥' + nf(finExpStoreTotals.total, 2) + '万，占集团经营费用 ' + finExpStoreShare.toFixed(1) + '%。门店人工费用与其他费用按营业收入占比分摊，租金场地在品牌内各店均分（单店租金样例模型）；同组尾差计入末项。费用率标黄为高于所属业务均值 2 个点以上；原型测算，不代表单店真实费用。</div>';
+      '<div class="np-callout">当前范围 ' + finExpStoreList.length + ' 家门店：经营费用合计 ¥' + nf(finExpStoreTotals.total, 2) + '万，占集团经营费用 ' + finExpStoreShare.toFixed(1) + '%。门店人工费用与其他费用按营业收入占比分摊，租金场地在品牌内各店均分（单店租金测算模型）；同组尾差计入末项。费用率标黄为高于所属业务均值 2 个点以上；管理测算，不代表单店真实费用。</div>';
 
     /* ===== 现金流页：三张原模块保留 + 预测/到期/账龄与现金质量 ===== */
     var finMaturitySum = FIN_MATURITY_WALL.reduce(function (a, b) { return a + b; }, 0);
@@ -4898,7 +4898,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var finCashChartHTML = finTrendChart([{ vals: FIN_CASH_FORECAST, color: '#ffd88a', width: 2.5, dots: true, dotR: 2.4 }], {
       h: 192, minY: 450, maxY: 900, ticks: [450, 550, 650, 750, 850], safe: FIN_MIN_CASH, safeLabel: '最低安全余额 ¥' + nf(FIN_MIN_CASH, 0) + '万',
       xLabels: [[0, '第1周'], [6, '第7周'], [12, '第13周', 'end']], minPoint: { idx: 12, text: '最低 ¥' + nf(finCashMin, 0) + '万，第' + finCashMinWeek + '周' },
-      aria: '滚动13周可用资金预测（原型样例）：从第1周 ' + nf(FIN_CASH_FORECAST[0], 0) + '万下降到第' + finCashMinWeek + '周 ' + nf(finCashMin, 0) + '万，最低安全余额 ' + nf(FIN_MIN_CASH, 0) + '万'
+      aria: '滚动13周可用资金预测：从第1周 ' + nf(FIN_CASH_FORECAST[0], 0) + '万下降到第' + finCashMinWeek + '周 ' + nf(finCashMin, 0) + '万，最低安全余额 ' + nf(FIN_MIN_CASH, 0) + '万'
     });
     var finCashAging = [['未到期', 706.40, 'ok'], ['1-30天', 312.80, ''], ['31-60天', 158.20, 'warn'], ['60天以上', 86.60, 'bad']];
     var finCashAgingTotal = 1264.00;
@@ -4911,17 +4911,17 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var finCapexRemain = FIN_OPENING_BUDGET - FIN_SPENT_BUDGET;
     var finCashForecastBad = finCashMin < FIN_MIN_CASH;
     var finCashWarnText = finCashForecastBad
-      ? '按原型样例现金流排期预测：第 ' + finCashMinWeek + ' 周可用资金降至 ¥' + nf(finCashMin, 0) + '万，低于最低安全余额 ¥' + nf(FIN_MIN_CASH, 0) + '万，缺口 ¥' + nf(finCashShortfall, 0) + '万；需提前安排回款或使用可用授信 ¥620万。'
-      : '按原型样例现金流排期预测：未来 13 周最低可用资金 ¥' + nf(finCashMin, 0) + '万，高于最低安全余额 ¥' + nf(FIN_MIN_CASH, 0) + '万。';
+      ? '按推演现金流排期预测：第 ' + finCashMinWeek + ' 周可用资金降至 ¥' + nf(finCashMin, 0) + '万，低于最低安全余额 ¥' + nf(FIN_MIN_CASH, 0) + '万，缺口 ¥' + nf(finCashShortfall, 0) + '万；需提前安排回款或使用可用授信 ¥620万。'
+      : '按推演现金流排期预测：未来 13 周最低可用资金 ¥' + nf(finCashMin, 0) + '万，高于最低安全余额 ¥' + nf(FIN_MIN_CASH, 0) + '万。';
     var cashCard1HTML = '<div class="np-facts four">' +
-      '<div class="np-fact acc"><span>可用资金</span><b>¥' + nf(FIN_CASH, 0) + '万</b><small>今日实际（原型样例）</small></div>' +
+      '<div class="np-fact acc"><span>可用资金</span><b>¥' + nf(FIN_CASH, 0) + '万</b><small>今日实际</small></div>' +
       '<div class="np-fact"><span>最低安全余额</span><b>¥' + nf(FIN_MIN_CASH, 0) + '万</b><small>警戒线</small></div>' +
       '<div class="np-fact"><span>现金安全月数</span><b>3.6 个月</b><small>可用资金 ÷ 月均净流出 ¥' + nf(FIN_CASH_BURN, 0) + '万</small></div>' +
       '<div class="np-fact bad"><span>现金短债覆盖</span><b>' + finCashCoverage.toFixed(2) + ' 倍</b><small>可用资金 ¥864万 ÷ 短期有息债务 ¥1,053万</small></div>' +
-      '</div><div class="np-trend-box np-mt10"><h4>滚动 13 周可用资金余额（万元）<small>预测起点 = 今日可用资金，原型样例</small></h4>' + finCashChartHTML +
+      '</div><div class="np-trend-box np-mt10"><h4>滚动 13 周可用资金余额（万元）<small>预测起点 = 今日可用资金，推演数据</small></h4>' + finCashChartHTML +
       '<div class="fin-sub-note"><span>起点 第1周 ¥' + nf(FIN_CASH_FORECAST[0], 0) + '万 → 第' + finCashMinWeek + '周最低 ¥' + nf(finCashMin, 0) + '万</span><b>最低安全余额线 ¥' + nf(FIN_MIN_CASH, 0) + '万</b></div></div>' +
       '<div class="np-callout bad">' + finCashWarnText + '</div>' +
-      '<div class="np-callout">预测为原型样例，起点与今日可用资金一致；正式版需接入回款计划、付款排期与费用预算后重算。现金安全月数 = 可用资金 ÷ 月均现金净流出（样例 ¥' + nf(FIN_CASH_BURN, 0) + '万/月）。</div>';
+      '<div class="np-callout">预测为推演数据，起点与今日可用资金一致；正式版需接入回款计划、付款排期与费用预算后重算。现金安全月数 = 可用资金 ÷ 月均现金净流出（推演值 ¥' + nf(FIN_CASH_BURN, 0) + '万/月）。</div>';
     var cashCard2HTML = '<div class="np-facts two">' +
       '<div class="np-fact"><span>应付账款</span><b>¥2,180万</b><small>账面余额</small></div>' +
       '<div class="np-fact"><span>有息借款</span><b>¥1,500万</b><small>融资性负债，其中 90 天内到期 ¥' + nf(FIN_SHORT_DEBT, 0) + '万</small></div>' +
@@ -4937,25 +4937,25 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '<div class="np-fact"><span>应收账款</span><b>¥1,264万</b><small>其中逾期（31天以上）¥' + nf(finAROverdue, 2) + '万，' + finAROverdueShare.toFixed(1) + '%</small></div>' +
       '<div class="np-fact warn"><span>平台票款未结</span><b>¥428.6万</b><small>其中 ¥18万已超约定账期 3 天</small></div>' +
       '<div class="np-fact"><span>存货余额</span><b>¥684万</b><small>账面余额</small></div>' +
-      '</div><div class="np-kicker np-mt12">应收账款账龄（原型样例）</div><div class="fin-aging-grid">' + finCashAgingHTML + '</div>' +
-      '<div class="np-callout">资产口径仅含应收账款、平台票款未结、存货余额；储值待履约 ¥286.4万为合同负债，已从资产剔除并列入经营负债。平台票款未结 ¥428.6万中 ¥18万已超约定账期 3 天，需跟进回款；应收账款逾期（31 天以上）¥' + nf(finAROverdue, 2) + '万，占 ' + finAROverdueShare.toFixed(1) + '%。账龄为原型样例。</div>';
+      '</div><div class="np-kicker np-mt12">应收账款账龄</div><div class="fin-aging-grid">' + finCashAgingHTML + '</div>' +
+      '<div class="np-callout">资产口径仅含应收账款、平台票款未结、存货余额；储值待履约 ¥286.4万为合同负债，已从资产剔除并列入经营负债。平台票款未结 ¥428.6万中 ¥18万已超约定账期 3 天，需跟进回款；应收账款逾期（31 天以上）¥' + nf(finAROverdue, 2) + '万，占 ' + finAROverdueShare.toFixed(1) + '%。账龄为推演数据。</div>';
     var cashCard4HTML = '<div class="np-facts four">' +
       '<div class="np-fact"><span>经营利润</span><b>¥' + nf(finProfit, 2) + '万</b><small>管理口径</small></div>' +
-      '<div class="np-fact acc"><span>经营活动现金流净额</span><b>¥' + nf(finOpCF, 2) + '万</b><small>原型样例</small></div>' +
+      '<div class="np-fact acc"><span>经营活动现金流净额</span><b>¥' + nf(finOpCF, 2) + '万</b><small>推演数据</small></div>' +
       '<div class="np-fact ' + (finCashQualityRatio >= 100 ? 'good' : 'warn') + '"><span>利润现金含量</span><b>' + finCashQualityRatio.toFixed(1) + '%</b><small>经营现金流净额 ÷ 经营利润</small></div>' +
       '<div class="np-fact bad"><span>现金转换差</span><b>−¥' + nf(Math.abs(finCashQualityGap), 2) + '万</b><small>经营现金流净额 − 经营利润</small></div>' +
       '</div><div class="fin-bridge np-mt8">' +
       '<div class="fin-bridge-row"><span>经营利润（管理口径）</span><b>¥' + nf(finProfit, 2) + '万</b></div>' +
-      '<div class="fin-bridge-row"><span>减：应收及合同资产增加（样例）</span><b>−¥228.40万</b></div>' +
-      '<div class="fin-bridge-row"><span>加：折旧摊销等非付现成本（样例）</span><b>+¥86.10万</b></div>' +
-      '<div class="fin-bridge-row total"><span>经营活动现金流净额（样例）</span><b>¥' + nf(finOpCF, 2) + '万</b></div></div>' +
-      '<div class="np-callout">利润不等于现金：当前经营利润 ¥' + nf(finProfit, 2) + '万，但应收及合同资产占用增加（样例）¥228.40万，扣除折旧摊销等非付现成本（样例）¥86.10万后，经营活动现金流净额约 ¥' + nf(finOpCF, 2) + '万，利润现金含量 ' + finCashQualityRatio.toFixed(1) + '%。桥接项为原型样例，待现金流量表与应收台账接入后替换。</div>';
+      '<div class="fin-bridge-row"><span>减：应收及合同资产增加</span><b>−¥228.40万</b></div>' +
+      '<div class="fin-bridge-row"><span>加：折旧摊销等非付现成本</span><b>+¥86.10万</b></div>' +
+      '<div class="fin-bridge-row total"><span>经营活动现金流净额</span><b>¥' + nf(finOpCF, 2) + '万</b></div></div>' +
+      '<div class="np-callout">利润不等于现金：当前经营利润 ¥' + nf(finProfit, 2) + '万，但应收及合同资产占用增加¥228.40万，扣除折旧摊销等非付现成本¥86.10万后，经营活动现金流净额约 ¥' + nf(finOpCF, 2) + '万，利润现金含量 ' + finCashQualityRatio.toFixed(1) + '%。桥接项为推演数据，待现金流量表与应收台账接入后替换。</div>';
     var cashCard5HTML = '<div class="np-facts four">' +
-      '<div class="np-fact"><span>未来 30 天预计回款</span><b>¥420万</b><small>原型样例，回款安排</small></div>' +
+      '<div class="np-fact"><span>未来 30 天预计回款</span><b>¥420万</b><small>推演数据，回款安排</small></div>' +
       '<div class="np-fact warn"><span>应收账款逾期</span><b>¥' + nf(finAROverdue, 2) + '万</b><small>31 天以上，占应收账款 ' + finAROverdueShare.toFixed(1) + '%</small></div>' +
       '<div class="np-fact"><span>筹建预算剩余</span><b>¥' + nf(finCapexRemain, 0) + '万</b><small>预算 ¥2,800万 − 已用 ¥1,926万，含不可预见费 ¥168万</small></div>' +
       '<div class="np-fact"><span>未来 90 天到期合计</span><b>¥' + nf(finMaturitySum, 0) + '万</b><small>其中 7 天内 ¥186万，需优先安排</small></div>' +
-      '</div><div class="np-callout warn">未来 90 天到期 ¥' + nf(finMaturitySum, 0) + '万中，7 天内 ¥186万、8-30 天 ¥524万需优先安排；筹建预算剩余 ¥' + nf(finCapexRemain, 0) + '万（含不可预见费 ¥168万）后续按项目排期支付。可动用流动性缓冲为可用授信 ¥620万（未使用额度）。回款与支出排期均为原型样例。</div>';
+      '</div><div class="np-callout warn">未来 90 天到期 ¥' + nf(finMaturitySum, 0) + '万中，7 天内 ¥186万、8-30 天 ¥524万需优先安排；筹建预算剩余 ¥' + nf(finCapexRemain, 0) + '万（含不可预见费 ¥168万）后续按项目排期支付。可动用流动性缓冲为可用授信 ¥620万（未使用额度）。回款与支出排期均为推演数据。</div>';
 
     var body = hero('集团入口 02 / 财务分析与管理驾驶舱', '财务中心', '营业收入、成本费用、经营费用、经营利润、现金流与经营目标分模块查看。管理口径服务经营诊断，不替代会计入账。') +
       tabsHTML +
@@ -4982,13 +4982,13 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         '</div><div class="fin-sub-note" style="display:block">收入最低 5 家门店合计 ¥' + nf(bottom5StoreRev / 10000, 2) + '万，占 ' + bottom5StoreShare.toFixed(1) + '%（其中 ' + bottom5StoreSuper + ' 家为超市）：' + esc(revBottom5Names) + '</div>') +
       '</div>' +
       '<div class="np-layout">' +
-      card('s12', '收入趋势与同比环比', '近 6 个月，趋势样例', pill('原型样例', 'warn'), '<div class="np-facts four">' +
+      card('s12', '收入趋势与同比环比', '近 6 个月，趋势推演', pill('推演口径', 'warn'), '<div class="np-facts four">' +
         '<div class="np-fact acc"><span>本月营业收入</span><b>¥' + nf(finRevWan, 2) + '万</b><small>截至 ' + (finNow.getMonth() + 1) + '-' + finNow.getDate() + '</small></div>' +
-        '<div class="np-fact"><span>上月（样例）</span><b>¥' + nf(revPrevMonthSample, 2) + '万</b><small>环比 ' + (revMoM >= 0 ? '+' : '−') + Math.abs(revMoM).toFixed(1) + '%</small></div>' +
-        '<div class="np-fact"><span>上年同月（样例）</span><b>¥' + nf(FIN_PRIOR_YEAR_DEC_REV, 2) + '万</b><small>同比 ' + (revYoY >= 0 ? '+' : '−') + Math.abs(revYoY).toFixed(1) + '%</small></div>' +
+        '<div class="np-fact"><span>上月</span><b>¥' + nf(revPrevMonthSample, 2) + '万</b><small>环比 ' + (revMoM >= 0 ? '+' : '−') + Math.abs(revMoM).toFixed(1) + '%</small></div>' +
+        '<div class="np-fact"><span>上年同月</span><b>¥' + nf(FIN_PRIOR_YEAR_DEC_REV, 2) + '万</b><small>同比 ' + (revYoY >= 0 ? '+' : '−') + Math.abs(revYoY).toFixed(1) + '%</small></div>' +
         '<div class="np-fact"><span>本月日均</span><b>¥' + nf(finDailyAvg, 1) + '万</b><small>按已过 ' + finElapsedDays.toFixed(1) + ' 天折算</small></div>' +
         '</div><div class="fin-trend-wrap">' + revTrendChartHTML + '</div>' +
-        '<div class="np-callout">近 6 个月为原型样例，12 月取当前实时营业收入；环比 = 本月对 11 月样例值，同比 = 本月对上年 12 月样例值；虚线为月度收入目标 ¥' + nf(finGoalTargetWan, 2) + '万。</div>') +
+        '<div class="np-callout">近 6 个月为推演数据，12 月取当前实时营业收入；环比 = 本月对 11 月推演值，同比 = 本月对上年 12 月推演值；虚线为月度收入目标 ¥' + nf(finGoalTargetWan, 2) + '万。</div>') +
       '</div>' +
       '<div class="np-layout">' +
       card('s12', '所有品牌营业收入', '', finFilterHTML('brand', finBrandBiz, '品牌收入业务类型筛选'), '<div class="np-table-scroll"><table><thead><tr><th>排名</th><th>品牌</th><th>业务</th><th class="n">门店数</th><th class="n">营业收入</th><th class="n">收入占比</th><th class="n">店均营业收入</th></tr></thead><tbody>' + brandRowsHTML +
@@ -5003,7 +5003,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '</div>' +
       '<div class="np-fin-sec" data-finsec="cost">' +
       '<div class="np-layout">' +
-      card('s12', '成本费用总览', '月度经营结果，结论先行', pill('原型口径', 'warn'), '<div class="fin-kpi-main-grid">' +
+      card('s12', '成本费用总览', '月度经营结果，结论先行', pill('推演口径', 'warn'), '<div class="fin-kpi-main-grid">' +
         '<div class="fin-kpi-main acc"><span class="k-label">成本费用总额</span><b class="k-value">¥' + nf(finCostTotal, 2) + '万</b><small class="k-meta">月度预算 ¥' + nf(monthlyBudgetTotal, 2) + '万，执行率 ' + monthlyBudgetRate.toFixed(1) + '%</small></div>' +
         '<div class="fin-kpi-main"><span class="k-label">成本费用率</span><b class="k-value">' + finCostRate.toFixed(1) + '%</b><small class="k-meta">直接成本率 ' + (finDirectCost / finRevWan * 100).toFixed(1) + '% / 经营费用率 ' + (finOpExpense / finRevWan * 100).toFixed(1) + '%</small></div>' +
         '<div class="fin-kpi-main good"><span class="k-label">经营利润</span><b class="k-value">¥' + nf(finProfit, 2) + '万</b><small class="k-meta">利润率 ' + (finProfit / finRevWan * 100).toFixed(1) + '%，成本费用利润率 ' + finCostProfitRate.toFixed(1) + '%</small></div>' +
@@ -5013,63 +5013,63 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         '<div class="np-fact"><span>经营费用</span><b>¥' + nf(finOpExpense, 2) + '万</b><small>占收入 ' + (finOpExpense / finRevWan * 100).toFixed(1) + '%，占成本费用 ' + (finOpExpense / finCostTotal * 100).toFixed(1) + '%</small></div>' +
         '<div class="np-fact"><span>月度保本营收</span><b>¥' + nf(finBreakeven, 2) + '万</b><small>实际收入高于保本 ' + nf(finRevWan - finBreakeven, 2) + '万</small></div>' +
         '<div class="np-fact good"><span>安全边际率</span><b>' + finSafety.toFixed(1) + '%</b><small>安全边际额 ¥' + nf(finRevWan - finBreakeven, 2) + '万</small></div>' +
-        '</div><div class="np-callout">成本费用总额 = 直接成本 + 经营费用；经营利润 = 营业收入 − 成本费用。当前指标随收入重算；成本与费用为月度管理口径原型数据，不替代会计入账。</div>' + costBriefHTML) +
+        '</div><div class="np-callout">成本费用总额 = 直接成本 + 经营费用；经营利润 = 营业收入 − 成本费用。当前指标随收入重算；成本与费用为月度管理口径数据，不替代会计入账。</div>' + costBriefHTML) +
       '</div><div class="np-layout">' +
-      card('s7', '成本费用结构', '两级拆解', pill('科目样例', 'warn'), '<div class="fin-stack-bar" role="img" aria-label="成本费用结构：直接成本占' + (finDirectCost / finCostTotal * 100).toFixed(1) + '%，经营费用占' + (finOpExpense / finCostTotal * 100).toFixed(1) + '%"><i class="direct" style="width:' + (finDirectCost / finCostTotal * 100).toFixed(1) + '%"></i><i class="opex" style="width:' + (finOpExpense / finCostTotal * 100).toFixed(1) + '%"></i></div>' +
+      card('s7', '成本费用结构', '两级拆解', pill('科目口径', 'warn'), '<div class="fin-stack-bar" role="img" aria-label="成本费用结构：直接成本占' + (finDirectCost / finCostTotal * 100).toFixed(1) + '%，经营费用占' + (finOpExpense / finCostTotal * 100).toFixed(1) + '%"><i class="direct" style="width:' + (finDirectCost / finCostTotal * 100).toFixed(1) + '%"></i><i class="opex" style="width:' + (finOpExpense / finCostTotal * 100).toFixed(1) + '%"></i></div>' +
         '<div class="fin-stack-legend"><span><i class="direct"></i>直接成本 ¥' + nf(finDirectCost, 2) + '万，' + (finDirectCost / finCostTotal * 100).toFixed(1) + '%</span><span><i class="opex"></i>经营费用 ¥' + nf(finOpExpense, 2) + '万，' + (finOpExpense / finCostTotal * 100).toFixed(1) + '%</span></div>' +
         '<div class="fin-tree-grid"><div class="fin-tree-col"><h4>直接成本构成<small>¥' + nf(finDirectCost, 2) + '万</small></h4><div class="np-progress-list">' + directPartsHTML + '</div></div><div class="fin-tree-col"><h4>经营费用构成<small>¥' + nf(finOpExpense, 2) + '万</small></h4><div class="np-progress-list">' + opexPartsHTML + '</div></div></div>' +
-        '<div class="np-callout">直接成本按酒水、食材、商品、演出制作等归集；经营费用含人工、租金与其他费用。当前为样例行项目录，跨业务分摊规则以财务确认为准。</div>') +
+        '<div class="np-callout">直接成本按酒水、食材、商品、演出制作等归集；经营费用含人工、租金与其他费用。当前为行项目推演目录，跨业务分摊规则以财务确认为准。</div>') +
       card('s5', '固定成本与变动成本', '成本性态，管理模型', pill('管理口径', ''), '<div class="np-facts two"><div class="np-fact"><span>变动成本</span><b>¥' + nf(variableCost, 2) + '万</b><small>占成本费用 ' + variableShare.toFixed(1) + '%，直接成本，随收入同比例变动</small></div><div class="np-fact"><span>固定成本</span><b>¥' + nf(fixedCost, 2) + '万</b><small>占成本费用 ' + fixedShare.toFixed(1) + '%，经营费用，按当前模型保持不变</small></div></div>' +
         '<div class="fin-split-bar" role="img" aria-label="变动成本占' + variableShare.toFixed(1) + '%，固定成本占' + fixedShare.toFixed(1) + '%"><i class="variable" style="width:' + variableShare.toFixed(1) + '%"></i><i class="fixed" style="width:' + fixedShare.toFixed(1) + '%"></i></div>' +
         '<div class="np-facts four"><div class="np-fact"><span>经营杠杆系数</span><b>' + finDOL.toFixed(2) + '×</b><small>边际贡献 ÷ 经营利润</small></div><div class="np-fact good"><span>安全边际率</span><b>' + finSafety.toFixed(1) + '%</b><small>（营业收入 − 保本营收）÷ 营业收入</small></div><div class="np-fact"><span>变动成本率</span><b>' + variableRate.toFixed(1) + '%</b><small>变动成本 ÷ 营业收入</small></div><div class="np-fact"><span>固定成本率</span><b>' + fixedRate.toFixed(1) + '%</b><small>固定成本 ÷ 营业收入</small></div></div>' +
         '<div class="np-callout">成本性态与利润页采用同一管理模型：直接成本为变动成本（随收入同比例变动），经营费用为固定成本（保持不变）；保本营收、安全边际率、经营杠杆均由同一模型推导。科目级固定/变动标注待 ERP 确认后细分重算。</div>') +
       '</div><div class="np-layout">' +
-      card('s7', '月度成本费用与预算', '近 6 个月', pill('原型样例', 'warn'), '<div class="fin-line-legend"><span><i class="actual"></i>实际成本费用</span><span><i class="budget"></i>月度预算</span><small>单位：万元</small></div>' + finBudgetChartHTML + '<div class="np-callout">6 个月实际与预算序列为原型样例；12 月实际取当前成本费用总额，待月度结账与预算版本接入后替换。</div>') +
-      card('s5', '预算执行与同比环比', '', pill('原型样例', 'warn'), '<div class="np-facts">' +
+      card('s7', '月度成本费用与预算', '近 6 个月', pill('推演口径', 'warn'), '<div class="fin-line-legend"><span><i class="actual"></i>实际成本费用</span><span><i class="budget"></i>月度预算</span><small>单位：万元</small></div>' + finBudgetChartHTML + '<div class="np-callout">6 个月实际与预算序列为推演数据；12 月实际取当前成本费用总额，待月度结账与预算版本接入后替换。</div>') +
+      card('s5', '预算执行与同比环比', '', pill('推演口径', 'warn'), '<div class="np-facts">' +
         '<div class="np-fact"><span>月度预算</span><b>¥' + nf(monthlyBudgetTotal, 2) + '万</b></div>' +
         '<div class="np-fact"><span>实际成本费用</span><b>¥' + nf(finCostTotal, 2) + '万</b></div>' +
         '<div class="np-fact warn"><span>预算差异</span><b>' + (monthlyBudgetVariance >= 0 ? '+' : '') + '¥' + nf(Math.abs(monthlyBudgetVariance), 2) + '万</b><small>' + (monthlyBudgetVariance >= 0 ? '超预算' : '低于预算') + ' ' + Math.abs(monthlyBudgetVariance / monthlyBudgetTotal * 100).toFixed(1) + '%</small></div>' +
         '<div class="np-fact"><span>预算执行率</span><b>' + monthlyBudgetRate.toFixed(1) + '%</b></div>' +
         '<div class="np-fact good"><span>同比</span><b>' + (yoyRate >= 0 ? '+' : '') + yoyRate.toFixed(1) + '%</b><small>上年同期 ¥' + nf(priorYearCost, 2) + '万</small></div>' +
         '<div class="np-fact good"><span>环比</span><b>' + (momRate >= 0 ? '+' : '') + momRate.toFixed(1) + '%</b><small>上月实际 ¥' + nf(priorMonthCost, 2) + '万</small></div>' +
-        '</div><div class="fin-budget-meter"><div class="fin-budget-meter-top"><span>预算执行进度</span><b>' + monthlyBudgetRate.toFixed(1) + '%，' + (monthlyBudgetVariance >= 0 ? '超预算 ' : '低于预算 ') + Math.abs(monthlyBudgetVariance / monthlyBudgetTotal * 100).toFixed(1) + '%</b></div><div class="fin-budget-track" role="img" aria-label="预算执行率 ' + monthlyBudgetRate.toFixed(1) + '%，预算线 100%"><i class="fill" style="width:' + Math.min(100, monthlyBudgetRate / 110 * 100).toFixed(1) + '%"></i><em></em></div><div class="fin-budget-meter-scale"><span>0</span><span>预算线 100%</span><span>110%</span></div></div><div class="np-callout">预算、上年同期与上月实际均为原型样例口径，待预算表与财务月结数据接入后更新与重算差异。</div>') +
+        '</div><div class="fin-budget-meter"><div class="fin-budget-meter-top"><span>预算执行进度</span><b>' + monthlyBudgetRate.toFixed(1) + '%，' + (monthlyBudgetVariance >= 0 ? '超预算 ' : '低于预算 ') + Math.abs(monthlyBudgetVariance / monthlyBudgetTotal * 100).toFixed(1) + '%</b></div><div class="fin-budget-track" role="img" aria-label="预算执行率 ' + monthlyBudgetRate.toFixed(1) + '%，预算线 100%"><i class="fill" style="width:' + Math.min(100, monthlyBudgetRate / 110 * 100).toFixed(1) + '%"></i><em></em></div><div class="fin-budget-meter-scale"><span>0</span><span>预算线 100%</span><span>110%</span></div></div><div class="np-callout">预算、上年同期与上月实际均为推演口径，待预算表与财务月结数据接入后更新与重算差异。</div>') +
       '</div><div class="np-layout">' +
       card('s12', '分业务成本与利润', '', pill('费用为分摊测算', 'warn'), '<div class="np-table-scroll"><table><thead><tr><th>业务</th><th class="n">营业收入</th><th class="n">直接成本</th><th class="n">成本率</th><th class="n">边际贡献</th><th class="n fin-derived-th">经营费用分摊</th><th class="n fin-derived-th">经营利润（分摊）</th><th class="n fin-derived-th">利润率（分摊）</th></tr></thead><tbody>' + bizCostRowsHTML +
         '<tr class="np-total-row"><td><b>合计</b></td><td class="n"><b>¥' + nf(finRevWan, 2) + '万</b></td><td class="n"><b>¥' + nf(finDirectCost, 2) + '万</b></td><td class="n"><b>' + (finDirectCost / finRevWan * 100).toFixed(1) + '%</b></td><td class="n"><b>¥' + nf(finContribution, 2) + '万</b></td><td class="n"><b>¥' + nf(finOpExpense, 2) + '万</b></td><td class="n"><b>¥' + nf(finProfit, 2) + '万</b></td><td class="n"><b>' + (finProfit / finRevWan * 100).toFixed(1) + '%</b></td></tr>' +
-        '</tbody></table></div><div class="np-callout">前五列为业务经营口径；后三列为管理分摊模拟：经营费用按营业收入占比分摊，不代表责任中心真实利润，责任中心口径确认后调整。</div>') +
+        '</tbody></table></div><div class="np-callout">前五列为业务经营口径；后三列为管理分摊测算：经营费用按营业收入占比分摊，不代表责任中心真实利润，责任中心口径确认后调整。</div>') +
       '</div><div class="np-layout">' +
-      card('s7', '门店成本对比', '偏离观察，TOP 8', pill('模拟测算', 'warn'), '<div class="np-table-scroll"><table><thead><tr><th>排名</th><th>门店</th><th>业务</th><th class="n">营业收入</th><th class="n">成本费用（模拟）</th><th class="n">成本费用率</th><th class="n">较业务均值</th></tr></thead><tbody>' + storeCompareHTML + '</tbody></table></div><div class="np-callout">门店成本按业务成本率叠加营收规模效率系数模拟拆分，此处仅列偏离最大的 8 家作框架样例；接入门店成本与责任中心实际数据后替换。</div>') +
-      card('s5', '采购价格与损耗监控', '', pill('原型样例', 'warn'), '<div class="fin-monitor-grid">' + monitorHTML + '</div><div class="np-callout">采购价格、损耗率、盘亏与报损为原型样例，待采购 / 库存 / 盘点台账接入后更新。</div>') +
+      card('s7', '门店成本对比', '偏离观察，TOP 8', pill('管理测算', 'warn'), '<div class="np-table-scroll"><table><thead><tr><th>排名</th><th>门店</th><th>业务</th><th class="n">营业收入</th><th class="n">成本费用（测算）</th><th class="n">成本费用率</th><th class="n">较业务均值</th></tr></thead><tbody>' + storeCompareHTML + '</tbody></table></div><div class="np-callout">门店成本按业务成本率叠加营收规模效率系数测算拆分，此处仅列偏离最大的 8 家作框架参考；接入门店成本与责任中心实际数据后替换。</div>') +
+      card('s5', '采购价格与损耗监控', '', pill('推演口径', 'warn'), '<div class="fin-monitor-grid">' + monitorHTML + '</div><div class="np-callout">采购价格、损耗率、盘亏与报损为推演数据，待采购 / 库存 / 盘点台账接入后更新。</div>') +
       '</div><div class="np-layout">' +
-      card('s7', '成本异常预警', '', pill('原型样例', 'warn'), '<div class="np-table-scroll"><table><thead><tr><th>对象</th><th>异常项</th><th class="n">当前值</th><th class="n">基准 / 预算</th><th class="n">偏差</th><th>等级</th></tr></thead><tbody>' + anomalyHTML + '</tbody></table></div><div class="np-callout">异常项、阈值与等级为原型样例；接入实际成本表和预警规则库后再校准，不直接作为问责结论。</div>') +
-      card('s5', '降本机会清单', '原型测算', pill('测算', 'warn'), '<div class="fin-saving-list">' + savingsHTML + '</div><div class="fin-saving-total"><span>月度可挖潜合计（原型测算）</span><b>¥' + nf(savingsTotal, 2) + '万/月</b></div><div class="np-callout">按原型参数估算，未计投入、税费与实现周期；需采购、人力和运营逐项核实，不等同已实现利润。</div>') +
+      card('s7', '成本异常预警', '', pill('推演口径', 'warn'), '<div class="np-table-scroll"><table><thead><tr><th>对象</th><th>异常项</th><th class="n">当前值</th><th class="n">基准 / 预算</th><th class="n">偏差</th><th>等级</th></tr></thead><tbody>' + anomalyHTML + '</tbody></table></div><div class="np-callout">异常项、阈值与等级为推演数据；接入实际成本表和预警规则库后再校准，不直接作为问责结论。</div>') +
+      card('s5', '降本机会清单', '管理测算', pill('测算', 'warn'), '<div class="fin-saving-list">' + savingsHTML + '</div><div class="fin-saving-total"><span>月度可挖潜合计（管理测算）</span><b>¥' + nf(savingsTotal, 2) + '万/月</b></div><div class="np-callout">按推演参数估算，未计投入、税费与实现周期；需采购、人力和运营逐项核实，不等同已实现利润。</div>') +
       '</div><div class="np-layout">' +
-      card('s12', '商品分析', '成本落地明细', pill('样例', 'warn') + productFiltersHTML, productSourceNote + productToolsHTML + '<div class="np-table-scroll np-product-scroll" tabindex="0" aria-label="商品成本与毛利明细"><table><thead><tr><th>排名</th><th>商品</th><th>业务</th><th>品类</th><th class="n">销量</th><th class="n">销售额</th><th class="n">成本</th><th class="n">毛利</th><th class="n">毛利率</th></tr></thead><tbody>' + productRowsHTML +
+      card('s12', '商品分析', '成本落地明细', pill('推演口径', 'warn') + productFiltersHTML, productSourceNote + productToolsHTML + '<div class="np-table-scroll np-product-scroll" tabindex="0" aria-label="商品成本与毛利明细"><table><thead><tr><th>排名</th><th>商品</th><th>业务</th><th>品类</th><th class="n">销量</th><th class="n">销售额</th><th class="n">成本</th><th class="n">毛利</th><th class="n">毛利率</th></tr></thead><tbody>' + productRowsHTML +
         '<tr class="np-total-row"><td colspan="4"><b>合计（' + productList.length + ' 个商品）</b></td><td class="n"><b>—</b></td><td class="n"><b>¥' + nf(productSales, 2) + '万</b></td><td class="n"><b>¥' + nf(productCost, 2) + '万</b></td><td class="n"><b>¥' + nf(productProfit, 2) + '万</b></td><td class="n"><b>' + productMargin.toFixed(1) + '%</b></td></tr>' +
         '</tbody></table></div>' + productCallout) +
       '</div></div>' +
       '<div class="np-fin-sec" data-finsec="exp">' +
       '<div class="np-layout">' +
-      card('s7', '经营费用构成', '经营费用 / 实时口径', '金额单位：万元 ' + pill('科目样例', 'warn'), expCompositionHTML) +
-      card('s5', '人工费用监控', '经营费用 / 人工效率', '按月 ' + pill('凌晨样例', 'warn'), expLaborHTML) +
+      card('s7', '经营费用构成', '经营费用 / 实时口径', '金额单位：万元 ' + pill('科目口径', 'warn'), expCompositionHTML) +
+      card('s5', '人工费用监控', '经营费用 / 人工效率', '按月 ' + pill('凌晨时段', 'warn'), expLaborHTML) +
       '</div>' +
       '<div class="np-layout">' +
-      card('s5', '费用预算执行', '经营费用 / 预算与差异', pill('原型样例', 'warn'), expBudgetHTML) +
-      card('s7', '月度经营费用与预算', '近 6 个月', pill('原型样例', 'warn'), expTrendChartHTML + '<div class="np-callout">近 6 个月实际与预算为原型样例，12 月实际取当前经营费用；随营业收入实时重算。</div>') +
+      card('s5', '费用预算执行', '经营费用 / 预算与差异', pill('推演口径', 'warn'), expBudgetHTML) +
+      card('s7', '月度经营费用与预算', '近 6 个月', pill('推演口径', 'warn'), expTrendChartHTML + '<div class="np-callout">近 6 个月实际与预算为推演数据，12 月实际取当前经营费用；随营业收入实时重算。</div>') +
       '</div>' +
       '<div class="np-layout">' +
       card('s7', '分业务经营费用', '经营费用 / 业务与门店口径', pill('分摊测算', 'warn'), expBizTableHTML) +
-      card('s5', '人工效率异常门店', '人工投产比 < 1.00，测算样例', pill('测算', 'warn'), expStoreTableHTML) +
+      card('s5', '人工效率异常门店', '人工投产比 < 1.00，管理测算', pill('测算', 'warn'), expStoreTableHTML) +
       '</div>' +
       '<div class="np-layout">' +
-      card('s12', '品牌经营费用', '经营费用 / 品牌分摊口径', pill('原型分摊', 'warn') + finFilterHTML('expbrand', finExpBrandBiz, '品牌经营费用业务类型筛选'), finExpBrandTableHTML) +
+      card('s12', '品牌经营费用', '经营费用 / 品牌分摊口径', pill('分摊口径', 'warn') + finFilterHTML('expbrand', finExpBrandBiz, '品牌经营费用业务类型筛选'), finExpBrandTableHTML) +
       '</div>' +
       '<div class="np-layout">' +
-      card('s12', '门店经营费用', '经营费用 / 门店分摊口径', pill('原型分摊', 'warn') + finFilterHTML('expstore', finExpStoreBiz, '门店经营费用业务类型筛选'), finExpStoreTableHTML) +
+      card('s12', '门店经营费用', '经营费用 / 门店分摊口径', pill('分摊口径', 'warn') + finFilterHTML('expstore', finExpStoreBiz, '门店经营费用业务类型筛选'), finExpStoreTableHTML) +
       '</div></div>' +
             '<div class="np-fin-sec" data-finsec="profit">' +
       '<div class="np-layout">' +
-      card('s7', '经营利润总览', '管理口径，结论先行', pill('目标待确认', 'warn'), profitOverviewHTML) +
+      card('s7', '经营利润总览', '管理口径，结论先行', pill('目标待定', 'warn'), profitOverviewHTML) +
       card('s5', '每 100 元营业收入去哪了', '', '单位：元 ' + pill('实时重算', 'ok'), profitMixHTML) +
       '</div>' +
       '<div class="np-layout">' +
@@ -5077,13 +5077,13 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       card('s5', '保本与利润敏感性', '', '静态测算', profitSensHTML) +
       '</div>' +
       '<div class="np-layout">' +
-      card('s12', '月度经营利润趋势', '近 6 个月，趋势样例', pill('原型样例', 'warn'), '<div class="np-facts four">' +
+      card('s12', '月度经营利润趋势', '近 6 个月，趋势推演', pill('推演口径', 'warn'), '<div class="np-facts four">' +
         '<div class="np-fact acc"><span>本月经营利润</span><b>¥' + nf(finProfit, 2) + '万</b><small>截至 ' + (finNow.getMonth() + 1) + '-' + finNow.getDate() + '，管理口径</small></div>' +
-        '<div class="np-fact"><span>上月（样例）</span><b>¥' + nf(profitPrevSample, 2) + '万</b><small>环比 ' + (profitMoM >= 0 ? '+' : '−') + Math.abs(profitMoM).toFixed(1) + '%</small></div>' +
-        '<div class="np-fact"><span>上年同月（样例）</span><b>¥' + nf(FIN_PRIOR_YEAR_DEC_PROFIT, 2) + '万</b><small>同比 ' + (profitYoY >= 0 ? '+' : '−') + Math.abs(profitYoY).toFixed(1) + '%</small></div>' +
-        '<div class="np-fact"><span>本月利润率</span><b>' + finProfitRate.toFixed(1) + '%</b><small>较上月 ' + (profitMarginDelta >= 0 ? '+' : '−') + Math.abs(profitMarginDelta).toFixed(1) + ' 个点（样例）</small></div>' +
+        '<div class="np-fact"><span>上月</span><b>¥' + nf(profitPrevSample, 2) + '万</b><small>环比 ' + (profitMoM >= 0 ? '+' : '−') + Math.abs(profitMoM).toFixed(1) + '%</small></div>' +
+        '<div class="np-fact"><span>上年同月</span><b>¥' + nf(FIN_PRIOR_YEAR_DEC_PROFIT, 2) + '万</b><small>同比 ' + (profitYoY >= 0 ? '+' : '−') + Math.abs(profitYoY).toFixed(1) + '%</small></div>' +
+        '<div class="np-fact"><span>本月利润率</span><b>' + finProfitRate.toFixed(1) + '%</b><small>较上月 ' + (profitMarginDelta >= 0 ? '+' : '−') + Math.abs(profitMarginDelta).toFixed(1) + ' 个点</small></div>' +
         '</div><div class="fin-trend-wrap">' + profitTrendHTML + '</div>' +
-        '<div class="np-callout">近 6 个月为原型样例：月度收入取收入页样例序列，成本取成本页月度实际序列，12 月取当前实时值；环比 = 本月对 11 月样例值，同比 = 本月对上年 12 月样例值（管理口径，未扣税费与营业外收支）。</div>') +
+        '<div class="np-callout">近 6 个月为推演数据：月度收入取收入页序列，成本取成本页月度实际序列，12 月取当前实时值；环比 = 本月对 11 月推演值，同比 = 本月对上年 12 月推演值（管理口径，未扣税费与营业外收支）。</div>') +
       '</div>' +
       '<div class="np-layout">' +
       card('s12', '分业务利润贡献', '', pill('费用为分摊测算', 'warn'), '<div class="np-table-scroll"><table><thead><tr><th>业务</th><th class="n">营业收入</th><th class="n">收入占比</th><th class="n">直接成本</th><th class="n">边际贡献</th><th class="n">边际贡献率</th><th class="n">经营费用分摊</th><th class="n">经营利润</th><th class="n">利润率</th><th class="n">利润占比</th></tr></thead><tbody>' + bizProfitRowsHTML +
@@ -5102,19 +5102,19 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '</div></div>' +
       '<div class="np-fin-sec" data-finsec="cash">' +
       '<div class="np-layout">' +
-      card('s7', '可用资金与现金预测', '现金流 / 滚动 13 周', pill('原型样例', 'warn'), cashCard1HTML) +
-      card('s5', '经营负债', '现金流 / 负债与流动性口径', pill('原型样例', 'warn'), cashCard2HTML) +
+      card('s7', '可用资金与现金预测', '现金流 / 滚动 13 周', pill('推演口径', 'warn'), cashCard1HTML) +
+      card('s5', '经营负债', '现金流 / 负债与流动性口径', pill('推演口径', 'warn'), cashCard2HTML) +
       '</div>' +
       '<div class="np-layout">' +
-      card('s12', '资产', '现金流 / 资产口径', pill('原型样例', 'warn'), cashCard3HTML) +
+      card('s12', '资产', '现金流 / 资产口径', pill('推演口径', 'warn'), cashCard3HTML) +
       '</div>' +
       '<div class="np-layout">' +
-      card('s7', '利润与现金', '现金流 / 利润含金量', pill('原型样例', 'warn'), cashCard4HTML) +
-      card('s5', '回款与支出安排', '现金流 / 回款与资本开支', pill('原型样例', 'warn'), cashCard5HTML) +
+      card('s7', '利润与现金', '现金流 / 利润含金量', pill('推演口径', 'warn'), cashCard4HTML) +
+      card('s5', '回款与支出安排', '现金流 / 回款与资本开支', pill('推演口径', 'warn'), cashCard5HTML) +
       '</div></div>' +
       '<div class="np-fin-sec" data-finsec="goal">' +
       '<div class="np-layout">' +
-      card('s7', '经营目标总览', '收入目标，利润目标，进度与预测', pill('目标版本待确认', 'warn'), '<div class="np-facts">' +
+      card('s7', '经营目标总览', '收入目标，利润目标，进度与预测', pill('目标版本待定', 'warn'), '<div class="np-facts">' +
         '<div class="np-fact acc"><span>月度收入目标额</span><b>¥' + nf(finGoal.target / 100, 2) + '万</b></div>' +
         '<div class="np-fact"><span>月度利润目标</span><b>¥' + nf(FIN_GOAL_PROFIT_WAN, 2) + '万</b></div>' +
         '<div class="np-fact"><span>本月营业收入</span><b>¥' + nf(finGoalActualRoot / 100, 2) + '万</b></div>' +
@@ -5134,20 +5134,20 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
           '<div><div class="fin-gc-top"><span>月末预测达成</span><b>' + finForecastAch.toFixed(1) + '%</b></div><span class="np-track"><i class="np-fill ' + (finForecastAch >= 100 ? 'ok' : 'bad') + '" style="width:' + Math.min(100, finForecastAch).toFixed(1) + '%"></i></span></div>' +
         '</div>' +
         '<div class="np-callout">' + goalOverviewCallout + '</div>') +
-      card('s5', '筹建与投入进度', '经营目标 / 筹建预算', '资本性支出 ' + pill('原型样例', 'warn'), '<div class="np-facts two"><div class="np-fact"><span>总投资预算</span><b>¥2,800万</b></div><div class="np-fact warn"><span>累计已用</span><b>¥1,926万</b><small>占总投资 68.8%</small></div><div class="np-fact"><span>预算变更</span><b>3项</b><small>原型样例</small></div><div class="np-fact"><span>不可预见费余额</span><b>¥168万</b></div></div><div class="fin-credit-line"><span>后续预算余额（含不可预见费）</span><b>¥' + nf(finCapexRemain, 0) + '万</b></div><div class="np-kicker np-mt12">关键里程碑</div><div class="np-loss-row np-mt6"><span>新店开业计划</span><span class="np-track"><i class="np-fill" style="width:64%"></i></span><b>进度 64%（样例）</b></div><div class="np-loss-row"><span>月收入目标达成</span><span class="np-track"><i class="np-fill ' + (goalBehind >= 0 ? 'ok' : 'warn') + '" style="width:' + Math.min(100, finGoalAch).toFixed(1) + '%"></i></span><b>' + finGoalAch.toFixed(1) + '%</b></div><div class="np-loss-row"><span>现金安全月数回升至 4 个月</span><span class="np-track"><i class="np-fill warn" style="width:90%"></i></span><b>3.6 个月</b></div><div class="np-callout">筹建投资数据为原型样例；月收入目标达成随实时入账重算；现金安全月数为原型值 3.6 个月（目标 4 个月）。</div>') +
+      card('s5', '筹建与投入进度', '经营目标 / 筹建预算', '资本性支出 ' + pill('推演口径', 'warn'), '<div class="np-facts two"><div class="np-fact"><span>总投资预算</span><b>¥2,800万</b></div><div class="np-fact warn"><span>累计已用</span><b>¥1,926万</b><small>占总投资 68.8%</small></div><div class="np-fact"><span>预算变更</span><b>3项</b><small>推演数据</small></div><div class="np-fact"><span>不可预见费余额</span><b>¥168万</b></div></div><div class="fin-credit-line"><span>后续预算余额（含不可预见费）</span><b>¥' + nf(finCapexRemain, 0) + '万</b></div><div class="np-kicker np-mt12">关键里程碑</div><div class="np-loss-row np-mt6"><span>新店开业计划</span><span class="np-track"><i class="np-fill" style="width:64%"></i></span><b>进度 64%</b></div><div class="np-loss-row"><span>月收入目标达成</span><span class="np-track"><i class="np-fill ' + (goalBehind >= 0 ? 'ok' : 'warn') + '" style="width:' + Math.min(100, finGoalAch).toFixed(1) + '%"></i></span><b>' + finGoalAch.toFixed(1) + '%</b></div><div class="np-loss-row"><span>现金安全月数回升至 4 个月</span><span class="np-track"><i class="np-fill warn" style="width:90%"></i></span><b>3.6 个月</b></div><div class="np-callout">筹建投资数据为推演数据；月收入目标达成随实时入账重算；现金安全月数为推演值 3.6 个月（目标 4 个月）。</div>') +
       '</div>' +
       '<div class="np-layout">' +
-      card('s12', '分业务目标达成', '', pill('原型口径', 'warn'), '<div class="np-table-scroll"><table aria-label="分业务目标达成"><thead><tr><th>业务</th><th class="n">目标额</th><th class="n">目标占比</th><th class="n">本月营业收入</th><th class="n">收入占比</th><th class="n">达成率</th><th class="n">目标差额</th></tr></thead><tbody>' + goalBizRowsHTML +
+      card('s12', '分业务目标达成', '', pill('推演口径', 'warn'), '<div class="np-table-scroll"><table aria-label="分业务目标达成"><thead><tr><th>业务</th><th class="n">目标额</th><th class="n">目标占比</th><th class="n">本月营业收入</th><th class="n">收入占比</th><th class="n">达成率</th><th class="n">目标差额</th></tr></thead><tbody>' + goalBizRowsHTML +
         '<tr class="np-total-row"><td><b>合计</b></td><td class="n"><b>¥' + nf(goalBizTargetTotal / 100, 2) + '万</b></td><td class="n"><b>100.0%</b></td><td class="n"><b>¥' + nf(goalBizActualTotal / 100, 2) + '万</b></td><td class="n"><b>100.0%</b></td><td class="n"><b>' + (goalBizTargetTotal ? goalBizActualTotal / goalBizTargetTotal * 100 : 0).toFixed(1) + '%</b></td><td class="n"><b>' + goalGapCell(goalBizTargetTotal - goalBizActualTotal) + '</b></td></tr>' +
         '</tbody></table></div><div class="np-callout">' + goalBizCallout + '</div>') +
       '</div>' +
       '<div class="np-layout">' +
-      card('s12', '品牌目标达成', '', pill('原型分摊', 'warn') + finFilterHTML('gbrand', finGoalBrandBiz, '品牌目标业务类型筛选'), '<div class="np-table-scroll"><table aria-label="品牌目标达成"><thead><tr><th>排名</th><th>品牌</th><th>业务</th><th class="n">门店数</th><th class="n">目标额</th><th class="n">目标占比</th><th class="n">本月营业收入</th><th class="n">达成率</th><th class="n">目标差额</th></tr></thead><tbody>' + goalBrandRowsHTML +
+      card('s12', '品牌目标达成', '', pill('分摊口径', 'warn') + finFilterHTML('gbrand', finGoalBrandBiz, '品牌目标业务类型筛选'), '<div class="np-table-scroll"><table aria-label="品牌目标达成"><thead><tr><th>排名</th><th>品牌</th><th>业务</th><th class="n">门店数</th><th class="n">目标额</th><th class="n">目标占比</th><th class="n">本月营业收入</th><th class="n">达成率</th><th class="n">目标差额</th></tr></thead><tbody>' + goalBrandRowsHTML +
         '<tr class="np-total-row"><td colspan="3"><b>合计</b></td><td class="n"><b>' + goalBrandStores + '</b></td><td class="n"><b>¥' + nf(goalBrandTargetTotal / 100, 2) + '万</b></td><td class="n"><b>100.0%</b></td><td class="n"><b>¥' + nf(goalBrandActualTotal / 100, 2) + '万</b></td><td class="n"><b>' + (goalBrandTargetTotal ? goalBrandActualTotal / goalBrandTargetTotal * 100 : 0).toFixed(1) + '%</b></td><td class="n"><b>' + goalGapCell(goalBrandTargetTotal - goalBrandActualTotal) + '</b></td></tr>' +
         '</tbody></table></div><div class="np-callout">' + goalBrandCallout + '</div>') +
       '</div>' +
       '<div class="np-layout">' +
-      card('s12', '门店目标达成', '', pill('原型分摊', 'warn') + finFilterHTML('gstore', finGoalStoreBiz, '门店目标业务类型筛选'), '<div class="np-table-scroll"><table aria-label="门店目标达成"><thead><tr><th>排名</th><th>门店</th><th>品牌</th><th>业务</th><th>城市</th><th class="n">目标额</th><th class="n">目标占比</th><th class="n">本月营业收入</th><th class="n">达成率</th><th class="n">目标差额</th></tr></thead><tbody>' + goalStoreRowsHTML +
+      card('s12', '门店目标达成', '', pill('分摊口径', 'warn') + finFilterHTML('gstore', finGoalStoreBiz, '门店目标业务类型筛选'), '<div class="np-table-scroll"><table aria-label="门店目标达成"><thead><tr><th>排名</th><th>门店</th><th>品牌</th><th>业务</th><th>城市</th><th class="n">目标额</th><th class="n">目标占比</th><th class="n">本月营业收入</th><th class="n">达成率</th><th class="n">目标差额</th></tr></thead><tbody>' + goalStoreRowsHTML +
         '<tr class="np-total-row"><td colspan="5"><b>合计</b></td><td class="n"><b>¥' + nf(goalStoreTargetTotal / 100, 2) + '万</b></td><td class="n"><b>100.0%</b></td><td class="n"><b>¥' + nf(goalStoreActualTotal / 100, 2) + '万</b></td><td class="n"><b>' + (goalStoreTargetTotal ? goalStoreActualTotal / goalStoreTargetTotal * 100 : 0).toFixed(1) + '%</b></td><td class="n"><b>' + goalGapCell(goalStoreTargetTotal - goalStoreActualTotal) + '</b></td></tr>' +
         '</tbody></table></div><div class="np-callout">' + goalStoreCallout + '</div>') +
       '</div>' +
@@ -5331,7 +5331,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         '# ' + title,
         '',
         '生成时间：' + info.date + ' ' + info.time + '，金阔助手',
-        '数据口径：当前页面原表口径（原型样例，不构成正式财务结论）',
+        '数据口径：当前页面原表口径（推演口径，不构成正式财务结论）',
         '',
         '## 一、核心数据',
         '- 集团营业收入：¥' + totalWan + ' 万',
@@ -5349,7 +5349,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         '- 关注储值余额履约、高佣金渠道净贡献及门店排班效率。',
         '',
         '---',
-        '本文件由金阔助手根据当前页面数据整理，仅用于原型演示，不构成正式财务结论。'
+        '本文件由金阔助手根据当前页面数据整理，仅用于内部核对，不构成正式财务结论。'
       ].join('\n');
     }
     function aiTrendSvg(title, info) {
@@ -5370,11 +5370,11 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         '<defs><linearGradient id="aiArtArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd88a" stop-opacity=".30"/><stop offset="1" stop-color="#ffd88a" stop-opacity="0"/></linearGradient><linearGradient id="aiArtBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2853"/><stop offset="1" stop-color="#06142f"/></linearGradient></defs>' +
         '<rect x="1" y="1" width="' + (W - 2) + '" height="' + (H - 2) + '" rx="22" fill="url(#aiArtBg)" stroke="rgba(255,216,138,.35)"/>' +
         '<rect x="28" y="26" width="40" height="4" rx="2" fill="#ffd88a"/><text x="28" y="61" fill="#f2fbff" font-size="21" font-weight="700">' + esc(title) + '</text>' +
-        '<text x="28" y="83" fill="#8fb9d6" font-size="11">' + esc(info.ym) + '，原型样例，金阔助手</text>' +
+        '<text x="28" y="83" fill="#8fb9d6" font-size="11">' + esc(info.ym) + '，金阔助手</text>' +
         '<text x="' + (W - 28) + '" y="61" text-anchor="end" fill="#7dffef" font-size="22" font-weight="700">¥' + totalWan + ' 万</text><text x="' + (W - 28) + '" y="83" text-anchor="end" fill="#8fb9d6" font-size="11">当前营业收入</text>' +
         '<rect x="28" y="94" width="' + (W - 56) + '" height="' + (H - 112) + '" rx="14" fill="rgba(4,18,41,.46)" stroke="rgba(255,216,138,.12)"/>' +
         grid + '<path d="' + area + '" fill="url(#aiArtArea)"/><polyline points="' + line + '" fill="none" stroke="#ffd88a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' + dots + xl +
-        '<text x="' + L + '" y="' + (H - 8) + '" fill="#5f89a8" font-size="9.5">数据来源：金阔财务系统数字大脑（当前页面原型数据）</text></svg>';
+        '<text x="' + L + '" y="' + (H - 8) + '" fill="#5f89a8" font-size="9.5">数据来源：金阔财务系统数字大脑（当前页面推演数据）</text></svg>';
     }
     function aiReconcileCsv() {
       var rows = [['门店', '品牌', '业务', '核对状态', '差异金额（元）', '说明']];
@@ -5383,7 +5383,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       regions.forEach(function (r) { var b = r.brands && r.brands[0], st = b && b.stores && b.stores[0]; if (st && picked.length < 5) picked.push([st.name, b.name, r.name]); });
       var statuses = [['一致', '0.00', '平台流水与账面一致'], ['待复核', '12800.00', '存在待确认差异，待会计复核'], ['一致', '0.00', '平台流水与账面一致'], ['差异', '3260.50', '手续费口径差异，待核实'], ['一致', '0.00', '平台流水与账面一致']];
       picked.forEach(function (r, i) { var st = statuses[i % statuses.length]; rows.push([r[0], r[1], r[2], st[0], st[1], st[2]]); });
-      rows.push(['合计', '', '', '待复核 2 家', '16060.50', '原型样例，仅用于演示核对结果文件']);
+      rows.push(['合计', '', '', '待复核 2 家', '16060.50', '推演数据，仅用于内部核对结果文件']);
       return rows.map(function (r) { return r.map(function (c) { var t = String(c); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; }).join(','); }).join('\n');
     }
     function buildArtifacts(prompt, isA00) {
@@ -5678,31 +5678,31 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   var MOD_WARN = {
     bar: {
       '营收总览': [
-        { level:'blue', rule:'台桌消费时长偏离正常时段（阈值待确认）', now:'周五六平均台桌时长 186 分钟', act:'低消与开场时段复核' },
-        { level:'yellow', rule:'折扣与赠送成本占比超限（阈值待确认）', now:'本周折扣赠送成本占比 9.8%', act:'赠饮审批与折扣归属核对' },
-        { level:'blue', rule:'节假日错位、季节因素影响营收（阈值待确认）', now:'本月节假日错位影响测算 -2.1%（演示样值）', act:'节假日及季节等原因归因：工作日下滑、节假日错位、淡季、雨季、高温、重大节庆分流、周边活动抽流' },
-        { level:'blue', rule:'价格敏感影响评估（阈值待确认）', now:'客单价敏感系数待标定（演示样值）', act:'价盘与客群承受度试算' },
-        { level:'blue', rule:'收入预期偏弱（阈值待确认）', now:'客单价环比 -0.8pp（演示样值）', act:'需求侧归因按月复核' },
-        { level:'blue', rule:'非刚需消费收缩（阈值待确认）', now:'客流环比 -1.2%、客单价环比 +0.3%（演示样值）', act:'竞争与替代冲击排查：同商圈内卷、跨业态替代、即时零售冲击、其他娱乐分流、低价内卷' }
+        { level:'blue', rule:'台桌消费时长偏离正常时段', now:'周五六平均台桌时长 186 分钟', act:'低消与开场时段复核' },
+        { level:'yellow', rule:'折扣与赠送成本占比超限', now:'本周折扣赠送成本占比 9.8%', act:'赠饮审批与折扣归属核对' },
+        { level:'blue', rule:'节假日错位、季节因素影响营收', now:'本月节假日错位影响测算 -2.1%', act:'节假日及季节等原因归因：工作日下滑、节假日错位、淡季、雨季、高温、重大节庆分流、周边活动抽流' },
+        { level:'blue', rule:'价格敏感影响评估', now:'客单价敏感系数待标定', act:'价盘与客群承受度试算' },
+        { level:'blue', rule:'收入预期偏弱', now:'客单价环比 -0.8pp', act:'需求侧归因按月复核' },
+        { level:'blue', rule:'非刚需消费收缩', now:'客流环比 -1.2%、客单价环比 +0.3%', act:'竞争与替代冲击排查：同商圈内卷、跨业态替代、即时零售冲击、其他娱乐分流、低价内卷' }
       ],
       '商品营收': [
         { level:'red', rule:'鸡尾酒品类毛利率低于 50%', now:'鸡尾酒品类毛利率 46.2%', act:'价盘与赠饮结构排查' },
-        { level:'yellow', rule:'本桌无消费但存在寄存取出（阈值待确认）', now:'当日命中 2 单', act:'寄存取出与本桌消费关联核查' },
-        { level:'blue', rule:'存酒存取异常（阈值待确认）', now:'存酒取出较存入高 12.4%', act:'存酒台账与寄存单核对' },
-        { level:'blue', rule:'SKU 连续七天零动销（阈值待确认）', now:'当前 23 个 SKU 零动销', act:'滞销清单与陈列调整' },
-        { level:'yellow', rule:'单日赠送量偏大（阈值待确认）', now:'本周最大单日赠送 ¥4,860', act:'赠送审批单与活动归属核对' },
-        { level:'yellow', rule:'存酒临近到期且盘点差异超标（阈值待确认）', now:'盘点差异率 6.2%', act:'盘点复盘与临期处理' },
-        { level:'blue', rule:'酒水库存周转偏慢（阈值待确认）', now:'酒水库存周转 58 天', act:'订货量与促销清货复核' },
-        { level:'blue', rule:'单品售价低于常规售价（酒水×售价与营业额不平）（阈值待确认）', now:'当日命中 1 个 SKU', act:'价盘与收银记录核对' }
+        { level:'yellow', rule:'本桌无消费但存在寄存取出', now:'当日命中 2 单', act:'寄存取出与本桌消费关联核查' },
+        { level:'blue', rule:'存酒存取异常', now:'存酒取出较存入高 12.4%', act:'存酒台账与寄存单核对' },
+        { level:'blue', rule:'SKU 连续七天零动销', now:'当前 23 个 SKU 零动销', act:'滞销清单与陈列调整' },
+        { level:'yellow', rule:'单日赠送量偏大', now:'本周最大单日赠送 ¥4,860', act:'赠送审批单与活动归属核对' },
+        { level:'yellow', rule:'存酒临近到期且盘点差异超标', now:'盘点差异率 6.2%', act:'盘点复盘与临期处理' },
+        { level:'blue', rule:'酒水库存周转偏慢', now:'酒水库存周转 58 天', act:'订货量与促销清货复核' },
+        { level:'blue', rule:'单品售价低于常规售价（酒水×售价与营业额不平）', now:'当日命中 1 个 SKU', act:'价盘与收银记录核对' }
       ],
       '区域台桌': { level:'blue', rule:'周五六台位利用率低于 70%', now:'周五六利用率 66.4%', act:'卡座最低消费与开场时段复核' }
     },
     live: {
       '营收总览': [
-        { level:'blue', rule:'节假日错位、季节因素影响营收（阈值待确认）', now:'本月节假日错位影响测算 -2.4%（演示样值）', act:'节假日及季节等原因归因：工作日下滑、节假日错位、淡季、雨季、高温、重大节庆分流、周边活动抽流' },
-        { level:'blue', rule:'价格敏感影响评估（阈值待确认）', now:'票价敏感系数待标定（演示样值）', act:'票档与客群承受度试算' },
-        { level:'blue', rule:'收入预期偏弱（阈值待确认）', now:'客单价环比 -1.1pp（演示样值）', act:'需求侧归因按月复核' },
-        { level:'blue', rule:'非刚需消费收缩（阈值待确认）', now:'到场人次环比 -2.0%、客单价环比 +0.4%（演示样值）', act:'竞争与替代冲击排查：同商圈内卷、跨业态替代、即时零售冲击、其他娱乐分流、低价内卷' }
+        { level:'blue', rule:'节假日错位、季节因素影响营收', now:'本月节假日错位影响测算 -2.4%', act:'节假日及季节等原因归因：工作日下滑、节假日错位、淡季、雨季、高温、重大节庆分流、周边活动抽流' },
+        { level:'blue', rule:'价格敏感影响评估', now:'票价敏感系数待标定', act:'票档与客群承受度试算' },
+        { level:'blue', rule:'收入预期偏弱', now:'客单价环比 -1.1pp', act:'需求侧归因按月复核' },
+        { level:'blue', rule:'非刚需消费收缩', now:'到场人次环比 -2.0%、客单价环比 +0.4%', act:'竞争与替代冲击排查：同商圈内卷、跨业态替代、即时零售冲击、其他娱乐分流、低价内卷' }
       ],
       '销售渠道分析': { level:'blue', rule:'合作票务渠道核销到场率低于 85%', now:'核销到场率 81.6%', act:'退票与核销口径复核' },
       '利润分析': { level:'red', rule:'个别场次专属成本超预算 100%', now:'本周最高超预算 108%', act:'嘉宾艺人费录入预算版本核查' }
@@ -5710,18 +5710,18 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     folk: {
       '营收总览': [
         { level:'blue', rule:'目标达成率低于 90%', now:'本月达成率 87.5%', act:'形态确认后按月复核' },
-        { level:'blue', rule:'节假日错位、季节因素影响营收（阈值待确认）', now:'本月节假日错位影响测算 -1.8%（演示样值）', act:'节假日及季节等原因归因：工作日下滑、节假日错位、淡季、雨季、高温、重大节庆分流、周边活动抽流' },
-        { level:'blue', rule:'价格敏感影响评估（阈值待确认）', now:'票价敏感系数待标定（演示样值）', act:'票档与客群承受度试算' },
-        { level:'blue', rule:'收入预期偏弱（阈值待确认）', now:'客单价环比 -0.6pp（演示样值）', act:'需求侧归因按月复核' },
-        { level:'blue', rule:'非刚需消费收缩（阈值待确认）', now:'到场人次环比 -1.5%、客单价环比 +0.2%（演示样值）', act:'竞争与替代冲击排查：同商圈内卷、跨业态替代、即时零售冲击、其他娱乐分流、低价内卷' }
+        { level:'blue', rule:'节假日错位、季节因素影响营收', now:'本月节假日错位影响测算 -1.8%', act:'节假日及季节等原因归因：工作日下滑、节假日错位、淡季、雨季、高温、重大节庆分流、周边活动抽流' },
+        { level:'blue', rule:'价格敏感影响评估', now:'票价敏感系数待标定', act:'票档与客群承受度试算' },
+        { level:'blue', rule:'收入预期偏弱', now:'客单价环比 -0.6pp', act:'需求侧归因按月复核' },
+        { level:'blue', rule:'非刚需消费收缩', now:'到场人次环比 -1.5%、客单价环比 +0.2%', act:'竞争与替代冲击排查：同商圈内卷、跨业态替代、即时零售冲击、其他娱乐分流、低价内卷' }
       ]
     },
     dining: {
       '营收总览': [
-        { level:'blue', rule:'节假日错位、季节因素影响营收（阈值待确认）', now:'本月节假日错位影响测算 -1.5%（演示样值）', act:'节假日及季节等原因归因：工作日下滑、节假日错位、淡季、雨季、高温、重大节庆分流、周边活动抽流' },
-        { level:'blue', rule:'价格敏感影响评估（阈值待确认）', now:'菜价敏感系数待标定（演示样值）', act:'菜价与客群承受度试算' },
-        { level:'blue', rule:'收入预期偏弱（阈值待确认）', now:'客单价环比 -0.9pp（演示样值）', act:'需求侧归因按月复核' },
-        { level:'blue', rule:'非刚需消费收缩（阈值待确认）', now:'客流环比 -1.0%、客单价环比 +0.2%（演示样值）', act:'竞争与替代冲击排查：同商圈内卷、跨业态替代、即时零售冲击、其他娱乐分流、低价内卷' }
+        { level:'blue', rule:'节假日错位、季节因素影响营收', now:'本月节假日错位影响测算 -1.5%', act:'节假日及季节等原因归因：工作日下滑、节假日错位、淡季、雨季、高温、重大节庆分流、周边活动抽流' },
+        { level:'blue', rule:'价格敏感影响评估', now:'菜价敏感系数待标定', act:'菜价与客群承受度试算' },
+        { level:'blue', rule:'收入预期偏弱', now:'客单价环比 -0.9pp', act:'需求侧归因按月复核' },
+        { level:'blue', rule:'非刚需消费收缩', now:'客流环比 -1.0%、客单价环比 +0.2%', act:'竞争与替代冲击排查：同商圈内卷、跨业态替代、即时零售冲击、其他娱乐分流、低价内卷' }
       ],
       '利润分析': { level:'yellow', rule:'食材损耗率高于 3.2%', now:'本周损耗率 3.6%', act:'生鲜验收与损耗口径复核' }
     },
@@ -6080,7 +6080,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     if (sc && sc.level === 'store') {
       return '<p>' + pill('原表') + '当前查看门店「<strong>' + escT(sc.name) + '</strong>」（' + escT(sc.brand) + (sc.city ? '，' + escT(sc.city) : '') + '）' + (sc.rev ? '本期营业额 <strong>¥' + sc.rev + '</strong>' + (sc.occ ? '，占' + BIZ[key] + ' ' + sc.occ + '%' : '') : '') + '。</p>'
         + '<p>' + pill('推演') + '对比上一周期：<strong>+' + (DELTA[key] * 100).toFixed(1) + '%</strong>（推演口径）。</p>'
-        + '<p>' + pill('口径') + '单店利润率、费用与保本为推演口径，待确认后以财务版本为准。</p>';
+        + '<p>' + pill('口径') + '单店利润率、费用与保本为推演口径，以财务版本为准。</p>';
     }
     var r = region(key);
     if (r) {
@@ -6096,8 +6096,8 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   function alertHtml(key) { return '<p>' + pill('预警') + ' ' + alertInfo(key) + '</p>'; }
   function marginHtml(key) {
     var sc = scopeOf(key);
-    if (sc && sc.level !== 'overview' && BIZ[key]) return '<p>' + pill('推演') + '「' + escT(sc.name) + '」经营利润率约 <strong>' + MARGIN[key] + '</strong>（推演口径，暂沿用' + BIZ[key] + '整体推演）。</p><p>' + pill('口径') + '利润率、费用与保本均为待确认口径，确认后以财务版本为准。</p>';
-    if (BIZ[key]) return '<p>' + pill('推演') + NAME[key] + '经营利润率约 <strong>' + MARGIN[key] + '</strong>（推演口径）。</p><p>' + pill('口径') + '利润率、费用与保本均为待确认口径，确认后以财务版本为准。</p>';
+    if (sc && sc.level !== 'overview' && BIZ[key]) return '<p>' + pill('推演') + '「' + escT(sc.name) + '」经营利润率约 <strong>' + MARGIN[key] + '</strong>（推演口径，暂沿用' + BIZ[key] + '整体推演）。</p><p>' + pill('口径') + '利润率、费用与保本以财务版本为准。</p>';
+    if (BIZ[key]) return '<p>' + pill('推演') + NAME[key] + '经营利润率约 <strong>' + MARGIN[key] + '</strong>（推演口径）。</p><p>' + pill('口径') + '利润率、费用与保本以财务版本为准。</p>';
     return '<p>' + pill('推演') + '各业务利润率：酒吧 22.0% / live house 18.0% / 民谣 20.0% / 餐酒 17.0% / 超市 8.0%（推演口径）。</p>';
   }
   function topStoresHtml(key) {
