@@ -1422,8 +1422,40 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-period-pick button { appearance:none; cursor:pointer; width:20px; height:20px; border:0; border-radius:4px; background:transparent; color:#8dc9e8; font-family:inherit; font-size:13px; line-height:1; }
 .np-period-pick button:hover { background:rgba(var(--ac-rgb),.18); color:#eaffff; }
 .np-period-pick strong { color:#dff4ff; font-size:11px; font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums; }
-.np-period-pick input[type="date"] { width:116px; height:21px; padding:0 4px; border:1px solid rgba(var(--ac-rgb),.28); border-radius:4px; background:rgba(4,18,42,.9); color:#dff4ff; color-scheme:dark; font-family:inherit; font-size:10.5px; }
 .np-period-hint { color:var(--op8-c-aux); font-size:var(--op8-f-aux); }
+.np-period-anchor { position:relative; display:inline-flex; align-items:center; flex-wrap:wrap; gap:7px; }
+.np-period-trigger { appearance:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; height:26px; padding:0 9px; border:1px solid rgba(var(--ac-rgb),.32); border-radius:5px; background:rgba(8,30,64,.7); color:#d9f3ff; font-family:inherit; font-size:11px; line-height:1; white-space:nowrap; transition:border-color .15s,background .15s,color .15s; }
+.np-period-trigger:hover, .np-period-trigger[aria-expanded="true"] { border-color:var(--ac); color:#eaffff; background:rgba(var(--ac-rgb),.14); }
+.np-period-trigger svg { display:block; width:13px; height:13px; flex:none; color:var(--ac); }
+.np-period-trigger strong { font-weight:600; font-variant-numeric:tabular-nums; }
+.np-period-trigger i { font-style:normal; opacity:.7; font-size:10px; transition:transform .15s; }
+.np-period-trigger[aria-expanded="true"] i { transform:rotate(180deg); }
+.np-period-pop { position:absolute; top:calc(100% + 8px); right:0; z-index:95; width:372px; max-width:calc(100vw - 32px); box-sizing:border-box; padding:14px; border:1px solid rgba(var(--ac-rgb),.42); border-radius:10px; background:linear-gradient(165deg, rgba(10,35,68,.992), rgba(4,16,36,.995)); box-shadow:0 18px 46px rgba(0,0,0,.58), inset 0 1px 0 rgba(255,255,255,.06); color:#cfe9f8; }
+.np-period-pop[hidden] { display:none; }
+.np-period-pop::before { content:''; position:absolute; top:-5px; right:56px; width:9px; height:9px; transform:rotate(45deg); background:rgba(9,32,64,.992); border-left:1px solid rgba(var(--ac-rgb),.42); border-top:1px solid rgba(var(--ac-rgb),.42); }
+.np-period-pop-h { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:11px; }
+.np-period-pop-h b { color:#f0fbff; font-size:12px; font-weight:650; letter-spacing:.3px; }
+.np-period-pop-h span { color:#7ea7c5; font-size:10px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.np-period-fields { display:flex; align-items:flex-end; gap:8px; }
+.np-period-field { flex:1; min-width:0; display:flex; flex-direction:column; gap:5px; }
+.np-period-field span { color:#86b0ce; font-size:10px; line-height:1.2; }
+.np-period-field input[type="date"] { width:100%; height:32px; box-sizing:border-box; padding:0 8px; border:1px solid rgba(var(--ac-rgb),.28); border-radius:6px; background:rgba(4,18,42,.92); color:#eafaff; color-scheme:dark; font-family:inherit; font-size:11.5px; font-variant-numeric:tabular-nums; outline:none; transition:border-color .15s, box-shadow .15s; }
+.np-period-field input[type="date"]:focus { border-color:var(--ac); box-shadow:0 0 0 2px rgba(var(--ac-rgb),.16); }
+.np-period-arrow { flex:none; color:#5f8fb2; font-size:13px; padding-bottom:7px; }
+.np-period-presets { display:flex; flex-wrap:wrap; gap:6px; margin-top:11px; }
+.np-period-presets button { appearance:none; cursor:pointer; padding:3px 9px; border:1px solid rgba(var(--ac-rgb),.22); border-radius:5px; background:rgba(var(--ac-rgb),.05); color:#9dc7e2; font-family:inherit; font-size:10px; line-height:1.5; white-space:nowrap; transition:border-color .15s,color .15s,background .15s; }
+.np-period-presets button:hover { border-color:rgba(var(--ac-rgb),.55); color:#eaffff; }
+.np-period-presets button.active { border-color:var(--ac); color:#eaffff; background:rgba(var(--ac-rgb),.18); font-weight:600; }
+.np-period-err { margin-top:8px; color:#ffb09c; font-size:10px; line-height:1.4; }
+.np-period-err[hidden] { display:none; }
+.np-period-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:12px; padding-top:10px; border-top:1px solid rgba(var(--ac-rgb),.12); }
+.np-period-actions button { appearance:none; cursor:pointer; height:28px; padding:0 16px; border-radius:6px; font-family:inherit; font-size:11px; font-weight:600; transition:border-color .15s,background .15s,color .15s,box-shadow .15s; }
+.np-period-actions button:focus-visible { outline:2px solid #fff; outline-offset:1px; }
+.np-period-cancel { border:1px solid rgba(var(--ac-rgb),.26); background:rgba(8,30,64,.6); color:#a9d5ef; }
+.np-period-cancel:hover { border-color:var(--ac); color:#eaffff; }
+.np-period-apply { border:1px solid #6af4ff; background:linear-gradient(135deg,#65f2ff,#1ec4e8); color:#021a2e; }
+.np-period-apply:hover { box-shadow:0 4px 16px rgba(var(--ac-rgb),.32); }
+.np-period-apply:disabled { cursor:not-allowed; opacity:.4; box-shadow:none; }
 .op8-cmp-bar { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; margin-bottom:10px; padding:7px 11px; border:1px solid rgba(var(--ac-rgb),.16); border-radius:7px; background:rgba(4,18,41,.30); color:var(--op8-c-body); font-size:var(--op8-f-body); }
 .op8-cmp-bar b { color:#dff4ff; font-weight:600; font-variant-numeric:tabular-nums; }
 .op8-cmp-group { display:inline-flex; gap:4px; }
@@ -1443,6 +1475,10 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-attr-lbl { color:var(--op8-c-aux); font-size:var(--op8-f-body); align-self:center; margin-right:2px; }
 .op8-decomp-btn { appearance:none; cursor:pointer; padding:2px 7px; border:1px solid rgba(var(--ac-rgb),.35); border-radius:4px; background:rgba(var(--ac-rgb),.08); color:#9fd4f2; font-family:inherit; font-size:var(--op8-f-aux); white-space:nowrap; }
 .op8-decomp-btn:hover { border-color:var(--ac); color:#eaffff; background:rgba(var(--ac-rgb),.18); }
+.op8-decomp-btn.op8-detail-ico { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; padding:0; line-height:0; color:#8fcbea; border-color:rgba(var(--ac-rgb),.32); background:rgba(var(--ac-rgb),.07); transition:border-color .15s,color .15s,background .15s,transform .15s; }
+.op8-decomp-btn.op8-detail-ico svg { display:block; width:12px; height:12px; pointer-events:none; }
+.op8-decomp-btn.op8-detail-ico:hover { color:#fff; border-color:var(--ac); background:rgba(var(--ac-rgb),.2); transform:translateY(-1px); }
+.op8-decomp-btn.op8-detail-ico:focus-visible { outline:1px solid var(--ac); outline-offset:1px; }
 .op8-goal-card { position:relative; }
 .op8-goal-card .op8-card-detail { position:absolute; top:6px; right:7px; }
 .op8-goal-card b { display:flex; align-items:baseline; gap:6px; }
@@ -1532,6 +1568,16 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-area-mix { margin-top:2px; color:var(--op8-c-aux); font-size:var(--op8-f-aux); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .op8-ol-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
 .op8-ol-block { border:1px solid rgba(120,180,220,.14); border-radius:10px; padding:10px 12px; background:rgba(10,26,44,.35); min-width:0; }
+.op8-off-metrics { display:flex; flex-direction:column; gap:6px; margin-top:10px; }
+.op8-off-strip { display:flex; align-items:stretch; min-height:31px; border:1px solid rgba(var(--ac-rgb),.16); border-radius:7px; background:linear-gradient(90deg, rgba(var(--ac-rgb),.10), rgba(var(--ac-rgb),.025) 46%, rgba(8,24,44,.16)); overflow:hidden; }
+.op8-off-tag { flex:none; display:flex; align-items:center; gap:6px; padding:0 11px 0 10px; color:var(--ac); font-size:var(--op8-f-aux); font-weight:650; letter-spacing:.5px; white-space:nowrap; background:rgba(var(--ac-rgb),.09); border-right:1px solid rgba(var(--ac-rgb),.2); }
+.op8-off-tag::before { content:''; width:3px; height:11px; border-radius:2px; background:var(--ac); box-shadow:0 0 7px rgba(var(--ac-rgb),.6); }
+.op8-off-items { flex:1; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-around; gap:3px 0; padding:3px 4px; min-width:0; }
+.op8-off-item { display:inline-flex; align-items:baseline; gap:5px; padding:0 9px; white-space:nowrap; color:#a9cbe2; font-size:var(--op8-f-body); line-height:1.5; }
+.op8-off-item em { font-style:normal; }
+.op8-off-item em small { margin-left:1px; color:var(--op8-c-aux); font-size:var(--op8-f-aux); font-weight:400; }
+.op8-off-item b { color:#f0fcff; font-size:calc(var(--op8-f-body) + 1px); font-weight:650; font-variant-numeric:tabular-nums; }
+.op8-off-item b small { margin-left:2px; color:#8fb9d6; font-size:var(--op8-f-aux); font-weight:400; }
 .op8-pd-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
 .op8-pd-bridge { margin-top:9px; }
 .op8-pd-split { margin-top:8px; }
@@ -1542,24 +1588,30 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-pd-split-lab { display:flex; justify-content:space-between; margin-top:4px; color:var(--op8-c-aux); font-size:var(--op8-f-aux); }
 .op8-pd-split-lab .up b { color:#7dffef; font-variant-numeric:tabular-nums; }
 .op8-pd-split-lab .down b { color:#ff9aa6; font-variant-numeric:tabular-nums; }
-.op8-like-chart { display:grid; grid-template-columns:minmax(126px,.72fr) minmax(0,1.48fr); gap:14px; align-items:center; margin-top:9px; }
-.op8-like-donut { position:relative; width:min(100%,156px); aspect-ratio:1; justify-self:center; }
-.op8-like-donut svg { width:100%; height:100%; display:block; filter:drop-shadow(0 0 12px rgba(var(--ac-rgb),.16)); }
-.op8-like-seg { stroke:#071832; stroke-width:1.6; stroke-linejoin:round; cursor:pointer; transition:filter .15s,transform .15s; transform-origin:80px 80px; }
-.op8-like-seg.on { filter:brightness(1.2); transform:scale(1.035); }
-.op8-like-hole { fill:#071832; stroke:rgba(0,229,255,.14); stroke-width:1; pointer-events:none; }
-.op8-like-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 30px; text-align:center; pointer-events:none; }
-.op8-like-center b { color:#f0fbff; font-size:15px; line-height:1.15; font-weight:700; font-variant-numeric:tabular-nums; }
-.op8-like-center small { color:#8cb7d3; font-size:9px; margin-top:3px; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.op8-like-bars { display:flex; flex-direction:column; gap:5px; min-width:0; }
-.op8-like-row { display:grid; grid-template-columns:7px minmax(0,1fr) minmax(42px,86px) 46px; align-items:center; gap:6px; color:var(--op8-c-body); font-size:var(--op8-f-body); cursor:pointer; }
-.op8-like-row i { width:7px; height:7px; border-radius:50%; }
+.op8-like-chart { display:grid; grid-template-columns:clamp(142px,13vw,188px) minmax(0,1fr); gap:16px 20px; align-items:center; margin-top:9px; }
+.op8-like-donut { position:relative; width:100%; max-width:188px; aspect-ratio:1; justify-self:center; }
+.op8-like-donut svg { width:100%; height:100%; display:block; overflow:visible; filter:drop-shadow(0 4px 16px rgba(0,0,0,.32)); }
+.op8-like-aura { pointer-events:none; }
+.op8-like-orbit { fill:none; stroke:rgba(125,211,252,.26); stroke-width:1; stroke-dasharray:1 5.4; stroke-linecap:round; pointer-events:none; }
+.op8-like-track { fill:none; stroke:rgba(125,178,230,.10); stroke-width:29; pointer-events:none; }
+.op8-like-seg { stroke:#06172e; stroke-width:2; stroke-linejoin:round; cursor:pointer; transition:filter .18s ease, transform .2s cubic-bezier(.34,1.56,.64,1), opacity .18s ease; transform-origin:100px 100px; }
+.op8-like-seg.on { filter:brightness(1.16) drop-shadow(0 0 6px rgba(140,240,255,.5)); transform:scale(1.055); }
+.op8-like-chart.has-hover .op8-like-seg:not(.on) { opacity:.5; }
+.op8-like-hole { stroke:rgba(126,214,255,.36); stroke-width:1.2; pointer-events:none; }
+.op8-like-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 46px; text-align:center; pointer-events:none; }
+.op8-like-center b { color:#f4fdff; font-size:clamp(20px,1.55vw,26px); line-height:1.1; font-weight:800; letter-spacing:-.2px; font-variant-numeric:tabular-nums; text-shadow:0 0 16px rgba(0,229,255,.32); }
+.op8-like-center small { color:#9fc6df; font-size:10.5px; line-height:1.3; margin-top:4px; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:.2px; }
+.op8-like-bars { display:flex; flex-direction:column; gap:4px; min-width:0; }
+.op8-like-row { display:grid; grid-template-columns:7px minmax(0,1fr) minmax(42px,88px) 46px; align-items:center; gap:7px; padding:1.5px 4px 1.5px 3px; margin:0; border-radius:5px; color:var(--op8-c-body); font-size:var(--op8-f-body); cursor:pointer; transition:background .15s, opacity .18s ease; }
+.op8-like-row i { width:7px; height:7px; border-radius:50%; box-shadow:0 0 7px currentColor; }
 .op8-like-row span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.op8-like-row .np-track { height:6px; }
-.op8-like-row b { color:#e2f6ff; text-align:right; font-weight:600; font-variant-numeric:tabular-nums; }
-.op8-like-row.hot { color:#e8fbff; }
-.op8-like-row.hot span { color:#e8fbff; }
+.op8-like-row .np-track { height:7px; border-radius:4px; background:rgba(141,183,216,.09); overflow:hidden; }
+.op8-like-row .np-fill { display:block; height:100%; border-radius:4px; }
+.op8-like-row b { color:#e6f8ff; text-align:right; font-weight:650; font-variant-numeric:tabular-nums; }
+.op8-like-row.hot { background:linear-gradient(90deg, rgba(var(--ac-rgb),.16), rgba(var(--ac-rgb),.035)); box-shadow:inset 0 0 0 1px rgba(var(--ac-rgb),.14); }
+.op8-like-row.hot span { color:#f0fdff; }
 .op8-like-row.hot b { color:#aef6ff; }
+.op8-like-chart.has-hover .op8-like-row:not(.hot) { opacity:.55; }
 .op8-like-tip { position:fixed; z-index:9999; display:none; align-items:center; gap:10px; max-width:240px; padding:6px 10px; border:1px solid rgba(0,229,255,.45); border-radius:6px; background:rgba(7,24,50,.96); box-shadow:0 6px 20px rgba(0,0,0,.45); color:#dff4ff; font-size:10.5px; pointer-events:none; white-space:nowrap; }
 .op8-like-tip.show { display:flex; }
 .op8-like-tip b { color:#7dffef; font-variant-numeric:tabular-nums; }
@@ -1586,6 +1638,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-funnel-row > b { color:#e6f8ff; text-align:right; font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums; }
 .op8-funnel-row .np-track { height:8px; border-radius:3px; }
 .op8-rfm-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
+.op8-sleep { margin-top:8px; }
 .op8-ticket-compare { display:flex; flex-direction:column; gap:7px; margin-top:8px; }
 .op8-ticket-row { display:grid; grid-template-columns:62px minmax(0,1fr) 52px; gap:8px; align-items:center; color:var(--op8-c-body); font-size:var(--op8-f-body); }
 .op8-ticket-row > b { color:#e8f9ff; text-align:right; font-weight:650; font-variant-numeric:tabular-nums; white-space:nowrap; }
@@ -1619,8 +1672,6 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-pnl-row.sub > span:first-child { padding-left:10px; color:#789fbc; }
 .op8-pnl-row.sub .np-track { height:4px; }
 .op8-pnl-row.sub .rate, .op8-pnl-row.sub .amt { color:#9dbfd5; font-weight:500; }
-.op8-pnl-foot { margin-top:9px; padding:7px 9px; border-left:2px solid rgba(var(--ac-rgb),.55); border-radius:0 5px 5px 0; background:rgba(var(--ac-rgb),.045); color:var(--op8-c-aux); font-size:var(--op8-f-aux); line-height:1.65; }
-.op8-pnl-foot b { color:#e3f8ff; font-weight:600; }
 .op8-profit-mid { min-width:0; }
 .op8-eff-strip { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin-top:8px; }
 .op8-store-rank { min-width:0; }
@@ -2934,6 +2985,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     return '<div class="np-picker" hidden><input class="np-field np-picker-search" type="search" placeholder="搜索品牌或门店" autocomplete="off" aria-label="搜索品牌或门店"><div class="np-picker-list">' + rows + '</div></div>';
   }
   var PERIOD_PICK = {}, COMPARE = {}, SLOT_MODE = {};
+  var PERIOD_POP = { key: '', start: '', end: '' };
   var DRAWER_STATE = { open: false, key: '', metric: '', dim: 'channel', cmp: '' };
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function fmtDate(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
@@ -2993,6 +3045,67 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       cmpText: fmtDate(base[0]) + (fmtDate(base[1]) !== fmtDate(base[0]) ? ' 至 ' + fmtDate(base[1]) : '')
     };
   }
+  function periodPopRange(kind) {
+    var now = new Date(), t = new Date(now.getFullYear(), now.getMonth(), now.getDate()), s, e;
+    if (kind === '7') { s = addDays(t, -6); e = t; }
+    else if (kind === '30') { s = addDays(t, -29); e = t; }
+    else if (kind === 'month') { s = new Date(t.getFullYear(), t.getMonth(), 1); e = t; }
+    else { s = new Date(t.getFullYear(), t.getMonth() - 1, 1); e = new Date(t.getFullYear(), t.getMonth(), 0); }
+    return { start: fmtDate(s), end: fmtDate(e) };
+  }
+  function periodPopCheck(a, b) {
+    if (!a || !b) return '请选择开始日期和结束日期';
+    var d0 = parseDate(a), d1 = parseDate(b);
+    if (fmtDate(d0) !== a || fmtDate(d1) !== b) return '请输入有效的日期';
+    if (d0 > d1) return '开始日期不能晚于结束日期';
+    return '';
+  }
+  function periodPopError() { return periodPopCheck(PERIOD_POP.start, PERIOD_POP.end); }
+  function periodPopDays(a, b, err) {
+    if (err) return '请选择有效日期范围';
+    return '共 ' + (Math.round((parseDate(b) - parseDate(a)) / 86400000) + 1) + ' 天';
+  }
+  function periodPopSync() {
+    var pop = root.querySelector('.np-period-pop'); if (!pop) return;
+    var err = periodPopError(), daysEl = pop.querySelector('[data-period-days]'), errEl = pop.querySelector('[data-period-error]'), apply = pop.querySelector('[data-period-apply]');
+    if (daysEl) daysEl.textContent = periodPopDays(PERIOD_POP.start, PERIOD_POP.end, err);
+    if (errEl) { errEl.textContent = err; errEl.hidden = !err; }
+    if (apply) apply.disabled = !!err;
+    var presets = pop.querySelectorAll('[data-period-preset]'), hit = false;
+    for (var i = 0; i < presets.length; i++) {
+      var rg = periodPopRange(presets[i].getAttribute('data-period-preset'));
+      var on = !hit && rg.start === PERIOD_POP.start && rg.end === PERIOD_POP.end;
+      if (on) hit = true;
+      presets[i].classList.toggle('active', on);
+    }
+  }
+  function closePeriodPop() {
+    PERIOD_POP.key = '';
+    var pop = root.querySelector('.np-period-pop'); if (pop) pop.hidden = true;
+    var btn = root.querySelector('.np-period-trigger'); if (btn) btn.setAttribute('aria-expanded', 'false');
+    var cusBtn = root.querySelector('.np-tbtn[data-range="自定义"]'); if (cusBtn) cusBtn.setAttribute('aria-expanded', 'false');
+  }
+  function periodPopHTML(start, end, open) {
+    var err = periodPopCheck(start, end);
+    var presetHit = false;
+    var presets = [['7', '近7天'], ['30', '近30天'], ['month', '本月'], ['lastmonth', '上月']].map(function (p) {
+      var rg = periodPopRange(p[0]);
+      var on = !presetHit && rg.start === start && rg.end === end;
+      if (on) presetHit = true;
+      return '<button type="button" class="' + (on ? 'active' : '') + '" data-period-preset="' + p[0] + '">' + p[1] + '</button>';
+    }).join('');
+    return '<div class="np-period-pop" role="dialog" aria-label="选择日期范围"' + (open ? '' : ' hidden') + '>' +
+      '<div class="np-period-pop-h"><b>选择日期范围</b><span data-period-days>' + periodPopDays(start, end, err) + '</span></div>' +
+      '<div class="np-period-fields">' +
+        '<label class="np-period-field"><span>开始日期</span><input type="date" data-period-start value="' + esc(start) + '" aria-label="开始日期"></label>' +
+        '<span class="np-period-arrow" aria-hidden="true">→</span>' +
+        '<label class="np-period-field"><span>结束日期</span><input type="date" data-period-end value="' + esc(end) + '" aria-label="结束日期"></label>' +
+      '</div>' +
+      '<div class="np-period-presets">' + presets + '</div>' +
+      '<div class="np-period-err" data-period-error role="alert"' + (err ? '' : ' hidden') + '>' + esc(err) + '</div>' +
+      '<div class="np-period-actions"><button type="button" class="np-period-cancel" data-period-cancel>取消</button><button type="button" class="np-period-apply" data-period-apply' + (err ? ' disabled' : '') + '>确定</button></div>' +
+    '</div>';
+  }
   function pickOrdinal(d0, gran) {
     if (gran === 'day') return Math.floor(d0.getTime() / 86400000);
     if (gran === 'week') return Math.floor(weekStart(d0).getTime() / 86400000 / 7);
@@ -3009,16 +3122,26 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var isOp8 = !!(OP8 && OP8[pageKey]);
     var opts = isOp8 ? ['今日', '昨日', '本周', '本月', '本年', '自定义'] : ['今日', '昨日', '本周', '本月'];
     var cur = RANGE[activeKey] || (isOp8 ? '本月' : '今日');
-    var left = '<div class="np-filter-group"><div class="np-select">' + opts.map(function (o) { return '<button type="button" class="np-choice np-tbtn' + (o === cur ? ' active' : '') + '" data-range="' + o + '">' + o + '</button>'; }).join('') + '</div></div>';
+    var popKeyOpen = isOp8 && PERIOD_POP.key === pageKey;
+    var rangeBtns = opts.map(function (o) {
+      var expanded = o === '自定义' && popKeyOpen;
+      return '<button type="button" class="np-choice np-tbtn' + (o === cur ? ' active' : '') + '" data-range="' + o + '"' + (o === '自定义' && isOp8 ? ' aria-haspopup="dialog" aria-expanded="' + (expanded ? 'true' : 'false') + '"' : '') + '>' + o + '</button>';
+    }).join('');
+    var extra = '';
     if (isOp8) {
       var pr = periodRange(pageKey, cur), ps = periodState(pageKey);
       if (cur === '自定义') {
-        left += '<div class="np-period-pick"><input type="date" data-period-start value="' + esc(ps.start) + '" aria-label="开始日期"><span class="np-period-hint">至</span><input type="date" data-period-end value="' + esc(ps.end) + '" aria-label="结束日期"></div>';
+        var popOpen = PERIOD_POP.key === pageKey;
+        var draftStart = popOpen ? PERIOD_POP.start : ps.start;
+        var draftEnd = popOpen ? PERIOD_POP.end : ps.end;
+        extra = '<button type="button" class="np-period-trigger" data-period-open aria-haspopup="dialog" aria-expanded="' + (popOpen ? 'true' : 'false') + '" aria-label="自定义日期范围：' + esc(pr.label) + '"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.2" width="12" height="10.8" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2 6.5h12M5.2 1.8v2.8M10.8 1.8v2.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><strong>' + esc(pr.label) + '</strong><i>▾</i></button>' +
+          periodPopHTML(draftStart, draftEnd, popOpen);
       } else {
         var unit = cur === '今日' || cur === '昨日' ? '日' : (cur === '本周' ? '周' : (cur === '本月' ? '月' : '年'));
-        left += '<div class="np-period-pick"><button type="button" data-period-step="-1" aria-label="上一' + unit + '">‹</button><strong>' + esc(pr.label) + '</strong><button type="button" data-period-step="1" aria-label="下一' + unit + '">›</button></div>';
+        extra = '<div class="np-period-pick"><button type="button" data-period-step="-1" aria-label="上一' + unit + '">‹</button><strong>' + esc(pr.label) + '</strong><button type="button" data-period-step="1" aria-label="下一' + unit + '">›</button></div>';
       }
     }
+    var left = '<div class="np-filter-group"><div class="np-period-anchor"><div class="np-select">' + rangeBtns + '</div>' + extra + '</div></div>';
     var right = '';
     if (pageKey && SCOPE_BIZ[pageKey]) {
       var pk = scopePick(pageKey);
@@ -3330,7 +3453,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         { n: 'A 区', share: 0.46, units: 24, open: 0.66, turn: 1.18, ticket: 1286, mix: [['卡座', 16], ['散台', 8]] }, { n: 'B 区', share: 0.18, units: 24, open: 0.72, turn: 2.1, ticket: 312, mix: [['散台', 12], ['吧台', 12]] },
         { n: '大厅', share: 0.16, units: 16, open: 0.78, turn: 2.6, ticket: 268, mix: [['吧台', 4], ['卡座', 8], ['散台', 4]] }, { n: '舞池侧', share: 0.20, units: 6, open: 0.54, turn: 0.82, ticket: 2680, mix: [['包间', 6]] }
       ],
-      areaNote: 'A 区卡座贡献最高，但开台率仅 66%、周五六台位利用率 66.4%：优先复核卡座低消门槛与开场时段排位。分区为场内位置分区（A 区 / B 区等），台型为散台 / 卡座 / 包间 / 吧台。',
+      areaNote: '',
       channels: [
         { n: '自然到店', share: 0.28, comm: 0.0, gm: 0.62, newRate: 0.30 }, { n: '会员复购', share: 0.27, comm: 0.02, gm: 0.66, newRate: 0.10 },
         { n: '协议客户', share: 0.12, comm: 0.03, gm: 0.58, newRate: 0.08 }, { n: '抖音团购', share: 0.15, comm: 0.12, gm: 0.52, newRate: 0.55 },
@@ -3515,7 +3638,8 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   function opP(x, d) { return (x * 100).toFixed(d == null ? 1 : d) + '%'; }
   function opSgn(x, d) { return (x >= 0 ? '+' : '-') + Math.abs(x * 100).toFixed(d == null ? 1 : d) + '%'; }
   function opFact(label, val, cls, small) { return '<div class="np-fact ' + (cls || '') + '"><span>' + label + '</span><b>' + val + '</b>' + (small ? '<small>' + small + '</small>' : '') + '</div>'; }
-  function opFactD(label, val, cls, metric) { return '<div class="np-fact ' + (cls || '') + '"><span>' + label + '</span><b>' + val + '</b><button type="button" class="op8-decomp-btn op8-card-detail" data-open-drawer="' + metric + '">明细</button></div>'; }
+  var OP8_DETAIL_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="3" cy="4" r="1.15" fill="currentColor"/><circle cx="3" cy="8" r="1.15" fill="currentColor"/><circle cx="3" cy="12" r="1.15" fill="currentColor"/><path d="M6 4h7M6 8h7M6 12h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  function opFactD(label, val, cls, metric) { return '<div class="np-fact ' + (cls || '') + '"><span>' + label + '</span><b>' + val + '</b><button type="button" class="op8-decomp-btn op8-detail-ico op8-card-detail" data-open-drawer="' + metric + '" aria-label="查看明细" title="查看明细">' + OP8_DETAIL_ICON + '</button></div>'; }
   function opIFact(label, val, cls) { return '<div class="op8-inline-fact"><span title="' + label + '">' + label + '</span><b class="' + (cls || '') + '">' + val + '</b></div>'; }
 
   function op8Context(key) {
@@ -3736,20 +3860,20 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var bd = op8Breakdown(c);
     var body = '<div class="op8-overview-grid">' +
       '<div class="op8-ov-main">' +
-        '<div class="op8-ov-label"><span>营业收入</span><button type="button" class="op8-decomp-btn" data-open-drawer="rev">明细</button></div>' +
+        '<div class="op8-ov-label"><span>营业收入</span><button type="button" class="op8-decomp-btn op8-detail-ico" data-open-drawer="rev" aria-label="查看明细" title="查看明细">' + OP8_DETAIL_ICON + '</button></div>' +
         '<div class="op8-ov-big">' + opY(rev, 2) + '<span class="op8-delta ' + (cmpRate >= 0 ? 'up' : 'down') + '" data-cmp-toggle title="点击切换环比与同比">' + esc(pr.cmpLabel) + ' ' + opSgn(cmpRate) + '</span></div>' +
         '<div class="op8-ov-badges"><span class="op8-ov-badge neutral">差额 ' + (rev >= prevRev ? '+' : '-') + opW(Math.abs(rev - prevRev), 1) + '</span><span class="op8-ov-badge neutral">' + c.scopeDesc + '</span></div>' +
         '<div class="op8-goal-cards">' +
           '<div class="op8-goal-card">' +
             '<span>日目标达成</span>' +
-            '<button type="button" class="op8-decomp-btn op8-card-detail" data-open-drawer="day">明细</button>' +
+            '<button type="button" class="op8-decomp-btn op8-detail-ico op8-card-detail" data-open-drawer="day" aria-label="查看明细" title="查看明细">' + OP8_DETAIL_ICON + '</button>' +
             '<b>' + opP(dayAch) + op8PctDelta(dayAch - cmpDayAch, 'pp') + '</b>' +
             '<div class="np-track"><i class="np-fill ' + (dayAch < 0.9 ? 'warn' : 'ok') + '" style="width:' + Math.min(100, dayAch * 100).toFixed(1) + '%"></i></div>' +
             '<small>日均目标 ' + opW(dayTarget, 1) + ' / 日均实际 ' + opW(dayActual, 1) + '</small>' +
           '</div>' +
           '<div class="op8-goal-card">' +
             '<span>月目标达标</span>' +
-            '<button type="button" class="op8-decomp-btn op8-card-detail" data-open-drawer="month">明细</button>' +
+            '<button type="button" class="op8-decomp-btn op8-detail-ico op8-card-detail" data-open-drawer="month" aria-label="查看明细" title="查看明细">' + OP8_DETAIL_ICON + '</button>' +
             '<b>' + opP(periodAch) + op8PctDelta(periodAch - cmpPeriodAch, 'pp') + '</b>' +
             '<div class="np-track"><i class="np-fill ' + goalFill + '" style="width:' + Math.min(100, periodAch * 100).toFixed(1) + '%"></i></div>' +
             '<small>折算目标 ' + opW(periodTarget, 1) + ' / 实际 ' + opW(rev, 1) + '</small>' +
@@ -3771,8 +3895,8 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
           opFact('私域预约订台数', nf(acq.privateBook) + ' 次', '') +
         '</div>' +
         '<div class="op8-facts-2 op8-facts-decomp">' +
-          opFact('客流贡献（' + esc(pr.cmpLabel) + '）', opSgn(cmpVol, 1).replace('%', 'pp'), '') +
-          opFact('客单贡献（' + esc(pr.cmpLabel) + '）', opSgn(cmpPrice, 1).replace('%', 'pp'), '') +
+          opFact('客流贡献', esc(pr.cmpLabel) + ' ' + opSgn(cmpVol, 1).replace('%', 'pp'), '') +
+          opFact('客单贡献', esc(pr.cmpLabel) + ' ' + opSgn(cmpPrice, 1).replace('%', 'pp'), '') +
           opFact('二销单量', nf(p.resell.units), '') +
           opFact('二销率', opP(p.resell.rate), 'good') +
           opFact('二销客单', opY(p.resell.ticket, 0), '') +
@@ -3790,20 +3914,20 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       : finTrendChart([{ vals: bd.trendItems.map(function (x) { return x.cur / 10000; }), color: p.accent, dotR: 2.2 }, { vals: bd.trendItems.map(function (x) { return x.prev / 10000; }), color: 'rgba(125,170,206,.55)', dotR: 1.8, dots: false }], { w: 560, h: 225, left: 44, right: 16, top: 22, bottom: 34, months: bd.trendItems.map(function (x) { return x.n; }), fmtY: function (v) { return nf(v, 0); }, aria: '分时段日期趋势图' });
     var attrStrip = '<div class="op8-attr-strip"><span class="op8-attr-lbl">关键归因</span>' +
       ['节假日错位与季节因素', '价格敏感', '收入预期偏弱', '非刚需消费收缩'].map(function (t) { return '<span class="op8-attr-tag"><i></i>' + t + '</span>'; }).join('') +
-      '<span class="op8-attr-tag">客流贡献 <b>' + opSgn(cmpVol, 1).replace('%', 'pp') + '</b></span>' +
-      '<span class="op8-attr-tag">客单贡献 <b>' + opSgn(cmpPrice, 1).replace('%', 'pp') + '</b></span>' +
+      '<span class="op8-attr-tag">客流贡献 <b>' + esc(pr.cmpLabel) + ' ' + opSgn(cmpVol, 1).replace('%', 'pp') + '</b></span>' +
+      '<span class="op8-attr-tag">客单贡献 <b>' + esc(pr.cmpLabel) + ' ' + opSgn(cmpPrice, 1).replace('%', 'pp') + '</b></span>' +
     '</div>';
     body += '<div class="op8-ov-extra">' +
       '<div class="op8-ov-extra-blk">' +
-        '<div class="op8-ov-extra-h"><b>分时段营收波动特征</b>' + (slotMode === 'slot' ? cmbLegend : trendLegend) + slotSwitch + '<button type="button" class="op8-decomp-btn" data-open-drawer="slot">明细</button></div>' +
+        '<div class="op8-ov-extra-h"><b>分时段营收波动特征</b>' + (slotMode === 'slot' ? cmbLegend : trendLegend) + slotSwitch + '<button type="button" class="op8-decomp-btn op8-detail-ico" data-open-drawer="slot" aria-label="查看明细" title="查看明细">' + OP8_DETAIL_ICON + '</button></div>' +
         '<div class="op8-chart">' + slotChart + '</div>' +
       '</div>' +
       '<div class="op8-ov-extra-blk">' +
-        '<div class="op8-ov-extra-h"><b>营收商品各类金额</b>' + cmbLegend + '<button type="button" class="op8-decomp-btn" data-open-drawer="cat">明细</button></div>' +
+        '<div class="op8-ov-extra-h"><b>营收商品各类金额</b>' + cmbLegend + '<button type="button" class="op8-decomp-btn op8-detail-ico" data-open-drawer="cat" aria-label="查看明细" title="查看明细">' + OP8_DETAIL_ICON + '</button></div>' +
         '<div class="op8-chart">' + op8ComboChart(bd.catItems, { aria: '营收商品各类金额组合图', accent: p.accent, w: 560, h: 225 }) + '</div>' +
       '</div>' +
       '<div class="op8-ov-extra-blk">' +
-        '<div class="op8-ov-extra-h"><b>营收渠道金额</b>' + cmbLegend + '<button type="button" class="op8-decomp-btn" data-open-drawer="channel">明细</button></div>' +
+        '<div class="op8-ov-extra-h"><b>营收渠道金额</b>' + cmbLegend + '<button type="button" class="op8-decomp-btn op8-detail-ico" data-open-drawer="channel" aria-label="查看明细" title="查看明细">' + OP8_DETAIL_ICON + '</button></div>' +
         '<div class="op8-chart">' + op8ComboChart(bd.chItems, { aria: '营收渠道金额组合图', accent: p.accent, w: 560, h: 225 }) + '</div>' +
       '</div>' +
     '</div>' + attrStrip;
@@ -3880,7 +4004,18 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     likeItems.push({ n: '其他', v: likeRest });
     var likeSum = likeItems.reduce(function (a, x) { return a + x.v; }, 0) || 1;
     var likeMax = likeItems.reduce(function (a, x) { return Math.max(a, x.v); }, 1);
-    var likePalette = OP8_PALETTE.concat(['#5ee0b0', '#f2a3d6']);
+    var likePalette = ['#22e3ff', '#3d8bff', '#6f7bff', '#a78bfa', '#f472d0', '#ff7a90', '#ffa45c', '#ffd166', '#5ee6b8'];
+    function likeMix(hex, target, t) {
+      var a = hex.replace('#', ''), b = target.replace('#', '');
+      var out = '#';
+      for (var k = 0; k < 3; k++) {
+        var v = Math.round(parseInt(a.substr(k * 2, 2), 16) * (1 - t) + parseInt(b.substr(k * 2, 2), 16) * t);
+        out += ('0' + Math.max(0, Math.min(255, v)).toString(16)).slice(-2);
+      }
+      return out;
+    }
+    var likeDefs = '<radialGradient id="op8LikeAura" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#1e7bff" stop-opacity=".26"/><stop offset="60%" stop-color="#0c3e7e" stop-opacity=".12"/><stop offset="100%" stop-color="#071832" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="op8LikeCore" cx="40%" cy="34%" r="76%"><stop offset="0%" stop-color="#153f6d"/><stop offset="52%" stop-color="#0b2749"/><stop offset="100%" stop-color="#06162c"/></radialGradient>';
     var likePos = 0, likeSvg = '', likeRows = '';
     likeItems.forEach(function (x, i) {
       var col = i < 9 ? likePalette[i] : '#6f8ca8';
@@ -3888,19 +4023,26 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       var a0 = -Math.PI / 2 + likePos * Math.PI * 2;
       var a1 = -Math.PI / 2 + (likePos + pct) * Math.PI * 2;
       likePos += pct;
-      var large = (a1 - a0) > Math.PI ? 1 : 0, ro = 74, ri = 47, cx = 80, cy = 80;
+      var large = (a1 - a0) > Math.PI ? 1 : 0, ro = 82, ri = 53, cx = 100, cy = 100;
       var d = 'M' + (cx + ro * Math.cos(a0)).toFixed(2) + ' ' + (cy + ro * Math.sin(a0)).toFixed(2) +
         ' A' + ro + ' ' + ro + ' 0 ' + large + ' 1 ' + (cx + ro * Math.cos(a1)).toFixed(2) + ' ' + (cy + ro * Math.sin(a1)).toFixed(2) +
         ' L' + (cx + ri * Math.cos(a1)).toFixed(2) + ' ' + (cy + ri * Math.sin(a1)).toFixed(2) +
         ' A' + ri + ' ' + ri + ' 0 ' + large + ' 0 ' + (cx + ri * Math.cos(a0)).toFixed(2) + ' ' + (cy + ri * Math.sin(a0)).toFixed(2) + ' Z';
-      likeSvg += '<path class="op8-like-seg' + (i === 0 ? ' on' : '') + '" data-like-i="' + i + '" data-like-n="' + esc(x.n) + '" data-like-p="' + pText + '" d="' + d + '" fill="' + col + '"></path>';
-      likeRows += '<div class="op8-like-row' + (i === 0 ? ' hot' : '') + '" data-like-i="' + i + '"><i style="background:' + col + '"></i>' +
+      likeDefs += '<linearGradient id="op8LikeG' + i + '" gradientUnits="userSpaceOnUse" x1="22" y1="14" x2="178" y2="186">' +
+        '<stop offset="0%" stop-color="' + likeMix(col, '#ffffff', 0.34) + '"/><stop offset="52%" stop-color="' + col + '"/><stop offset="100%" stop-color="' + likeMix(col, '#04152c', 0.22) + '"/></linearGradient>';
+      likeSvg += '<path class="op8-like-seg' + (i === 0 ? ' on' : '') + '" data-like-i="' + i + '" data-like-n="' + esc(x.n) + '" data-like-p="' + pText + '" d="' + d + '" fill="url(#op8LikeG' + i + ')"></path>';
+      likeRows += '<div class="op8-like-row' + (i === 0 ? ' hot' : '') + '" data-like-i="' + i + '" data-like-n="' + esc(x.n) + '" data-like-p="' + pText + '"><i style="background:' + col + ';color:' + col + '"></i>' +
         '<span title="' + esc(x.n) + '">' + esc(x.n) + '</span>' +
-        '<div class="np-track"><span class="np-fill" style="width:' + (x.v / likeMax * 100).toFixed(2) + '%;background:' + col + ';box-shadow:none"></span></div>' +
+        '<div class="np-track"><span class="np-fill" style="width:' + (x.v / likeMax * 100).toFixed(2) + '%;background:linear-gradient(90deg,' + likeMix(col, '#04152c', 0.18) + ',' + likeMix(col, '#ffffff', 0.18) + ');box-shadow:none"></span></div>' +
         '<b>' + pText + '</b></div>';
     });
     var likeHTML = '<div class="op8-like-chart"><div class="op8-like-donut" role="img" aria-label="' + p.label + '客人喜好扇形图">' +
-      '<svg viewBox="0 0 160 160">' + likeSvg + '<circle class="op8-like-hole" cx="80" cy="80" r="47"></circle></svg>' +
+      '<svg viewBox="0 0 200 200" aria-hidden="true"><defs>' + likeDefs + '</defs>' +
+      '<circle class="op8-like-aura" cx="100" cy="100" r="98" fill="url(#op8LikeAura)"></circle>' +
+      '<circle class="op8-like-orbit" cx="100" cy="100" r="94"></circle>' +
+      '<circle class="op8-like-track" cx="100" cy="100" r="67.5"></circle>' +
+      likeSvg +
+      '<circle class="op8-like-hole" cx="100" cy="100" r="53" fill="url(#op8LikeCore)"></circle></svg>' +
       '<div class="op8-like-center"><b>' + opP(likeItems[0].v / likeSum, 2) + '</b><small>' + esc(likeItems[0].n) + '</small></div></div>' +
       '<div class="op8-like-bars">' + likeRows + '</div></div>';
     var pkRows = '', pkSumP = 0, pkSumC = 0;
@@ -3988,12 +4130,12 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '</div>' +
       '<div class="op8-heat-side">' +
         '<div class="op8-heat-facts">' +
-          opFact('高峰时段', peak.n, 'acc', '营收占比 ' + opP(peak.w)) +
-          opFact('低谷时段', trough.n, '', '营收占比 ' + opP(trough.w)) +
-          opFact('月均峰值坪效', opY(pingxiao, 1) + '/㎡/时', '', '按原表月度均值测算') +
-          opFact('月均峰值人效', opY(renxiao, 0) + '/人/时', '', '按原表月度均值测算') +
-          opFact('峰值时段 × 主要品类', heat.combo, 'good', '时段 × 品类组合') +
-          opFact('时段营收波动', '峰谷差 ' + opP(peak.w - trough.w), '', '按分时权重测算') +
+          opFact('高峰时段', peak.n, 'acc') +
+          opFact('低谷时段', trough.n, '') +
+          opFact('月均峰值坪效', opY(pingxiao, 1) + '/㎡/时', '') +
+          opFact('月均峰值人效', opY(renxiao, 0) + '/人/时', '') +
+          opFact('峰值时段 × 主要品类', heat.combo, 'good') +
+          opFact('时段营收波动', '峰谷差 ' + opP(peak.w - trough.w), '') +
         '</div>' +
         '<div class="op8-mini-title">平日 / 周末 / 节假日营收指数（日均，100 = 全周均值）</div>' +
         '<div class="op8-slot-levels">' + levelRows + '</div>' +
@@ -4046,7 +4188,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var body = '<div class="op8-area-grid">' + cards + '</div>' +
       '<div class="op8-region-layout">' +
         '<div class="np-table-scroll"><table><thead><tr><th>分区 / 点位</th><th class="n">营业收入</th><th class="n">收入占比</th><th>' + p.openLabel + '</th><th class="n">周转</th><th class="n">' + p.ticketWord + '</th><th class="n">人均</th><th class="n">台二销</th><th class="n">坪效指数</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-        '<div class="op8-side"><div class="op8-hero-facts">' + facts + '</div><div class="np-callout warn">' + p.areaNote + '</div></div>' +
+        '<div class="op8-side"><div class="op8-hero-facts">' + facts + '</div>' + (p.areaNote ? '<div class="np-callout warn">' + p.areaNote + '</div>' : '') + '</div>' +
       '</div>' +
       '<div class="op8-mini-title">分区 × 时段营收（万元）</div>' +
       '<div class="np-table-scroll"><table><thead><tr><th>分区</th>' + areaSlots.map(function (s) { return '<th class="n">' + s.n + '</th>'; }).join('') + '<th class="n">合计</th></tr></thead><tbody>' + slotRows + '</tbody></table></div>';
@@ -4088,10 +4230,10 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var markTables = Math.round(acq.book * 0.42);
     var tuanShare = p.channels.filter(function (a) { return a.n.indexOf('团购') >= 0; }).reduce(function (s, a) { return s + a.share; }, 0);
     var facts = opFact('综合佣金率', opP(wComm), '') +
-      opFact('渠道毛利额', opW(rev * (wGm - wComm), 1), 'good', '已扣佣金') +
+      opFact('渠道毛利额', opW(rev * (wGm - wComm), 1), 'good') +
       opFact('渠道毛利率', opP(wGm - wComm), '') +
-      opFact('第一大渠道', top.n, 'acc', '占比 ' + opP(top.share)) +
-      opFact('新客占比', opP(wNew, 0), '', '按渠道加权') +
+      opFact('第一大渠道', top.n, 'acc') +
+      opFact('新客占比', opP(wNew, 0), '') +
       opFact('最高佣金渠道', highComm.n, 'warn', opP(highComm.comm));
     var rankNote = mkList.length ? '' : '<div class="np-callout">营销员名单接入后替换。</div>';
     var onlineHTML = '<div class="op8-ol-block"><div class="np-kicker">线上营销分析</div>' +
@@ -4100,11 +4242,11 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         opFact('到店率', opP(acq.showRate), 'good') +
         opFact('新客数', nf(acq.firstArrive) + ' 人次', '') +
         opFact('私域新增', nf(acq.privateNew) + ' 人', '') +
-        opFact('开业', p.online ? p.online.openDate : '待接入', '', '门店首笔真实订单日') +
-        opFact('集中度 Top1 / Top3', opP(top1, 0) + ' / ' + opP(top3, 0), '', '品牌口径') +
-        opFact('沉睡客户数', nf(nLost5) + ' 人', 'warn', '30/60/90 天分层见 06') +
+        opFact('开业', p.online ? p.online.openDate : '待接入', '') +
+        opFact('集中度 Top1 / Top3', opP(top1, 0) + ' / ' + opP(top3, 0), '') +
+        opFact('沉睡客户数', nf(nLost5) + ' 人', 'warn') +
       '</div>' +
-      '<div class="op8-mini-title">营销员排行（销售额、提成与组均值偏离）</div>' +
+      '<div class="op8-mini-title">营销员排行</div>' +
       '<div class="np-table-scroll"><table><thead><tr><th>姓名</th><th>岗位</th><th class="n">销售额</th><th class="n">提成</th><th class="n">偏离</th></tr></thead><tbody>' + rankRows + '</tbody></table></div>' + rankNote + '</div>';
     var offlineHTML = '<div class="op8-ol-block"><div class="np-kicker">线下营销分析</div>' +
       '<div class="np-facts two np-mt6">' +
@@ -4116,9 +4258,24 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         opFact('是否高毛利（毛利率 ≥ 60%）', fin5.gm >= 0.6 ? '是' : '否', fin5.gm >= 0.6 ? 'good' : 'warn') +
         opFact('人效', opY(c.monthRev / c.scopeStaff, 0) + '/人', '') +
       '</div>' +
-      '<div class="op8-promo-line"><span>下桌 <b>' + nf(Math.round(ut * 0.18)) + '</b></span><span>离客 <b>' + nf(Math.round(ut * 0.07)) + '</b></span><span>拆台 <b>' + nf(Math.round(ut * 0.05)) + '</b>（台、区域）</span><span>转台 <b>' + nf(Math.round(ut * 0.12)) + '</b></span></div>' +
-      '<div class="op8-promo-line"><span>私域预约订台 <b>' + nf(acq.privateBook) + '</b> 次</span><span>加微 <b>' + nf(Math.round(acq.visitors * 0.12)) + '</b> 人</span><span>新客首到 <b>' + nf(acq.firstArrive) + '</b> 人次</span></div>' +
-      '<div class="op8-promo-line"><span>存酒单数 <b>' + nf(Math.round(ut * 30 * 0.22)) + '</b></span><span>VIP 占比 <b>' + opP(p.member.highValue) + '</b></span><span>复单率 <b>' + opP(p.member.repeat) + '</b></span></div>' +
+      '<div class="op8-off-metrics">' +
+        '<div class="op8-off-strip"><span class="op8-off-tag">台桌动态</span><div class="op8-off-items">' +
+          '<span class="op8-off-item"><em>下桌</em><b>' + nf(Math.round(ut * 0.18)) + '</b></span>' +
+          '<span class="op8-off-item"><em>离客</em><b>' + nf(Math.round(ut * 0.07)) + '</b></span>' +
+          '<span class="op8-off-item"><em>拆台<small>（台、区域）</small></em><b>' + nf(Math.round(ut * 0.05)) + '</b></span>' +
+          '<span class="op8-off-item"><em>转台</em><b>' + nf(Math.round(ut * 0.12)) + '</b></span>' +
+        '</div></div>' +
+        '<div class="op8-off-strip"><span class="op8-off-tag">私域触点</span><div class="op8-off-items">' +
+          '<span class="op8-off-item"><em>私域预约订台</em><b>' + nf(acq.privateBook) + '<small>次</small></b></span>' +
+          '<span class="op8-off-item"><em>加微</em><b>' + nf(Math.round(acq.visitors * 0.12)) + '<small>人</small></b></span>' +
+          '<span class="op8-off-item"><em>新客首到</em><b>' + nf(acq.firstArrive) + '<small>人次</small></b></span>' +
+        '</div></div>' +
+        '<div class="op8-off-strip"><span class="op8-off-tag">会员复购</span><div class="op8-off-items">' +
+          '<span class="op8-off-item"><em>存酒单数</em><b>' + nf(Math.round(ut * 30 * 0.22)) + '</b></span>' +
+          '<span class="op8-off-item"><em>VIP 占比</em><b>' + opP(p.member.highValue) + '</b></span>' +
+          '<span class="op8-off-item"><em>复单率</em><b>' + opP(p.member.repeat) + '</b></span>' +
+        '</div></div>' +
+      '</div>' +
       '</div>';
     var body = '<div class="op8-share-strip" aria-hidden="true">' + strip + '</div>' +
       '<div class="op8-share-legend">' + legend + '</div>' +
@@ -4152,7 +4309,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '<div class="op8-ticket-gap">会员客单溢价 <b>+' + opP(prem) + '</b></div>';
     var body = '<div class="op8-member-grid">' +
       '<div><div class="np-kicker">会员规模与储值变动（本期）</div><div class="np-facts two np-mt6">' + facts + '</div></div>' +
-      '<div><div class="np-kicker">储值—到店—复购漏斗</div><div class="op8-funnel">' + funnelRows + '</div><div class="op8-rfm-tags"><span class="np-tag ok">高价值会员 ' + opP(m.highValue) + '</span><span class="np-tag pending">待唤醒 ' + nf(nLost) + ' 人</span></div><div class="op8-sleep"><div class="op8-mini-title">沉睡客户分层（30/60/90 天未到店）</div>' + sleepRows + '</div></div>' +
+      '<div><div class="np-kicker">储值—到店—复购漏斗</div><div class="op8-funnel">' + funnelRows + '</div><div class="op8-rfm-tags"><span class="np-tag ok">高价值会员 ' + opP(m.highValue) + '</span><span class="np-tag pending">待唤醒 ' + nf(nLost) + ' 人</span></div><div class="op8-sleep">' + sleepRows + '</div></div>' +
       '<div><div class="np-kicker">会员 / 非会员客单对比</div><div class="op8-ticket-compare">' + ticketRows + '</div></div>' +
     '</div>';
     return op8Card('06', '会员储值', '30日复购 ' + opP(m.repeat), body);
@@ -4223,11 +4380,10 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     }).join('');
     var storeTitle = stores.length > 5 ? '门店利润贡献 TOP5' : '门店利润贡献';
     var body = '<div class="op8-profit-grid">' +
-      '<div class="op8-pnl"><div class="np-kicker">利润形成链路（占营业收入）</div>' + pnl +
-        '<div class="op8-pnl-foot">保本营收 = 固定与期间费用 ÷ 边际贡献率 = ' + opW(fin.fixedCost, 1) + ' ÷ ' + opP(fin.gm) + ' = <b>' + opW(fin.breakeven, 1) + '</b>；安全边际率 = 净利率 ÷ 边际贡献率 = <b>' + opP(fin.safety) + '</b>。</div>' +
+      '<div class="op8-pnl"><div class="np-kicker">从营业收入到经营净利</div>' + pnl +
       '</div>' +
-      '<div class="op8-profit-mid"><div class="np-kicker">利润与效率（本期）</div><div class="np-facts two np-mt6">' + facts + '</div><div class="op8-eff-strip">' + eff + '</div></div>' +
-      '<div class="op8-store-rank"><div class="op8-sku-head"><b>' + storeTitle + '</b><span>按统一净利率测算</span></div>' +
+      '<div class="op8-profit-mid"><div class="np-kicker">利润与效率</div><div class="np-facts two np-mt6">' + facts + '</div><div class="op8-eff-strip">' + eff + '</div></div>' +
+      '<div class="op8-store-rank"><div class="op8-sku-head"><b>' + storeTitle + '</b></div>' +
         '<div class="np-table-scroll"><table><thead><tr><th>#</th><th>门店</th><th class="n">营业收入</th><th class="n">利润贡献</th><th class="n">占比</th></tr></thead><tbody>' + storeRows + '</tbody></table></div>' +
       '</div>' +
     '</div>';
@@ -6126,7 +6282,6 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     DRAWER_STATE.key = key || activeKey;
     DRAWER_STATE.metric = metric || 'rev';
     DRAWER_STATE.dim = metric === 'cat' ? 'cat' : (metric === 'slot' ? 'slot' : 'channel');
-    DRAWER_STATE.cmp = '';
     renderOp8Drawer();
     ensureOp8Drawer().classList.add('show');
   }
@@ -6139,7 +6294,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var m = ensureOp8Drawer(), box = m.querySelector('#op8DrawerBody');
     if (!box || !DRAWER_STATE.key || !OP8[DRAWER_STATE.key]) return;
     var c = op8Context(DRAWER_STATE.key), p = c.cfg, rev = c.rev, pr = c.pr;
-    var cmp = DRAWER_STATE.cmp || pr.cmp;
+    var cmp = pr.cmp;
     var cmpRate = cmp === 'yoy' ? p.yoy : p.mom;
     var cmpVol = cmp === 'yoy' ? p.momVol * 0.85 : p.momVol;
     var cmpPrice = cmp === 'yoy' ? p.momPrice * 0.9 : p.momPrice;
@@ -6165,9 +6320,6 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     }
     function signAmt(v) { return (v >= 0 ? '+' : '-') + opW(Math.abs(v), 1); }
     var titles = { rev: '营业收入明细', cat: '商品分类明细', channel: '营收渠道明细', slot: '分时段明细', day: '日目标达成明细', month: '目标达成明细', ticket: '客单价明细', table: '桌均消费明细', visitors: '接待人次明细', turn: '翻台率明细' };
-    var cmpBtns = c.range === '本年'
-      ? '<button type="button" class="op8-cmp-btn active" data-drawer-cmp="yoy">较上年</button>'
-      : '<button type="button" class="op8-cmp-btn' + (cmp === 'mom' ? ' active' : '') + '" data-drawer-cmp="mom">环比</button><button type="button" class="op8-cmp-btn' + (cmp === 'yoy' ? ' active' : '') + '" data-drawer-cmp="yoy">同比</button>';
     var M = DRAWER_STATE.metric;
     var visitors = Math.max(1, Math.round(rev / p.ticket));
     var cmpVisitors = Math.max(1, Math.round(visitors / (1 + cmpVol)));
@@ -6311,7 +6463,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       return '<button type="button" class="op8-cmp-btn' + (x[0] === dim[0] ? ' active' : '') + '" data-dim="' + x[0] + '">' + x[1] + '</button>';
     }).join('') + '</span>' : '';
     box.innerHTML = '<div class="op8-drawer-h"><h3>' + (titles[M] || '营业收入明细') + '</h3><button type="button" class="op8-drawer-x" data-close-drawer aria-label="关闭">×</button></div>' +
-      '<div class="op8-drawer-meta"><span>本期 <b>' + esc(pr.label) + '</b></span><span>' + esc(cmpLabel) + ' <b>' + esc(cmpTextOf(cmp)) + '</b></span><span class="op8-cmp-group">' + cmpBtns + '</span></div>' +
+      '<div class="op8-drawer-meta"><span>本期 <b>' + esc(pr.label) + '</b></span><span>' + esc(cmpLabel) + ' <b>' + esc(cmpTextOf(cmp)) + '</b></span></div>' +
       secHTML('本期与对比期', secSum) +
       secHTML('差额桥', secBridge) +
       secHTML('差异定位' + tabs, secLocate) +
@@ -6320,6 +6472,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   function openPage(key, keepScroll) {
     if (!renderers[key]) return;
     var prevKey = activeKey;
+    if (PERIOD_POP.key && PERIOD_POP.key !== key) PERIOD_POP.key = '';
     if (key === 'finance' && prevKey !== 'finance') { finTab = 'rev'; finBrandBiz = 'all'; finStoreBiz = 'all'; finProductBiz = 'all'; finProductStore = 'all'; finProductCat = 'all'; finProductSearch = ''; finProductSort = 'sales_desc'; finProfitBrandBiz = 'all'; finProfitStoreBiz = 'all'; finGoalBrandBiz = 'all'; finGoalStoreBiz = 'all'; finExpBrandBiz = 'all'; finExpStoreBiz = 'all'; }
     activeKey = key;
     try { renderers[key](); applyScope(key); applyModWarn(root, key); } catch (e) {
@@ -6335,7 +6488,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     root.classList.remove('open'); root.setAttribute('aria-hidden', 'true'); root.innerHTML = '';
     if (app) app.classList.remove('nine-open');
     document.querySelectorAll('.nine-tab[data-page]').forEach(function (t) { t.classList.remove('active'); t.removeAttribute('aria-current'); });
-    activeKey = null; document.title = originalTitle; root.scrollTop = 0;
+    activeKey = null; document.title = originalTitle; root.scrollTop = 0; PERIOD_POP.key = '';
     if (window.dsbResetHomeAlerts) window.dsbResetHomeAlerts();
   }
   window.addEventListener('dsb-sale', function () {
@@ -6351,6 +6504,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   });
   document.addEventListener('click', function (e) {
     if (!e.target.closest || !e.target.closest('.np-scope')) closePicker();
+    if (PERIOD_POP.key && e.target && e.target.closest && !e.target.closest('.np-period-anchor')) closePeriodPop();
     var cmpToggle = e.target.closest && e.target.closest('[data-cmp-toggle]');
     if (cmpToggle && activeKey && OP8[activeKey] && RANGE[activeKey] !== '本年') {
       COMPARE[activeKey] = (COMPARE[activeKey] || 'mom') === 'yoy' ? 'mom' : 'yoy';
@@ -6359,10 +6513,8 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     }
     var openDr = e.target.closest && e.target.closest('[data-open-drawer]');
     if (openDr) { openOp8Drawer(openDr.getAttribute('data-open-drawer')); return; }
-    var closeDr = e.target.closest && e.target.closest('[data-close-drawer],.op8-drawer-mask');
-    if (closeDr) { closeOp8Drawer(); return; }
-    var dCmp = e.target.closest && e.target.closest('.op8-cmp-btn[data-drawer-cmp]');
-    if (dCmp) { DRAWER_STATE.cmp = dCmp.getAttribute('data-drawer-cmp'); renderOp8Drawer(); return; }
+    var closeDr = e.target.closest && e.target.closest('[data-close-drawer]');
+    if (closeDr || (e.target && e.target.classList && e.target.classList.contains('op8-drawer-mask'))) { closeOp8Drawer(); return; }
     var dTab = e.target.closest && e.target.closest('.op8-cmp-btn[data-dim]');
     if (dTab) { DRAWER_STATE.dim = dTab.getAttribute('data-dim'); renderOp8Drawer(); return; }
     var stepBtn = e.target.closest && e.target.closest('.np-period-pick [data-period-step]');
@@ -6379,8 +6531,44 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     if (cmpBtn && activeKey && OP8[activeKey]) { COMPARE[activeKey] = cmpBtn.getAttribute('data-cmp'); openPage(activeKey, true); return; }
     var slotBtn = e.target.closest && e.target.closest('.op8-cmp-btn[data-slot-mode]');
     if (slotBtn && activeKey && OP8[activeKey]) { SLOT_MODE[activeKey] = slotBtn.getAttribute('data-slot-mode'); openPage(activeKey, true); return; }
+    var pApply = e.target.closest && e.target.closest('[data-period-apply]');
+    if (pApply && activeKey && OP8[activeKey]) {
+      if (pApply.disabled) return;
+      if (periodPopError()) { periodPopSync(); return; }
+      var pstApply = periodState(activeKey);
+      pstApply.start = PERIOD_POP.start; pstApply.end = PERIOD_POP.end;
+      RANGE[activeKey] = '自定义'; PERIOD_POP.key = '';
+      openPage(activeKey, true); return;
+    }
+    var pCancel = e.target.closest && e.target.closest('[data-period-cancel]');
+    if (pCancel && activeKey && OP8[activeKey]) { closePeriodPop(); return; }
+    var pPreset = e.target.closest && e.target.closest('[data-period-preset]');
+    if (pPreset && activeKey && OP8[activeKey] && PERIOD_POP.key === activeKey) {
+      var rgp = periodPopRange(pPreset.getAttribute('data-period-preset'));
+      PERIOD_POP.start = rgp.start; PERIOD_POP.end = rgp.end;
+      var popEl = root.querySelector('.np-period-pop');
+      if (popEl) { popEl.querySelector('[data-period-start]').value = rgp.start; popEl.querySelector('[data-period-end]').value = rgp.end; }
+      periodPopSync(); return;
+    }
+    var pOpen = e.target.closest && e.target.closest('[data-period-open]');
+    if (pOpen && activeKey && OP8[activeKey]) {
+      if (PERIOD_POP.key === activeKey) { closePeriodPop(); return; }
+      var pscOpen = periodState(activeKey);
+      PERIOD_POP.key = activeKey; PERIOD_POP.start = pscOpen.start; PERIOD_POP.end = pscOpen.end;
+      openPage(activeKey, true); return;
+    }
     var tb = e.target.closest && e.target.closest('.np-tbtn[data-range]');
-    if (tb && activeKey) { RANGE[activeKey] = tb.getAttribute('data-range'); openPage(activeKey); return; }
+    if (tb && activeKey) {
+      var newRange = tb.getAttribute('data-range');
+      if (newRange === '自定义' && OP8[activeKey]) {
+        if (RANGE[activeKey] === '自定义' && PERIOD_POP.key === activeKey) { closePeriodPop(); return; }
+        var pscCus = periodState(activeKey);
+        RANGE[activeKey] = '自定义'; PERIOD_POP.key = activeKey; PERIOD_POP.start = pscCus.start; PERIOD_POP.end = pscCus.end;
+        openPage(activeKey, true); return;
+      }
+      PERIOD_POP.key = '';
+      RANGE[activeKey] = newRange; openPage(activeKey); return;
+    }
     var sb = e.target.closest && e.target.closest('.np-scope-btn');
     if (sb && activeKey) {
       var pk = sb.parentNode.querySelector('.np-picker');
@@ -6420,13 +6608,14 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var nine = e.target.closest && e.target.closest('.nine-tab[data-page]');
     if (nine) { e.preventDefault(); openPage(nine.getAttribute('data-page')); }
   });
-  document.addEventListener('change', function (e) {
-    var el = e.target;
-    if (!el || !activeKey || !OP8[activeKey]) return;
-    if (el.matches && el.matches('[data-period-start]')) { periodState(activeKey).start = el.value; openPage(activeKey, true); }
-    else if (el.matches && el.matches('[data-period-end]')) { periodState(activeKey).end = el.value; openPage(activeKey, true); }
-  });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && DRAWER_STATE.open) closeOp8Drawer(); });
+  function syncPeriodDraft(el) {
+    if (!el || !activeKey || !OP8[activeKey] || PERIOD_POP.key !== activeKey) return;
+    if (el.matches && el.matches('.np-period-pop [data-period-start]')) { PERIOD_POP.start = el.value; periodPopSync(); }
+    else if (el.matches && el.matches('.np-period-pop [data-period-end]')) { PERIOD_POP.end = el.value; periodPopSync(); }
+  }
+  document.addEventListener('change', function (e) { syncPeriodDraft(e.target); });
+  document.addEventListener('input', function (e) { syncPeriodDraft(e.target); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && DRAWER_STATE.open) { e.stopImmediatePropagation(); closeOp8Drawer(); } });
   document.addEventListener('input', function (e) {
     if (e.target && e.target.classList && e.target.classList.contains('np-picker-search')) {
       var pk = e.target.closest('.np-picker');
@@ -6435,6 +6624,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && activeKey && !e.isComposing) {
+      if (PERIOD_POP.key) { closePeriodPop(); return; }
       var anyOpen = root.querySelector('.np-picker:not([hidden])');
       if (anyOpen) { closePicker(); return; }
       goHome();
@@ -6873,6 +7063,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   function clear(chart) {
     if (!chart) return;
     chart.__likeHover = -1;
+    chart.classList.remove('has-hover');
     var segs = chart.querySelectorAll('.op8-like-seg');
     var rows = chart.querySelectorAll('.op8-like-row');
     for (var i = 0; i < segs.length; i++) segs[i].classList.toggle('on', segs[i].getAttribute('data-like-i') === '0');
@@ -6891,6 +7082,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var i = +t.getAttribute('data-like-i');
     if (chart.__likeHover !== i) {
       chart.__likeHover = i;
+      chart.classList.add('has-hover');
       var segs = chart.querySelectorAll('.op8-like-seg');
       var rows = chart.querySelectorAll('.op8-like-row');
       for (var k = 0; k < segs.length; k++) segs[k].classList.toggle('on', +segs[k].getAttribute('data-like-i') === i);
