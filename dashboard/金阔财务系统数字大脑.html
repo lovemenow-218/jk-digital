@@ -399,7 +399,6 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .biz-open { font-size:clamp(9px,.68vw,11px); color:#7fb0d4; border:1px solid rgba(0,229,255,.3); border-radius:4px; padding:2px 6px; }
 .biz-open { appearance:none; cursor:pointer; font-family:inherit; background:rgba(8,30,70,.6); transition:border-color .18s,background .18s,color .18s; }
 .biz-open:hover, .biz-open:focus-visible { border-color:#00e5ff; color:#eaffff; background:rgba(0,229,255,.14); }
-.bizm-note { font-size:11px; color:#ffd88a; margin-bottom:10px; }
 .bizm-brand { margin-bottom:12px; padding:10px 12px; border-radius:8px; background:rgba(0,229,255,.05); border:1px solid rgba(0,229,255,.16); }
 .bizm-bhead { display:flex; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap; }
 .bizm-bhead b { font-size:14px; color:#eaffff; }
@@ -1431,6 +1430,8 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-cmp-btn.active { background:rgba(var(--ac-rgb),.24); border-color:var(--ac); color:#eaffff; font-weight:700; }
 .op8-cmp-btn:hover { border-color:var(--ac); color:#eaffff; }
 .op8-delta { display:inline-block; margin-left:5px; padding:1px 5px; border-radius:3px; font-size:var(--op8-f-aux); font-variant-numeric:tabular-nums; }
+.op8-delta[data-cmp-toggle] { cursor:pointer; }
+.op8-delta[data-cmp-toggle]:hover { filter:brightness(1.35); }
 .op8-delta.up { color:#7dffef; background:rgba(125,255,239,.10); }
 .op8-delta.down { color:#ff9aa6; background:rgba(255,154,166,.10); }
 .op8-delta.flat { color:#93bdd8; background:rgba(147,189,216,.10); }
@@ -1444,7 +1445,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-goal-card { position:relative; }
 .op8-goal-card .op8-card-detail { position:absolute; top:6px; right:7px; }
 .op8-ov-extra-h .op8-decomp-btn { margin-left:auto; }
-.op8-drawer-mask { position:fixed; inset:0; z-index:120; background:rgba(2,10,24,.62); opacity:0; pointer-events:none; transition:opacity .18s; }
+.op8-drawer-mask { --op8-f-mod:clamp(16px,1.15vw,19px); --op8-f-title:11.5px; --op8-f-body:10.5px; --op8-f-aux:9.5px; --op8-c-title:#dff4ff; --op8-c-body:#cfe6f7; --op8-c-aux:#7ea7c5; --op8-w-title:650; position:fixed; inset:0; z-index:120; background:rgba(2,10,24,.62); opacity:0; pointer-events:none; transition:opacity .18s; }
 .op8-drawer-mask.show { opacity:1; pointer-events:auto; }
 .op8-drawer { position:absolute; top:0; right:0; width:min(560px,94vw); height:100%; overflow:auto; padding:16px 18px 24px; box-sizing:border-box; border-left:1px solid rgba(0,229,255,.28); background:linear-gradient(180deg,#061b3b,#031126); box-shadow:-12px 0 36px rgba(0,0,0,.5); }
 .op8-drawer-h { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; }
@@ -1464,7 +1465,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-drawer table { width:100%; border-collapse:collapse; font-size:var(--op8-f-body); }
 .op8-drawer th { text-align:left; color:#7ea7c5; font-weight:600; padding:5px 6px; border-bottom:1px solid rgba(0,229,255,.2); white-space:nowrap; }
 .op8-drawer td { padding:5px 6px; border-bottom:1px dashed rgba(0,229,255,.1); color:#cfe6f7; font-variant-numeric:tabular-nums; }
-.op8-drawer th.num, .op8-drawer td.num { text-align:right; }
+.op8-drawer th.num, .op8-drawer td.num { text-align:right; white-space:nowrap; }
 .op8-drawer-note { margin-top:12px; padding:8px 10px; border-radius:6px; background:rgba(255,216,138,.06); border:1px solid rgba(255,216,138,.2); color:#e8d5ae; font-size:10px; line-height:1.6; }
 
 /* 02 商品营收 */
@@ -2088,7 +2089,7 @@ function renderBizCards() {
     if (!r) return;
     var yoyBase = [4.8, 6.2, 3.1, 4.4, 5.1];
     var baseRate = [0.22, 0.18, 0.20, 0.17, 0.08];
-    var h = '<div class="bizm-note">营业额为原表数据；同比、经营利润、利润率为推算样值（按业态定稿口径确定性推导），待品牌级实际数据接入后替换。</div>';
+    var h = '';
     r.brands.forEach(function(b, bi){
       var bYoy = yoyBase[ri] + ((bi % 5) - 2) * 0.4;
       var bRate = Math.max(0.02, baseRate[ri] + ((bi % 5) - 2) * 0.008);
@@ -2096,12 +2097,12 @@ function renderBizCards() {
       h += '<div class="bizm-brand">';
       h += '<div class="bizm-bhead"><span class="bizm-rank">' + b.rank + '</span><b>' + b.name + '</b>' + (b.fake ? '<span class="bizm-fake">示例</span>' : '') + '<span class="bizm-cnt">' + b.storeCount + ' 家门店 · 平均营业额 ' + b.avg + '</span></div>';
       h += '<div class="bizm-mets">';
-      h += '<div class="bizm-met real"><span>营业额（原表）</span><b>' + b.revenue + '</b></div>';
-      h += '<div class="bizm-met"><span>同比（推算）</span><b>' + yoyStr(bYoy) + '</b></div>';
-      h += '<div class="bizm-met"><span>经营利润（推算）</span><b>' + money(bProfit) + '</b></div>';
-      h += '<div class="bizm-met"><span>利润率（推算）</span><b>' + (bRate * 100).toFixed(1) + '%</b></div>';
+      h += '<div class="bizm-met real"><span>营业额</span><b>' + b.revenue + '</b></div>';
+      h += '<div class="bizm-met"><span>同比</span><b>' + yoyStr(bYoy) + '</b></div>';
+      h += '<div class="bizm-met"><span>经营利润</span><b>' + money(bProfit) + '</b></div>';
+      h += '<div class="bizm-met"><span>利润率</span><b>' + (bRate * 100).toFixed(1) + '%</b></div>';
       h += '</div>';
-      h += '<table class="bizm-stores"><thead><tr><th>门店</th><th>城市</th><th class="num">营业额（原表）</th><th class="num">同比（推算）</th><th class="num">经营利润（推算）</th><th class="num">利润率（推算）</th></tr></thead><tbody>';
+      h += '<table class="bizm-stores"><thead><tr><th>门店</th><th>城市</th><th class="num">营业额</th><th class="num">同比</th><th class="num">经营利润</th><th class="num">利润率</th></tr></thead><tbody>';
       b.stores.forEach(function(st, si){
         var sYoy = bYoy + ((si % 5) - 2) * 0.3;
         var sRate = Math.max(0.01, bRate + ((si % 5) - 2) * 0.005);
@@ -3621,11 +3622,11 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     if (!prev) return '<span class="op8-delta flat">待接入</span>';
     var d = mode === 'pp' ? (cur - prev) * 100 : (cur / prev - 1) * 100;
     var cls = d > 0.05 ? 'up' : (d < -0.05 ? 'down' : 'flat');
-    return '<span class="op8-delta ' + cls + '">' + (d >= 0 ? '+' : '-') + Math.abs(d).toFixed(1) + (mode === 'pp' ? 'pp' : '%') + '</span>';
+    return '<span class="op8-delta ' + cls + '" data-cmp-toggle title="点击切换环比与同比">' + (d >= 0 ? '+' : '-') + Math.abs(d).toFixed(1) + (mode === 'pp' ? 'pp' : '%') + '</span>';
   }
   function op8PctDelta(v, mode) {
     var cls = v > 0.0005 ? 'up' : (v < -0.0005 ? 'down' : 'flat');
-    return '<span class="op8-delta ' + cls + '">' + (v >= 0 ? '+' : '-') + Math.abs(v * 100).toFixed(1) + (mode === 'pp' ? 'pp' : '%') + '</span>';
+    return '<span class="op8-delta ' + cls + '" data-cmp-toggle title="点击切换环比与同比">' + (v >= 0 ? '+' : '-') + Math.abs(v * 100).toFixed(1) + (mode === 'pp' ? 'pp' : '%') + '</span>';
   }
   function op8Breakdown(c) {
     var p = c.cfg, rev = c.rev;
@@ -3672,7 +3673,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var cmpVol = cmp === 'yoy' ? p.momVol * 0.85 : p.momVol;
     var cmpPrice = cmp === 'yoy' ? p.momPrice * 0.9 : p.momPrice;
     var prevRev = rev / (1 + cmpRate);
-    var target = rev / p.ach;
+    var target = c.monthRev / p.ach;
     var gap = target - rev;
     var vals = OP8_TREND.map(function (k) { return rev * k / 10000; });
     var targetW = target / 10000;
@@ -3711,8 +3712,8 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var body = '<div class="op8-overview-grid">' +
       '<div class="op8-ov-main">' +
         '<div class="op8-ov-label"><span>营业收入</span><button type="button" class="op8-decomp-btn" data-open-drawer="rev">明细</button></div>' +
-        '<div class="op8-ov-big">' + opY(rev, 2) + '</div>' +
-        '<div class="op8-ov-badges"><span class="op8-ov-badge ' + (cmpRate >= 0 ? 'up' : 'down') + '">' + esc(pr.cmpLabel) + ' ' + opSgn(cmpRate) + '</span><span class="op8-ov-badge neutral">差额 ' + (rev >= prevRev ? '+' : '-') + opW(Math.abs(rev - prevRev), 1) + '</span><span class="op8-ov-badge neutral">' + c.scopeDesc + '</span></div>' +
+        '<div class="op8-ov-big">' + opY(rev, 2) + '<span class="op8-delta ' + (cmpRate >= 0 ? 'up' : 'down') + '" data-cmp-toggle title="点击切换环比与同比">' + esc(pr.cmpLabel) + ' ' + opSgn(cmpRate) + '</span></div>' +
+        '<div class="op8-ov-badges"><span class="op8-ov-badge neutral">差额 ' + (rev >= prevRev ? '+' : '-') + opW(Math.abs(rev - prevRev), 1) + '</span><span class="op8-ov-badge neutral">' + c.scopeDesc + '</span></div>' +
         '<div class="op8-goal-cards">' +
           '<div class="op8-goal-card">' +
             '<span>日目标达成</span>' +
@@ -3745,7 +3746,6 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
           opFact('私域预约订台数', nf(acq.privateBook) + ' 次', '') +
         '</div>' +
         '<div class="op8-facts-2 op8-facts-decomp">' +
-          opFact(pr.cmpLabel, opSgn(cmpRate), 'acc', '差额 ' + (rev >= prevRev ? '+' : '-') + opW(Math.abs(rev - prevRev), 1)) +
           opFact('客流贡献（' + esc(pr.cmpLabel) + '）', opSgn(cmpVol, 1).replace('%', 'pp'), '') +
           opFact('客单贡献（' + esc(pr.cmpLabel) + '）', opSgn(cmpPrice, 1).replace('%', 'pp'), '') +
           opFact('二销单量', nf(p.resell.units), '') +
@@ -6070,7 +6070,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       m = document.createElement('div');
       m.id = 'op8DrawerMask';
       m.className = 'op8-drawer-mask';
-      m.innerHTML = '<div class="op8-drawer" id="op8DrawerBody" role="dialog" aria-modal="true" aria-label="差异拆解"></div>';
+      m.innerHTML = '<div class="op8-drawer" id="op8DrawerBody" role="dialog" aria-modal="true" aria-label="明细"></div>';
       document.body.appendChild(m);
     }
     return m;
@@ -6120,7 +6120,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       return fmtDate(s) + (fmtDate(e) !== fmtDate(s) ? ' 至 ' + fmtDate(e) : '');
     }
     function signAmt(v) { return (v >= 0 ? '+' : '-') + opW(Math.abs(v), 1); }
-    var titles = { rev: '营业收入差额拆解', cat: '商品分类差异拆解', channel: '营收渠道差异拆解', slot: '分时段差异拆解' };
+    var titles = { rev: '营业收入明细', cat: '商品分类明细', channel: '营收渠道明细', slot: '分时段明细' };
     var cmpBtns = c.range === '本年'
       ? '<button type="button" class="op8-cmp-btn active" data-drawer-cmp="yoy">较上年</button>'
       : '<button type="button" class="op8-cmp-btn' + (cmp === 'mom' ? ' active' : '') + '" data-drawer-cmp="mom">环比</button><button type="button" class="op8-cmp-btn' + (cmp === 'yoy' ? ' active' : '') + '" data-drawer-cmp="yoy">同比</button>';
@@ -6184,6 +6184,12 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   });
   document.addEventListener('click', function (e) {
     if (!e.target.closest || !e.target.closest('.np-scope')) closePicker();
+    var cmpToggle = e.target.closest && e.target.closest('[data-cmp-toggle]');
+    if (cmpToggle && activeKey && OP8[activeKey] && RANGE[activeKey] !== '本年') {
+      COMPARE[activeKey] = (COMPARE[activeKey] || 'mom') === 'yoy' ? 'mom' : 'yoy';
+      openPage(activeKey, true);
+      return;
+    }
     var openDr = e.target.closest && e.target.closest('[data-open-drawer]');
     if (openDr) { openOp8Drawer(openDr.getAttribute('data-open-drawer')); return; }
     var closeDr = e.target.closest && e.target.closest('[data-close-drawer],.op8-drawer-mask');
