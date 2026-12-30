@@ -1374,6 +1374,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-ov-badges { display:flex; flex-wrap:wrap; gap:6px; }
 .op8-ov-badge { display:inline-flex; align-items:center; min-height:20px; padding:0 7px; border-radius:4px; font-size:10px; white-space:nowrap; }
 .op8-ov-badge.up { color:#7dffef; border:1px solid rgba(125,255,239,.25); background:rgba(125,255,239,.07); }
+.op8-ov-badge.down { color:#ff9aa6; border:1px solid rgba(255,154,166,.25); background:rgba(255,154,166,.07); }
 .op8-ov-badge.neutral { color:#9fc6df; border:1px solid rgba(var(--ac-rgb),.2); background:rgba(var(--ac-rgb),.045); max-width:100%; overflow:hidden; text-overflow:ellipsis; }
 .op8-goal-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:auto 0; padding-top:2px; }
 .op8-goal-card { min-width:0; padding:8px 10px; border:1px solid rgba(var(--ac-rgb),.14); border-radius:6px; background:rgba(var(--ac-rgb),.05); }
@@ -1405,6 +1406,51 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-ov-extra-h { display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
 .op8-ov-extra-h b { color:#dff4ff; font-size:11.5px; font-weight:650; }
 .op8-ov-extra-h small { color:#6f99b8; font-size:9.4px; }
+.np-period-pick { display:inline-flex; align-items:center; gap:4px; padding:2px 6px; border:1px solid rgba(var(--ac-rgb),.3); border-radius:5px; background:rgba(8,30,64,.7); }
+.np-period-pick button { appearance:none; cursor:pointer; width:20px; height:20px; border:0; border-radius:4px; background:transparent; color:#8dc9e8; font-family:inherit; font-size:13px; line-height:1; }
+.np-period-pick button:hover { background:rgba(var(--ac-rgb),.18); color:#eaffff; }
+.np-period-pick strong { color:#dff4ff; font-size:11px; font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.np-period-pick input[type="date"] { width:116px; height:21px; padding:0 4px; border:1px solid rgba(var(--ac-rgb),.28); border-radius:4px; background:rgba(4,18,42,.9); color:#dff4ff; color-scheme:dark; font-family:inherit; font-size:10.5px; }
+.np-period-hint { color:#7ea7c5; font-size:9.5px; }
+.op8-cmp-bar { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; margin-bottom:10px; padding:7px 11px; border:1px solid rgba(var(--ac-rgb),.16); border-radius:7px; background:rgba(4,18,41,.30); color:#93bdd8; font-size:10px; }
+.op8-cmp-bar b { color:#dff4ff; font-weight:600; font-variant-numeric:tabular-nums; }
+.op8-cmp-group { display:inline-flex; gap:4px; }
+.op8-cmp-btn { appearance:none; cursor:pointer; padding:2px 9px; border:1px solid rgba(var(--ac-rgb),.28); border-radius:4px; background:rgba(8,30,64,.65); color:#a9d5ef; font-family:inherit; font-size:10px; white-space:nowrap; }
+.op8-cmp-btn.active { background:rgba(var(--ac-rgb),.24); border-color:var(--ac); color:#eaffff; font-weight:700; }
+.op8-cmp-btn:hover { border-color:var(--ac); color:#eaffff; }
+.op8-delta { display:inline-block; margin-left:5px; padding:1px 5px; border-radius:3px; font-size:9.6px; font-variant-numeric:tabular-nums; }
+.op8-delta.up { color:#7dffef; background:rgba(125,255,239,.10); }
+.op8-delta.down { color:#ff9aa6; background:rgba(255,154,166,.10); }
+.op8-delta.flat { color:#93bdd8; background:rgba(147,189,216,.10); }
+.op8-attr-strip { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; padding:8px 11px; border:1px solid rgba(var(--ac-rgb),.14); border-radius:7px; background:rgba(4,18,41,.26); }
+.op8-attr-tag { display:inline-flex; align-items:center; gap:5px; padding:3px 8px; border:1px solid rgba(var(--ac-rgb),.18); border-radius:4px; background:rgba(var(--ac-rgb),.05); color:#cfe9f7; font-size:10px; }
+.op8-attr-tag i { width:6px; height:6px; border-radius:50%; background:#ffd88a; flex:none; }
+.op8-attr-tag b { color:#e9faff; font-weight:600; font-variant-numeric:tabular-nums; }
+.op8-attr-lbl { color:#7ea7c5; font-size:10px; align-self:center; margin-right:2px; }
+.op8-decomp-btn { appearance:none; cursor:pointer; padding:2px 7px; border:1px solid rgba(var(--ac-rgb),.35); border-radius:4px; background:rgba(var(--ac-rgb),.08); color:#9fd4f2; font-family:inherit; font-size:9.6px; white-space:nowrap; }
+.op8-decomp-btn:hover { border-color:var(--ac); color:#eaffff; background:rgba(var(--ac-rgb),.18); }
+.op8-drawer-mask { position:fixed; inset:0; z-index:120; background:rgba(2,10,24,.62); opacity:0; pointer-events:none; transition:opacity .18s; }
+.op8-drawer-mask.show { opacity:1; pointer-events:auto; }
+.op8-drawer { position:absolute; top:0; right:0; width:min(560px,94vw); height:100%; overflow:auto; padding:16px 18px 24px; box-sizing:border-box; border-left:1px solid rgba(0,229,255,.28); background:linear-gradient(180deg,#061b3b,#031126); box-shadow:-12px 0 36px rgba(0,0,0,.5); }
+.op8-drawer-h { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; }
+.op8-drawer-h h3 { margin:0; color:#eaffff; font-size:15px; font-weight:700; }
+.op8-drawer-x { appearance:none; cursor:pointer; width:26px; height:26px; border:1px solid rgba(0,229,255,.3); border-radius:5px; background:rgba(8,30,64,.7); color:#a9d5ef; font-size:16px; line-height:1; }
+.op8-drawer-x:hover { color:#fff; border-color:#00e5ff; }
+.op8-drawer-meta { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; padding:9px 11px; margin-bottom:12px; border:1px solid rgba(0,229,255,.2); border-radius:7px; background:rgba(0,229,255,.05); color:#a9d5ef; font-size:11px; }
+.op8-drawer-meta b { color:#eaffff; font-variant-numeric:tabular-nums; }
+.op8-drawer-sec { margin-top:14px; }
+.op8-drawer-sec > h4 { margin:0 0 8px; color:#dff4ff; font-size:12px; font-weight:650; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+.op8-bridge { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.op8-bridge-i { padding:6px 9px; border:1px solid rgba(0,229,255,.18); border-radius:5px; background:rgba(8,30,64,.6); color:#a9d5ef; font-size:10.5px; }
+.op8-bridge-i b { display:block; margin-top:2px; color:#eaffff; font-size:12px; font-variant-numeric:tabular-nums; }
+.op8-bridge-i.up b { color:#7dffef; }
+.op8-bridge-i.down b { color:#ff9aa6; }
+.op8-bridge-op { color:#5f8aa8; font-size:13px; }
+.op8-drawer table { width:100%; border-collapse:collapse; font-size:11px; }
+.op8-drawer th { text-align:left; color:#7ea7c5; font-weight:600; padding:5px 6px; border-bottom:1px solid rgba(0,229,255,.2); white-space:nowrap; }
+.op8-drawer td { padding:5px 6px; border-bottom:1px dashed rgba(0,229,255,.1); color:#cfe6f7; font-variant-numeric:tabular-nums; }
+.op8-drawer th.num, .op8-drawer td.num { text-align:right; }
+.op8-drawer-note { margin-top:12px; padding:8px 10px; border-radius:6px; background:rgba(255,216,138,.06); border:1px solid rgba(255,216,138,.2); color:#e8d5ae; font-size:10px; line-height:1.6; }
 
 /* 02 商品营收 */
 .op8-mix-grid { display:grid; grid-template-columns:minmax(330px,.82fr) minmax(0,1.38fr); gap:16px; align-items:start; }
@@ -2843,10 +2889,93 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     });
     return '<div class="np-picker" hidden><input class="np-field np-picker-search" type="search" placeholder="搜索品牌或门店" autocomplete="off" aria-label="搜索品牌或门店"><div class="np-picker-list">' + rows + '</div></div>';
   }
+  var PERIOD_PICK = {}, COMPARE = {}, SLOT_MODE = {};
+  var DRAWER_STATE = { open: false, key: '', metric: '', dim: 'channel', cmp: '' };
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtDate(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function parseDate(s) { var a = String(s || '').split('-'); return new Date(Number(a[0]) || 2026, (Number(a[1]) || 1) - 1, Number(a[2]) || 1); }
+  function addDays(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+  function addMonths(d, n) { return new Date(d.getFullYear(), d.getMonth() + n, 1); }
+  function weekStart(d) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); return addDays(x, -((x.getDay() + 6) % 7)); }
+  function periodState(key) {
+    if (!PERIOD_PICK[key]) {
+      var now = new Date();
+      PERIOD_PICK[key] = { day: fmtDate(now), week: fmtDate(weekStart(now)), month: fmtDate(new Date(now.getFullYear(), now.getMonth(), 1)), year: String(now.getFullYear()), start: fmtDate(addDays(now, -29)), end: fmtDate(now) };
+    }
+    return PERIOD_PICK[key];
+  }
+  function periodRange(key, range) {
+    var st = periodState(key), d0, d1, label, prevStart, prevEnd, yoyStart, yoyEnd, gran, step;
+    if (range === '今日' || range === '昨日') {
+      d0 = parseDate(st.day); if (range === '昨日') d0 = addDays(d0, -1); d1 = d0;
+      label = fmtDate(d0); gran = 'day'; step = 1;
+      prevStart = addDays(d0, -1); prevEnd = prevStart;
+      yoyStart = new Date(d0.getFullYear() - 1, d0.getMonth(), d0.getDate()); yoyEnd = yoyStart;
+    } else if (range === '本周') {
+      d0 = parseDate(st.week); d1 = addDays(d0, 6); label = fmtDate(d0) + ' 至 ' + fmtDate(d1); gran = 'week'; step = 7;
+      prevStart = addDays(d0, -7); prevEnd = addDays(d1, -7);
+      yoyStart = weekStart(new Date(d0.getFullYear() - 1, d0.getMonth(), d0.getDate())); yoyEnd = addDays(yoyStart, 6);
+    } else if (range === '本月') {
+      d0 = parseDate(st.month); d1 = new Date(d0.getFullYear(), d0.getMonth() + 1, 0); label = d0.getFullYear() + '年' + (d0.getMonth() + 1) + '月'; gran = 'month'; step = 30;
+      prevStart = new Date(d0.getFullYear(), d0.getMonth() - 1, 1); prevEnd = new Date(d0.getFullYear(), d0.getMonth(), 0);
+      yoyStart = new Date(d0.getFullYear() - 1, d0.getMonth(), 1); yoyEnd = new Date(d0.getFullYear() - 1, d0.getMonth() + 1, 0);
+    } else if (range === '本年') {
+      d0 = new Date(Number(st.year) || new Date().getFullYear(), 0, 1); d1 = new Date(d0.getFullYear(), 11, 31); label = d0.getFullYear() + '年'; gran = 'year'; step = 365;
+      prevStart = new Date(d0.getFullYear() - 1, 0, 1); prevEnd = new Date(d0.getFullYear() - 1, 11, 31);
+      yoyStart = prevStart; yoyEnd = prevEnd;
+    } else {
+      d0 = parseDate(st.start); d1 = parseDate(st.end); if (d1 < d0) { var tmp = d0; d0 = d1; d1 = tmp; }
+      label = fmtDate(d0) + ' 至 ' + fmtDate(d1); gran = 'custom';
+      step = Math.max(1, Math.round((d1 - d0) / 86400000) + 1);
+      prevStart = addDays(d0, -step); prevEnd = addDays(d1, -step);
+      yoyStart = new Date(d0.getFullYear() - 1, d0.getMonth(), d0.getDate()); yoyEnd = new Date(d1.getFullYear() - 1, d1.getMonth(), d1.getDate());
+    }
+    var today = new Date(), today0 = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    var running = range !== '昨日' && d1 >= today0 && d0 <= today0;
+    var cmp = range === '本年' ? 'yoy' : (COMPARE[key] || 'mom');
+    var base = cmp === 'yoy' ? [yoyStart, yoyEnd] : [prevStart, prevEnd];
+    if (running) {
+      if (range === '今日') base[1] = base[0];
+      else if (range === '本周') base[1] = addDays(base[0], Math.max(0, Math.round((today0 - d0) / 86400000)));
+      else if (range === '本月' || range === '本年') {
+        var dd = Math.min(today.getDate(), new Date(base[0].getFullYear(), today.getMonth() + 1, 0).getDate());
+        base[1] = new Date(base[0].getFullYear(), today.getMonth(), dd);
+      } else if (range === '自定义' && d1 > today0) base[1] = addDays(base[0], Math.max(0, Math.round((today0 - d0) / 86400000)));
+    }
+    return {
+      label: label, start: d0, end: d1, gran: gran, step: step, running: running, cmp: cmp,
+      cmpLabel: range === '本年' ? '较上年' : (cmp === 'yoy' ? '同比' : '环比'),
+      cmpStart: base[0], cmpEnd: base[1],
+      cmpText: fmtDate(base[0]) + (fmtDate(base[1]) !== fmtDate(base[0]) ? ' 至 ' + fmtDate(base[1]) : '')
+    };
+  }
+  function pickOrdinal(d0, gran) {
+    if (gran === 'day') return Math.floor(d0.getTime() / 86400000);
+    if (gran === 'week') return Math.floor(weekStart(d0).getTime() / 86400000 / 7);
+    if (gran === 'month') return d0.getFullYear() * 12 + d0.getMonth();
+    if (gran === 'year') return d0.getFullYear();
+    return Math.floor(d0.getTime() / 86400000 / 7);
+  }
+  function op8PickFactor(cfg, pr) {
+    var n = pickOrdinal(pr.start, pr.gran);
+    var amp = Math.min(0.18, Math.abs(cfg.mom) + 0.02);
+    return 1 + Math.sin(n * 1.37 + (cfg.ach || 1) * 3.1) * amp;
+  }
   function timebar(pageKey) {
-    var opts = ['今日', '昨日', '本周', '本月'];
-    var cur = RANGE[activeKey] || (OP8 && OP8[pageKey] ? '本月' : '今日');
+    var isOp8 = !!(OP8 && OP8[pageKey]);
+    var opts = isOp8 ? ['今日', '昨日', '本周', '本月', '本年', '自定义'] : ['今日', '昨日', '本周', '本月'];
+    var cur = RANGE[activeKey] || (isOp8 ? '本月' : '今日');
     var left = '<div class="np-filter-group"><div class="np-select">' + opts.map(function (o) { return '<button type="button" class="np-choice np-tbtn' + (o === cur ? ' active' : '') + '" data-range="' + o + '">' + o + '</button>'; }).join('') + '</div></div>';
+    if (isOp8) {
+      var pr = periodRange(pageKey, cur), ps = periodState(pageKey);
+      if (cur === '自定义') {
+        left += '<div class="np-period-pick"><input type="date" data-period-start value="' + esc(ps.start) + '" aria-label="开始日期"><span class="np-period-hint">至</span><input type="date" data-period-end value="' + esc(ps.end) + '" aria-label="结束日期"></div>';
+      } else {
+        var unit = cur === '今日' || cur === '昨日' ? '日' : (cur === '本周' ? '周' : (cur === '本月' ? '月' : '年'));
+        left += '<div class="np-period-pick"><button type="button" data-period-step="-1" aria-label="上一' + unit + '">‹</button><strong>' + esc(pr.label) + '</strong><button type="button" data-period-step="1" aria-label="下一' + unit + '">›</button></div>';
+      }
+      if (pr.running) left += '<span class="np-period-hint">当前周期进行中，已按可比进度对比</span>';
+    }
     var right = '';
     if (pageKey && SCOPE_BIZ[pageKey]) {
       var pk = scopePick(pageKey);
@@ -3124,7 +3253,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   function renderDining() { renderOp8('dining'); }
 
   /* ===== 四业态统一八大经营模块（经营大屏） ===== */
-  var OP8_RANGE_FACTORS = { '今日': 0.038, '昨日': 0.035, '本周': 0.24, '本月': 1 };
+  var OP8_RANGE_FACTORS = { '今日': 0.038, '昨日': 0.035, '本周': 0.24, '本月': 1, '本年': 11.4 };
   var OP8_MODULES = ['营收总览', '商品营收', '时段营收', '区域台桌', '销售渠道分析', '会员储值', '营销费用', '利润分析', '人效'];
   var OP8_PALETTE = ['#00e5ff', '#2b8cff', '#7dffef', '#ffd88a', '#b9a8ff', '#ff9d8a', '#9aa8ff'];
   var OP8_TREND = [0.84, 0.865, 0.885, 0.90, 0.875, 0.915, 0.935, 0.905, 0.945, 0.96, 0.978, 1];
@@ -3354,13 +3483,14 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var share = pd.level === 'overview' ? 1 : (baseRev > 0 ? pd.rev / baseRev : 0);
     if (!(share > 0)) share = 1;
     var range = RANGE[key] || '本月';
-    var rf = OP8_RANGE_FACTORS[range] || 1;
+    var pr = periodRange(key, range);
+    var rf = range === '自定义' ? Math.max(0.05, pr.step / 30) : (OP8_RANGE_FACTORS[range] || 1);
     var monthRev = baseRev * share;
-    var rev = monthRev * rf;
+    var rev = monthRev * rf * op8PickFactor(cfg, pr);
     var totalRev = parseNum(DATA_REF.meta && DATA_REF.meta.totalRevenue ? DATA_REF.meta.totalRevenue : '0');
     var scopeDesc = pd.level === 'store' ? (pd.brand.name + ' / ' + pd.store.name) : (pd.level === 'brand' ? (pd.brand.name + '，' + pd.brand.stores + ' 家门店') : (region.brandCount + ' 品牌，' + region.storeCount + ' 家门店'));
     return {
-      key: key, cfg: cfg, pd: pd, region: region, baseRev: baseRev, share: share, range: range, rf: rf,
+      key: key, cfg: cfg, pd: pd, region: region, baseRev: baseRev, share: share, range: range, rf: rf, pr: pr,
       monthRev: monthRev, rev: rev, scopeDesc: scopeDesc, groupShare: totalRev > 0 ? monthRev / totalRev : 0,
       scopeStaff: Math.max(1, Math.round(cfg.staff * share)), scopeArea: Math.max(20, Math.round(cfg.areaSqm * share))
     };
@@ -3469,8 +3599,61 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       bars + lines + barLbls + xlabels + '</svg>';
   }
 
+  function op8Delta(cur, prev, mode) {
+    if (!prev) return '<span class="op8-delta flat">待接入</span>';
+    var d = mode === 'pp' ? (cur - prev) * 100 : (cur / prev - 1) * 100;
+    var cls = d > 0.05 ? 'up' : (d < -0.05 ? 'down' : 'flat');
+    return '<span class="op8-delta ' + cls + '">' + (d >= 0 ? '+' : '-') + Math.abs(d).toFixed(1) + (mode === 'pp' ? 'pp' : '%') + '</span>';
+  }
+  function op8PctDelta(v, mode) {
+    var cls = v > 0.0005 ? 'up' : (v < -0.0005 ? 'down' : 'flat');
+    return '<span class="op8-delta ' + cls + '">' + (v >= 0 ? '+' : '-') + Math.abs(v * 100).toFixed(1) + (mode === 'pp' ? 'pp' : '%') + '</span>';
+  }
+  function op8Breakdown(c) {
+    var p = c.cfg, rev = c.rev;
+    function dv(i, k) { return Math.sin(i * 2.1 + k * 1.7) * 0.016; }
+    var totalCatW = p.cats.reduce(function (a, x) { return a + x.w; }, 0) || 100;
+    var catItems = p.cats.map(function (x, i) {
+      var cur = rev * x.w / totalCatW;
+      var mom = Math.max(-0.2, Math.min(0.2, p.mom + (i % 2 ? 1 : -1) * 0.022 + dv(i, 1) * 1.6));
+      var yoy = Math.max(-0.2, Math.min(0.2, p.yoy + (i % 2 ? -1 : 1) * 0.028 + dv(i, 2) * 1.6));
+      return { n: x.n, cur: cur, prev: cur / (1 + mom), mom: mom, yoy: yoy, pct: x.w / totalCatW };
+    });
+    var chItems = p.channels.map(function (ch, i) {
+      var cur = rev * ch.share;
+      var mom = Math.max(-0.2, Math.min(0.2, p.mom + (i % 2 ? 1 : -1) * 0.022 + dv(i + 3, 1) * 1.6));
+      var yoy = Math.max(-0.2, Math.min(0.2, p.yoy + (i % 2 ? -1 : 1) * 0.028 + dv(i + 3, 2) * 1.6));
+      return { n: ch.n, cur: cur, prev: cur / (1 + mom), mom: mom, yoy: yoy, pct: ch.share };
+    });
+    var ovSlots = (p.heat && p.heat.slots) || [];
+    var sumSlotW = ovSlots.reduce(function (a, s) { return a + s.w; }, 0) || 1;
+    var slotItems = ovSlots.map(function (sl, i) {
+      var cur = rev * sl.w / sumSlotW;
+      var mom = Math.max(-0.2, Math.min(0.2, p.mom + (i % 2 ? 1 : -1) * 0.022 + dv(i + 7, 1) * 1.6));
+      var yoy = Math.max(-0.2, Math.min(0.2, p.yoy + (i % 2 ? -1 : 1) * 0.028 + dv(i + 7, 2) * 1.6));
+      return { n: sl.n, cur: cur, prev: cur / (1 + mom), mom: mom, yoy: yoy, pct: sl.w / sumSlotW };
+    });
+    var gran = c.pr ? c.pr.gran : 'month';
+    var units = gran === 'year' ? ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月']
+      : gran === 'week' ? ['周一','周二','周三','周四','周五','周六','周日']
+      : gran === 'month' ? ['1日','5日','10日','15日','20日','25日','30日']
+      : gran === 'day' ? ['18时','19时','20时','21时','22时','23时','00时']
+      : ['第1段','第2段','第3段','第4段','第5段','第6段'];
+    var trendItems = units.map(function (u, i) {
+      var k = OP8_TREND[Math.round(i * (OP8_TREND.length - 1) / Math.max(1, units.length - 1))] || 1;
+      var cur = rev * k / units.length * (1 + dv(i + 11, 1) * 3);
+      var mom = Math.max(-0.2, Math.min(0.2, p.mom + dv(i + 11, 2) * 4));
+      var yoy = Math.max(-0.2, Math.min(0.2, p.yoy + dv(i + 13, 3) * 4));
+      return { n: u, cur: cur, prev: cur / (1 + mom), mom: mom, yoy: yoy, pct: k / units.length };
+    });
+    return { catItems: catItems, chItems: chItems, slotItems: slotItems, trendItems: trendItems };
+  }
   function op8Overview(ctx, fin) {
-    var c = ctx, p = c.cfg, rev = c.rev;
+    var c = ctx, p = c.cfg, rev = c.rev, pr = c.pr || periodRange(c.key, c.range || '本月');
+    var cmp = pr.cmp, cmpRate = cmp === 'yoy' ? p.yoy : p.mom;
+    var cmpVol = cmp === 'yoy' ? p.momVol * 0.85 : p.momVol;
+    var cmpPrice = cmp === 'yoy' ? p.momPrice * 0.9 : p.momPrice;
+    var prevRev = rev / (1 + cmpRate);
     var target = rev / p.ach;
     var gap = target - rev;
     var vals = OP8_TREND.map(function (k) { return rev * k / 10000; });
@@ -3498,44 +3681,37 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var goalFill = p.ach < 0.9 ? 'warn' : 'ok';
     var dayTarget = target / 30;
     var dayAch = p.dayAch != null ? p.dayAch : Math.min(1.02, Math.max(0.55, p.ach - 0.006));
+    var cmpDayAch = cmp === 'yoy' ? Math.max(0.55, dayAch - 0.028) : Math.max(0.55, dayAch - (p.momVol + p.momPrice) * 0.6);
+    var cmpMonthAch = cmp === 'yoy' ? Math.max(0.55, p.ach - 0.031) : Math.max(0.55, p.ach - p.mom * 0.7);
+    var cmpTicket = p.ticket / (1 + cmpPrice), cmpTable = p.tableTicket / (1 + cmpPrice), cmpVisitors = visitors / (1 + cmpVol);
     var wkMom = p.mom * 0.5 + 0.005, wkYoy = p.yoy * 0.8 + 0.004, yrYoy = p.yoy * 1.15 + 0.003;
-    var totalCatW = p.cats.reduce(function (a, x) { return a + x.w; }, 0) || 100;
-    function dv(i, k) { return Math.sin(i * 2.1 + k * 1.7) * 0.016; }
-    var catItems = p.cats.map(function (x, i) {
-      var cur = rev * x.w / totalCatW;
-      var mom = Math.max(-0.2, Math.min(0.2, p.mom + (i % 2 ? 1 : -1) * 0.022 + dv(i, 1) * 1.6));
-      var yoy = Math.max(-0.2, Math.min(0.2, p.yoy + (i % 2 ? -1 : 1) * 0.028 + dv(i, 2) * 1.6));
-      return { n: x.n, cur: cur, prev: cur / (1 + mom), mom: mom, yoy: yoy, pct: x.w / totalCatW };
-    });
-    var chItems = p.channels.map(function (ch, i) {
-      var cur = rev * ch.share;
-      var mom = Math.max(-0.2, Math.min(0.2, p.mom + (i % 2 ? 1 : -1) * 0.022 + dv(i + 3, 1) * 1.6));
-      var yoy = Math.max(-0.2, Math.min(0.2, p.yoy + (i % 2 ? -1 : 1) * 0.028 + dv(i + 3, 2) * 1.6));
-      return { n: ch.n, cur: cur, prev: cur / (1 + mom), mom: mom, yoy: yoy, pct: ch.share };
-    });
-    var ovSlots = (p.heat && p.heat.slots) || [];
-    var sumSlotW = ovSlots.reduce(function (a, s) { return a + s.w; }, 0) || 1;
-    var slotItems = ovSlots.map(function (sl, i) {
-      var cur = rev * sl.w / sumSlotW;
-      var mom = Math.max(-0.2, Math.min(0.2, p.mom + (i % 2 ? 1 : -1) * 0.022 + dv(i + 7, 1) * 1.6));
-      var yoy = Math.max(-0.2, Math.min(0.2, p.yoy + (i % 2 ? -1 : 1) * 0.028 + dv(i + 7, 2) * 1.6));
-      return { n: sl.n, cur: cur, prev: cur / (1 + mom), mom: mom, yoy: yoy, pct: sl.w / sumSlotW };
-    });
-    var body = '<div class="op8-overview-grid">' +
+    var bd = op8Breakdown(c);
+    var cmpBtns = c.range === '本年'
+      ? '<button type="button" class="op8-cmp-btn active" data-cmp="yoy">较上年</button>'
+      : '<button type="button" class="op8-cmp-btn' + (cmp === 'mom' ? ' active' : '') + '" data-cmp="mom">环比</button><button type="button" class="op8-cmp-btn' + (cmp === 'yoy' ? ' active' : '') + '" data-cmp="yoy">同比</button>';
+    var cmpBar = '<div class="op8-cmp-bar">' +
+      '<span>本期 <b>' + esc(pr.label) + '</b></span>' +
+      '<span>' + esc(pr.cmpLabel) + ' <b>' + esc(pr.cmpText) + '</b></span>' +
+      '<span class="op8-cmp-group">' + cmpBtns + '</span>' +
+      (pr.running ? '<span>当前周期进行中，已按可比进度对比</span>' : '') +
+      '<span>金额按原表月度口径折算</span>' +
+      '<button type="button" class="op8-decomp-btn" data-open-drawer="rev">差异拆解 ›</button>' +
+    '</div>';
+    var body = cmpBar + '<div class="op8-overview-grid">' +
       '<div class="op8-ov-main">' +
         '<div class="op8-ov-label"><span>营业收入</span></div>' +
         '<div class="op8-ov-big">' + opY(rev, 2) + '</div>' +
-        '<div class="op8-ov-badges"><span class="op8-ov-badge up">环比 ' + opSgn(p.mom) + '</span><span class="op8-ov-badge up">同比 ' + opSgn(p.yoy) + '</span><span class="op8-ov-badge neutral">' + c.scopeDesc + '</span></div>' +
+        '<div class="op8-ov-badges"><span class="op8-ov-badge ' + (cmpRate >= 0 ? 'up' : 'down') + '">' + esc(pr.cmpLabel) + ' ' + opSgn(cmpRate) + '</span><span class="op8-ov-badge neutral">差额 ' + (rev >= prevRev ? '+' : '-') + opW(Math.abs(rev - prevRev), 1) + '</span><span class="op8-ov-badge neutral">' + c.scopeDesc + '</span></div>' +
         '<div class="op8-goal-cards">' +
           '<div class="op8-goal-card">' +
             '<span>日目标达成</span>' +
-            '<b>' + opP(dayAch) + '</b>' +
+            '<b>' + opP(dayAch) + op8PctDelta(dayAch - cmpDayAch, 'pp') + '</b>' +
             '<div class="np-track"><i class="np-fill ' + (dayAch < 0.9 ? 'warn' : 'ok') + '" style="width:' + Math.min(100, dayAch * 100).toFixed(1) + '%"></i></div>' +
             '<small>目标 ' + opW(dayTarget, 1) + ' / 实际 ' + opW(rev / 30, 1) + '</small>' +
           '</div>' +
           '<div class="op8-goal-card">' +
             '<span>月目标达标</span>' +
-            '<b>' + opP(p.ach) + '</b>' +
+            '<b>' + opP(p.ach) + op8PctDelta(p.ach - cmpMonthAch, 'pp') + '</b>' +
             '<div class="np-track"><i class="np-fill ' + goalFill + '" style="width:' + Math.min(100, p.ach * 100).toFixed(1) + '%"></i></div>' +
             '<small>目标 ' + opW(target, 1) + ' / 实际 ' + opW(rev, 1) + '</small>' +
           '</div>' +
@@ -3548,19 +3724,20 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '</div>' +
       '<div class="op8-ov-side">' +
         '<div class="op8-facts-2">' +
-          opFact(p.ticketLabel, opY(p.ticket, 0), 'acc') +
-          opFact(p.tableLabel, opY(p.tableTicket, 0), '') +
-          opFact(p.visitorLabel, nf(visitors) + ' 人次', '') +
-          opFact(p.turnLabel, p.turnValue, 'good') +
+          opFact(p.ticketLabel, opY(p.ticket, 0) + op8Delta(p.ticket, cmpTicket), 'acc') +
+          opFact(p.tableLabel, opY(p.tableTicket, 0) + op8Delta(p.tableTicket, cmpTable), '') +
+          opFact(p.visitorLabel, nf(visitors) + ' 人次' + op8Delta(visitors, cmpVisitors), '') +
+          opFact(p.turnLabel, p.turnValue + op8PctDelta(cmpVol * 0.5), 'good') +
           opFact('新客首到人数', nf(acq.firstArrive) + ' 人次', 'acc') +
           opFact('私域预约订台数', nf(acq.privateBook) + ' 次', '') +
         '</div>' +
+        '<div class="op8-cmp-bar" style="margin:2px 0 0;padding:5px 8px;"><b>差异与归因</b><span>周 / 月 / 年差额、量价拆解</span><button type="button" class="op8-decomp-btn" data-open-drawer="rev">差异拆解 ›</button></div>' +
         '<div class="op8-facts-2 op8-facts-decomp">' +
           opFact('周环比', opSgn(wkMom, 1), 'acc', '同比 ' + opSgn(wkYoy, 1)) +
           opFact('月环比', opSgn(p.mom, 1), 'acc', '同比 ' + opSgn(p.yoy, 1)) +
           opFact('年累计同比', opSgn(yrYoy, 1), '') +
-          opFact('客流贡献（环比）', opSgn(p.momVol, 1).replace('%', 'pp'), '') +
-          opFact('客单贡献（环比）', opSgn(p.momPrice, 1).replace('%', 'pp'), '') +
+          opFact('客流贡献（' + esc(pr.cmpLabel) + '）', opSgn(cmpVol, 1).replace('%', 'pp'), '') +
+          opFact('客单贡献（' + esc(pr.cmpLabel) + '）', opSgn(cmpPrice, 1).replace('%', 'pp'), '') +
           opFact('二销单量', nf(p.resell.units), '') +
           opFact('二销率', opP(p.resell.rate), 'good') +
           opFact('二销客单', opY(p.resell.ticket, 0), '') +
@@ -3570,20 +3747,32 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '</div>' +
     '</div>';
     var cmbLegend = '<span class="op8-legend"><span><i style="background:' + p.accent + '"></i>本期</span><span><i style="background:#7daace"></i>上期</span><span><i style="background:#7dffef"></i>环比</span><span><i style="background:#ffd88a"></i>同比</span></span>';
+    var trendLegend = '<span class="op8-legend"><span><i style="background:' + p.accent + '"></i>本期</span><span><i style="background:#7daace"></i>对比期</span></span>';
+    var slotMode = SLOT_MODE[c.key] || (pr.gran === 'day' ? 'slot' : 'trend');
+    var slotSwitch = '<span class="op8-cmp-group"><button type="button" class="op8-cmp-btn' + (slotMode === 'trend' ? ' active' : '') + '" data-slot-mode="trend">按日期趋势</button><button type="button" class="op8-cmp-btn' + (slotMode === 'slot' ? ' active' : '') + '" data-slot-mode="slot">按日内时段</button></span>';
+    var slotChart = slotMode === 'slot'
+      ? op8ComboChart(bd.slotItems, { aria: '分时段营收波动特征组合图', accent: p.accent, w: 560, h: 225 })
+      : finTrendChart([{ vals: bd.trendItems.map(function (x) { return x.cur / 10000; }), color: p.accent, dotR: 2.2 }, { vals: bd.trendItems.map(function (x) { return x.prev / 10000; }), color: 'rgba(125,170,206,.55)', dotR: 1.8, dots: false }], { w: 560, h: 225, left: 44, right: 16, top: 22, bottom: 34, months: bd.trendItems.map(function (x) { return x.n; }), fmtY: function (v) { return nf(v, 0); }, aria: '分时段日期趋势图' });
+    var attrStrip = '<div class="op8-attr-strip"><span class="op8-attr-lbl">关键归因</span>' +
+      ['节假日错位与季节因素', '价格敏感', '收入预期偏弱', '非刚需消费收缩'].map(function (t) { return '<span class="op8-attr-tag"><i></i>' + t + '</span>'; }).join('') +
+      '<span class="op8-attr-tag">客流贡献 <b>' + opSgn(cmpVol, 1).replace('%', 'pp') + '</b></span>' +
+      '<span class="op8-attr-tag">客单贡献 <b>' + opSgn(cmpPrice, 1).replace('%', 'pp') + '</b></span>' +
+      '<button type="button" class="op8-decomp-btn" data-open-drawer="rev">查看差额桥与贡献明细 ›</button>' +
+    '</div>';
     body += '<div class="op8-ov-extra">' +
       '<div class="op8-ov-extra-blk">' +
-        '<div class="op8-ov-extra-h"><b>分时段营收波动特征</b>' + cmbLegend + '</div>' +
-        '<div class="op8-chart">' + op8ComboChart(slotItems, { aria: '分时段营收波动特征组合图', accent: p.accent, w: 560, h: 225 }) + '</div>' +
+        '<div class="op8-ov-extra-h"><b>分时段营收波动特征</b>' + (slotMode === 'slot' ? cmbLegend : trendLegend) + slotSwitch + '<button type="button" class="op8-decomp-btn" data-open-drawer="slot">差异拆解 ›</button></div>' +
+        '<div class="op8-chart">' + slotChart + '</div>' +
       '</div>' +
       '<div class="op8-ov-extra-blk">' +
-        '<div class="op8-ov-extra-h"><b>营收商品各类金额、占比</b>' + cmbLegend + '</div>' +
-        '<div class="op8-chart">' + op8ComboChart(catItems, { aria: '营收商品各类金额占比组合图', accent: p.accent, w: 560, h: 225 }) + '</div>' +
+        '<div class="op8-ov-extra-h"><b>营收商品各类金额、占比</b>' + cmbLegend + '<button type="button" class="op8-decomp-btn" data-open-drawer="cat">差异拆解 ›</button></div>' +
+        '<div class="op8-chart">' + op8ComboChart(bd.catItems, { aria: '营收商品各类金额占比组合图', accent: p.accent, w: 560, h: 225 }) + '</div>' +
       '</div>' +
       '<div class="op8-ov-extra-blk">' +
-        '<div class="op8-ov-extra-h"><b>营收渠道金额、占比</b>' + cmbLegend + '</div>' +
-        '<div class="op8-chart">' + op8ComboChart(chItems, { aria: '营收渠道金额占比组合图', accent: p.accent, w: 560, h: 225 }) + '</div>' +
+        '<div class="op8-ov-extra-h"><b>营收渠道金额、占比</b>' + cmbLegend + '<button type="button" class="op8-decomp-btn" data-open-drawer="channel">差异拆解 ›</button></div>' +
+        '<div class="op8-chart">' + op8ComboChart(bd.chItems, { aria: '营收渠道金额占比组合图', accent: p.accent, w: 560, h: 225 }) + '</div>' +
       '</div>' +
-    '</div>';
+    '</div>' + attrStrip;
     return op8Card('01', '营收总览', '目标达成 ' + opP(p.ach), body);
   }
 
@@ -5856,6 +6045,92 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   var renderers = { bar: renderBar, live: renderLive, folk: renderFolk, dining: renderDining, market: renderMarket, rank: renderRank, finance: renderFinance, ai: renderAI, alerts: renderAlerts };
   var pageTitles = { bar: '酒吧经营数据', live: 'Live House 经营数据', folk: '民谣经营数据', dining: '餐酒经营数据', market: '超市经营数据', rank: '集团经营分析', finance: '集团财务中心', ai: '金阔助手', alerts: '集团预警中心' };
   var activeKey = null;
+  function ensureOp8Drawer() {
+    var m = document.getElementById('op8DrawerMask');
+    if (!m) {
+      m = document.createElement('div');
+      m.id = 'op8DrawerMask';
+      m.className = 'op8-drawer-mask';
+      m.innerHTML = '<div class="op8-drawer" id="op8DrawerBody" role="dialog" aria-modal="true" aria-label="差异拆解"></div>';
+      document.body.appendChild(m);
+    }
+    return m;
+  }
+  function openOp8Drawer(metric, key) {
+    DRAWER_STATE.open = true;
+    DRAWER_STATE.key = key || activeKey;
+    DRAWER_STATE.metric = metric || 'rev';
+    DRAWER_STATE.dim = metric === 'cat' ? 'cat' : (metric === 'slot' ? 'slot' : 'channel');
+    DRAWER_STATE.cmp = '';
+    renderOp8Drawer();
+    ensureOp8Drawer().classList.add('show');
+  }
+  function closeOp8Drawer() {
+    DRAWER_STATE.open = false;
+    var m = document.getElementById('op8DrawerMask');
+    if (m) m.classList.remove('show');
+  }
+  function renderOp8Drawer() {
+    var m = ensureOp8Drawer(), box = m.querySelector('#op8DrawerBody');
+    if (!box || !DRAWER_STATE.key || !OP8[DRAWER_STATE.key]) return;
+    var c = op8Context(DRAWER_STATE.key), p = c.cfg, rev = c.rev, pr = c.pr;
+    var cmp = DRAWER_STATE.cmp || pr.cmp;
+    var cmpRate = cmp === 'yoy' ? p.yoy : p.mom;
+    var cmpVol = cmp === 'yoy' ? p.momVol * 0.85 : p.momVol;
+    var cmpPrice = cmp === 'yoy' ? p.momPrice * 0.9 : p.momPrice;
+    var prevRev = rev / (1 + cmpRate), diff = rev - prevRev;
+    var wVol = Math.abs(cmpVol) + Math.abs(cmpPrice) > 0 ? Math.abs(cmpVol) / (Math.abs(cmpVol) + Math.abs(cmpPrice)) : 0.5;
+    var volAmt = diff * wVol, priceAmt = diff * (1 - wVol), otherAmt = diff - volAmt - priceAmt;
+    var bd = op8Breakdown(c);
+    var dims = [
+      ['channel', '营收渠道', bd.chItems], ['cat', '商品分类', bd.catItems],
+      ['slot', '日内时段', bd.slotItems], ['trend', '日期趋势', bd.trendItems]
+    ];
+    var dim = dims.filter(function (x) { return x[0] === DRAWER_STATE.dim; })[0] || dims[0];
+    var cmpLabel = c.range === '本年' ? '较上年' : (cmp === 'yoy' ? '同比' : '环比');
+    function cmpTextOf(kind) {
+      if (kind === pr.cmp) return pr.cmpText;
+      var s, e, span = Math.max(1, Math.round((pr.end - pr.start) / 86400000) + 1);
+      if (kind === 'mom') {
+        if (pr.gran === 'month') { s = new Date(pr.start.getFullYear(), pr.start.getMonth() - 1, 1); e = new Date(pr.start.getFullYear(), pr.start.getMonth(), 0); }
+        else { s = addDays(pr.start, -span); e = addDays(pr.end, -span); }
+      } else {
+        if (pr.gran === 'year') { s = new Date(pr.start.getFullYear() - 1, 0, 1); e = new Date(pr.start.getFullYear() - 1, 11, 31); }
+        else { s = new Date(pr.start.getFullYear() - 1, pr.start.getMonth(), pr.start.getDate()); e = new Date(pr.end.getFullYear() - 1, pr.end.getMonth(), pr.end.getDate()); }
+      }
+      return fmtDate(s) + (fmtDate(e) !== fmtDate(s) ? ' 至 ' + fmtDate(e) : '');
+    }
+    function signAmt(v) { return (v >= 0 ? '+' : '-') + opW(Math.abs(v), 1); }
+    var titles = { rev: '营业收入差额拆解', cat: '商品分类差异拆解', channel: '营收渠道差异拆解', slot: '分时段差异拆解' };
+    var cmpBtns = c.range === '本年'
+      ? '<button type="button" class="op8-cmp-btn active" data-drawer-cmp="yoy">较上年</button>'
+      : '<button type="button" class="op8-cmp-btn' + (cmp === 'mom' ? ' active' : '') + '" data-drawer-cmp="mom">环比</button><button type="button" class="op8-cmp-btn' + (cmp === 'yoy' ? ' active' : '') + '" data-drawer-cmp="yoy">同比</button>';
+    var bridge = '<div class="op8-bridge">' +
+      '<div class="op8-bridge-i">对比期营收<b>' + opW(prevRev, 1) + '</b></div><span class="op8-bridge-op">→</span>' +
+      '<div class="op8-bridge-i ' + (volAmt >= 0 ? 'up' : 'down') + '">客流变化影响<b>' + signAmt(volAmt) + '</b></div><span class="op8-bridge-op">+</span>' +
+      '<div class="op8-bridge-i ' + (priceAmt >= 0 ? 'up' : 'down') + '">客单价变化影响<b>' + signAmt(priceAmt) + '</b></div><span class="op8-bridge-op">+</span>' +
+      '<div class="op8-bridge-i ' + (otherAmt >= 0 ? 'up' : 'down') + '">结构与其他<b>' + signAmt(otherAmt) + '</b></div><span class="op8-bridge-op">=</span>' +
+      '<div class="op8-bridge-i">本期营收<b>' + opW(rev, 1) + '</b></div>' +
+    '</div><div class="op8-drawer-note">三项影响之和等于总差额 ' + signAmt(diff) + '（' + opSgn(cmpRate) + '），按现有配置确定性推导。</div>';
+    var tabs = '<span class="op8-cmp-group">' + dims.map(function (x) {
+      return '<button type="button" class="op8-cmp-btn' + (x[0] === dim[0] ? ' active' : '') + '" data-dim="' + x[0] + '">' + x[1] + '</button>';
+    }).join('') + '</span>';
+    var rows = dim[2].map(function (it) {
+      var d = it.cur - it.prev;
+      var pp = prevRev > 0 ? (it.cur / rev - it.prev / prevRev) * 100 : 0;
+      var contrib = diff ? (d / diff * 100) : 0;
+      return '<tr><td>' + esc(it.n) + '</td><td class="num">' + opW(it.cur, 1) + '</td><td class="num">' + opW(it.prev, 1) + '</td><td class="num">' + signAmt(d) + '</td><td class="num">' + (pp >= 0 ? '+' : '-') + Math.abs(pp).toFixed(1) + 'pp</td><td class="num">' + (contrib >= 0 ? '+' : '-') + Math.abs(contrib).toFixed(1) + '%</td></tr>';
+    }).join('');
+    var detail = dim[2].map(function (it) {
+      return '<tr><td>' + esc(it.n) + '</td><td class="num">' + opW(it.cur, 1) + '</td><td class="num">' + opP(it.pct, 1) + '</td><td class="num">' + opSgn(it.mom, 1) + '</td><td class="num">' + opSgn(it.yoy, 1) + '</td></tr>';
+    }).join('');
+    box.innerHTML = '<div class="op8-drawer-h"><h3>' + (titles[DRAWER_STATE.metric] || '营业收入差额拆解') + '</h3><button type="button" class="op8-drawer-x" data-close-drawer aria-label="关闭">×</button></div>' +
+      '<div class="op8-drawer-meta"><span>本期 <b>' + esc(pr.label) + '</b></span><span>' + esc(cmpLabel) + ' <b>' + esc(cmpTextOf(cmp)) + '</b></span><span class="op8-cmp-group">' + cmpBtns + '</span></div>' +
+      '<div class="op8-drawer-sec"><h4>差额桥</h4>' + bridge + '</div>' +
+      '<div class="op8-drawer-sec"><h4>差异定位' + tabs + '</h4><table aria-label="差异定位"><thead><tr><th>' + dim[1] + '</th><th class="num">本期金额</th><th class="num">对比期金额</th><th class="num">增减额</th><th class="num">占比变化</th><th class="num">对总增减贡献</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<div class="op8-drawer-sec"><h4>底层明细</h4><table aria-label="底层明细"><thead><tr><th>' + dim[1] + '</th><th class="num">本期金额</th><th class="num">本期占比</th><th class="num">环比</th><th class="num">同比</th></tr></thead><tbody>' + detail + '</tbody></table></div>' +
+      '<div class="op8-drawer-note">金额按原表月度口径折算，年粒度仅显示较上年。渠道结构按互斥渠道口径展示，线上、自来客、营销邀约三者不互斥，不相加求占比。</div>';
+  }
   function openPage(key, keepScroll) {
     if (!renderers[key]) return;
     var prevKey = activeKey;
@@ -5890,6 +6165,28 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   });
   document.addEventListener('click', function (e) {
     if (!e.target.closest || !e.target.closest('.np-scope')) closePicker();
+    var openDr = e.target.closest && e.target.closest('[data-open-drawer]');
+    if (openDr) { openOp8Drawer(openDr.getAttribute('data-open-drawer')); return; }
+    var closeDr = e.target.closest && e.target.closest('[data-close-drawer],.op8-drawer-mask');
+    if (closeDr) { closeOp8Drawer(); return; }
+    var dCmp = e.target.closest && e.target.closest('.op8-cmp-btn[data-drawer-cmp]');
+    if (dCmp) { DRAWER_STATE.cmp = dCmp.getAttribute('data-drawer-cmp'); renderOp8Drawer(); return; }
+    var dTab = e.target.closest && e.target.closest('.op8-cmp-btn[data-dim]');
+    if (dTab) { DRAWER_STATE.dim = dTab.getAttribute('data-dim'); renderOp8Drawer(); return; }
+    var stepBtn = e.target.closest && e.target.closest('.np-period-pick [data-period-step]');
+    if (stepBtn && activeKey && OP8[activeKey]) {
+      var rn = RANGE[activeKey] || '本月', pst = periodState(activeKey), dir = Number(stepBtn.getAttribute('data-period-step')), dt;
+      if (rn === '今日' || rn === '昨日') pst.day = fmtDate(addDays(parseDate(pst.day), dir));
+      else if (rn === '本周') { dt = addDays(parseDate(pst.week), dir * 7); pst.week = fmtDate(weekStart(dt)); }
+      else if (rn === '本月') pst.month = fmtDate(addMonths(parseDate(pst.month), dir));
+      else if (rn === '本年') pst.year = String((Number(pst.year) || new Date().getFullYear()) + dir);
+      openPage(activeKey, true);
+      return;
+    }
+    var cmpBtn = e.target.closest && e.target.closest('.op8-cmp-btn[data-cmp]');
+    if (cmpBtn && activeKey && OP8[activeKey]) { COMPARE[activeKey] = cmpBtn.getAttribute('data-cmp'); openPage(activeKey, true); return; }
+    var slotBtn = e.target.closest && e.target.closest('.op8-cmp-btn[data-slot-mode]');
+    if (slotBtn && activeKey && OP8[activeKey]) { SLOT_MODE[activeKey] = slotBtn.getAttribute('data-slot-mode'); openPage(activeKey, true); return; }
     var tb = e.target.closest && e.target.closest('.np-tbtn[data-range]');
     if (tb && activeKey) { RANGE[activeKey] = tb.getAttribute('data-range'); openPage(activeKey); return; }
     var sb = e.target.closest && e.target.closest('.np-scope-btn');
@@ -5931,6 +6228,13 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var nine = e.target.closest && e.target.closest('.nine-tab[data-page]');
     if (nine) { e.preventDefault(); openPage(nine.getAttribute('data-page')); }
   });
+  document.addEventListener('change', function (e) {
+    var el = e.target;
+    if (!el || !activeKey || !OP8[activeKey]) return;
+    if (el.matches && el.matches('[data-period-start]')) { periodState(activeKey).start = el.value; openPage(activeKey, true); }
+    else if (el.matches && el.matches('[data-period-end]')) { periodState(activeKey).end = el.value; openPage(activeKey, true); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && DRAWER_STATE.open) closeOp8Drawer(); });
   document.addEventListener('input', function (e) {
     if (e.target && e.target.classList && e.target.classList.contains('np-picker-search')) {
       var pk = e.target.closest('.np-picker');
