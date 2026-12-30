@@ -1339,12 +1339,24 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-mod-flash { animation:np-mod-flash 2.6s ease; }
 @keyframes np-mod-flash { 0%,100% { box-shadow:0 0 0 rgba(0,229,255,0); } 12%,72% { box-shadow:0 0 0 2px rgba(0,229,255,.55), 0 0 28px rgba(0,229,255,.32); } }
 /* ===== 四业态统一八大经营模块（经营大屏） ===== */
+/* 字体规范：模块标题 / 卡片标题 / 正文数值 / 辅助标注 四档，颜色收敛为标题白·正文浅蓝·辅助灰蓝 */
+.np-op8 {
+  --op8-f-mod: clamp(16px,1.15vw,19px);
+  --op8-f-title: 11.5px;
+  --op8-f-body: 10.5px;
+  --op8-f-aux: 9.5px;
+  --op8-c-title: #dff4ff;
+  --op8-c-body: #cfe6f7;
+  --op8-c-aux: #7ea7c5;
+  --op8-w-title: 650;
+}
+.np-op8 .np-kicker { color:var(--op8-c-title); font-size:var(--op8-f-title); font-weight:var(--op8-w-title); letter-spacing:0; text-transform:none; }
 .np-op8 .np-kpis { margin-top:10px; }
 .np-op8 .op8-mod { margin-top:11px; padding:15px 18px 13px; scroll-margin-top:10px; }
 .np-op8 .op8-mod .np-card-h { align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:11px; }
 .op8-title { display:flex; align-items:center; gap:11px; min-width:0; }
 .op8-no { flex:0 0 auto; display:inline-flex; width:38px; height:38px; align-items:center; justify-content:center; border-radius:9px; background:linear-gradient(145deg,rgba(var(--ac-rgb),.20),rgba(var(--ac-rgb),.055)); border:1px solid rgba(var(--ac-rgb),.36); color:var(--ac); font-size:15px; font-weight:800; letter-spacing:.4px; box-shadow:inset 0 0 14px rgba(var(--ac-rgb),.06); font-variant-numeric:tabular-nums; }
-.np-op8 .op8-title h3 { font-size:clamp(16px,1.15vw,19px); line-height:1.25; letter-spacing:.85px; }
+.np-op8 .op8-title h3 { font-size:var(--op8-f-mod); line-height:1.25; letter-spacing:.85px; }
 .op8-head-meta { margin-left:auto; display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:6px; }
 .op8-tag { display:inline-flex; align-items:center; height:22px; padding:0 8px; border:1px solid rgba(var(--ac-rgb),.24); border-radius:4px; color:#a5cfe8; background:rgba(var(--ac-rgb),.05); font-size:10px; white-space:nowrap; }
 .np-op8 .np-mod-badge { margin-left:2px; }
@@ -1359,7 +1371,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-facts-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
 .op8-inline-facts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
 .op8-inline-fact { min-width:0; padding:6px 8px; border:1px solid rgba(var(--ac-rgb),.1); border-radius:6px; background:rgba(var(--ac-rgb),.035); }
-.op8-inline-fact span { display:block; color:#7da7c4; font-size:9.3px; line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.op8-inline-fact span { display:block; color:var(--op8-c-aux); font-size:var(--op8-f-aux); line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .op8-inline-fact b { display:block; margin-top:2px; color:#e3f7ff; font-size:12.5px; line-height:1.35; font-weight:650; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
 .op8-inline-fact b.good { color:#7dffef; } .op8-inline-fact b.warn { color:#ffd88a; } .op8-inline-fact b.bad { color:#ff8a98; }
 .op8-total-row td { background:rgba(var(--ac-rgb),.055); color:#eafaff; font-weight:600; border-top:1px solid rgba(var(--ac-rgb),.16); }
@@ -1368,7 +1380,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 /* 01 营收总览 */
 .op8-overview-grid { display:grid; grid-template-columns:minmax(248px,.95fr) minmax(320px,1.38fr) minmax(252px,.92fr); gap:14px; align-items:stretch; }
 .op8-ov-main { min-width:0; display:flex; flex-direction:column; gap:8px; padding:12px 14px; border:1px solid rgba(var(--ac-rgb),.18); border-radius:8px; background:linear-gradient(140deg,rgba(var(--ac-rgb),.085),rgba(var(--ac-rgb),.022)); }
-.op8-ov-label { display:flex; align-items:center; justify-content:space-between; gap:8px; color:#8bb7d3; font-size:10.5px; }
+.op8-ov-label { display:flex; align-items:center; justify-content:space-between; gap:8px; color:var(--op8-c-body); font-size:var(--op8-f-body); }
 .op8-ov-label .op8-tag { height:20px; color:#d9f3ff; border-color:rgba(var(--ac-rgb),.28); background:rgba(var(--ac-rgb),.08); }
 .op8-ov-big { color:var(--ac); font-size:clamp(23px,1.95vw,33px); line-height:1.14; font-weight:800; letter-spacing:.2px; white-space:nowrap; font-variant-numeric:tabular-nums; text-shadow:0 0 20px rgba(var(--ac-rgb),.16); }
 .op8-ov-badges { display:flex; flex-wrap:wrap; gap:6px; }
@@ -1378,10 +1390,10 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-ov-badge.neutral { color:#9fc6df; border:1px solid rgba(var(--ac-rgb),.2); background:rgba(var(--ac-rgb),.045); max-width:100%; overflow:hidden; text-overflow:ellipsis; }
 .op8-goal-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:auto 0; padding-top:2px; }
 .op8-goal-card { min-width:0; padding:8px 10px; border:1px solid rgba(var(--ac-rgb),.14); border-radius:6px; background:rgba(var(--ac-rgb),.05); }
-.op8-goal-card span { display:block; color:#7ea7c5; font-size:9.6px; line-height:1.4; }
+.op8-goal-card span { display:block; color:var(--op8-c-aux); font-size:var(--op8-f-aux); line-height:1.4; }
 .op8-goal-card b { display:block; color:#e9faff; font-size:15px; font-weight:700; line-height:1.5; font-variant-numeric:tabular-nums; }
 .op8-goal-card .np-track { height:5px; margin:4px 0; border-radius:3px; }
-.op8-goal-card small { display:block; color:#7099b7; font-size:9.3px; line-height:1.5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
+.op8-goal-card small { display:block; color:var(--op8-c-aux); font-size:var(--op8-f-aux); line-height:1.5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
 .op8-hr-grid { display:grid; grid-template-columns:minmax(300px,1fr) minmax(380px,1.55fr); gap:14px; align-items:stretch; }
 .op8-hr-side { min-width:0; display:flex; flex-direction:column; gap:8px; }
 .op8-hr-side .np-fact b { font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -1390,12 +1402,12 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-hr-table th, .op8-hr-table td { white-space:nowrap; }
 .op8-ov-periods { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-top:auto; }
 .op8-ov-period { min-width:0; padding:5px 6px; border:1px solid rgba(var(--ac-rgb),.1); border-radius:5px; background:rgba(var(--ac-rgb),.035); }
-.op8-ov-period span { display:block; color:#7ea7c5; font-size:9px; line-height:1.4; }
-.op8-ov-period b { display:block; margin-top:2px; color:#dff5ff; font-size:10.6px; line-height:1.35; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
+.op8-ov-period span { display:block; color:var(--op8-c-aux); font-size:var(--op8-f-aux); line-height:1.4; }
+.op8-ov-period b { display:block; margin-top:2px; color:var(--op8-c-title); font-size:var(--op8-f-body); line-height:1.35; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
 .op8-ov-chart { min-width:0; display:flex; flex-direction:column; padding:8px 9px 0; border:1px solid rgba(var(--ac-rgb),.14); border-radius:8px; background:rgba(4,18,41,.36); }
-.op8-chart-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; color:#7da8c6; font-size:10px; }
-.op8-chart-head > b { color:#c9e8f9; font-size:10.5px; font-weight:600; }
-.op8-legend { display:flex; flex-wrap:wrap; gap:10px; align-items:center; color:#7fa9c6; font-size:9.5px; }
+.op8-chart-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; color:var(--op8-c-aux); font-size:var(--op8-f-body); }
+.op8-chart-head > b { color:var(--op8-c-title); font-size:var(--op8-f-body); font-weight:600; }
+.op8-legend { display:flex; flex-wrap:wrap; gap:10px; align-items:center; color:var(--op8-c-aux); font-size:var(--op8-f-aux); }
 .op8-legend i { display:inline-block; width:14px; height:3px; margin-right:4px; border-radius:2px; vertical-align:middle; }
 .op8-chart { flex:1; display:flex; align-items:center; min-height:0; }
 .op8-chart svg { display:block; width:100%; height:auto; max-height:220px; }
@@ -1404,31 +1416,34 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-ov-extra { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:12px; }
 .op8-ov-extra-blk { min-width:0; padding:10px 12px 11px; border:1px solid rgba(var(--ac-rgb),.14); border-radius:8px; background:rgba(4,18,41,.30); }
 .op8-ov-extra-h { display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
-.op8-ov-extra-h b { color:#dff4ff; font-size:11.5px; font-weight:650; }
-.op8-ov-extra-h small { color:#6f99b8; font-size:9.4px; }
+.op8-ov-extra-h b { color:var(--op8-c-title); font-size:var(--op8-f-title); font-weight:var(--op8-w-title); letter-spacing:0; }
+.op8-ov-extra-h small { color:var(--op8-c-aux); font-size:var(--op8-f-aux); }
 .np-period-pick { display:inline-flex; align-items:center; gap:4px; padding:2px 6px; border:1px solid rgba(var(--ac-rgb),.3); border-radius:5px; background:rgba(8,30,64,.7); }
 .np-period-pick button { appearance:none; cursor:pointer; width:20px; height:20px; border:0; border-radius:4px; background:transparent; color:#8dc9e8; font-family:inherit; font-size:13px; line-height:1; }
 .np-period-pick button:hover { background:rgba(var(--ac-rgb),.18); color:#eaffff; }
 .np-period-pick strong { color:#dff4ff; font-size:11px; font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums; }
 .np-period-pick input[type="date"] { width:116px; height:21px; padding:0 4px; border:1px solid rgba(var(--ac-rgb),.28); border-radius:4px; background:rgba(4,18,42,.9); color:#dff4ff; color-scheme:dark; font-family:inherit; font-size:10.5px; }
-.np-period-hint { color:#7ea7c5; font-size:9.5px; }
-.op8-cmp-bar { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; margin-bottom:10px; padding:7px 11px; border:1px solid rgba(var(--ac-rgb),.16); border-radius:7px; background:rgba(4,18,41,.30); color:#93bdd8; font-size:10px; }
+.np-period-hint { color:var(--op8-c-aux); font-size:var(--op8-f-aux); }
+.op8-cmp-bar { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; margin-bottom:10px; padding:7px 11px; border:1px solid rgba(var(--ac-rgb),.16); border-radius:7px; background:rgba(4,18,41,.30); color:var(--op8-c-body); font-size:var(--op8-f-body); }
 .op8-cmp-bar b { color:#dff4ff; font-weight:600; font-variant-numeric:tabular-nums; }
 .op8-cmp-group { display:inline-flex; gap:4px; }
 .op8-cmp-btn { appearance:none; cursor:pointer; padding:2px 9px; border:1px solid rgba(var(--ac-rgb),.28); border-radius:4px; background:rgba(8,30,64,.65); color:#a9d5ef; font-family:inherit; font-size:10px; white-space:nowrap; }
 .op8-cmp-btn.active { background:rgba(var(--ac-rgb),.24); border-color:var(--ac); color:#eaffff; font-weight:700; }
 .op8-cmp-btn:hover { border-color:var(--ac); color:#eaffff; }
-.op8-delta { display:inline-block; margin-left:5px; padding:1px 5px; border-radius:3px; font-size:9.6px; font-variant-numeric:tabular-nums; }
+.op8-delta { display:inline-block; margin-left:5px; padding:1px 5px; border-radius:3px; font-size:var(--op8-f-aux); font-variant-numeric:tabular-nums; }
 .op8-delta.up { color:#7dffef; background:rgba(125,255,239,.10); }
 .op8-delta.down { color:#ff9aa6; background:rgba(255,154,166,.10); }
 .op8-delta.flat { color:#93bdd8; background:rgba(147,189,216,.10); }
 .op8-attr-strip { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; padding:8px 11px; border:1px solid rgba(var(--ac-rgb),.14); border-radius:7px; background:rgba(4,18,41,.26); }
-.op8-attr-tag { display:inline-flex; align-items:center; gap:5px; padding:3px 8px; border:1px solid rgba(var(--ac-rgb),.18); border-radius:4px; background:rgba(var(--ac-rgb),.05); color:#cfe9f7; font-size:10px; }
+.op8-attr-tag { display:inline-flex; align-items:center; gap:5px; padding:3px 8px; border:1px solid rgba(var(--ac-rgb),.18); border-radius:4px; background:rgba(var(--ac-rgb),.05); color:var(--op8-c-body); font-size:var(--op8-f-body); }
 .op8-attr-tag i { width:6px; height:6px; border-radius:50%; background:#ffd88a; flex:none; }
 .op8-attr-tag b { color:#e9faff; font-weight:600; font-variant-numeric:tabular-nums; }
-.op8-attr-lbl { color:#7ea7c5; font-size:10px; align-self:center; margin-right:2px; }
-.op8-decomp-btn { appearance:none; cursor:pointer; padding:2px 7px; border:1px solid rgba(var(--ac-rgb),.35); border-radius:4px; background:rgba(var(--ac-rgb),.08); color:#9fd4f2; font-family:inherit; font-size:9.6px; white-space:nowrap; }
+.op8-attr-lbl { color:var(--op8-c-aux); font-size:var(--op8-f-body); align-self:center; margin-right:2px; }
+.op8-decomp-btn { appearance:none; cursor:pointer; padding:2px 7px; border:1px solid rgba(var(--ac-rgb),.35); border-radius:4px; background:rgba(var(--ac-rgb),.08); color:#9fd4f2; font-family:inherit; font-size:var(--op8-f-aux); white-space:nowrap; }
 .op8-decomp-btn:hover { border-color:var(--ac); color:#eaffff; background:rgba(var(--ac-rgb),.18); }
+.op8-goal-card { position:relative; }
+.op8-goal-card .op8-card-detail { position:absolute; top:6px; right:7px; }
+.op8-ov-extra-h .op8-decomp-btn { margin-left:auto; }
 .op8-drawer-mask { position:fixed; inset:0; z-index:120; background:rgba(2,10,24,.62); opacity:0; pointer-events:none; transition:opacity .18s; }
 .op8-drawer-mask.show { opacity:1; pointer-events:auto; }
 .op8-drawer { position:absolute; top:0; right:0; width:min(560px,94vw); height:100%; overflow:auto; padding:16px 18px 24px; box-sizing:border-box; border-left:1px solid rgba(0,229,255,.28); background:linear-gradient(180deg,#061b3b,#031126); box-shadow:-12px 0 36px rgba(0,0,0,.5); }
@@ -1439,14 +1454,14 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-drawer-meta { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; padding:9px 11px; margin-bottom:12px; border:1px solid rgba(0,229,255,.2); border-radius:7px; background:rgba(0,229,255,.05); color:#a9d5ef; font-size:11px; }
 .op8-drawer-meta b { color:#eaffff; font-variant-numeric:tabular-nums; }
 .op8-drawer-sec { margin-top:14px; }
-.op8-drawer-sec > h4 { margin:0 0 8px; color:#dff4ff; font-size:12px; font-weight:650; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+.op8-drawer-sec > h4 { margin:0 0 8px; color:var(--op8-c-title); font-size:var(--op8-f-title); font-weight:var(--op8-w-title); letter-spacing:0; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
 .op8-bridge { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
-.op8-bridge-i { padding:6px 9px; border:1px solid rgba(0,229,255,.18); border-radius:5px; background:rgba(8,30,64,.6); color:#a9d5ef; font-size:10.5px; }
+.op8-bridge-i { padding:6px 9px; border:1px solid rgba(0,229,255,.18); border-radius:5px; background:rgba(8,30,64,.6); color:var(--op8-c-body); font-size:var(--op8-f-body); }
 .op8-bridge-i b { display:block; margin-top:2px; color:#eaffff; font-size:12px; font-variant-numeric:tabular-nums; }
 .op8-bridge-i.up b { color:#7dffef; }
 .op8-bridge-i.down b { color:#ff9aa6; }
 .op8-bridge-op { color:#5f8aa8; font-size:13px; }
-.op8-drawer table { width:100%; border-collapse:collapse; font-size:11px; }
+.op8-drawer table { width:100%; border-collapse:collapse; font-size:var(--op8-f-body); }
 .op8-drawer th { text-align:left; color:#7ea7c5; font-weight:600; padding:5px 6px; border-bottom:1px solid rgba(0,229,255,.2); white-space:nowrap; }
 .op8-drawer td { padding:5px 6px; border-bottom:1px dashed rgba(0,229,255,.1); color:#cfe6f7; font-variant-numeric:tabular-nums; }
 .op8-drawer th.num, .op8-drawer td.num { text-align:right; }
@@ -1457,45 +1472,45 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-mix-left { min-width:0; display:flex; flex-direction:column; gap:10px; }
 .op8-mix-left .np-donut { width:132px; height:132px; }
 .op8-mix-left .np-legend { gap:5px; }
-.op8-mix-left .np-legend-row { grid-template-columns:8px minmax(48px,1fr) auto auto; gap:6px; font-size:10.4px; }
-.op8-mix-left .np-legend-row small { font-size:9.2px; }
+.op8-mix-left .np-legend-row { grid-template-columns:8px minmax(48px,1fr) auto auto; gap:6px; font-size:var(--op8-f-body); }
+.op8-mix-left .np-legend-row small { font-size:var(--op8-f-aux); }
 .op8-sku-head { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:6px; }
-.op8-sku-head b { color:#dff4ff; font-size:11.5px; font-weight:650; }
-.op8-sku-head span { color:#739dbb; font-size:9.8px; }
+.op8-sku-head b { color:var(--op8-c-title); font-size:var(--op8-f-title); font-weight:var(--op8-w-title); letter-spacing:0; }
+.op8-sku-head span { color:var(--op8-c-aux); font-size:var(--op8-f-aux); }
 .op8-sku-scroll { max-height:292px; overflow:auto; border:1px solid rgba(var(--ac-rgb),.14); border-radius:7px; background:rgba(4,16,38,.30); scrollbar-width:thin; scrollbar-color:rgba(var(--ac-rgb),.36) transparent; outline:none; }
 .op8-sku-scroll:focus-visible { border-color:var(--ac); }
 .op8-sku-scroll::-webkit-scrollbar { width:6px; height:6px; }
 .op8-sku-scroll::-webkit-scrollbar-thumb { background:rgba(var(--ac-rgb),.32); border-radius:4px; }
 .op8-sku-scroll table { min-width:650px; }
 .op8-sku-scroll thead th { position:sticky; top:0; z-index:1; background:#081c3b; }
-.np-op8 .op8-sku-scroll th, .np-op8 .op8-sku-scroll td { padding:5px 8px; font-size:10.5px; }
+.np-op8 .op8-sku-scroll th, .np-op8 .op8-sku-scroll td { padding:5px 8px; font-size:var(--op8-f-body); }
 .np-op8 .op8-sku-scroll td { border-bottom:1px solid rgba(0,229,255,.055); }
 .np-op8 .op8-sku-scroll th:last-child, .np-op8 .op8-sku-scroll td:last-child { padding-right:58px; }
 .op8-sku-name { display:block; max-width:225px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#e4f7ff; font-weight:600; }
-.op8-sku-cat { display:inline-flex; align-items:center; padding:1px 6px; border-radius:3px; background:rgba(var(--ac-rgb),.08); color:#96c3df; font-size:9.4px; white-space:nowrap; }
+.op8-sku-cat { display:inline-flex; align-items:center; padding:1px 6px; border-radius:3px; background:rgba(var(--ac-rgb),.08); color:var(--op8-c-aux); font-size:var(--op8-f-aux); white-space:nowrap; }
 
 /* 03 时段营收 */
 .op8-heat-layout { display:grid; grid-template-columns:minmax(0,1.58fr) minmax(280px,.74fr); gap:16px; align-items:stretch; }
 .op8-heat-box { min-width:0; padding:10px 12px 11px; border:1px solid rgba(var(--ac-rgb),.14); border-radius:8px; background:rgba(4,17,40,.34); }
-.op8-heat-title { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px; color:#9bc6e0; font-size:10.5px; }
-.op8-heat-title b { color:#e2f7ff; font-size:11.5px; font-weight:650; }
-.op8-heat-title small { margin-left:5px; color:#6f99b8; font-size:9.5px; font-weight:400; }
-.op8-heat-unit { margin-left:auto; color:#6f99b8; font-size:9.5px; font-weight:400; white-space:nowrap; }
-.op8-heat-scale { display:inline-flex; align-items:center; gap:5px; color:#7099b8; font-size:9px; white-space:nowrap; }
+.op8-heat-title { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px; color:var(--op8-c-body); font-size:var(--op8-f-body); }
+.op8-heat-title b { color:var(--op8-c-title); font-size:var(--op8-f-title); font-weight:var(--op8-w-title); letter-spacing:0; }
+.op8-heat-title small { margin-left:5px; color:var(--op8-c-aux); font-size:var(--op8-f-aux); font-weight:400; }
+.op8-heat-unit { margin-left:auto; color:var(--op8-c-aux); font-size:var(--op8-f-aux); font-weight:400; white-space:nowrap; }
+.op8-heat-scale { display:inline-flex; align-items:center; gap:5px; color:var(--op8-c-aux); font-size:var(--op8-f-aux); white-space:nowrap; }
 .op8-heat-scale i { width:76px; height:7px; border:1px solid rgba(var(--ac-rgb),.18); border-radius:4px; background:linear-gradient(90deg,rgba(var(--ac-rgb),.08),rgba(var(--ac-rgb),.62)); }
 .op8-heat-scroll { overflow-x:auto; }
 .op8-heat { display:grid; gap:4px; align-items:stretch; min-width:420px; }
-.op8-heat-col { padding:3px 2px 2px; text-align:center; color:#86b3cf; font-size:9.5px; white-space:nowrap; }
-.op8-heat-day { display:flex; align-items:center; justify-content:flex-end; padding-right:5px; color:#8eb9d4; font-size:9.8px; white-space:nowrap; }
-.op8-heat-cell { display:flex; align-items:center; justify-content:center; min-height:30px; border:1px solid rgba(var(--ac-rgb),.10); border-radius:4px; color:#e8f9ff; font-size:10px; white-space:nowrap; font-variant-numeric:tabular-nums; transition:filter .15s; }
+.op8-heat-col { padding:3px 2px 2px; text-align:center; color:var(--op8-c-aux); font-size:var(--op8-f-aux); white-space:nowrap; }
+.op8-heat-day { display:flex; align-items:center; justify-content:flex-end; padding-right:5px; color:var(--op8-c-aux); font-size:var(--op8-f-aux); white-space:nowrap; }
+.op8-heat-cell { display:flex; align-items:center; justify-content:center; min-height:30px; border:1px solid rgba(var(--ac-rgb),.10); border-radius:4px; color:var(--op8-c-title); font-size:var(--op8-f-body); white-space:nowrap; font-variant-numeric:tabular-nums; transition:filter .15s; }
 .op8-heat-cell:hover { filter:brightness(1.18); }
 .op8-heat-cell.peak { border-color:var(--ac); box-shadow:0 0 0 1px rgba(var(--ac-rgb),.35),inset 0 0 12px rgba(var(--ac-rgb),.16); font-weight:700; }
 .op8-heat-cell.trough { border-color:rgba(125,170,206,.28); color:#b8d7e9; }
 .op8-heat-side { min-width:0; display:flex; flex-direction:column; gap:8px; }
 .op8-heat-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
-.op8-mini-title { margin-top:2px; color:#709bb9; font-size:9.5px; letter-spacing:.45px; line-height:1.5; }
+.op8-mini-title { margin-top:2px; color:var(--op8-c-title); font-size:var(--op8-f-title); font-weight:var(--op8-w-title); letter-spacing:0; line-height:1.5; }
 .op8-slot-levels { display:flex; flex-direction:column; gap:6px; margin-top:2px; }
-.op8-slot-level { display:grid; grid-template-columns:58px minmax(0,1fr) 34px; gap:7px; align-items:center; color:#93bbd5; font-size:10px; }
+.op8-slot-level { display:grid; grid-template-columns:58px minmax(0,1fr) 34px; gap:7px; align-items:center; color:var(--op8-c-body); font-size:var(--op8-f-body); }
 .op8-slot-level b { color:#dff5ff; text-align:right; font-weight:600; font-variant-numeric:tabular-nums; }
 .op8-slot-level .np-track { height:5px; border-radius:3px; }
 
@@ -1504,17 +1519,18 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-area-card { min-width:0; padding:9px 11px; border:1px solid rgba(var(--ac-rgb),.15); border-radius:7px; background:rgba(var(--ac-rgb),.035); }
 .op8-area-top { display:flex; align-items:center; justify-content:space-between; gap:6px; }
 .op8-area-top b { color:#e8f9ff; font-size:12px; font-weight:650; }
-.op8-area-top span { color:var(--ac); font-size:10px; font-variant-numeric:tabular-nums; }
+.op8-area-top span { color:var(--ac); font-size:var(--op8-f-body); font-variant-numeric:tabular-nums; }
 .op8-area-amt { margin-top:4px; color:#f0fbff; font-size:17px; line-height:1.25; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; }
-.op8-area-sub { margin-top:2px; color:#82aac5; font-size:9.7px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.op8-area-mix { margin-top:2px; color:#5f87a3; font-size:9.3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.op8-area-sub { margin-top:2px; color:var(--op8-c-aux); font-size:var(--op8-f-aux); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.op8-area-mix { margin-top:2px; color:var(--op8-c-aux); font-size:var(--op8-f-aux); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .op8-ol-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
 .op8-ol-block { border:1px solid rgba(120,180,220,.14); border-radius:10px; padding:10px 12px; background:rgba(10,26,44,.35); min-width:0; }
 .op8-pd-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+.op8-pd-bridge { margin-top:9px; }
 .op8-like-chart { display:grid; grid-template-columns:minmax(126px,.72fr) minmax(0,1.48fr); gap:14px; align-items:center; margin-top:9px; }
 .op8-like-pie { width:min(100%,156px); aspect-ratio:1; justify-self:center; border-radius:50%; box-shadow:0 0 18px rgba(var(--ac-rgb),.14),inset 0 0 0 1px rgba(255,255,255,.08); }
 .op8-like-bars { display:flex; flex-direction:column; gap:5px; min-width:0; }
-.op8-like-row { display:grid; grid-template-columns:7px minmax(0,1fr) minmax(42px,86px) 46px; align-items:center; gap:6px; color:#9ec4dd; font-size:10px; }
+.op8-like-row { display:grid; grid-template-columns:7px minmax(0,1fr) minmax(42px,86px) 46px; align-items:center; gap:6px; color:var(--op8-c-body); font-size:var(--op8-f-body); }
 .op8-like-row i { width:7px; height:7px; border-radius:50%; }
 .op8-like-row span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .op8-like-row .np-track { height:6px; }
@@ -1529,7 +1545,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-share-strip { display:flex; gap:2px; height:15px; margin-bottom:8px; overflow:hidden; border:1px solid rgba(var(--ac-rgb),.14); border-radius:5px; background:rgba(2,12,28,.42); }
 .op8-share-seg { display:block; height:100%; min-width:3px; }
 .op8-share-legend { display:flex; flex-wrap:wrap; gap:5px 14px; margin-bottom:9px; }
-.op8-share-legend span { display:inline-flex; align-items:center; gap:5px; color:#9dc4dd; font-size:10px; white-space:nowrap; }
+.op8-share-legend span { display:inline-flex; align-items:center; gap:5px; color:var(--op8-c-body); font-size:var(--op8-f-body); white-space:nowrap; }
 .op8-share-legend i { display:inline-block; width:8px; height:8px; border-radius:2px; }
 .op8-share-legend b { color:#e5f8ff; font-weight:600; font-variant-numeric:tabular-nums; }
 .op8-channel-grid { display:grid; grid-template-columns:minmax(0,1.62fr) minmax(260px,.64fr); gap:16px; align-items:start; }
@@ -1537,53 +1553,53 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 /* 06 会员储值 */
 .op8-member-grid { display:grid; grid-template-columns:minmax(0,1.04fr) minmax(250px,.86fr) minmax(240px,.74fr); gap:16px; align-items:start; }
 .op8-funnel { display:flex; flex-direction:column; gap:8px; margin-top:8px; }
-.op8-funnel-row { display:grid; grid-template-columns:88px minmax(0,1fr) 48px; gap:7px; align-items:center; font-size:10.3px; }
+.op8-funnel-row { display:grid; grid-template-columns:88px minmax(0,1fr) 48px; gap:7px; align-items:center; font-size:var(--op8-f-body); }
 .op8-funnel-row > span:first-child { color:#9cc4dc; white-space:nowrap; }
 .op8-funnel-row > b { color:#e6f8ff; text-align:right; font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums; }
 .op8-funnel-row .np-track { height:8px; border-radius:3px; }
 .op8-rfm-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
 .op8-ticket-compare { display:flex; flex-direction:column; gap:7px; margin-top:8px; }
-.op8-ticket-row { display:grid; grid-template-columns:62px minmax(0,1fr) 52px; gap:8px; align-items:center; color:#9cc4dc; font-size:10.3px; }
+.op8-ticket-row { display:grid; grid-template-columns:62px minmax(0,1fr) 52px; gap:8px; align-items:center; color:var(--op8-c-body); font-size:var(--op8-f-body); }
 .op8-ticket-row > b { color:#e8f9ff; text-align:right; font-weight:650; font-variant-numeric:tabular-nums; white-space:nowrap; }
 .op8-ticket-row .np-track { height:7px; border-radius:3px; }
-.op8-ticket-gap { margin-top:2px; color:#82abc6; font-size:10px; }
+.op8-ticket-gap { margin-top:2px; color:var(--op8-c-body); font-size:var(--op8-f-body); }
 .op8-ticket-gap b { color:#7dffef; font-weight:650; }
 .op8-member-grid .np-callout { margin-top:10px; }
 
 /* 07 营销费用 */
 .op8-mkt-grid { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(300px,.76fr); gap:16px; align-items:start; }
-.op8-promo-line { display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:9px; color:#88b0ca; font-size:10px; line-height:1.6; }
+.op8-promo-line { display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:9px; color:var(--op8-c-body); font-size:var(--op8-f-body); line-height:1.6; }
 .op8-promo-line b { color:#e2f7ff; font-weight:600; margin-left:2px; font-variant-numeric:tabular-nums; }
 .op8-period-box { margin-top:0; padding:8px 10px 9px; border:1px solid rgba(var(--ac-rgb),.12); border-radius:6px; background:rgba(var(--ac-rgb),.03); }
-.op8-period-row { display:grid; grid-template-columns:48px minmax(0,1fr) 30px; gap:8px; align-items:center; margin-top:6px; color:#93bbd5; font-size:10px; }
+.op8-period-row { display:grid; grid-template-columns:48px minmax(0,1fr) 30px; gap:8px; align-items:center; margin-top:6px; color:var(--op8-c-body); font-size:var(--op8-f-body); }
 .op8-period-row b { color:#e5f8ff; text-align:right; font-weight:600; font-variant-numeric:tabular-nums; }
 .op8-period-row .np-track { height:6px; border-radius:3px; }
 
 /* 08 利润分析 */
 .op8-profit-grid { display:grid; grid-template-columns:minmax(360px,1.14fr) minmax(258px,.8fr) minmax(286px,.9fr); gap:16px; align-items:start; }
 .op8-pnl { min-width:0; }
-.op8-pnl-row { display:grid; grid-template-columns:112px minmax(50px,1fr) 52px 82px; gap:8px; align-items:center; margin-top:6px; font-size:10.4px; }
+.op8-pnl-row { display:grid; grid-template-columns:112px minmax(50px,1fr) 52px 82px; gap:8px; align-items:center; margin-top:6px; font-size:var(--op8-f-body); }
 .op8-pnl-row > span:first-child { color:#a6ccdf; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .op8-pnl-row .np-track { height:6px; border-radius:3px; }
 .op8-pnl-row .rate, .op8-pnl-row .amt { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
 .op8-pnl-row .rate { color:#e7f8ff; font-weight:600; }
-.op8-pnl-row .amt { color:#8eb7d2; font-size:10px; }
+.op8-pnl-row .amt { color:var(--op8-c-body); font-size:var(--op8-f-body); }
 .op8-pnl-row.total-rev > span:first-child { color:#e7f8ff; font-weight:650; }
 .op8-pnl-row.profit .rate, .op8-pnl-row.profit .amt { color:#7dffef; font-weight:650; }
 .op8-pnl-row.major { margin-top:8px; padding-top:6px; border-top:1px dashed rgba(var(--ac-rgb),.18); }
-.op8-pnl-row.sub { margin-top:3px; font-size:9.8px; }
+.op8-pnl-row.sub { margin-top:3px; font-size:var(--op8-f-aux); }
 .op8-pnl-row.sub > span:first-child { padding-left:10px; color:#789fbc; }
 .op8-pnl-row.sub .np-track { height:4px; }
 .op8-pnl-row.sub .rate, .op8-pnl-row.sub .amt { color:#9dbfd5; font-weight:500; }
-.op8-pnl-foot { margin-top:9px; padding:7px 9px; border-left:2px solid rgba(var(--ac-rgb),.55); border-radius:0 5px 5px 0; background:rgba(var(--ac-rgb),.045); color:#8fb7d2; font-size:9.8px; line-height:1.65; }
+.op8-pnl-foot { margin-top:9px; padding:7px 9px; border-left:2px solid rgba(var(--ac-rgb),.55); border-radius:0 5px 5px 0; background:rgba(var(--ac-rgb),.045); color:var(--op8-c-aux); font-size:var(--op8-f-aux); line-height:1.65; }
 .op8-pnl-foot b { color:#e3f8ff; font-weight:600; }
 .op8-profit-mid { min-width:0; }
 .op8-eff-strip { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin-top:8px; }
 .op8-store-rank { min-width:0; }
 .op8-store-rank .np-table-scroll { border:1px solid rgba(var(--ac-rgb),.12); border-radius:7px; background:rgba(4,16,38,.28); }
-.np-op8 .op8-store-rank th, .np-op8 .op8-store-rank td { padding:5px 6px; font-size:10px; }
+.np-op8 .op8-store-rank th, .np-op8 .op8-store-rank td { padding:5px 6px; font-size:var(--op8-f-body); }
 .op8-store-name { display:block; max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#e4f7ff; font-weight:600; }
-.np-op8 .op8-store-rank td small { font-size:9px; color:#6f98b7; }
+.np-op8 .op8-store-rank td small { font-size:var(--op8-f-aux); color:var(--op8-c-aux); }
 .np-op8 .op8-store-rank th:last-child, .np-op8 .op8-store-rank td:last-child { padding-right:58px; }
 
 @media (max-width:1240px) {
@@ -2974,7 +2990,9 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         var unit = cur === '今日' || cur === '昨日' ? '日' : (cur === '本周' ? '周' : (cur === '本月' ? '月' : '年'));
         left += '<div class="np-period-pick"><button type="button" data-period-step="-1" aria-label="上一' + unit + '">‹</button><strong>' + esc(pr.label) + '</strong><button type="button" data-period-step="1" aria-label="下一' + unit + '">›</button></div>';
       }
-      if (pr.running) left += '<span class="np-period-hint">当前周期进行中，已按可比进度对比</span>';
+      left += '<span class="op8-cmp-group">' + (cur === '本年'
+        ? '<button type="button" class="op8-cmp-btn active" data-cmp="yoy">较上年</button>'
+        : '<button type="button" class="op8-cmp-btn' + (pr.cmp === 'mom' ? ' active' : '') + '" data-cmp="mom">环比</button><button type="button" class="op8-cmp-btn' + (pr.cmp === 'yoy' ? ' active' : '') + '" data-cmp="yoy">同比</button>') + '</span>';
     }
     var right = '';
     if (pageKey && SCOPE_BIZ[pageKey]) {
@@ -3680,40 +3698,35 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var acq = op8Acq(ctx);
     var goalFill = p.ach < 0.9 ? 'warn' : 'ok';
     var dayTarget = target / 30;
-    var dayAch = p.dayAch != null ? p.dayAch : Math.min(1.02, Math.max(0.55, p.ach - 0.006));
-    var cmpDayAch = cmp === 'yoy' ? Math.max(0.55, dayAch - 0.028) : Math.max(0.55, dayAch - (p.momVol + p.momPrice) * 0.6);
-    var cmpMonthAch = cmp === 'yoy' ? Math.max(0.55, p.ach - 0.031) : Math.max(0.55, p.ach - p.mom * 0.7);
+    var periodDays = Math.max(1, pr.step);
+    var dayActual = rev / periodDays;
+    var dayAch = dayActual / dayTarget;
+    var periodTarget = target * periodDays / 30;
+    var periodAch = rev / periodTarget;
+    goalFill = periodAch < 0.9 ? 'warn' : 'ok';
+    var cmpDayAch = dayAch / (1 + cmpRate);
+    var cmpPeriodAch = periodAch / (1 + cmpRate);
     var cmpTicket = p.ticket / (1 + cmpPrice), cmpTable = p.tableTicket / (1 + cmpPrice), cmpVisitors = visitors / (1 + cmpVol);
-    var wkMom = p.mom * 0.5 + 0.005, wkYoy = p.yoy * 0.8 + 0.004, yrYoy = p.yoy * 1.15 + 0.003;
     var bd = op8Breakdown(c);
-    var cmpBtns = c.range === '本年'
-      ? '<button type="button" class="op8-cmp-btn active" data-cmp="yoy">较上年</button>'
-      : '<button type="button" class="op8-cmp-btn' + (cmp === 'mom' ? ' active' : '') + '" data-cmp="mom">环比</button><button type="button" class="op8-cmp-btn' + (cmp === 'yoy' ? ' active' : '') + '" data-cmp="yoy">同比</button>';
-    var cmpBar = '<div class="op8-cmp-bar">' +
-      '<span>本期 <b>' + esc(pr.label) + '</b></span>' +
-      '<span>' + esc(pr.cmpLabel) + ' <b>' + esc(pr.cmpText) + '</b></span>' +
-      '<span class="op8-cmp-group">' + cmpBtns + '</span>' +
-      (pr.running ? '<span>当前周期进行中，已按可比进度对比</span>' : '') +
-      '<span>金额按原表月度口径折算</span>' +
-      '<button type="button" class="op8-decomp-btn" data-open-drawer="rev">差异拆解 ›</button>' +
-    '</div>';
-    var body = cmpBar + '<div class="op8-overview-grid">' +
+    var body = '<div class="op8-overview-grid">' +
       '<div class="op8-ov-main">' +
-        '<div class="op8-ov-label"><span>营业收入</span></div>' +
+        '<div class="op8-ov-label"><span>营业收入</span><button type="button" class="op8-decomp-btn" data-open-drawer="rev">明细</button></div>' +
         '<div class="op8-ov-big">' + opY(rev, 2) + '</div>' +
         '<div class="op8-ov-badges"><span class="op8-ov-badge ' + (cmpRate >= 0 ? 'up' : 'down') + '">' + esc(pr.cmpLabel) + ' ' + opSgn(cmpRate) + '</span><span class="op8-ov-badge neutral">差额 ' + (rev >= prevRev ? '+' : '-') + opW(Math.abs(rev - prevRev), 1) + '</span><span class="op8-ov-badge neutral">' + c.scopeDesc + '</span></div>' +
         '<div class="op8-goal-cards">' +
           '<div class="op8-goal-card">' +
             '<span>日目标达成</span>' +
+            '<button type="button" class="op8-decomp-btn op8-card-detail" data-open-drawer="rev">明细</button>' +
             '<b>' + opP(dayAch) + op8PctDelta(dayAch - cmpDayAch, 'pp') + '</b>' +
             '<div class="np-track"><i class="np-fill ' + (dayAch < 0.9 ? 'warn' : 'ok') + '" style="width:' + Math.min(100, dayAch * 100).toFixed(1) + '%"></i></div>' +
-            '<small>目标 ' + opW(dayTarget, 1) + ' / 实际 ' + opW(rev / 30, 1) + '</small>' +
+            '<small>日均目标 ' + opW(dayTarget, 1) + ' / 日均实际 ' + opW(dayActual, 1) + '</small>' +
           '</div>' +
           '<div class="op8-goal-card">' +
             '<span>月目标达标</span>' +
-            '<b>' + opP(p.ach) + op8PctDelta(p.ach - cmpMonthAch, 'pp') + '</b>' +
-            '<div class="np-track"><i class="np-fill ' + goalFill + '" style="width:' + Math.min(100, p.ach * 100).toFixed(1) + '%"></i></div>' +
-            '<small>目标 ' + opW(target, 1) + ' / 实际 ' + opW(rev, 1) + '</small>' +
+            '<button type="button" class="op8-decomp-btn op8-card-detail" data-open-drawer="rev">明细</button>' +
+            '<b>' + opP(periodAch) + op8PctDelta(periodAch - cmpPeriodAch, 'pp') + '</b>' +
+            '<div class="np-track"><i class="np-fill ' + goalFill + '" style="width:' + Math.min(100, periodAch * 100).toFixed(1) + '%"></i></div>' +
+            '<small>折算目标 ' + opW(periodTarget, 1) + ' / 实际 ' + opW(rev, 1) + '</small>' +
           '</div>' +
         '</div>' +
         '<div class="op8-ov-periods">' + periodHTML + '</div>' +
@@ -3731,11 +3744,8 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
           opFact('新客首到人数', nf(acq.firstArrive) + ' 人次', 'acc') +
           opFact('私域预约订台数', nf(acq.privateBook) + ' 次', '') +
         '</div>' +
-        '<div class="op8-cmp-bar" style="margin:2px 0 0;padding:5px 8px;"><b>差异与归因</b><span>周 / 月 / 年差额、量价拆解</span><button type="button" class="op8-decomp-btn" data-open-drawer="rev">差异拆解 ›</button></div>' +
         '<div class="op8-facts-2 op8-facts-decomp">' +
-          opFact('周环比', opSgn(wkMom, 1), 'acc', '同比 ' + opSgn(wkYoy, 1)) +
-          opFact('月环比', opSgn(p.mom, 1), 'acc', '同比 ' + opSgn(p.yoy, 1)) +
-          opFact('年累计同比', opSgn(yrYoy, 1), '') +
+          opFact(pr.cmpLabel, opSgn(cmpRate), 'acc', '差额 ' + (rev >= prevRev ? '+' : '-') + opW(Math.abs(rev - prevRev), 1)) +
           opFact('客流贡献（' + esc(pr.cmpLabel) + '）', opSgn(cmpVol, 1).replace('%', 'pp'), '') +
           opFact('客单贡献（' + esc(pr.cmpLabel) + '）', opSgn(cmpPrice, 1).replace('%', 'pp'), '') +
           opFact('二销单量', nf(p.resell.units), '') +
@@ -3757,23 +3767,22 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       ['节假日错位与季节因素', '价格敏感', '收入预期偏弱', '非刚需消费收缩'].map(function (t) { return '<span class="op8-attr-tag"><i></i>' + t + '</span>'; }).join('') +
       '<span class="op8-attr-tag">客流贡献 <b>' + opSgn(cmpVol, 1).replace('%', 'pp') + '</b></span>' +
       '<span class="op8-attr-tag">客单贡献 <b>' + opSgn(cmpPrice, 1).replace('%', 'pp') + '</b></span>' +
-      '<button type="button" class="op8-decomp-btn" data-open-drawer="rev">查看差额桥与贡献明细 ›</button>' +
     '</div>';
     body += '<div class="op8-ov-extra">' +
       '<div class="op8-ov-extra-blk">' +
-        '<div class="op8-ov-extra-h"><b>分时段营收波动特征</b>' + (slotMode === 'slot' ? cmbLegend : trendLegend) + slotSwitch + '<button type="button" class="op8-decomp-btn" data-open-drawer="slot">差异拆解 ›</button></div>' +
+        '<div class="op8-ov-extra-h"><b>分时段营收波动特征</b>' + (slotMode === 'slot' ? cmbLegend : trendLegend) + slotSwitch + '<button type="button" class="op8-decomp-btn" data-open-drawer="slot">明细</button></div>' +
         '<div class="op8-chart">' + slotChart + '</div>' +
       '</div>' +
       '<div class="op8-ov-extra-blk">' +
-        '<div class="op8-ov-extra-h"><b>营收商品各类金额、占比</b>' + cmbLegend + '<button type="button" class="op8-decomp-btn" data-open-drawer="cat">差异拆解 ›</button></div>' +
+        '<div class="op8-ov-extra-h"><b>营收商品各类金额、占比</b>' + cmbLegend + '<button type="button" class="op8-decomp-btn" data-open-drawer="cat">明细</button></div>' +
         '<div class="op8-chart">' + op8ComboChart(bd.catItems, { aria: '营收商品各类金额占比组合图', accent: p.accent, w: 560, h: 225 }) + '</div>' +
       '</div>' +
       '<div class="op8-ov-extra-blk">' +
-        '<div class="op8-ov-extra-h"><b>营收渠道金额、占比</b>' + cmbLegend + '<button type="button" class="op8-decomp-btn" data-open-drawer="channel">差异拆解 ›</button></div>' +
+        '<div class="op8-ov-extra-h"><b>营收渠道金额、占比</b>' + cmbLegend + '<button type="button" class="op8-decomp-btn" data-open-drawer="channel">明细</button></div>' +
         '<div class="op8-chart">' + op8ComboChart(bd.chItems, { aria: '营收渠道金额占比组合图', accent: p.accent, w: 560, h: 225 }) + '</div>' +
       '</div>' +
     '</div>' + attrStrip;
-    return op8Card('01', '营收总览', '目标达成 ' + opP(p.ach), body);
+    return op8Card('01', '营收总览', '目标达成 ' + opP(periodAch), body);
   }
 
   function op8Product(ctx, fin) {
@@ -3866,13 +3875,23 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       pkRows += '<tr><td><b>' + k[0] + '</b></td><td class="n">' + opY(k[1], 0) + '</td><td class="n">' + opY(k[2], 0) + '</td><td class="n">' + opY(k[1] - k[2], 0) + '</td><td class="n ' + (gm >= 0.6 ? 'good' : 'warn') + '">' + opP(gm) + '</td></tr>';
     });
     var pkGm = pkSumP > 0 ? (pkSumP - pkSumC) / pkSumP : 0;
+    var pdScale = Math.max(0.1, Math.min(4, c.pr.step / 30));
+    var pdScope = Math.max(0.25, Math.sqrt(c.share));
+    var pdSeed = pickOrdinal(c.pr.start, c.pr.gran);
+    var newPkg = Math.max(1, Math.round((1.6 + (pdSeed % 3) * 0.4) * pdScale * pdScope));
+    var upSku = Math.max(1, Math.round((4.2 + ((pdSeed * 3) % 5) * 0.5) * pdScale * pdScope));
+    var downSku = Math.max(1, Math.round((2.6 + ((pdSeed * 5) % 4) * 0.5) * pdScale * pdScope));
+    var pdDelta = 0.006 + (((pdSeed * 7 + Math.round(c.share * 100)) % 11) - 5) * 0.0045 + (upSku - downSku) * 0.0012;
+    var pdBefore = rev / (1 + pdDelta);
+    var pdCls = pdDelta >= 0 ? 'up' : 'down';
+    var pdChange = '<span class="op8-delta ' + pdCls + '">' + (pdDelta >= 0 ? '+' : '-') + Math.abs(pdDelta * 100).toFixed(1) + '%</span>';
     var pdHTML =
       '<div class="op8-ol-block"><div class="op8-mini-title">TOP SKU 渠道对比（万元）</div><div class="np-table-scroll"><table><thead><tr><th>渠道</th>' + topSkus.slice(0, 3).map(function (s) { return '<th class="n">' + esc(s[0]) + '</th>'; }).join('') + '</tr></thead><tbody>' + chRows + '</tbody></table></div></div>' +
       '<div class="op8-ol-block"><div class="op8-mini-title">TOP SKU 分时段销量</div><div class="np-table-scroll"><table><thead><tr><th>SKU</th>' + slots3.map(function (s) { return '<th class="n">' + s.n + '</th>'; }).join('') + '</tr></thead><tbody>' + slotRows3 + '</tbody></table></div></div>' +
       '<div class="op8-ol-block"><div class="op8-mini-title">区域销售喜好（SKU 渠道分布）</div><div class="np-table-scroll"><table><thead><tr><th>SKU</th>' + p.areas.map(function (a) { return '<th class="n">' + a.n + '</th>'; }).join('') + '</tr></thead><tbody>' + areaRows3 + '</tbody></table></div></div>' +
       '<div class="op8-ol-block"><div class="op8-mini-title">客人喜好</div>' + likeHTML + '</div>' +
       '<div class="op8-ol-block"><div class="op8-mini-title">套餐毛利分析（综合毛利率 ' + opP(pkGm) + '）</div><div class="np-table-scroll"><table><thead><tr><th>套餐</th><th class="n">售价</th><th class="n">酒水成本</th><th class="n">毛利额</th><th class="n">毛利率</th></tr></thead><tbody>' + pkRows + '</tbody></table></div></div>' +
-      '<div class="op8-ol-block"><div class="op8-mini-title">价格调整与营业额联动（当日）</div><div class="op8-promo-line"><span>新增套餐 <b>2</b> 个</span><span>涨价 SKU <b>5</b> 个</span><span>下调 SKU <b>3</b> 个</span><span>调整前后当日营业额 <b>+3.2%</b></span></div><div class="np-callout">价格变更日志接入后按真实日志统计。</div></div>';
+      '<div class="op8-ol-block"><div class="op8-mini-title">价格调整与营业额联动</div><div class="op8-promo-line"><span>新增套餐 <b>' + newPkg + '</b> 个</span><span>涨价 SKU <b>' + upSku + '</b> 个</span><span>下调 SKU <b>' + downSku + '</b> 个</span></div><div class="op8-bridge op8-pd-bridge"><div class="op8-bridge-i">调整前营业额<b>' + opW(pdBefore, 1) + '</b></div><span class="op8-bridge-op">→</span><div class="op8-bridge-i ' + pdCls + '">调整后营业额<b>' + opW(rev, 1) + '</b></div>' + pdChange + '</div></div>';
     body += '<div class="op8-pd-grid">' + pdHTML + '</div>';
     return op8Card('02', '商品营收', 'TOP20 覆盖 ' + opP(topShare), body);
   }
