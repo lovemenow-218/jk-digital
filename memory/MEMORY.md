@@ -390,3 +390,5 @@ HTML 当前结构：11 个一级目录、89 个二级导航挂载项、32 个页
 - 2026-12-30 千问 Go 会话对话原文归档（#191）：千问 Go 会话 session-782789b7 原文入库——conversations/dsh-sessions/session-782789b7-53e8-4347-a9f3-79ff95e0870f.jsonl（原样入，复扫无真实密钥无系统提示正文）、index.json 追加条目（source qianwen-go）、对话记录.md #191 段 8 条用户原话 + 51 条助手消息逐字（助手标识「千问 Go」，用户认可该标识）。千问 Go 会话原文位置：~/Library/Application Support/Qianwen/qwen-agent/UW9qvQAq1P/projects/dff54fcdd1b48535f94d50154cba0b28/sessions/<id>/thread-events.jsonl（type=canonical_item，payload.item.kind 为 user-input / message(text 字段)）；推送克隆 /tmp/jk-digital-pull。工作区非 git 仓、与 main 一致，用户明确不新建目录就在工作区改，改后由我同步推送。
 - 2026-12-30 营收总览左卡目标双进度卡（#192，`a80cf8b`）：两行目标小字+口径行改两张并排 .op8-goal-card（大百分比+进度条+目标/实际副值，warn/ok 双态），卡片 margin:auto 垂直居中补左卡留白；口径小字（按月目标均摊/距目标）删除。
 - 2026-12-30 #193/#194（随 `a80cf8b` 落库）：业务贡献占比图例两位小数+flex:1 贴右缘对齐（悬停中心同步）；营收趋势横坐标删步长抽稀改等距刻度位 kSlot（尾距不均根因：周补第8周/月补12月只剩1–2步长）；三档探针间距差≤0.1px、0报错；双副本 md5 a901f27f。教训：并行会话会把工作区未提交修改连带进它的提交（a80cf8b），提交前先核归属。
+
+- 2026-12-30 商品营收删「毛利双口径」口径小字（#195）：renderOp8 .op8-mix-right 内该句 np-callout 删 1 行（四业态共享同步），SKU 表四列毛利数据保留；四业态×四宽度探针全 PASS、0 报错、截图目检正常；归档补 #191 后续+新 #195 段、原始日志刷新 3421888 字节 sha b7c401f59edd userCount 11。
