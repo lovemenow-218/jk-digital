@@ -516,9 +516,6 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .risk-count.clickable { cursor:pointer; transition:border-color .18s,background .18s,box-shadow .18s; }
 .risk-count.clickable:hover { border-color:rgba(0,229,255,.5); background:rgba(0,229,255,.12); }
 .risk-count.active { border-color:#00e5ff; background:rgba(0,229,255,.16); box-shadow:0 0 10px rgba(0,229,255,.28); }
-.risk-rule-link { margin-left:auto; flex:0 0 auto; cursor:pointer; font-family:inherit; font-size:10px; font-weight:600; letter-spacing:0; line-height:1; padding:4px 8px; border-radius:10px; border:1px dashed rgba(255,216,138,.42); background:rgba(255,216,138,.06); color:#ffd88a; white-space:nowrap; transition:border-color .18s,background .18s,box-shadow .18s; }
-.risk-rule-link b { font-weight:700; color:#ffe9b5; margin-left:2px; font-variant-numeric:tabular-nums; }
-.risk-rule-link:hover, .risk-rule-link.active { border-color:#ffd88a; background:rgba(255,216,138,.15); box-shadow:0 0 8px rgba(255,216,138,.22); }
 .risk-alert-list .alert-item:first-child { margin-top:0; }
 .np-store-tr { cursor:pointer; }
 .np-store-tr:hover td { background:rgba(var(--ac-rgb,0,229,255),.10); }
@@ -1622,7 +1619,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 
     <section class="col" id="rightCol">
       <div class="risk-block panel">
-        <h3>财务经营预警<button type="button" class="risk-rule-link" id="riskRuleBtn" aria-pressed="false" title="各业务模块正在触发的规则，点击查看">规则触发 <b id="rcRuleCount">--</b></button></h3>
+        <h3>财务经营预警</h3>
         <div class="risk-body risk-flex">
           <div class="risk-counts risk-counts-vert">
             <div class="risk-count"><b id="rcRed">--</b><span>红色</span></div>
@@ -1694,8 +1691,6 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
       }
       return;
     }
-    var rhit = e.target.closest && e.target.closest('.alert-item[data-rule-hit]');
-    if (rhit && window.dsbJumpCard) { window.dsbJumpCard(rhit.getAttribute('data-page'), rhit.getAttribute('data-card')); return; }
     var arow = e.target.closest && e.target.closest('.alert-item[data-alert-id]');
     if (arow && window.dsbOpenAlert) { e.preventDefault(); window.dsbOpenAlert(arow.getAttribute('data-alert-id')); return; }
   });
@@ -2546,28 +2541,21 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   function setupAlertFilter() {
     var counts = Array.prototype.slice.call(document.querySelectorAll('.risk-counts-vert .risk-count'));
     var list = document.querySelector('.risk-alert-list');
-    var ruleBtn = document.getElementById('riskRuleBtn');
     if(!list || list.dataset.filterInit) return;
     list.dataset.filterInit = '1';
     var LV = { high: 'red', mid: 'yellow', wait: 'blue' };
     function esc(v){ return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
     var rowsAll = (window.NP_ALERT_ROWS || []).filter(function(r){ return r[12] !== '已关闭'; });
-    var rulesAll = (window.dsbRuleCases && window.dsbRuleCases()) || [];
     var byLevel = { red: 0, yellow: 0, blue: 0 };
     rowsAll.forEach(function(r){ if(byLevel[r[1]] != null) byLevel[r[1]]++; });
     function setc(id, v){ var el = document.getElementById(id); if(el) el.textContent = (v < 10 ? '0' : '') + v; }
-    setc('rcRed', byLevel.red); setc('rcYellow', byLevel.yellow); setc('rcBlue', byLevel.blue); setc('rcRuleCount', rulesAll.length);
+    setc('rcRed', byLevel.red); setc('rcYellow', byLevel.yellow); setc('rcBlue', byLevel.blue);
     function rowHTML(r){
       var cls = r[1] === 'yellow' ? ' level-mid' : (r[1] === 'blue' ? ' level-info' : '');
       return '<div class="alert-item' + cls + '" data-alert-id="' + esc(r[0]) + '" title="点击进入预警中心查看"><b>' + esc(r[2]) + '（' + esc(r[0]) + '）</b><span>' + esc(r[5]) + ' / ' + esc(r[4]) + ' / ' + esc(r[7]) + '</span></div>';
     }
-    function ruleHTML(w){
-      var cls = w.level === 'yellow' ? ' level-mid' : (w.level === 'blue' ? ' level-info' : '');
-      return '<div class="alert-item' + cls + ' rule-hit" data-rule-hit data-page="' + esc(w.page) + '" data-card="' + esc(w.card) + '" title="点击跳到对应业务模块的预警卡片"><b>' + esc(w.rule) + '</b><span>' + esc(w.label + ' / ' + w.card + ' / ' + w.now) + '</span></div>';
-    }
     function clearModes(){
       counts.forEach(function(o){ o.classList.remove('active'); o.setAttribute('aria-pressed','false'); });
-      if (ruleBtn) { ruleBtn.classList.remove('active'); ruleBtn.setAttribute('aria-pressed','false'); }
       if (list._alertRO) { list._alertRO.disconnect(); list._alertRO = null; }
       delete list.dataset.marquee;
     }
@@ -2596,13 +2584,6 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       c.addEventListener('click', toggle);
       c.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); } });
     });
-    if (ruleBtn) {
-      ruleBtn.addEventListener('click', function(){
-        if(ruleBtn.classList.contains('active')){ resetBase(); return; }
-        showList(rulesAll.map(ruleHTML).join('') || '<div class="alert-item level-info"><b>当前暂无模块规则触发</b><span>再次点击可返回全部预警</span></div>');
-        ruleBtn.classList.add('active'); ruleBtn.setAttribute('aria-pressed','true');
-      });
-    }
     resetBase();
     window.dsbResetHomeAlerts = resetBase;
   }
