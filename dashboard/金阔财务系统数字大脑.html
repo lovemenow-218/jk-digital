@@ -1528,6 +1528,14 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-ol-block { border:1px solid rgba(120,180,220,.14); border-radius:10px; padding:10px 12px; background:rgba(10,26,44,.35); min-width:0; }
 .op8-pd-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
 .op8-pd-bridge { margin-top:9px; }
+.op8-pd-split { margin-top:8px; }
+.op8-pd-split-track { display:flex; height:8px; border-radius:4px; overflow:hidden; background:rgba(8,30,64,.6); }
+.op8-pd-split-track i { display:block; height:100%; }
+.op8-pd-split-track .up { background:linear-gradient(90deg, rgba(125,255,239,.35), rgba(125,255,239,.9)); }
+.op8-pd-split-track .down { background:linear-gradient(90deg, rgba(255,154,166,.9), rgba(255,154,166,.35)); }
+.op8-pd-split-lab { display:flex; justify-content:space-between; margin-top:4px; color:var(--op8-c-aux); font-size:var(--op8-f-aux); }
+.op8-pd-split-lab .up b { color:#7dffef; font-variant-numeric:tabular-nums; }
+.op8-pd-split-lab .down b { color:#ff9aa6; font-variant-numeric:tabular-nums; }
 .op8-like-chart { display:grid; grid-template-columns:minmax(126px,.72fr) minmax(0,1.48fr); gap:14px; align-items:center; margin-top:9px; }
 .op8-like-donut { position:relative; width:min(100%,156px); aspect-ratio:1; justify-self:center; }
 .op8-like-donut svg { width:100%; height:100%; display:block; filter:drop-shadow(0 0 12px rgba(var(--ac-rgb),.16)); }
@@ -3908,13 +3916,25 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var pdBefore = rev / (1 + pdDelta);
     var pdCls = pdDelta >= 0 ? 'up' : 'down';
     var pdChange = '<span class="op8-delta ' + pdCls + '">' + (pdDelta >= 0 ? '+' : '-') + Math.abs(pdDelta * 100).toFixed(1) + '%</span>';
+    var pdNet = rev - pdBefore;
+    var pdUp, pdDown;
+    if (pdNet >= 0) {
+      var pdUpShare = 0.6 + ((pdSeed * 11) % 5) * 0.06;
+      pdUp = pdNet / (2 * pdUpShare - 1);
+      pdDown = pdUp - pdNet;
+    } else {
+      pdUp = -pdNet * (0.35 + ((pdSeed * 11) % 4) * 0.07);
+      pdDown = pdUp - pdNet;
+    }
+    var pdTotal = Math.max(pdUp + pdDown, 1e-6);
+    var pdSplitHTML = '<div class="op8-pd-split"><div class="op8-pd-split-track"><i class="up" style="width:' + (pdUp / pdTotal * 100).toFixed(1) + '%"></i><i class="down" style="width:' + (pdDown / pdTotal * 100).toFixed(1) + '%"></i></div><div class="op8-pd-split-lab"><span class="up">涨价 <b>+' + opW(pdUp, 1) + '</b></span><span class="down">下调 <b>-' + opW(pdDown, 1) + '</b></span></div></div>';
     var pdHTML =
       '<div class="op8-ol-block"><div class="op8-mini-title">TOP SKU 渠道对比（万元）</div><div class="np-table-scroll"><table><thead><tr><th>渠道</th>' + topSkus.slice(0, 3).map(function (s) { return '<th class="n">' + esc(s[0]) + '</th>'; }).join('') + '</tr></thead><tbody>' + chRows + '</tbody></table></div></div>' +
       '<div class="op8-ol-block"><div class="op8-mini-title">TOP SKU 分时段销量</div><div class="np-table-scroll"><table><thead><tr><th>SKU</th>' + slots3.map(function (s) { return '<th class="n">' + s.n + '</th>'; }).join('') + '</tr></thead><tbody>' + slotRows3 + '</tbody></table></div></div>' +
       '<div class="op8-ol-block"><div class="op8-mini-title">区域销售喜好（SKU 渠道分布）</div><div class="np-table-scroll"><table><thead><tr><th>SKU</th>' + p.areas.map(function (a) { return '<th class="n">' + a.n + '</th>'; }).join('') + '</tr></thead><tbody>' + areaRows3 + '</tbody></table></div></div>' +
       '<div class="op8-ol-block"><div class="op8-mini-title">客人喜好</div>' + likeHTML + '</div>' +
       '<div class="op8-ol-block"><div class="op8-mini-title">套餐毛利分析（综合毛利率 ' + opP(pkGm) + '）</div><div class="np-table-scroll"><table><thead><tr><th>套餐</th><th class="n">售价</th><th class="n">酒水成本</th><th class="n">毛利额</th><th class="n">毛利率</th></tr></thead><tbody>' + pkRows + '</tbody></table></div></div>' +
-      '<div class="op8-ol-block"><div class="op8-mini-title">价格调整与营业额联动</div><div class="op8-promo-line"><span>新增套餐 <b>' + newPkg + '</b> 个</span><span>涨价 SKU <b>' + upSku + '</b> 个</span><span>下调 SKU <b>' + downSku + '</b> 个</span></div><div class="op8-bridge op8-pd-bridge"><div class="op8-bridge-i">调整前营业额<b>' + opW(pdBefore, 1) + '</b></div><span class="op8-bridge-op">→</span><div class="op8-bridge-i ' + pdCls + '">调整后营业额<b>' + opW(rev, 1) + '</b></div>' + pdChange + '</div></div>';
+      '<div class="op8-ol-block"><div class="op8-mini-title">价格调整与营业额联动</div><div class="op8-promo-line"><span>新增套餐 <b>' + newPkg + '</b> 个</span><span>涨价 SKU <b>' + upSku + '</b> 个</span><span>下调 SKU <b>' + downSku + '</b> 个</span></div><div class="op8-bridge op8-pd-bridge"><div class="op8-bridge-i">调整前营业额<b>' + opW(pdBefore, 1) + '</b></div><span class="op8-bridge-op">→</span><div class="op8-bridge-i ' + pdCls + '">调整后营业额<b>' + opW(rev, 1) + '</b></div>' + pdChange + '</div>' + pdSplitHTML + '</div>';
     body += '<div class="op8-pd-grid">' + pdHTML + '</div>';
     return op8Card('02', '商品营收', 'TOP20 覆盖 ' + opP(topShare), body);
   }
