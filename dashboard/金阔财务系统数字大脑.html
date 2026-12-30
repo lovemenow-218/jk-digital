@@ -2988,7 +2988,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     });
     return '<div class="np-picker" hidden><input class="np-field np-picker-search" type="search" placeholder="搜索品牌或门店" autocomplete="off" aria-label="搜索品牌或门店"><div class="np-picker-list">' + rows + '</div></div>';
   }
-  var PERIOD_PICK = {}, COMPARE = {}, SLOT_MODE = {};
+  var PERIOD_PICK = {}, COMPARE = {}, LOCAL_CMP = {}, SLOT_MODE = {};
   var PERIOD_POP = { key: '', start: '', end: '' };
   var DRAWER_STATE = { open: false, key: '', metric: '', dim: 'channel', cmp: '' };
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
@@ -3777,9 +3777,9 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var cls = d > 0.05 ? 'up' : (d < -0.05 ? 'down' : 'flat');
     return '<span class="op8-delta ' + cls + '" data-cmp-toggle title="点击切换环比与同比">' + (label ? esc(label) : '') + (d >= 0 ? '+' : '-') + Math.abs(d).toFixed(1) + (mode === 'pp' ? 'pp' : '%') + '</span>';
   }
-  function op8PctDelta(v, mode, label) {
+  function op8PctDelta(v, mode, label, local) {
     var cls = v > 0.0005 ? 'up' : (v < -0.0005 ? 'down' : 'flat');
-    return '<span class="op8-delta ' + cls + '" data-cmp-toggle title="点击切换环比与同比">' + (label ? esc(label) : '') + (v >= 0 ? '+' : '-') + Math.abs(v * 100).toFixed(1) + (mode === 'pp' ? 'pp' : '%') + '</span>';
+    return '<span class="op8-delta ' + cls + '" data-cmp-toggle' + (local ? ' data-cmp-local="' + esc(local) + '"' : '') + ' title="' + (local ? '点击切换本卡环比与同比' : '点击切换环比与同比') + '">' + (label ? esc(label) : '') + (v >= 0 ? '+' : '-') + Math.abs(v * 100).toFixed(1) + (mode === 'pp' ? 'pp' : '%') + '</span>';
   }
   function op8Breakdown(c) {
     var p = c.cfg, rev = c.rev;
@@ -3825,6 +3825,12 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var cmp = pr.cmp, cmpRate = cmp === 'yoy' ? p.yoy : p.mom;
     var cmpVol = cmp === 'yoy' ? p.momVol * 0.85 : p.momVol;
     var cmpPrice = cmp === 'yoy' ? p.momPrice * 0.9 : p.momPrice;
+    var localVolCmp = c.range === '本年' ? 'yoy' : ((LOCAL_CMP[c.key] && LOCAL_CMP[c.key].vol) || cmp);
+    var localPriceCmp = c.range === '本年' ? 'yoy' : ((LOCAL_CMP[c.key] && LOCAL_CMP[c.key].price) || cmp);
+    var localCmpVol = localVolCmp === 'yoy' ? p.momVol * 0.85 : p.momVol;
+    var localCmpPrice = localPriceCmp === 'yoy' ? p.momPrice * 0.9 : p.momPrice;
+    var localVolLabel = c.range === '本年' ? '较上年' : (localVolCmp === 'yoy' ? '同比' : '环比');
+    var localPriceLabel = c.range === '本年' ? '较上年' : (localPriceCmp === 'yoy' ? '同比' : '环比');
     var prevRev = rev / (1 + cmpRate);
     var target = c.monthRev / p.ach;
     var gap = target - rev;
@@ -3899,8 +3905,8 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
           opFact('私域预约订台数', nf(acq.privateBook) + ' 次', '') +
         '</div>' +
         '<div class="op8-facts-2 op8-facts-decomp">' +
-          opFact('客流贡献', op8PctDelta(cmpVol, 'pp', pr.cmpLabel), 'op8-fact-contrib') +
-          opFact('客单贡献', op8PctDelta(cmpPrice, 'pp', pr.cmpLabel), 'op8-fact-contrib') +
+          opFact('客流贡献', opSgn(localCmpVol, 1).replace('%', 'pp') + op8PctDelta(localCmpVol, 'pp', localVolLabel, 'vol'), 'op8-fact-contrib') +
+          opFact('客单贡献', opSgn(localCmpPrice, 1).replace('%', 'pp') + op8PctDelta(localCmpPrice, 'pp', localPriceLabel, 'price'), 'op8-fact-contrib') +
           opFact('二销单量', nf(p.resell.units), '') +
           opFact('二销率', opP(p.resell.rate), 'good') +
           opFact('二销客单', opY(p.resell.ticket, 0), '') +
@@ -3918,8 +3924,8 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       : finTrendChart([{ vals: bd.trendItems.map(function (x) { return x.cur / 10000; }), color: p.accent, dotR: 2.2 }, { vals: bd.trendItems.map(function (x) { return x.prev / 10000; }), color: 'rgba(125,170,206,.55)', dotR: 1.8, dots: false }], { w: 560, h: 225, left: 44, right: 16, top: 22, bottom: 34, months: bd.trendItems.map(function (x) { return x.n; }), fmtY: function (v) { return nf(v, 0); }, aria: '分时段日期趋势图' });
     var attrStrip = '<div class="op8-attr-strip"><span class="op8-attr-lbl">关键归因</span>' +
       ['节假日错位与季节因素', '价格敏感', '收入预期偏弱', '非刚需消费收缩'].map(function (t) { return '<span class="op8-attr-tag"><i></i>' + t + '</span>'; }).join('') +
-      '<span class="op8-attr-tag">客流贡献 <b>' + esc(pr.cmpLabel) + opSgn(cmpVol, 1).replace('%', 'pp') + '</b></span>' +
-      '<span class="op8-attr-tag">客单贡献 <b>' + esc(pr.cmpLabel) + opSgn(cmpPrice, 1).replace('%', 'pp') + '</b></span>' +
+      '<span class="op8-attr-tag">客流贡献 <b>' + localVolLabel + opSgn(localCmpVol, 1).replace('%', 'pp') + '</b></span>' +
+      '<span class="op8-attr-tag">客单贡献 <b>' + localPriceLabel + opSgn(localCmpPrice, 1).replace('%', 'pp') + '</b></span>' +
     '</div>';
     body += '<div class="op8-ov-extra">' +
       '<div class="op8-ov-extra-blk">' +
@@ -6506,6 +6512,16 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   document.addEventListener('click', function (e) {
     if (!e.target.closest || !e.target.closest('.np-scope')) closePicker();
     if (PERIOD_POP.key && e.target && e.target.closest && !e.target.closest('.np-period-anchor')) closePeriodPop();
+    var localCmpBtn = e.target.closest && e.target.closest('[data-cmp-toggle][data-cmp-local]');
+    if (localCmpBtn && activeKey && OP8[activeKey] && RANGE[activeKey] !== '本年') {
+      var localField = localCmpBtn.getAttribute('data-cmp-local');
+      var localPr = periodRange(activeKey, RANGE[activeKey] || '本月');
+      var localCur = (LOCAL_CMP[activeKey] && LOCAL_CMP[activeKey][localField]) || localPr.cmp;
+      if (!LOCAL_CMP[activeKey]) LOCAL_CMP[activeKey] = {};
+      LOCAL_CMP[activeKey][localField] = localCur === 'yoy' ? 'mom' : 'yoy';
+      openPage(activeKey, true);
+      return;
+    }
     var cmpToggle = e.target.closest && e.target.closest('[data-cmp-toggle]');
     if (cmpToggle && activeKey && OP8[activeKey] && RANGE[activeKey] !== '本年') {
       COMPARE[activeKey] = (COMPARE[activeKey] || 'mom') === 'yoy' ? 'mom' : 'yoy';
