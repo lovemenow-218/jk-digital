@@ -148,7 +148,7 @@ h1 { margin:0; font-size:clamp(20px,2vw,34px); font-weight:700; letter-spacing:c
 .donut-legend { flex:1; min-width:0; height:100%; display:flex; flex-direction:column; justify-content:space-evenly; }
 .dl-row { display:flex; align-items:center; gap:10px; font-size:clamp(11px,.82vw,14px); color:#bcdff5; margin:0; }
 .dl-row i { width:8px; height:8px; border-radius:2px; flex:0 0 8px; box-shadow:0 0 6px currentColor; }
-.dl-row span { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dl-row span { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .dl-row b { color:#7dffef; font-weight:700; font-variant-numeric:tabular-nums; }
 .chart-body { height:100%; padding:0 clamp(4px,.5vw,10px) clamp(4px,.6vh,8px); }
 .chart-body svg { display:block; width:100%; height:100%; }
@@ -1356,12 +1356,12 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-ov-badge { display:inline-flex; align-items:center; min-height:20px; padding:0 7px; border-radius:4px; font-size:10px; white-space:nowrap; }
 .op8-ov-badge.up { color:#7dffef; border:1px solid rgba(125,255,239,.25); background:rgba(125,255,239,.07); }
 .op8-ov-badge.neutral { color:#9fc6df; border:1px solid rgba(var(--ac-rgb),.2); background:rgba(var(--ac-rgb),.045); max-width:100%; overflow:hidden; text-overflow:ellipsis; }
-.op8-goal-box { padding-top:2px; }
-.op8-goal-line { display:flex; justify-content:space-between; align-items:center; gap:8px; color:#9fc6df; font-size:10.5px; }
-.op8-goal-line b { color:#e9faff; font-weight:650; font-variant-numeric:tabular-nums; }
-.op8-goal-line b em { font-style:normal; color:#ffd88a; font-weight:600; font-size:9.8px; }
-.op8-goal-box .np-track { height:6px; margin:5px 0 4px; border-radius:3px; }
-.op8-goal-sub { color:#7099b7; font-size:9.6px; line-height:1.5; }
+.op8-goal-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:auto 0; padding-top:2px; }
+.op8-goal-card { min-width:0; padding:8px 10px; border:1px solid rgba(var(--ac-rgb),.14); border-radius:6px; background:rgba(var(--ac-rgb),.05); }
+.op8-goal-card span { display:block; color:#7ea7c5; font-size:9.6px; line-height:1.4; }
+.op8-goal-card b { display:block; color:#e9faff; font-size:15px; font-weight:700; line-height:1.5; font-variant-numeric:tabular-nums; }
+.op8-goal-card .np-track { height:5px; margin:4px 0; border-radius:3px; }
+.op8-goal-card small { display:block; color:#7099b7; font-size:9.3px; line-height:1.5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
 .op8-hr-grid { display:grid; grid-template-columns:minmax(300px,1fr) minmax(380px,1.55fr); gap:14px; align-items:stretch; }
 .op8-hr-side { min-width:0; display:flex; flex-direction:column; gap:8px; }
 .op8-hr-side .np-fact b { font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -1785,7 +1785,7 @@ function renderDonut() {
   s += '</svg>';
   var lg = '<div class="donut-legend">';
   DATA.regions.forEach(function(r, i) {
-    var pct = (parseMoney(r.revenue) / total * 100).toFixed(1);
+    var pct = (parseMoney(r.revenue) / total * 100).toFixed(2);
     lg += '<div class="dl-row" title="' + r.name + ' 营业额 ¥' + r.revenue + '（原表）"><i style="background:' + PALETTE[i] + ';color:' + PALETTE[i] + '"></i><span>' + r.name + '</span><b>' + pct + '%</b></div>';
   });
   lg += '</div>';
@@ -1801,7 +1801,7 @@ function renderDonut() {
   }
   document.querySelectorAll('#donutChart [data-ri]').forEach(function (el) {
     var ri = el.getAttribute('data-ri'), r = DATA.regions[ri];
-    var pct = (parseMoney(r.revenue) / total * 100).toFixed(1) + '%';
+    var pct = (parseMoney(r.revenue) / total * 100).toFixed(2) + '%';
     el.addEventListener('mouseenter', function () { setCenter(r.name, '¥' + r.revenue, '占比 ' + pct); hotRI(ri); });
     el.addEventListener('mouseleave', function () { setCenter(null, null, null); hotRI(null); });
   });
@@ -1848,11 +1848,18 @@ function renderLine() {
   for (var g = 0; g < 3; g++) { var gy = T + (B - T) * g / 2; s += '<line x1="' + L + '" y1="' + gy + '" x2="' + R + '" y2="' + gy + '" stroke="rgba(0,229,255,0.10)" stroke-width="1"/>'; }
   s += '<path d="' + areaD + '" fill="url(#areaGrad)"/>';
   s += '<path d="' + lineD + '" fill="none" stroke="#00e5ff" stroke-width="' + (pv ? 2 : 2.6) + '" stroke-linejoin="round" stroke-linecap="round" style="filter:drop-shadow(0 0 4px rgba(0,229,255,0.8))"/>';
-  var step = n > 10 ? 3 : (n > 8 ? 2 : 1);
   pts.forEach(function(p, i) {
     s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (pv ? 2.6 : 3.4) + '" fill="#eaffff" stroke="#00e5ff" stroke-width="1.2"/>';
-    if (i % step === 0 || i === n - 1) s += '<text x="' + p[0].toFixed(1) + '" y="' + labelY.toFixed(1) + '" fill="#7fb0d4" font-size="' + labelFs.toFixed(2) + '" text-anchor="' + (i === 0 ? 'start' : (i === n - 1 ? 'end' : 'middle')) + '">' + labels[i] + '</text>';
   });
+  // 横坐标标签按等距刻度位摆放（首尾贴边、中间均分、按容器宽度自适应档数），间距始终一致
+  var kSlot = Math.max(2, Math.min(n, Math.max(4, Math.floor((R - L) / (labelFs * 3.6)))));
+  for (var j = 0; j < kSlot; j++) {
+    var tt = kSlot === 1 ? 0 : j / (kSlot - 1);
+    var lx = L + (R - L) * tt;
+    var li = Math.round(tt * (n - 1));
+    var anchor = j === 0 ? 'start' : (j === kSlot - 1 ? 'end' : 'middle');
+    s += '<text x="' + lx.toFixed(1) + '" y="' + labelY.toFixed(1) + '" fill="#7fb0d4" font-size="' + labelFs.toFixed(2) + '" text-anchor="' + anchor + '">' + labels[li] + '</text>';
+  }
   document.getElementById('lineChart').innerHTML = s;
   var tip = document.getElementById('lineTip');
   var host2 = document.getElementById('lineChart');
@@ -3448,11 +3455,19 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         '<div class="op8-ov-label"><span>营业收入</span></div>' +
         '<div class="op8-ov-big">' + opY(rev, 2) + '</div>' +
         '<div class="op8-ov-badges"><span class="op8-ov-badge up">环比 ' + opSgn(p.mom) + '</span><span class="op8-ov-badge up">同比 ' + opSgn(p.yoy) + '</span><span class="op8-ov-badge neutral">' + c.scopeDesc + '</span></div>' +
-        '<div class="op8-goal-box">' +
-          '<div class="op8-goal-line"><span>日目标营收与日达成率</span><b>' + opP(dayAch) + '</b></div>' +
-          '<div class="op8-goal-line"><span>月目标营收及月达标率</span><b>' + opP(p.ach) + (p.ach < 0.9 ? ' <em>低于 90%</em>' : '') + '</b></div>' +
-          '<div class="np-track"><i class="np-fill ' + goalFill + '" style="width:' + Math.min(100, p.ach * 100).toFixed(1) + '%"></i></div>' +
-          '<div class="op8-goal-sub">日目标 ' + opW(dayTarget, 1) + '（按月目标均摊），月目标 ' + opW(target, 1) + '，' + (gap >= 0 ? '距目标 ' + opW(gap, 1) : '超目标 ' + opW(-gap, 1)) + '</div>' +
+        '<div class="op8-goal-cards">' +
+          '<div class="op8-goal-card">' +
+            '<span>日目标达成</span>' +
+            '<b>' + opP(dayAch) + '</b>' +
+            '<div class="np-track"><i class="np-fill ' + (dayAch < 0.9 ? 'warn' : 'ok') + '" style="width:' + Math.min(100, dayAch * 100).toFixed(1) + '%"></i></div>' +
+            '<small>目标 ' + opW(dayTarget, 1) + ' / 实际 ' + opW(rev / 30, 1) + '</small>' +
+          '</div>' +
+          '<div class="op8-goal-card">' +
+            '<span>月目标达标</span>' +
+            '<b>' + opP(p.ach) + '</b>' +
+            '<div class="np-track"><i class="np-fill ' + goalFill + '" style="width:' + Math.min(100, p.ach * 100).toFixed(1) + '%"></i></div>' +
+            '<small>目标 ' + opW(target, 1) + ' / 实际 ' + opW(rev, 1) + '</small>' +
+          '</div>' +
         '</div>' +
         '<div class="op8-ov-periods">' + periodHTML + '</div>' +
       '</div>' +
