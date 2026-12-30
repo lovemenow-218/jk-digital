@@ -1367,8 +1367,8 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-side { min-width:0; display:flex; flex-direction:column; gap:8px; }
 .op8-hero-facts, .op8-side-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
 .op8-side .np-callout { margin-top:0; }
-.op8-facts-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
-.op8-inline-facts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+.op8-facts-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.op8-inline-facts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
 .op8-inline-fact { min-width:0; padding:6px 8px; border:1px solid rgba(var(--ac-rgb),.1); border-radius:6px; background:rgba(var(--ac-rgb),.035); }
 .op8-inline-fact span { display:block; color:var(--op8-c-aux); font-size:var(--op8-f-aux); line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .op8-inline-fact b { display:block; margin-top:2px; color:#e3f7ff; font-size:12.5px; line-height:1.35; font-weight:650; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
@@ -1381,7 +1381,8 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-ov-main { min-width:0; display:flex; flex-direction:column; gap:8px; padding:12px 14px; border:1px solid rgba(var(--ac-rgb),.18); border-radius:8px; background:linear-gradient(140deg,rgba(var(--ac-rgb),.085),rgba(var(--ac-rgb),.022)); }
 .op8-ov-label { display:flex; align-items:center; justify-content:space-between; gap:8px; color:var(--op8-c-body); font-size:var(--op8-f-body); }
 .op8-ov-label .op8-tag { height:20px; color:#d9f3ff; border-color:rgba(var(--ac-rgb),.28); background:rgba(var(--ac-rgb),.08); }
-.op8-ov-big { color:var(--ac); font-size:clamp(23px,1.95vw,33px); line-height:1.14; font-weight:800; letter-spacing:.2px; white-space:nowrap; font-variant-numeric:tabular-nums; text-shadow:0 0 20px rgba(var(--ac-rgb),.16); }
+.op8-ov-big { color:var(--ac); font-size:clamp(23px,1.95vw,33px); line-height:1.14; font-weight:800; letter-spacing:.2px; white-space:nowrap; font-variant-numeric:tabular-nums; text-shadow:0 0 20px rgba(var(--ac-rgb),.16); display:flex; align-items:baseline; gap:8px; }
+.op8-ov-big .op8-delta { margin-left:auto; flex:none; }
 .op8-ov-badges { display:flex; flex-wrap:wrap; gap:6px; }
 .op8-ov-badge { display:inline-flex; align-items:center; min-height:20px; padding:0 7px; border-radius:4px; font-size:10px; white-space:nowrap; }
 .op8-ov-badge.up { color:#7dffef; border:1px solid rgba(125,255,239,.25); background:rgba(125,255,239,.07); }
@@ -1399,7 +1400,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-flag { display:inline-flex; align-items:center; height:18px; padding:0 6px; border-radius:4px; font-size:9.5px; color:#ffd88a; border:1px solid rgba(255,216,138,.35); background:rgba(69,48,15,.30); white-space:nowrap; }
 .op8-flag.ok { color:#7dffef; border-color:rgba(125,255,239,.25); background:rgba(125,255,239,.05); }
 .op8-hr-table th, .op8-hr-table td { white-space:nowrap; }
-.op8-ov-periods { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-top:auto; }
+.op8-ov-periods { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:auto; }
 .op8-ov-period { min-width:0; padding:5px 6px; border:1px solid rgba(var(--ac-rgb),.1); border-radius:5px; background:rgba(var(--ac-rgb),.035); }
 .op8-ov-period span { display:block; color:var(--op8-c-aux); font-size:var(--op8-f-aux); line-height:1.4; }
 .op8-ov-period b { display:block; margin-top:2px; color:var(--op8-c-title); font-size:var(--op8-f-body); line-height:1.35; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
@@ -1411,7 +1412,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-chart { flex:1; display:flex; align-items:center; min-height:0; }
 .op8-chart svg { display:block; width:100%; height:auto; max-height:220px; }
 .op8-ov-side { min-width:0; display:flex; flex-direction:column; gap:8px; }
-.op8-facts-decomp { margin-top:7px; }
+.op8-facts-decomp { margin-top:0; }
 .op8-ov-extra { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:12px; }
 .op8-ov-extra-blk { min-width:0; padding:10px 12px 11px; border:1px solid rgba(var(--ac-rgb),.14); border-radius:8px; background:rgba(4,18,41,.30); }
 .op8-ov-extra-h { display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
@@ -1444,6 +1445,12 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-decomp-btn:hover { border-color:var(--ac); color:#eaffff; background:rgba(var(--ac-rgb),.18); }
 .op8-goal-card { position:relative; }
 .op8-goal-card .op8-card-detail { position:absolute; top:6px; right:7px; }
+.op8-goal-card b { display:flex; align-items:baseline; gap:6px; }
+.op8-goal-card b .op8-delta { margin-left:auto; flex:none; }
+.np-op8 .op8-facts-2 .np-fact { position:relative; }
+.np-op8 .op8-facts-2 .np-fact .op8-card-detail { position:absolute; top:5px; right:6px; }
+.np-op8 .op8-facts-2 .np-fact b { display:flex; align-items:baseline; gap:6px; }
+.np-op8 .op8-facts-2 .np-fact b .op8-delta { margin-left:auto; flex:none; }
 .op8-ov-extra-h .op8-decomp-btn { margin-left:auto; }
 .op8-drawer-mask { --op8-f-mod:clamp(16px,1.15vw,19px); --op8-f-title:11.5px; --op8-f-body:10.5px; --op8-f-aux:9.5px; --op8-c-title:#dff4ff; --op8-c-body:#cfe6f7; --op8-c-aux:#7ea7c5; --op8-w-title:650; position:fixed; inset:0; z-index:120; background:rgba(2,10,24,.62); opacity:0; pointer-events:none; transition:opacity .18s; }
 .op8-drawer-mask.show { opacity:1; pointer-events:auto; }
@@ -3012,9 +3019,6 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         var unit = cur === '今日' || cur === '昨日' ? '日' : (cur === '本周' ? '周' : (cur === '本月' ? '月' : '年'));
         left += '<div class="np-period-pick"><button type="button" data-period-step="-1" aria-label="上一' + unit + '">‹</button><strong>' + esc(pr.label) + '</strong><button type="button" data-period-step="1" aria-label="下一' + unit + '">›</button></div>';
       }
-      left += '<span class="op8-cmp-group">' + (cur === '本年'
-        ? '<button type="button" class="op8-cmp-btn active" data-cmp="yoy">较上年</button>'
-        : '<button type="button" class="op8-cmp-btn' + (pr.cmp === 'mom' ? ' active' : '') + '" data-cmp="mom">环比</button><button type="button" class="op8-cmp-btn' + (pr.cmp === 'yoy' ? ' active' : '') + '" data-cmp="yoy">同比</button>') + '</span>';
     }
     var right = '';
     if (pageKey && SCOPE_BIZ[pageKey]) {
@@ -3512,6 +3516,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   function opP(x, d) { return (x * 100).toFixed(d == null ? 1 : d) + '%'; }
   function opSgn(x, d) { return (x >= 0 ? '+' : '-') + Math.abs(x * 100).toFixed(d == null ? 1 : d) + '%'; }
   function opFact(label, val, cls, small) { return '<div class="np-fact ' + (cls || '') + '"><span>' + label + '</span><b>' + val + '</b>' + (small ? '<small>' + small + '</small>' : '') + '</div>'; }
+  function opFactD(label, val, cls, metric) { return '<div class="np-fact ' + (cls || '') + '"><span>' + label + '</span><b>' + val + '</b><button type="button" class="op8-decomp-btn op8-card-detail" data-open-drawer="' + metric + '">明细</button></div>'; }
   function opIFact(label, val, cls) { return '<div class="op8-inline-fact"><span title="' + label + '">' + label + '</span><b class="' + (cls || '') + '">' + val + '</b></div>'; }
 
   function op8Context(key) {
@@ -3738,14 +3743,14 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         '<div class="op8-goal-cards">' +
           '<div class="op8-goal-card">' +
             '<span>日目标达成</span>' +
-            '<button type="button" class="op8-decomp-btn op8-card-detail" data-open-drawer="rev">明细</button>' +
+            '<button type="button" class="op8-decomp-btn op8-card-detail" data-open-drawer="day">明细</button>' +
             '<b>' + opP(dayAch) + op8PctDelta(dayAch - cmpDayAch, 'pp') + '</b>' +
             '<div class="np-track"><i class="np-fill ' + (dayAch < 0.9 ? 'warn' : 'ok') + '" style="width:' + Math.min(100, dayAch * 100).toFixed(1) + '%"></i></div>' +
             '<small>日均目标 ' + opW(dayTarget, 1) + ' / 日均实际 ' + opW(dayActual, 1) + '</small>' +
           '</div>' +
           '<div class="op8-goal-card">' +
             '<span>月目标达标</span>' +
-            '<button type="button" class="op8-decomp-btn op8-card-detail" data-open-drawer="rev">明细</button>' +
+            '<button type="button" class="op8-decomp-btn op8-card-detail" data-open-drawer="month">明细</button>' +
             '<b>' + opP(periodAch) + op8PctDelta(periodAch - cmpPeriodAch, 'pp') + '</b>' +
             '<div class="np-track"><i class="np-fill ' + goalFill + '" style="width:' + Math.min(100, periodAch * 100).toFixed(1) + '%"></i></div>' +
             '<small>折算目标 ' + opW(periodTarget, 1) + ' / 实际 ' + opW(rev, 1) + '</small>' +
@@ -3759,10 +3764,10 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '</div>' +
       '<div class="op8-ov-side">' +
         '<div class="op8-facts-2">' +
-          opFact(p.ticketLabel, opY(p.ticket, 0) + op8Delta(p.ticket, cmpTicket), 'acc') +
-          opFact(p.tableLabel, opY(p.tableTicket, 0) + op8Delta(p.tableTicket, cmpTable), '') +
-          opFact(p.visitorLabel, nf(visitors) + ' 人次' + op8Delta(visitors, cmpVisitors), '') +
-          opFact(p.turnLabel, p.turnValue + op8PctDelta(cmpVol * 0.5), 'good') +
+          opFactD(p.ticketLabel, opY(p.ticket, 0) + op8Delta(p.ticket, cmpTicket), 'acc', 'ticket') +
+          opFactD(p.tableLabel, opY(p.tableTicket, 0) + op8Delta(p.tableTicket, cmpTable), '', 'table') +
+          opFactD(p.visitorLabel, nf(visitors) + ' 人次' + op8Delta(visitors, cmpVisitors), '', 'visitors') +
+          opFactD(p.turnLabel, p.turnValue + op8PctDelta(cmpVol * 0.5), 'good', 'turn') +
           opFact('新客首到人数', nf(acq.firstArrive) + ' 人次', 'acc') +
           opFact('私域预约订台数', nf(acq.privateBook) + ' 次', '') +
         '</div>' +
@@ -6140,8 +6145,6 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var cmpVol = cmp === 'yoy' ? p.momVol * 0.85 : p.momVol;
     var cmpPrice = cmp === 'yoy' ? p.momPrice * 0.9 : p.momPrice;
     var prevRev = rev / (1 + cmpRate), diff = rev - prevRev;
-    var wVol = Math.abs(cmpVol) + Math.abs(cmpPrice) > 0 ? Math.abs(cmpVol) / (Math.abs(cmpVol) + Math.abs(cmpPrice)) : 0.5;
-    var volAmt = diff * wVol, priceAmt = diff * (1 - wVol), otherAmt = diff - volAmt - priceAmt;
     var bd = op8Breakdown(c);
     var dims = [
       ['channel', '营收渠道', bd.chItems], ['cat', '商品分类', bd.catItems],
@@ -6162,34 +6165,166 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       return fmtDate(s) + (fmtDate(e) !== fmtDate(s) ? ' 至 ' + fmtDate(e) : '');
     }
     function signAmt(v) { return (v >= 0 ? '+' : '-') + opW(Math.abs(v), 1); }
-    var titles = { rev: '营业收入明细', cat: '商品分类明细', channel: '营收渠道明细', slot: '分时段明细' };
+    var titles = { rev: '营业收入明细', cat: '商品分类明细', channel: '营收渠道明细', slot: '分时段明细', day: '日目标达成明细', month: '目标达成明细', ticket: '客单价明细', table: '桌均消费明细', visitors: '接待人次明细', turn: '翻台率明细' };
     var cmpBtns = c.range === '本年'
       ? '<button type="button" class="op8-cmp-btn active" data-drawer-cmp="yoy">较上年</button>'
       : '<button type="button" class="op8-cmp-btn' + (cmp === 'mom' ? ' active' : '') + '" data-drawer-cmp="mom">环比</button><button type="button" class="op8-cmp-btn' + (cmp === 'yoy' ? ' active' : '') + '" data-drawer-cmp="yoy">同比</button>';
-    var bridge = '<div class="op8-bridge">' +
-      '<div class="op8-bridge-i">对比期营收<b>' + opW(prevRev, 1) + '</b></div><span class="op8-bridge-op">→</span>' +
-      '<div class="op8-bridge-i ' + (volAmt >= 0 ? 'up' : 'down') + '">客流变化影响<b>' + signAmt(volAmt) + '</b></div><span class="op8-bridge-op">+</span>' +
-      '<div class="op8-bridge-i ' + (priceAmt >= 0 ? 'up' : 'down') + '">客单价变化影响<b>' + signAmt(priceAmt) + '</b></div><span class="op8-bridge-op">+</span>' +
-      '<div class="op8-bridge-i ' + (otherAmt >= 0 ? 'up' : 'down') + '">结构与其他<b>' + signAmt(otherAmt) + '</b></div><span class="op8-bridge-op">=</span>' +
-      '<div class="op8-bridge-i">本期营收<b>' + opW(rev, 1) + '</b></div>' +
-    '</div><div class="op8-drawer-note">三项影响之和等于总差额 ' + signAmt(diff) + '（' + opSgn(cmpRate) + '），按现有配置确定性推导。</div>';
-    var tabs = '<span class="op8-cmp-group">' + dims.map(function (x) {
+    var M = DRAWER_STATE.metric;
+    var visitors = Math.max(1, Math.round(rev / p.ticket));
+    var cmpVisitors = Math.max(1, Math.round(visitors / (1 + cmpVol)));
+    var cmpTicket = p.ticket / (1 + cmpPrice);
+    var cmpTable = p.tableTicket / (1 + cmpPrice);
+    var periodDays = Math.max(1, pr.step);
+    var target = c.monthRev / p.ach;
+    var dayTarget = target / 30, dayActual = rev / periodDays, dayAch = dayActual / dayTarget;
+    var periodTarget = target * periodDays / 30, periodAch = rev / periodTarget;
+    var cmpDayAch = dayAch / (1 + cmpRate), cmpPeriodAch = periodAch / (1 + cmpRate);
+    var turnCur = parseFloat(p.turnValue) || 0, turnPrev = turnCur / (1 + cmpVol * 0.5);
+    var turnUnit = p.turnValue.indexOf('次') >= 0 ? '次' : '';
+    function signPp(v) { if (Math.abs(v) < 0.05) v = 0; return (v >= 0 ? '+' : '-') + Math.abs(v).toFixed(1) + 'pp'; }
+    function signNum(v, d, unit) { return (v >= 0 ? '+' : '-') + Math.abs(v).toFixed(d == null ? 0 : d) + (unit || ''); }
+    function bridgeHTML(startLabel, startVal, items, endLabel, endVal, fmt) {
+      var f = fmt || signAmt;
+      var s = '<div class="op8-bridge"><div class="op8-bridge-i">' + startLabel + '<b>' + startVal + '</b></div>';
+      items.forEach(function (x) {
+        s += '<span class="op8-bridge-op">+</span><div class="op8-bridge-i ' + (x.val >= 0 ? 'up' : 'down') + '">' + x.label + '<b>' + f(x.val) + '</b></div>';
+      });
+      return s + '<span class="op8-bridge-op">=</span><div class="op8-bridge-i">' + endLabel + '<b>' + endVal + '</b></div></div>';
+    }
+    function sumsHTML(arr) {
+      return '<div class="op8-bridge">' + arr.map(function (x) { return '<div class="op8-bridge-i">' + x[0] + '<b>' + x[1] + '</b></div>'; }).join('') + '</div>';
+    }
+    function tbl(heads, body) {
+      return '<table aria-label="明细"><thead><tr>' + heads.map(function (h, i) { return '<th' + (i ? ' class="num"' : '') + '>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + body + '</tbody></table>';
+    }
+    function secHTML(h, inner) { return '<div class="op8-drawer-sec"><h4>' + h + '</h4>' + inner + '</div>'; }
+    var isDim = M === 'rev' || M === 'channel' || M === 'cat' || M === 'slot';
+    var secSum = '', secBridge = '', secLocate = '', secDetail = '', note1 = '';
+    if (isDim) {
+      var baseCur = M === 'rev' ? rev : dim[2].reduce(function (a, x) { return a + x.cur; }, 0);
+      var basePrev = M === 'rev' ? prevRev : dim[2].reduce(function (a, x) { return a + x.prev; }, 0);
+      var baseDiff = baseCur - basePrev;
+      secSum = sumsHTML([['本期', opShort(baseCur)], ['对比期', opShort(basePrev)], ['差额', signAmt(baseDiff)]]);
+      var bItems;
+      if (M === 'rev') {
+        var wVol = Math.abs(cmpVol) + Math.abs(cmpPrice) > 0 ? Math.abs(cmpVol) / (Math.abs(cmpVol) + Math.abs(cmpPrice)) : 0.5;
+        var volAmt = diff * wVol, priceAmt = diff * (1 - wVol), otherAmt = diff - volAmt - priceAmt;
+        bItems = [{ label: '客流变化影响', val: volAmt }, { label: '客单价变化影响', val: priceAmt }, { label: '结构与其他', val: otherAmt }];
+        note1 = '三项影响之和等于总差额 ' + signAmt(diff) + '（' + opSgn(cmpRate) + '），按现有配置确定性推导。';
+      } else {
+        var upSum = 0, downSum = 0;
+        dim[2].forEach(function (x) { var d = x.cur - x.prev; if (d >= 0) upSum += d; else downSum += d; });
+        bItems = [{ label: '上升项合计', val: upSum }, { label: '下降项合计', val: downSum }];
+        note1 = '两项之和等于该维度总差额 ' + signAmt(baseDiff) + '，按现有配置确定性推导。';
+      }
+      secBridge = bridgeHTML('对比期', opShort(basePrev), bItems, '本期', opShort(baseCur));
+      var rows = dim[2].map(function (it) {
+        var d = it.cur - it.prev;
+        var pp = basePrev > 0 ? (it.cur / baseCur - it.prev / basePrev) * 100 : 0;
+        var contrib = baseDiff ? (d / baseDiff * 100) : 0;
+        return '<tr><td>' + esc(it.n) + '</td><td class="num">' + opW(it.cur, 1) + '</td><td class="num">' + opW(it.prev, 1) + '</td><td class="num">' + signAmt(d) + '</td><td class="num">' + signPp(pp) + '</td><td class="num">' + (contrib >= 0 ? '+' : '-') + Math.abs(contrib).toFixed(1) + '%</td></tr>';
+      }).join('');
+      secLocate = tbl([dim[1], '本期金额', '对比期金额', '增减额', '占比变化', '对总增减贡献'], rows);
+      var detail = dim[2].map(function (it) {
+        return '<tr><td>' + esc(it.n) + '</td><td class="num">' + opW(it.cur, 1) + '</td><td class="num">' + opP(it.pct, 1) + '</td><td class="num">' + opSgn(it.mom, 1) + '</td><td class="num">' + opSgn(it.yoy, 1) + '</td></tr>';
+      }).join('');
+      secDetail = tbl([dim[1], '本期金额', '本期占比', '环比', '同比'], detail);
+    } else if (M === 'day' || M === 'month') {
+      var tgt = M === 'day' ? dayTarget : periodTarget;
+      var act = M === 'day' ? dayActual : rev;
+      var ach = M === 'day' ? dayAch : periodAch;
+      var achCmp = M === 'day' ? cmpDayAch : cmpPeriodAch;
+      var actCmp = act / (1 + cmpRate);
+      var achNewT = actCmp / tgt;
+      var tEff = (achNewT - achCmp) * 100, aEff = (ach - achNewT) * 100;
+      secSum = sumsHTML([[M === 'day' ? '日均目标' : '周期目标', opShort(tgt)], [M === 'day' ? '日均实际' : '周期实际', opShort(act)], ['本期达成率', opP(ach)], ['对比期达成率', opP(achCmp)]]);
+      secBridge = bridgeHTML('对比期达成率', opP(achCmp), [{ label: '目标变化影响', val: tEff }, { label: '实际完成影响', val: aEff }], '本期达成率', opP(ach), signPp);
+      var dBase = act - actCmp;
+      var chRows = bd.chItems.map(function (it) {
+        var d = it.cur - it.prev;
+        var contrib = dBase ? (d / dBase * 100) : 0;
+        return '<tr><td>' + esc(it.n) + '</td><td class="num">' + opW(it.cur, 1) + '</td><td class="num">' + opW(it.prev, 1) + '</td><td class="num">' + signAmt(d) + '</td><td class="num">' + (contrib >= 0 ? '+' : '-') + Math.abs(contrib).toFixed(1) + '%</td></tr>';
+      }).join('');
+      secLocate = tbl(['营收渠道', '本期金额', '对比期金额', '增减额', '对增减贡献'], chRows);
+      note1 = (M === 'day' ? '日目标按月目标÷30 折算' : '周期目标按月目标×筛选周期折算') + '；达成率差额按目标变化与实际完成两因子确定性拆分，渠道贡献按互斥渠道口径。';
+    } else if (M === 'ticket') {
+      function dv(i, k) { return Math.sin(i * 2.1 + k * 1.7) * 0.016; }
+      var chT = bd.chItems.map(function (it, i) {
+        return { n: it.n, cur: it.cur, prev: it.prev, f1: 1 + dv(i + 5, 2) * 2, f0: (1 + dv(i + 5, 2) * 2) * 0.9, w1: rev > 0 ? it.cur / rev : 0, w0: prevRev > 0 ? it.prev / prevRev : 0 };
+      });
+      var F1 = chT.reduce(function (a, x) { return a + x.w1 * x.f1; }, 0) || 1;
+      var F0 = chT.reduce(function (a, x) { return a + x.w0 * x.f0; }, 0) || 1;
+      chT.forEach(function (x) {
+        x.t1 = p.ticket * x.f1 / F1;
+        x.t0 = cmpTicket * x.f0 / F0;
+        x.v1 = x.t1 > 0 ? x.cur / x.t1 : 0;
+        x.v0 = x.t0 > 0 ? x.prev / x.t0 : 0;
+      });
+      var struct = 0, own = 0;
+      chT.forEach(function (x) {
+        struct += (x.w1 - x.w0) * x.t0;
+        own += x.w1 * (x.t1 - x.t0);
+      });
+      secSum = sumsHTML([['本期客单价', opY(p.ticket, 1)], ['对比期客单价', opY(cmpTicket, 1)], ['差额', signNum(p.ticket - cmpTicket, 1, '元')]]);
+      secBridge = bridgeHTML('对比期客单价', opY(cmpTicket, 1), [{ label: '渠道结构影响', val: struct }, { label: '自身水平影响', val: own }], '本期客单价', opY(p.ticket, 1), function (v) { return signNum(v, 1, '元'); });
+      var tRows = chT.map(function (x) {
+        return '<tr><td>' + esc(x.n) + '</td><td class="num">' + opY(x.t1, 1) + '</td><td class="num">' + opY(x.t0, 1) + '</td><td class="num">' + signNum(x.t1 - x.t0, 1, '元') + '</td><td class="num">' + nf(Math.round(x.v1)) + '</td><td class="num">' + opW(x.v1 * x.t1, 1) + '</td></tr>';
+      }).join('');
+      secLocate = tbl(['营收渠道', '本期客单价', '对比期客单价', '差额', '本期客流', '本期金额'], tRows);
+      note1 = '各渠道客单价按配置因子确定性推导，按营收份额加权的客单价恰等于本期客单价；结构影响与自身水平影响之和等于总差额 ' + signNum(p.ticket - cmpTicket, 1, '元') + '。渠道客流按渠道金额÷渠道客单价折算。桌均消费按原表口径独立配置，不随客单价联动。';
+    } else if (M === 'table') {
+      var dT = p.tableTicket - cmpTable;
+      var tickEff = (p.ticket - cmpTicket) * (p.guestsPerTable || 2);
+      var tFmt = function (v) { return signNum(v, 2, turnUnit ? ' ' + turnUnit : ''); };
+      secSum = sumsHTML([['本期桌均消费', opY(p.tableTicket, 0)], ['对比期桌均消费', opY(cmpTable, 0)], ['差额', signNum(dT, 1, '元')]]);
+      secBridge = bridgeHTML('对比期桌均消费', opY(cmpTable, 0), [{ label: '客单价变化影响', val: tickEff }, { label: '结构与其他', val: dT - tickEff }], '本期桌均消费', opY(p.tableTicket, 0), function (v) { return signNum(v, 1, '元'); });
+      var relRows = [
+        '<tr><td>客单价</td><td class="num">' + opY(p.ticket, 1) + '</td><td class="num">' + opY(cmpTicket, 1) + '</td><td class="num">' + signNum(p.ticket - cmpTicket, 1, '元') + '</td></tr>',
+        '<tr><td>桌均消费</td><td class="num">' + opY(p.tableTicket, 0) + '</td><td class="num">' + opY(cmpTable, 0) + '</td><td class="num">' + signNum(dT, 1, '元') + '</td></tr>',
+        '<tr><td>' + p.visitorLabel + '</td><td class="num">' + nf(visitors) + '</td><td class="num">' + nf(cmpVisitors) + '</td><td class="num">' + signNum(visitors - cmpVisitors, 0, '人次') + '</td></tr>',
+        '<tr><td>' + p.turnLabel + '</td><td class="num">' + p.turnValue + '</td><td class="num">' + turnPrev.toFixed(2) + (turnUnit ? ' ' + turnUnit : '') + '</td><td class="num">' + tFmt(turnCur - turnPrev) + '</td></tr>'
+      ].join('');
+      secLocate = tbl(['相关指标', '本期', '对比期', '差额'], relRows);
+      note1 = '客单价变化影响按客单价差额×桌均人数（' + (p.guestsPerTable || 2) + ' 人/桌）折算，其余计入结构与其他，两项之和等于总差额 ' + signNum(dT, 1, '元') + '。';
+    } else if (M === 'visitors') {
+      var vRows = bd.chItems.map(function (it) { return { n: it.n, v1: Math.round(it.cur / p.ticket), v0: Math.round(it.prev / cmpTicket) }; });
+      var sum1 = vRows.reduce(function (a, x) { return a + x.v1; }, 0), sum0 = vRows.reduce(function (a, x) { return a + x.v0; }, 0);
+      var lastCh = vRows[vRows.length - 1];
+      lastCh.v1 += visitors - sum1; lastCh.v0 += cmpVisitors - sum0;
+      var vDiff = visitors - cmpVisitors;
+      var topCh = vRows.slice().sort(function (a, b) { return Math.abs(b.v1 - b.v0) - Math.abs(a.v1 - a.v0); })[0];
+      var headD = topCh.v1 - topCh.v0, restD = vDiff - headD;
+      secSum = sumsHTML([['本期' + p.visitorLabel, nf(visitors)], ['对比期' + p.visitorLabel, nf(cmpVisitors)], ['差额', signNum(vDiff, 0, '人次')]]);
+      secBridge = bridgeHTML('对比期人次', nf(cmpVisitors), [{ label: topCh.n + '增减', val: headD }, { label: '其他渠道增减', val: restD }], '本期人次', nf(visitors), function (v) { return signNum(v, 0, '人次'); });
+      var vRowsHtml = vRows.map(function (x) {
+        var d = x.v1 - x.v0;
+        var contrib = vDiff ? (d / vDiff * 100) : 0;
+        return '<tr><td>' + esc(x.n) + '</td><td class="num">' + nf(x.v1) + '</td><td class="num">' + nf(x.v0) + '</td><td class="num">' + signNum(d, 0, '人次') + '</td><td class="num">' + (contrib >= 0 ? '+' : '-') + Math.abs(contrib).toFixed(1) + '%</td></tr>';
+      }).join('');
+      secLocate = tbl(['营收渠道', '本期人次', '对比期人次', '增减', '对总增减贡献'], vRowsHtml);
+      note1 = '接待人次按营收÷客单价折算；渠道影响按互斥渠道口径拆分，两项之和等于总差额 ' + signNum(vDiff, 0, '人次') + '。';
+    } else if (M === 'turn') {
+      var tDiff = turnCur - turnPrev;
+      var turnBridgeFmt = function (v) { return signNum(v, 2, turnUnit ? ' ' + turnUnit : ''); };
+      secSum = sumsHTML([['本期' + p.turnLabel, p.turnValue], ['对比期' + p.turnLabel, turnPrev.toFixed(2) + (turnUnit ? ' ' + turnUnit : '')], ['差额', turnBridgeFmt(tDiff)]]);
+      secBridge = bridgeHTML('对比期' + p.turnLabel, turnPrev.toFixed(2) + (turnUnit ? ' ' + turnUnit : ''), [{ label: turnUnit === '次' ? '开台影响' : '客流影响', val: tDiff * 0.5 }, { label: turnUnit === '次' ? '时长影响' : '结构影响', val: tDiff * 0.5 }], '本期' + p.turnLabel, p.turnValue, turnBridgeFmt);
+      var slRows = bd.slotItems.map(function (it) {
+        var s1 = rev > 0 ? it.cur / rev : 0, s0 = prevRev > 0 ? it.prev / prevRev : 0;
+        return '<tr><td>' + esc(it.n) + '</td><td class="num">' + opP(s1, 1) + '</td><td class="num">' + opP(s0, 1) + '</td><td class="num">' + signPp((s1 - s0) * 100) + '</td><td class="num">' + (s1 * turnCur).toFixed(2) + (turnUnit ? ' ' + turnUnit : '') + '</td></tr>';
+      }).join('');
+      secLocate = tbl(['日内时段', '本期营收占比', '对比期营收占比', '占比变化', '时段贡献'], slRows);
+      note1 = '对比期' + p.turnLabel + '按客流变化的一半折算，两项影响各占一半；时段贡献按时段营收占比×本期' + p.turnLabel + '折算。';
+    }
+    var tabs = isDim ? '<span class="op8-cmp-group">' + dims.map(function (x) {
       return '<button type="button" class="op8-cmp-btn' + (x[0] === dim[0] ? ' active' : '') + '" data-dim="' + x[0] + '">' + x[1] + '</button>';
-    }).join('') + '</span>';
-    var rows = dim[2].map(function (it) {
-      var d = it.cur - it.prev;
-      var pp = prevRev > 0 ? (it.cur / rev - it.prev / prevRev) * 100 : 0;
-      var contrib = diff ? (d / diff * 100) : 0;
-      return '<tr><td>' + esc(it.n) + '</td><td class="num">' + opW(it.cur, 1) + '</td><td class="num">' + opW(it.prev, 1) + '</td><td class="num">' + signAmt(d) + '</td><td class="num">' + (pp >= 0 ? '+' : '-') + Math.abs(pp).toFixed(1) + 'pp</td><td class="num">' + (contrib >= 0 ? '+' : '-') + Math.abs(contrib).toFixed(1) + '%</td></tr>';
-    }).join('');
-    var detail = dim[2].map(function (it) {
-      return '<tr><td>' + esc(it.n) + '</td><td class="num">' + opW(it.cur, 1) + '</td><td class="num">' + opP(it.pct, 1) + '</td><td class="num">' + opSgn(it.mom, 1) + '</td><td class="num">' + opSgn(it.yoy, 1) + '</td></tr>';
-    }).join('');
-    box.innerHTML = '<div class="op8-drawer-h"><h3>' + (titles[DRAWER_STATE.metric] || '营业收入差额拆解') + '</h3><button type="button" class="op8-drawer-x" data-close-drawer aria-label="关闭">×</button></div>' +
+    }).join('') + '</span>' : '';
+    box.innerHTML = '<div class="op8-drawer-h"><h3>' + (titles[M] || '营业收入明细') + '</h3><button type="button" class="op8-drawer-x" data-close-drawer aria-label="关闭">×</button></div>' +
       '<div class="op8-drawer-meta"><span>本期 <b>' + esc(pr.label) + '</b></span><span>' + esc(cmpLabel) + ' <b>' + esc(cmpTextOf(cmp)) + '</b></span><span class="op8-cmp-group">' + cmpBtns + '</span></div>' +
-      '<div class="op8-drawer-sec"><h4>差额桥</h4>' + bridge + '</div>' +
-      '<div class="op8-drawer-sec"><h4>差异定位' + tabs + '</h4><table aria-label="差异定位"><thead><tr><th>' + dim[1] + '</th><th class="num">本期金额</th><th class="num">对比期金额</th><th class="num">增减额</th><th class="num">占比变化</th><th class="num">对总增减贡献</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-      '<div class="op8-drawer-sec"><h4>底层明细</h4><table aria-label="底层明细"><thead><tr><th>' + dim[1] + '</th><th class="num">本期金额</th><th class="num">本期占比</th><th class="num">环比</th><th class="num">同比</th></tr></thead><tbody>' + detail + '</tbody></table></div>' +
+      secHTML('本期与对比期', secSum) +
+      secHTML('差额桥', secBridge) +
+      '<div class="op8-drawer-note">' + note1 + '</div>' +
+      secHTML('差异定位' + tabs, secLocate) +
+      (secDetail ? secHTML('底层明细', secDetail) : '') +
       '<div class="op8-drawer-note">金额按原表月度口径折算，年粒度仅显示较上年。渠道结构按互斥渠道口径展示，线上、自来客、营销邀约三者不互斥，不相加求占比。</div>';
   }
   function openPage(key, keepScroll) {
