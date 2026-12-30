@@ -503,8 +503,8 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .brand-tree td.indent { padding-left:26px; }
 .ov-grid.cols3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
 .risk-flex { display:flex; gap:9px; align-items:stretch; }
-.risk-counts-vert { flex:0 0 auto; width:74px; display:flex; flex-direction:column; gap:6px; margin-bottom:0; }
-.risk-counts-vert .risk-count { flex:none; }
+.risk-counts-vert { flex:0 0 auto; width:74px; display:flex; flex-direction:column; gap:clamp(3px,.4vh,6px); margin-bottom:0; min-height:0; }
+.risk-counts-vert .risk-count { flex:0 1 auto; min-height:0; overflow:hidden; padding:clamp(2px,.35vh,4px) 2px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
 .risk-alert-list { flex:1; min-width:0; overflow:hidden; position:relative; }
 .risk-alert-track { display:flex; flex-direction:column; animation:riskMarquee var(--marquee-dur,14s) linear infinite; will-change:transform; }
 .risk-alert-list:hover .risk-alert-track { animation-play-state:paused; }
