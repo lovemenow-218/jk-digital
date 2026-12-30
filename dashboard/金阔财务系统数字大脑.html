@@ -573,6 +573,9 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-dining { --ac:#ffa075; --ac-rgb:255,160,117; }
 .np-market { --ac:#7dffdd; --ac-rgb:125,255,221; }
 .np-rank { --ac:#72bfff; --ac-rgb:114,191,255; }
+.np-rank.np-op8 .op8-hr-scroll { max-height: 426px; overflow-y: auto; }
+.np-rank.np-op8 .op8-pkg-scroll { max-height: 348px; overflow-y: auto; }
+.np-rank.np-op8 .op8-pd-grid .np-table-scroll th, .np-rank.np-op8 .op8-pd-grid .np-table-scroll td { white-space: nowrap; }
 .np-finance { --ac:#ffd88a; --ac-rgb:255,216,138; }
   .np-fin-tabs { display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; }
   .np-fin-tab { flex:1 1 150px; display:flex; align-items:center; gap:10px; padding:11px 14px; background:rgba(255,216,138,.05); border:1px solid rgba(255,216,138,.2); border-radius:12px; cursor:pointer; text-align:left; transition:background .15s,border-color .15s,box-shadow .15s; }
@@ -3392,7 +3395,19 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   /* ===== DATA 辅助（原表真实口径） ===== */
   var DATA_REF = window.DATA || { regions: [] };
   function parseNum(s) { return parseFloat(String(s).replace(/,/g, '')) || 0; }
-  function getBiz(name) { for (var i = 0; i < DATA_REF.regions.length; i++) { if (DATA_REF.regions[i].name === name) return DATA_REF.regions[i]; } return null; }
+  function getBiz(name) {
+    if (name === '集团') {
+      var gnames = ['酒吧', 'live house', '民谣', '餐酒'], grev = 0, gbrands = [], gstores = 0;
+      DATA_REF.regions.forEach(function (r) {
+        if (gnames.indexOf(r.name) < 0) return;
+        grev += parseNum(r.revenue);
+        gbrands = gbrands.concat(r.brands || []);
+        (r.brands || []).forEach(function (b) { gstores += (b.stores || []).length; });
+      });
+      return { name: '集团', revenue: grev.toFixed(2), brands: gbrands, brandCount: gbrands.length, storeCount: gstores };
+    }
+    for (var i = 0; i < DATA_REF.regions.length; i++) { if (DATA_REF.regions[i].name === name) return DATA_REF.regions[i]; } return null;
+  }
   function getStoreRows(name) {
     var r = getBiz(name), out = [];
     if (!r) return out;
@@ -3647,6 +3662,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   function opIFact(label, val, cls) { return '<div class="op8-inline-fact"><span title="' + label + '">' + label + '</span><b class="' + (cls || '') + '">' + val + '</b></div>'; }
 
   function op8Context(key) {
+    if (key === 'rank') return op8GroupContext();
     var cfg = OP8[key];
     var region = getBiz(cfg.biz) || { revenue: '0', brands: [], brandCount: 0, storeCount: 0 };
     var baseRev = parseNum(region.revenue);
@@ -3980,7 +3996,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
           opIFact('动销率', opP(p.ops.moving)) +
           opIFact('滞销 SKU', p.ops.slow + ' 个', slowCls) +
           opIFact('套餐 / 搭售占比', opP(p.ops.bundle)) +
-          opIFact('库存量（营业库存快照）', nf(Math.round(980 + p.ops.slow * 42)) + ' SKU', '') +
+          opIFact('库存量（营业库存快照）', nf(Math.round((c.key === 'rank' ? 3920 : 980) + p.ops.slow * 42)) + ' SKU', '') +
           opIFact('营销现抽占营销额', opP(p.marketing.expenseRate * 1.8), '') +
         '</div>' +
       '</div>' +
@@ -4094,7 +4110,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '<div class="op8-ol-block"><div class="op8-mini-title">TOP SKU 分时段销量</div><div class="np-table-scroll"><table><thead><tr><th>SKU</th>' + slots3.map(function (s) { return '<th class="n">' + s.n + '</th>'; }).join('') + '</tr></thead><tbody>' + slotRows3 + '</tbody></table></div></div>' +
       '<div class="op8-ol-block"><div class="op8-mini-title">区域销售喜好（SKU 渠道分布）</div><div class="np-table-scroll"><table><thead><tr><th>SKU</th>' + p.areas.map(function (a) { return '<th class="n">' + a.n + '</th>'; }).join('') + '</tr></thead><tbody>' + areaRows3 + '</tbody></table></div></div>' +
       '<div class="op8-ol-block"><div class="op8-mini-title">客人喜好</div>' + likeHTML + '</div>' +
-      '<div class="op8-ol-block"><div class="op8-mini-title">套餐毛利分析（综合毛利率 ' + opP(pkGm) + '）</div><div class="np-table-scroll"><table><thead><tr><th>套餐</th><th class="n">售价</th><th class="n">酒水成本</th><th class="n">毛利额</th><th class="n">毛利率</th></tr></thead><tbody>' + pkRows + '</tbody></table></div></div>' +
+      '<div class="op8-ol-block"><div class="op8-mini-title">套餐毛利分析（综合毛利率 ' + opP(pkGm) + '）</div><div class="np-table-scroll' + (c.key === 'rank' ? ' op8-pkg-scroll' : '') + '"><table><thead><tr><th>套餐</th><th class="n">售价</th><th class="n">酒水成本</th><th class="n">毛利额</th><th class="n">毛利率</th></tr></thead><tbody>' + pkRows + '</tbody></table></div></div>' +
       '<div class="op8-ol-block"><div class="op8-mini-title">价格调整与营业额联动</div><div class="op8-promo-line"><span>新增套餐 <b>' + newPkg + '</b> 个</span><span>涨价 SKU <b>' + upSku + '</b> 个</span><span>下调 SKU <b>' + downSku + '</b> 个</span></div><div class="op8-bridge op8-pd-bridge"><div class="op8-bridge-i">调整前营业额<b>' + opW(pdBefore, 1) + '</b></div><span class="op8-bridge-op">→</span><div class="op8-bridge-i ' + pdCls + '">调整后营业额<b>' + opW(rev, 1) + '</b></div>' + pdChange + '</div>' + pdSplitHTML + '</div>';
     body += '<div class="op8-pd-grid">' + pdHTML + '</div>';
     return op8Card('02', '商品营收', 'TOP20 覆盖 ' + opP(topShare), body);
@@ -4405,6 +4421,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   function op8Staff(ctx) {
     var c = ctx, p = c.cfg, hr = p.hr;
     if (!hr || !hr.list) return '';
+    var isGroup = c.key === 'rank';
     var sumSales = hr.list.reduce(function (a, s) { return a + s.sales; }, 0) || 1;
     var totalComm = hr.list.reduce(function (a, s) { return a + s.comm; }, 0);
     var avgAttend = Math.round(hr.list.reduce(function (a, s) { return a + s.attend; }, 0) / hr.list.length);
@@ -4419,31 +4436,40 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     }).join('');
     var body = '<div class="op8-hr-grid">' +
       '<div class="op8-hr-side">' +
-        '<div class="np-kicker">组别统计（本期）</div>' +
+        '<div class="np-kicker">' + (isGroup ? '业态人效（本期）' : '组别统计（本期）') + '</div>' +
         '<div class="np-facts two np-mt6">' + gFacts + '</div>' +
         '<div class="np-facts two np-mt6">' +
           opFact('名单提成合计', opW(totalComm, 1), 'acc') +
           opFact('出勤天数均值', avgAttend + ' 天', '') +
           opFact('在册名单', nf(hr.list.length) + ' 人', '') +
-          opFact('组别数', nf(hr.groups.length) + ' 组', '') +
+          (isGroup ? opFact('业态数', nf(hr.groups.length) + ' 个', '') : opFact('组别数', nf(hr.groups.length) + ' 组', '')) +
         '</div>' +
       '</div>' +
       '<div>' +
         '<div class="op8-sku-head"><b>员工名单与业绩</b></div>' +
-        '<div class="np-table-scroll"><table class="op8-hr-table"><thead><tr><th>姓名</th><th>组别</th><th>岗位</th><th class="n">出勤（天）</th><th class="n">销售额</th><th class="n">占比</th><th class="n">提成</th><th class="n">二销（单）</th><th class="n">赠送比</th><th>标记</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+        '<div class="np-table-scroll' + (isGroup ? ' op8-hr-scroll' : '') + '"><table class="op8-hr-table"><thead><tr><th>姓名</th><th>组别</th><th>岗位</th><th class="n">出勤（天）</th><th class="n">销售额</th><th class="n">占比</th><th class="n">提成</th><th class="n">二销（单）</th><th class="n">赠送比</th><th>标记</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
       '</div>' +
     '</div>';
     return op8Card('09', '人效', '名单提成合计 ' + opW(totalComm, 1), body);
   }
 
+  var OP8_GROUP_KEYS = ['bar', 'live', 'folk', 'dining'];
+  var OP8_GROUP_CHANNEL = {
+    '自然到店': '自然到店', '会员复购': '会员 / 私域', '私域会员': '会员 / 私域',
+    '协议客户': '协议 / 包场', '协议 / 包场': '协议 / 包场', '会员 / 包场': '协议 / 包场',
+    '抖音团购': '抖音团购', '抖音': '抖音团购', '美团 / 点评': '平台团购', '平台团购': '平台团购',
+    '自营票务': '自营票务', '合作票务平台': '合作票务平台', '现场加购': '现场加购',
+    '达人探店': '达人探店', '其他线上': '其他线上'
+  };
+  var OP8_GROUP_SLOTS = [['11–13', [11, 12]], ['13–15', [13, 14]], ['17–19', [17, 18]], ['19–21', [19, 20]], ['21–23', [21, 22]], ['23–01', [23, 0]], ['01–03', [1, 2]]];
+  OP8.rank = op8BuildGroupCfg();
   window.dsbOp8Cfg = OP8; /* 首页「会员与储值」卡与业务页八大模块共用同一份配置 */
   /* 超市独立零售口径：新增会员 2,046、会员复购率 39.6% 沿用超市页「促销、会员与渠道」原值；活跃会员、储值余额占比为补齐首页「会员与储值」行的演示样值，与超市页同源展示 */
   var MARKET_MEMBER = { active: 9860, 'new': 2046, repeat: 0.396, balanceRate: 0.058 };
   window.dsbMarketMember = MARKET_MEMBER;
   function renderOp8(key) {
-    var cfg = OP8[key];
-    if (!cfg) return;
-    var ctx = op8Context(key);
+    if (!OP8[key]) return;
+    var ctx = op8Context(key), cfg = ctx.cfg;
     var fin = op8Finance(cfg, ctx.rev);
     var body = timebar(key) + op8Kpis(ctx, fin) +
       op8Overview(ctx, fin) + op8Product(ctx, fin) + op8Time(ctx) + op8Area(ctx) +
@@ -4506,114 +4532,253 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     if (salt === 'budget') return 80 + (hashNum(key, 47) % 3500) / 100;
     return 0;
   }
-  function renderRank() {
-    var state = { region: '酒吧', scope: 'store', metric: 'revenue', selected: null };
-    var regionToPage = { '酒吧': 'bar', 'live house': 'live', '民谣': 'folk', '餐酒': 'dining', '超市': 'market' };
-    var metrics = {
-      revenue: { label: '营业额', sample: false, fmt: function (v) { return '¥' + nf(v, 2); }, get: function (r) { return r.rev; } },
-      margin: { label: '经营利润率', sample: true, fmt: function (v) { return v.toFixed(1) + '%'; }, get: function (r) { return +r.margin.toFixed(1); } },
-      growth: { label: '同店增长', sample: true, fmt: function (v) { return (v > 0 ? '+' : '') + v.toFixed(1) + '%'; }, get: function (r) { return +r.growth.toFixed(1); } },
-      budget: { label: '预算达成', sample: true, fmt: function (v) { return v.toFixed(1) + '%'; }, get: function (r) { return +r.budget.toFixed(1); } }
-    };
-    var body = hero('集团入口 01 / 比较与差距定位', '经营分析', '同一业务里换指标看差距：谁规模领先，谁利润更健康，谁在退步，谁可能值得核查。混合业务不直接排同一张榜。') + timebar() +
-      '<div class="np-filterbar"><div class="np-filter-group"><div class="np-select" id="rankScope"><button class="np-choice" data-scope="brand">品牌</button><button class="np-choice active" data-scope="store">门店</button></div></div>' +
-      '<div class="np-filter-group"><div class="np-select" id="rankBiz">' + DATA_REF.regions.map(function (r) { return '<button class="np-choice ' + (r.name === state.region ? 'active' : '') + '" data-region="' + esc(r.name) + '">' + esc(r.name) + '</button>'; }).join('') + '</div></div>' +
-      '<div class="np-filter-group"><div class="np-select" id="rankMetric"><button class="np-choice active" data-metric="revenue">营业额</button><button class="np-choice" data-metric="margin">经营利润率</button><button class="np-choice" data-metric="growth">同店增长</button><button class="np-choice" data-metric="budget">预算达成</button></div></div>' +
-      '</div>' +
-      '<div class="np-rank-layout"><section class="np-card"><div class="np-card-h"><div><div class="np-kicker">RANKING / 同业务可比</div><h3 id="rankTitle"></h3></div><div class="np-tagline" id="rankHint"></div></div><div class="np-rank-list" id="rankList"></div></section>' +
-      '<div class="np-side-stack"><section class="np-card"><div class="np-card-h"><div><div class="np-kicker">STORE SNAPSHOT / 快照</div><h3>当前对象</h3></div><div class="np-tagline">点击榜单切换</div></div><div class="np-focus" id="rankFocus"></div></section>' +
-      '<section class="np-card"><div class="np-card-h"><div><div class="np-kicker">GROWTH / 变动观察</div><h3>增长与退步</h3></div><div class="np-tagline">同店增长</div></div><div class="np-movers" id="rankMovers"></div><div class="np-tagline np-mt8" style="text-align:left;white-space:normal">同店只纳入可比门店；新店与闭店另看。</div></section>' +
-      '<section class="np-card"><div class="np-card-h"><div><div class="np-kicker">USAGE / 榜单使用提醒</div><h3>先看口径，再看名次</h3></div></div><div class="np-rule-list"><div class="np-rule"><em>01</em><div>营利、增长、预算均为推演，只有营业额来自原表。</div></div><div class="np-rule"><em>02</em><div>同业务、同期间、同类型门店才可比；不把酒吧和超市混排。</div></div><div class="np-rule"><em>03</em><div>排名用于定位问题，不直接等同于绩效奖惩。</div></div></div></section></div></div>' +
-      '<div class="np-layout">' +
-      card('s7', '二维矩阵与气泡', 'MATRIX / 规模 × 利润率', '横轴营业额 / 纵轴利润率', '<div class="np-matrix-flex"><div class="np-matrix" id="rankMatrix"><span class="np-quad" style="left:8px;top:8px">小规模 高利润</span><span class="np-quad" style="right:8px;top:8px">大规模 高利润</span><span class="np-quad" style="left:8px;bottom:8px">小规模 低利润</span><span class="np-quad" style="right:8px;bottom:8px">大规模 低利润</span><span class="np-axis x">营业额（原表）</span><span class="np-axis y">利润率</span></div><div class="np-matrix-side"><div class="np-rule-list"><div class="np-rule"><em>右上</em><div>规模与盈利兼得，总结打法并向其他门店复制。</div></div><div class="np-rule"><em>右下</em><div>规模大但利润薄，优先查成本结构与折扣。</div></div><div class="np-rule"><em>左上</em><div>小而美，先验证可复制性再谈扩张。</div></div><div class="np-rule"><em>左下</em><div>双重落后，进入改进清单或评估调整。</div></div></div></div></div>') +
-      card('s5', '自定义榜单', 'CUSTOM / 指标组合', '归一化等权综合分', '<div class="np-filter-group"><div class="np-select" id="customMetrics"><button type="button" class="np-choice active" data-cm="revenue">营业额</button><button type="button" class="np-choice" data-cm="margin">利润率</button><button type="button" class="np-choice" data-cm="growth">同店增长</button><button type="button" class="np-choice" data-cm="budget">预算达成</button></div></div><button type="button" class="np-src np-mt10" id="customRun">生成综合榜单</button><div class="np-mini-list np-mt8" id="customList"></div>') +
-      '</div><div class="np-layout">' +
-      card('s12', '区域与城市比较', 'REGION / 城市分布', '城市分布（原表）', '<div class="np-table-scroll"><table><thead><tr><th>业务</th><th class="n">营业额（原表）</th><th class="n">门店数</th><th class="n">品牌数</th><th>主要城市（原表门店分布）</th></tr></thead><tbody>' + DATA_REF.regions.map(function (r) { var cities = {}; getStoreRows(r.name).forEach(function (s) { cities[s.city] = (cities[s.city] || 0) + 1; }); var top = Object.keys(cities).sort(function (a, b) { return cities[b] - cities[a]; }).slice(0, 4).map(function (c) { return c + ' x' + cities[c]; }).join('、'); return '<tr><td><b>' + esc(r.name) + '</b></td><td class="n">¥' + nf(parseNum(r.revenue), 2) + '</td><td class="n">' + r.brands.reduce(function (a, b) { return a + b.storeCount; }, 0) + '</td><td class="n">' + r.brands.length + '</td><td>' + top + '</td></tr>'; }).join('') + '</tbody></table></div>') +
-      '</div>' +
-      roadmap(['P1 同比与目标双基准', 'P1 九宫格地图与榜单联动', 'P2 改进建议与责任跟进', 'P2 导出与定时快照']);
-    root.innerHTML = '<div class="np-wrap np np-rank">' + body + '</div>';
-    var listEl = root.querySelector('#rankList'), titleEl = root.querySelector('#rankTitle'), hintEl = root.querySelector('#rankHint'), focusEl = root.querySelector('#rankFocus'), moversEl = root.querySelector('#rankMovers');
-    function makeRows() {
-      var arr = state.scope === 'brand' ? getBrandRows(state.region) : getStoreRows(state.region);
-      return arr.map(function (r) {
-        var m = synth(r.name, state.region, 'margin'), g = synth(r.name, state.region, 'growth'), b = synth(r.name, state.region, 'budget');
-        return { name: r.name, rev: r.rev, brand: r.brand || r.name, city: r.city || '', stores: r.stores || 0, region: state.region, margin: m, growth: g, budget: b };
-      });
-    }
-    var currentRows = [];
-    function draw() {
-      var mt = metrics[state.metric], rows = makeRows();
-      rows.sort(function (a, b) { return mt.get(b) - mt.get(a); });
-      currentRows = rows;
-      var count = rows.length;
-      if (!state.selected || !rows.some(function (r) { return r.name === state.selected; })) state.selected = rows[0].name;
-      titleEl.textContent = state.region + ' / ' + (state.scope === 'brand' ? '品牌' : '门店') + ' / ' + mt.label + '排行';
-      hintEl.textContent = '共 ' + count + ' 个对象 / ' + (mt.sample ? '推算' : '原表营业额');
-      var numericVals = rows.map(function (r) { return Math.abs(mt.get(r)); }), maxVal = Math.max.apply(null, numericVals) || 1;
-      listEl.innerHTML = rows.map(function (r, i) {
-        var v = mt.get(r), w = Math.max(2, Math.abs(v) / maxVal * 100);
-        var neg = state.metric === 'growth' && v < 0;
-        var trendText = state.metric === 'growth' ? '利润率 ' + r.margin.toFixed(1) + '%' : (state.metric === 'budget' ? '利润率 ' + r.margin.toFixed(1) + '%' : (state.metric === 'margin' ? '预算 ' + r.budget.toFixed(1) + '%' : '利润率 ' + r.margin.toFixed(1) + '%'));
-        var sub = state.scope === 'brand' ? r.region + ' / ' + r.stores + ' 家门店' : r.region + ' / ' + r.brand + ' / ' + r.city;
-        return '<button type="button" class="np-rank-row ' + (r.name === state.selected ? 'active' : '') + '" data-focus="' + esc(r.name) + '"><span class="np-rank-no ' + (i < 3 ? 'top' : '') + '">' + (i + 1) + '</span><span class="who"><b>' + esc(r.name) + '</b><small>' + esc(sub) + '</small></span><span class="bar"><span class="np-track"><i class="np-fill ' + (neg ? 'bad' : '') + '" style="width:' + w.toFixed(1) + '%"></i></span></span><span class="val ' + (neg ? 'negative' : '') + '">' + mt.fmt(v) + '</span><span class="trend ' + (neg ? 'neg' : '') + '">' + trendText + '</span></button>';
-      }).join('');
-      listEl.querySelectorAll('.np-rank-row').forEach(function (b) { b.addEventListener('click', function () { state.selected = b.getAttribute('data-focus'); draw(); }); });
-      drawFocus(); drawMovers(); drawMatrix();
-    }
-    function drawFocus() {
-      var rows = currentRows, idx = rows.findIndex(function (r) { return r.name === state.selected; }), r = rows[idx]; if (!r) return;
-      var mt = metrics[state.metric], isRevenue = state.metric === 'revenue';
-      var vals = rows.map(function (x) { return mt.get(x); }).slice().sort(function (a, b) { return a - b; });
-      var med = vals.length % 2 ? vals[(vals.length - 1) / 2] : (vals[vals.length / 2 - 1] + vals[vals.length / 2]) / 2;
-      focusEl.innerHTML = '<div class="np-focus-name">' + esc(r.name) + '</div><div class="np-focus-sub">' + state.region + ' / ' + (state.scope === 'brand' ? r.stores + ' 家门店 / 品牌总部' : r.brand + ' / ' + r.city) + '</div><div class="np-focus-grid"><div class="np-fact acc"><span>当前指标排名</span><b>第 ' + (idx + 1) + ' / ' + rows.length + ' 名</b></div><div class="np-fact"><span>业务中位数</span><b>' + mt.fmt(med) + '</b></div><div class="np-fact"><span>营业额（原表）</span><b>¥' + nf(r.rev, 2) + '</b></div><div class="np-fact ' + (r.margin < 15 ? 'warn' : '') + '"><span>经营利润率</span><b>' + r.margin.toFixed(1) + '%</b></div><div class="np-fact ' + (r.growth < 0 ? 'bad' : 'good') + '"><span>同店增长</span><b>' + (r.growth > 0 ? '+' : '') + r.growth.toFixed(1) + '%</b></div><div class="np-fact"><span>预算达成</span><b>' + r.budget.toFixed(1) + '%</b></div></div><div class="np-src-row"><button type="button" class="np-src" data-goto="' + regionToPage[state.region] + '">进入' + state.region + '业务页</button><button type="button" class="np-src" data-goto="alerts">查看预警中心</button></div>';
-    }
-    function drawMovers() {
-      var rows = currentRows.slice().sort(function (a, b) { return b.growth - a.growth; });
-      var top = rows.slice(0, 3), bottom = rows.slice(-3).reverse();
-      moversEl.innerHTML = '<div class="np-kicker">相对进步 / TOP 3</div>' + top.map(function (r) { return '<button type="button" class="np-mover" style="width:100%;border:0;font-family:inherit;cursor:pointer;text-align:left" data-focus2="' + esc(r.name) + '"><span>' + esc(r.name) + '</span><b>+' + r.growth.toFixed(1) + '%</b></button>'; }).join('') + '<div class="np-kicker np-mt10">相对退步 / BOTTOM 3</div>' + bottom.map(function (r) { return '<button type="button" class="np-mover neg" style="width:100%;border:0;font-family:inherit;cursor:pointer;text-align:left" data-focus2="' + esc(r.name) + '"><span>' + esc(r.name) + '</span><b>' + r.growth.toFixed(1) + '%</b></button>'; }).join('');
-      moversEl.querySelectorAll('[data-focus2]').forEach(function (b) { b.addEventListener('click', function () { state.selected = b.getAttribute('data-focus2'); draw(); }); });
-    }
-    var cmSet = { revenue: true };
-    function drawMatrix() {
-      var el = root.querySelector('#rankMatrix'); if (!el) return;
-      var rows = currentRows; if (!rows.length) return;
-      el.querySelectorAll('.np-bub').forEach(function (b) { b.remove(); });
-      var revs = rows.map(function (r) { return r.rev; }), mgs = rows.map(function (r) { return r.margin; });
-      var rmin = Math.min.apply(null, revs), rmax = Math.max.apply(null, revs), mmin = Math.min.apply(null, mgs), mmax = Math.max.apply(null, mgs);
-      if (rmin === rmax) { rmin -= 1; rmax += 1; }
-      if (mmin === mmax) { mmin -= 1; mmax += 1; }
-      var html = rows.map(function (r, i) {
-        var x = 14 + (r.rev - rmin) / (rmax - rmin) * 72, y = 86 - (r.margin - mmin) / (mmax - mmin) * 72;
-        var low = r.margin < (mmin + mmax) / 2;
-        return '<button type="button" class="np-bub' + (low ? ' low' : '') + '" data-bub="' + esc(r.name) + '" style="left:' + x.toFixed(1) + '%;top:' + y.toFixed(1) + '%;margin:-15px 0 0 -15px" title="' + esc(r.name) + '：营业额 ¥' + nf(r.rev, 0) + ' / 利润率 ' + r.margin.toFixed(1) + '%">' + (i + 1) + '</button>';
-      }).join('');
-      el.insertAdjacentHTML('beforeend', html);
-      el.querySelectorAll('.np-bub').forEach(function (b) { b.addEventListener('click', function () { state.selected = b.getAttribute('data-bub'); draw(); }); });
-    }
-    var cmEl = root.querySelector('#customMetrics'), cmList = root.querySelector('#customList');
-    cmEl.querySelectorAll('.np-choice').forEach(function (b) { b.addEventListener('click', function () { var k = b.getAttribute('data-cm'); if (Object.keys(cmSet).length === 1 && cmSet[k]) return; if (cmSet[k]) { delete cmSet[k]; b.classList.remove('active'); } else { cmSet[k] = true; b.classList.add('active'); } }); });
-    function runCustom() {
-      var keys = Object.keys(cmSet); if (!keys.length) return;
-      var labels = { revenue: '营业额（原表）', margin: '利润率', growth: '同店增长', budget: '预算达成' };
-      var rows = currentRows, scores = rows.map(function (r) {
-        var s2 = 0;
-        keys.forEach(function (k) {
-          var vals = rows.map(function (x) { return metrics[k].get(x); });
-          var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
-          if (mn === mx) { mn -= 1; mx += 1; }
-          s2 += (metrics[k].get(r) - mn) / (mx - mn) * 100 / keys.length;
-        });
-        return { name: r.name, s: s2 };
-      }).sort(function (a, b) { return b.s - a.s; }).slice(0, 6);
-      cmList.innerHTML = scores.map(function (x, i) { return '<div class="np-mini-row"><span>' + (i + 1) + '. ' + esc(x.name) + '</span><b>' + x.s.toFixed(1) + '分</b></div>'; }).join('');
-          }
-    root.querySelector('#customRun').addEventListener('click', runCustom);
-    runCustom();
-    root.querySelectorAll('#rankScope .np-choice').forEach(function (b) { b.addEventListener('click', function () { state.scope = b.getAttribute('data-scope'); state.selected = null; root.querySelectorAll('#rankScope .np-choice').forEach(function (x) { x.classList.toggle('active', x === b); }); draw(); }); });
-    root.querySelectorAll('#rankBiz .np-choice').forEach(function (b) { b.addEventListener('click', function () { state.region = b.getAttribute('data-region'); state.selected = null; root.querySelectorAll('#rankBiz .np-choice').forEach(function (x) { x.classList.toggle('active', x === b); }); draw(); }); });
-    root.querySelectorAll('#rankMetric .np-choice').forEach(function (b) { b.addEventListener('click', function () { state.metric = b.getAttribute('data-metric'); root.querySelectorAll('#rankMetric .np-choice').forEach(function (x) { x.classList.toggle('active', x === b); }); draw(); }); });
-    draw();
+  /* ===== 经营分析：四业态（酒吧 / Live House / 民谣 / 餐酒）合计口径，超市暂不并入 ===== */
+  function op8GroupSources() {
+    var list = [], total = 0;
+    OP8_GROUP_KEYS.forEach(function (k) {
+      var cfg = OP8[k], reg = getBiz(cfg.biz), rev = reg ? parseNum(reg.revenue) : 0;
+      total += rev;
+      list.push({ k: k, cfg: cfg, rev: rev, w: 0 });
+    });
+    list.forEach(function (x) { x.w = total > 0 ? x.rev / total : 0; });
+    return { list: list, total: total };
   }
+
+  function op8GroupSlotHours(name) {
+    var parts = String(name).split('–');
+    if (parts.length < 2) parts = String(name).split('-');
+    var a = parseInt(parts[0], 10), b = parseInt(parts[1], 10), out = [];
+    if (isNaN(a) || isNaN(b)) return out;
+    if (b <= a) b += 24;
+    for (var h = a; h < b; h++) out.push(h % 24);
+    return out;
+  }
+
+  function op8BuildGroupCfg(picks) {
+    var src = op8GroupSources(), list = src.list, total = src.total;
+    picks = picks || {};
+    var curTotal = 0;
+    list.forEach(function (x) { x.baseW = x.w; x.pick = picks[x.k] || 1; x.cur = x.rev * x.pick; curTotal += x.cur; });
+    list.forEach(function (x) { x.w = curTotal > 0 ? x.cur / curTotal : x.baseW; });
+    function wa(fn, wfn) {
+      var sw = 0, sv = 0;
+      list.forEach(function (x) { var w = wfn ? wfn(x) : x.w; sw += w; sv += w * fn(x.cfg, x); });
+      return sw > 0 ? sv / sw : 0;
+    }
+    var cfg = {
+      biz: '集团', label: '四业态合计', accent: '#72bfff', rgb: '114,191,255',
+      netMargin: wa(function (c) { return c.netMargin; }),
+      ach: total / list.reduce(function (s, x) { return s + x.rev / x.cfg.ach; }, 0),
+      mom: wa(function (c) { return c.mom; }), yoy: wa(function (c) { return c.yoy; }),
+      momVol: wa(function (c) { return c.momVol; }), momPrice: wa(function (c) { return c.momPrice; }),
+      staff: list.reduce(function (s, x) { return s + x.cfg.staff; }, 0),
+      areaSqm: list.reduce(function (s, x) { return s + x.cfg.areaSqm; }, 0),
+      holidayIndex: wa(function (c) { return c.holidayIndex; }),
+      guestsPerTable: wa(function (c) { return c.guestsPerTable || 4; })
+    };
+
+    /* 品类：同名合并，权重与毛利率按四业态当月营业额加权 */
+    var catMap = {};
+    list.forEach(function (x) {
+      var sum = x.cfg.cats.reduce(function (s, c) { return s + c.w; }, 0) || 100;
+      x.cfg.cats.forEach(function (c) {
+        var g = catMap[c.n] || (catMap[c.n] = { n: c.n, amt: 0, gmAmt: 0 });
+        var contrib = x.w * c.w / sum;
+        g.amt += contrib; g.gmAmt += contrib * c.m;
+      });
+    });
+    cfg.cats = Object.keys(catMap).map(function (k) {
+      var g = catMap[k];
+      return { n: g.n, w: g.amt * 100, m: g.amt > 0 ? g.gmAmt / g.amt : 0 };
+    }).sort(function (a, b) { return b.w - a.w; });
+
+    /* SKU：跨业态同名合并后按集团营收贡献取 TOP20 */
+    var skuMap = {};
+    list.forEach(function (x) {
+      x.cfg.skus.forEach(function (s) {
+        var contrib = x.w * s[3];
+        var g = skuMap[s[0]] || (skuMap[s[0]] = { n: s[0], amt: 0, gmAmt: 0, priceAmt: 0, cats: {} });
+        g.amt += contrib; g.gmAmt += contrib * s[2]; g.priceAmt += contrib * s[4];
+        g.cats[s[1]] = (g.cats[s[1]] || 0) + contrib;
+      });
+    });
+    cfg.skus = Object.keys(skuMap).map(function (k) {
+      var g = skuMap[k], cat = '', best = -1;
+      Object.keys(g.cats).forEach(function (cn) { if (g.cats[cn] > best) { best = g.cats[cn]; cat = cn; } });
+      return [g.n, cat, g.amt > 0 ? g.gmAmt / g.amt : 0, g.amt, g.amt > 0 ? g.priceAmt / g.amt : 0];
+    }).sort(function (a, b) { return b[3] - a[3]; }).slice(0, 20);
+
+    /* 套餐：保留各业态原套餐，名称前加业态避免同名混淆 */
+    cfg.packages = [];
+    list.forEach(function (x) {
+      (x.cfg.packages || []).forEach(function (pk) { cfg.packages.push([x.cfg.label + ' ' + pk[0], pk[1], pk[2]]); });
+    });
+    cfg.ops = { moving: wa(function (c) { return c.ops.moving; }), slow: list.reduce(function (s, x) { return s + x.cfg.ops.slow; }, 0), bundle: wa(function (c) { return c.ops.bundle; }) };
+
+    /* 客单：集团当月营业额 ÷ 四业态当月总人次 */
+    var visitorsMonth = list.reduce(function (s, x) { return s + x.cur / x.cfg.ticket; }, 0);
+    cfg.ticket = Math.round(curTotal / visitorsMonth);
+    cfg.ticketLabel = '综合客单价';
+    /* 桌均仅汇总“桌均消费”口径的三个业态；Live House 的场均现场消费不是桌均，不混入 */
+    var tw = 0, tv = 0;
+    list.forEach(function (x) { if (x.cfg.tableLabel === '桌均消费') { tw += x.w; tv += x.w * x.cfg.tableTicket; } });
+    cfg.tableTicket = tw > 0 ? tv / tw : 0;
+    cfg.tableLabel = '桌均消费（不含演出）';
+    /* 翻台率同理只汇总三个桌台业态；演出场均售罄率不是翻台率 */
+    var rw = 0, rv = 0;
+    list.forEach(function (x) { if (x.cfg.turnLabel === '翻台率') { rw += x.w; rv += x.w * parseFloat(x.cfg.turnValue); } });
+    cfg.turnLabel = '综合翻台率';
+    cfg.turnValue = (rw > 0 ? rv / rw : 0).toFixed(2) + ' 次';
+    cfg.visitorLabel = '接待 / 到场人次';
+    cfg.ticketWord = '客单'; cfg.openLabel = '利用率'; cfg.areaUnit = '点位';
+    cfg.weekendRate = wa(function (c) { return c.weekendRate; });
+    cfg.vacant = list.reduce(function (s, x) { return s + x.cfg.vacant; }, 0);
+    cfg.vacantUnit = '点位'; cfg.vacantLabel = '空置超 30 分钟';
+    cfg.areaNote = '';
+    var earliest = '';
+    list.forEach(function (x) { var d = x.cfg.online && x.cfg.online.openDate; if (d && (!earliest || d < earliest)) earliest = d; });
+    cfg.online = {
+      showRate: wa(function (c) { return c.online.showRate; }), openDate: earliest ? earliest + ' 起' : '',
+      commLiquor: wa(function (c) { return c.online.commLiquor; })
+    };
+
+    /* 区域：四个业态共 16 个分区 / 点位，份额换算为占集团营收 */
+    cfg.areas = [];
+    list.forEach(function (x) {
+      x.cfg.areas.forEach(function (a) {
+        cfg.areas.push({ n: x.cfg.label + ' ' + a.n, share: x.w * a.share, units: a.units, open: a.open, turn: a.turn, ticket: a.ticket, mix: (a.mix || []).map(function (m) { return [m[0], m[1]]; }) });
+      });
+    });
+
+    /* 时段：按小时展开四业态各自的时段权重再加权合并，归并为集团 7 个时段 */
+    var hourW = {};
+    list.forEach(function (x) {
+      x.cfg.heat.slots.forEach(function (sl) {
+        var hs = op8GroupSlotHours(sl.n);
+        hs.forEach(function (h) { hourW[h] = (hourW[h] || 0) + x.w * sl.w / hs.length; });
+      });
+    });
+    var slotSum = 0;
+    cfg.heat = { slots: OP8_GROUP_SLOTS.map(function (d) {
+      var w = 0; d[1].forEach(function (h) { w += hourW[h] || 0; }); slotSum += w;
+      return { n: d[0], w: w, h: 2 };
+    }), combo: '' };
+    if (slotSum > 0) cfg.heat.slots.forEach(function (sl) { sl.w /= slotSum; });
+    cfg.heat.combo = cfg.cats.slice(0, 3).map(function (c) { return c.n; }).join(' / ');
+
+    /* 渠道：把同义渠道归并到集团口径，比例、佣金、毛利率、新客率均按营收加权 */
+    var chMap = {};
+    list.forEach(function (x) {
+      x.cfg.channels.forEach(function (ch) {
+        var key = OP8_GROUP_CHANNEL[ch.n] || ch.n;
+        var g = chMap[key] || (chMap[key] = { n: key, share: 0, commAmt: 0, gmAmt: 0, newAmt: 0 });
+        var s = x.w * ch.share;
+        g.share += s; g.commAmt += s * ch.comm; g.gmAmt += s * ch.gm; g.newAmt += s * ch.newRate;
+      });
+    });
+    cfg.channels = Object.keys(chMap).map(function (k) {
+      var g = chMap[k];
+      return { n: g.n, share: g.share, comm: g.share > 0 ? g.commAmt / g.share : 0, gm: g.share > 0 ? g.gmAmt / g.share : 0, newRate: g.share > 0 ? g.newAmt / g.share : 0 };
+    }).sort(function (a, b) { return b.share - a.share; });
+    cfg.channelNote = '';
+    cfg.resell = {
+      units: list.reduce(function (s, x) { return s + x.cfg.resell.units; }, 0),
+      rate: wa(function (c) { return c.resell.rate; }), ticket: Math.round(wa(function (c) { return c.resell.ticket; }))
+    };
+
+    /* 会员：人数直接相加；比率按营业额加权，复购 / 到店 / 高价值按活跃会员加权 */
+    var mNew = 0, mActive = 0, mLost = 0;
+    list.forEach(function (x) { mNew += x.cfg.member['new']; mActive += x.cfg.member.active; mLost += x.cfg.member.lost; });
+    cfg.member = {
+      'new': mNew, active: mActive, lost: mLost,
+      rechargeRate: wa(function (c) { return c.member.rechargeRate; }), consumeRate: wa(function (c) { return c.member.consumeRate; }),
+      balanceRate: wa(function (c) { return c.member.balanceRate; }, function (x) { return x.baseW; }),
+      repeat: wa(function (c) { return c.member.repeat; }, function (x) { return x.baseW * x.cfg.member.active; }),
+      arrival: wa(function (c) { return c.member.arrival; }, function (x) { return x.baseW * x.cfg.member.active; }),
+      memberTicket: Math.round(wa(function (c) { return c.member.memberTicket; })), nonTicket: Math.round(wa(function (c) { return c.member.nonTicket; })),
+      highValue: wa(function (c) { return c.member.highValue; }, function (x) { return x.baseW * x.cfg.member.active; })
+    };
+
+    /* 营销：费率加权；同名活动合并权重，ROI / 核销率按投入加权 */
+    var campMap = {};
+    list.forEach(function (x) {
+      x.cfg.marketing.campaigns.forEach(function (cp) {
+        var g = campMap[cp.n] || (campMap[cp.n] = { n: cp.n, w: 0, roiAmt: 0, redeemAmt: 0 });
+        var sw = x.w * cp.w;
+        g.w += sw; g.roiAmt += sw * cp.roi; g.redeemAmt += sw * cp.redeem;
+      });
+    });
+    var campTotalW = Object.keys(campMap).reduce(function (s, k) { return s + campMap[k].w; }, 0) || 1;
+    var campaigns = Object.keys(campMap).map(function (k) {
+      var g = campMap[k];
+      return { n: g.n, w: g.w / campTotalW, roi: g.w > 0 ? g.roiAmt / g.w : 0, redeem: g.w > 0 ? g.redeemAmt / g.w : 0 };
+    }).sort(function (a, b) { return b.w - a.w; });
+    cfg.marketing = {
+      expenseRate: wa(function (c) { return c.marketing.expenseRate; }), discountRate: wa(function (c) { return c.marketing.discountRate; }),
+      giftRate: wa(function (c) { return c.marketing.giftRate; }), freeRate: wa(function (c) { return c.marketing.freeRate; }),
+      cac: Math.round(wa(function (c) { return c.marketing.cac; })),
+      period: [100, Math.round(wa(function (c) { return c.marketing.period[1]; })), Math.round(wa(function (c) { return c.marketing.period[2]; }))],
+      campaigns: campaigns
+    };
+
+    /* 费用结构：按各业态固定费用金额加权，最后一档由 op8Finance 吸收尾差 */
+    var fixedAmt = list.map(function (x) {
+      var gm = 0; x.cfg.cats.forEach(function (c) { gm += c.w / 100 * c.m; });
+      return x.cur * (gm - x.cfg.netMargin);
+    });
+    var fixedTotal = fixedAmt.reduce(function (s, v) { return s + v; }, 0) || 1, expMap = {};
+    list.forEach(function (x, i) {
+      var wt = fixedAmt[i] / fixedTotal;
+      x.cfg.expMix.forEach(function (e) { expMap[e[0]] = (expMap[e[0]] || 0) + wt * e[1]; });
+    });
+    cfg.expMix = ['人力', '房租场地', '能耗', '其他费用'].filter(function (k) { return expMap[k] != null; }).map(function (k) { return [k, expMap[k]]; });
+    Object.keys(expMap).forEach(function (k) { if (cfg.expMix.every(function (e) { return e[0] !== k; })) cfg.expMix.push([k, expMap[k]]); });
+
+    /* 人效：组别统计改为四个业态的人效汇总；名单保留四业态全部 34 人，组名前加业态便于区分 */
+    var roster = [], bizStats = [];
+    list.forEach(function (x) {
+      x.cfg.hr.list.forEach(function (s) {
+        var copy = {};
+        Object.keys(s).forEach(function (k) { copy[k] = s[k]; });
+        copy.group = x.cfg.label + ' / ' + s.group;
+        roster.push(copy);
+      });
+      var groups = x.cfg.hr.groups, cnt = groups.reduce(function (a, g) { return a + g.count; }, 0) || 1;
+      bizStats.push({
+        n: x.cfg.label, count: x.cfg.staff,
+        attend: Math.round(groups.reduce(function (a, g) { return a + g.count * g.attend; }, 0) / cnt),
+        perRev: Math.round(x.rev / x.cfg.staff),
+        commission: groups.reduce(function (a, g) { return a + g.commission; }, 0)
+      });
+    });
+    cfg.hr = { groups: bizStats, list: roster };
+    return cfg;
+  }
+
+  function op8GroupContext() {
+    var region = getBiz('集团') || { revenue: '0', brands: [], brandCount: 0, storeCount: 0 };
+    var range = RANGE.rank || '本月';
+    var pr = periodRange('rank', range);
+    var rf = range === '自定义' ? Math.max(0.05, pr.step / 30) : (OP8_RANGE_FACTORS[range] || 1);
+    var monthRev = 0, weightedPick = 0, picks = {};
+    OP8_GROUP_KEYS.forEach(function (k) {
+      var c = OP8[k], reg = getBiz(c.biz), rev = reg ? parseNum(reg.revenue) : 0;
+      var pk = op8PickFactor(c, pr);
+      picks[k] = pk;
+      monthRev += rev; weightedPick += rev * pk;
+    });
+    var cfg = op8BuildGroupCfg(picks);
+    var pick = monthRev > 0 ? weightedPick / monthRev : 1;
+    var totalRev = parseNum(DATA_REF.meta && DATA_REF.meta.totalRevenue ? DATA_REF.meta.totalRevenue : '0');
+    return {
+      key: 'rank', cfg: cfg, pd: { level: 'overview' }, region: region, baseRev: monthRev, share: 1, range: range, rf: rf, pr: pr,
+      monthRev: monthRev, rev: monthRev * rf * pick, scopeDesc: '四业态合计，' + region.brandCount + ' 品牌，' + region.storeCount + ' 家门店',
+      groupShare: totalRev > 0 ? monthRev / totalRev : 0, scopeStaff: Math.max(1, cfg.staff), scopeArea: Math.max(20, cfg.areaSqm)
+    };
+  }
+
+  function renderRank() { renderOp8('rank'); }
+
 
   /* ===== 集团 02 财务中心 ===== */
   var finTab = 'rev';
