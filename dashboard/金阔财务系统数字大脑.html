@@ -3442,6 +3442,41 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   var OP8_MODULES = ['营收总览', '商品营收', '时段营收', '区域台桌', '销售渠道分析', '会员储值', '营销费用', '利润分析', '人效'];
   var OP8_PALETTE = ['#00e5ff', '#2b8cff', '#7dffef', '#ffd88a', '#b9a8ff', '#ff9d8a', '#9aa8ff'];
   var OP8_TREND = [0.84, 0.865, 0.885, 0.90, 0.875, 0.915, 0.935, 0.905, 0.945, 0.96, 0.978, 1];
+  var OP8_WEEK_CURVE = [0.78, 0.82, 0.85, 0.90, 0.95, 1.28, 1.42]; /* 本周 7 日权重（和为 7，推演样值） */
+  var OP8_MONTH_LB = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
+  var OP8_WEEK_LB = ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8', 'W9', 'W10', 'W11', 'W12'];
+  function op8SlotHourWeights(slots) {
+    var w = [], i; for (i = 0; i < 24; i++) w[i] = 0;
+    slots.forEach(function (s) {
+      var parts = s.n.split('–'), a = parseInt(parts[0], 10), b = parts[1] === '00' ? 24 : parseInt(parts[1], 10);
+      for (var h = a; h < b; h++) w[h % 24] += s.w / (b - a);
+    });
+    var covered = 0; for (i = 0; i < 24; i++) covered += w[i];
+    var rest = Math.max(0, 1 - covered), open = w.filter(function (x) { return x === 0; }).length || 1;
+    for (i = 0; i < 24; i++) if (w[i] === 0) w[i] = rest / open;
+    return w;
+  }
+  /* 营收总览趋势图随顶部日期范围切粒度：今日→24 小时、本周→7 天、本月→按周、本年→12 月，其余保持近 12 周 */
+  function op8TrendPoints(c, rev, monthTarget, pr) {
+    var W = 10000;
+    if (c.range === '今日' || c.range === '昨日') {
+      var hw = op8SlotHourWeights(c.cfg.heat.slots);
+      return { labels: hw.map(function (_, i) { return i + '时'; }), vals: hw.map(function (w) { return rev * w / W; }), targetW: monthTarget / 30 / W, title: c.range + '营收趋势（按小时）', aria: c.cfg.label + c.range + '分时营收趋势，单位万元' };
+    }
+    if (c.range === '本周') {
+      return { labels: ['周一', '周二', '周三', '周四', '周五', '周六', '周日'], vals: OP8_WEEK_CURVE.map(function (w) { return rev * w / 7 / W; }), targetW: monthTarget * 7 / 30 / W, title: '本周营收趋势（按天）', aria: c.cfg.label + '本周逐日营收趋势，单位万元' };
+    }
+    if (c.range === '本月') {
+      var days = Math.round((pr.end - pr.start) / 86400000) + 1, nw = Math.ceil(days / 7), ws = [], labels = [], i;
+      for (i = 0; i < nw; i++) { ws.push(Math.min(7, days - i * 7)); labels.push('第' + (i + 1) + '周'); }
+      var sum = ws.reduce(function (a, b) { return a + b; }, 0);
+      return { labels: labels, vals: ws.map(function (wd) { return rev * wd / sum / W; }), targetW: monthTarget / W, title: '本月营收趋势（按周）', aria: c.cfg.label + '本月逐周营收趋势，单位万元' };
+    }
+    if (c.range === '本年') {
+      return { labels: OP8_MONTH_LB, vals: OP8_TREND.map(function (k) { return rev * k / W; }), targetW: monthTarget * 365 / 30 / W, title: '本年营收趋势（按月）', aria: c.cfg.label + '本年逐月营收趋势，单位万元' };
+    }
+    return { labels: OP8_WEEK_LB, vals: OP8_TREND.map(function (k) { return rev * k / W; }), targetW: monthTarget / W, title: '近 12 周营收趋势', aria: c.cfg.label + '近 12 周营收趋势，单位万元' };
+  }
 
   var OP8 = {
     bar: {
@@ -3852,8 +3887,9 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var prevRev = rev / (1 + cardRate('rev'));
     var target = c.monthRev / p.ach;
     var gap = target - rev;
-    var vals = OP8_TREND.map(function (k) { return rev * k / 10000; });
-    var targetW = target / 10000;
+    var trendPts = op8TrendPoints(c, rev, target, pr);
+    var vals = trendPts.vals;
+    var targetW = trendPts.targetW;
     var allT = vals.concat([targetW]);
     var mnT = Math.min.apply(null, allT), mxT = Math.max.apply(null, allT), spanT = Math.max(0.01, mxT - mnT);
     var roughT = spanT / 4, magT = Math.pow(10, Math.floor(Math.log(roughT) / Math.LN10)), normT = roughT / magT;
@@ -3863,9 +3899,9 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     for (var ti = minYT; ti <= maxYT + stepT * 1e-6; ti += stepT) ticksT.push(Math.round(ti * 100) / 100);
     var chart = finTrendChart([{ vals: vals, color: p.accent, width: 2.4, dotR: 2.5 }], {
       w: 760, h: 202, left: 54, right: 28, top: 20, bottom: 30, minY: minYT, maxY: maxYT, ticks: ticksT,
-      months: ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8', 'W9', 'W10', 'W11', 'W12'],
+      months: trendPts.labels,
       target: targetW, targetLabel: '目标 ' + nf(targetW, 0) + '万', fmtY: function (v) { return nf(v, 0); },
-      aria: p.label + '近 12 周营收趋势，单位万元'
+      aria: trendPts.aria
     });
     var periods = [
       ['当日', c.monthRev * OP8_RANGE_FACTORS['今日']], ['当周', c.monthRev * OP8_RANGE_FACTORS['本周']],
@@ -3888,6 +3924,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var cmpTicket = p.ticket / (1 + cardPrice('ticket')), cmpTable = p.tableTicket / (1 + cardPrice('table')), cmpVisitors = visitors / (1 + cardVol('visitors'));
     var contribVol = cardVol('vol'), contribVolLabel = cardLabel('vol');
     var contribPrice = cardPrice('price'), contribPriceLabel = cardLabel('price');
+    var contribVolAmt = rev - rev / (1 + contribVol), contribPriceAmt = rev - rev / (1 + contribPrice);
     var bd = op8Breakdown(c);
     var body = '<div class="op8-overview-grid">' +
       '<div class="op8-ov-main">' +
@@ -3898,14 +3935,14 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
           '<div class="op8-goal-card">' +
             '<span>日目标达成</span>' +
             '<button type="button" class="op8-decomp-btn op8-detail-ico op8-card-detail" data-open-drawer="day" aria-label="查看明细" title="查看明细">' + OP8_DETAIL_ICON + '</button>' +
-            '<b>' + opP(dayAch) + op8PctDelta(dayAch - dayCmpAch, 'pp', cardLabel('goalDay'), 'goalDay') + '</b>' +
+            '<b>' + opP(dayAch) + op8PctDelta(dayAch - dayCmpAch, '', cardLabel('goalDay'), 'goalDay') + '</b>' +
             '<div class="np-track"><i class="np-fill ' + (dayAch < 0.9 ? 'warn' : 'ok') + '" style="width:' + Math.min(100, dayAch * 100).toFixed(1) + '%"></i></div>' +
             '<small>日均目标 ' + opW(dayTarget, 1) + ' / 日均实际 ' + opW(dayActual, 1) + '</small>' +
           '</div>' +
           '<div class="op8-goal-card">' +
             '<span>月目标达标</span>' +
             '<button type="button" class="op8-decomp-btn op8-detail-ico op8-card-detail" data-open-drawer="month" aria-label="查看明细" title="查看明细">' + OP8_DETAIL_ICON + '</button>' +
-            '<b>' + opP(periodAch) + op8PctDelta(periodAch - periodCmpAch, 'pp', cardLabel('goalMonth'), 'goalMonth') + '</b>' +
+            '<b>' + opP(periodAch) + op8PctDelta(periodAch - periodCmpAch, '', cardLabel('goalMonth'), 'goalMonth') + '</b>' +
             '<div class="np-track"><i class="np-fill ' + goalFill + '" style="width:' + Math.min(100, periodAch * 100).toFixed(1) + '%"></i></div>' +
             '<small>折算目标 ' + opW(periodTarget, 1) + ' / 实际 ' + opW(rev, 1) + '</small>' +
           '</div>' +
@@ -3913,7 +3950,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         '<div class="op8-ov-periods">' + periodHTML + '</div>' +
       '</div>' +
       '<div class="op8-ov-chart">' +
-        '<div class="op8-chart-head"><b>近 12 周营收趋势（万元）</b><span class="op8-legend"><span><i style="background:' + p.accent + '"></i>营收</span><span><i style="background:#7dffef;opacity:.8"></i>目标线</span></span></div>' +
+        '<div class="op8-chart-head"><b>' + trendPts.title + '（万元）</b><span class="op8-legend"><span><i style="background:' + p.accent + '"></i>营收</span><span><i style="background:#7dffef;opacity:.8"></i>目标线</span></span></div>' +
         '<div class="op8-chart">' + chart + '</div>' +
       '</div>' +
       '<div class="op8-ov-side">' +
@@ -3926,8 +3963,8 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
           opFact('私域预约订台数', nf(acq.privateBook) + ' 次', '') +
         '</div>' +
         '<div class="op8-facts-2 op8-facts-decomp">' +
-          opFact('客流贡献', opSgn(baseVol, 1).replace('%', 'pp') + op8PctDelta(contribVol, 'pp', contribVolLabel, 'vol'), 'op8-fact-contrib') +
-          opFact('客单贡献', opSgn(basePrice, 1).replace('%', 'pp') + op8PctDelta(contribPrice, 'pp', contribPriceLabel, 'price'), 'op8-fact-contrib') +
+          opFact('客流贡献', opW(contribVolAmt, 1) + op8PctDelta(contribVol, '', contribVolLabel, 'vol'), 'op8-fact-contrib') +
+          opFact('客单贡献', opW(contribPriceAmt, 1) + op8PctDelta(contribPrice, '', contribPriceLabel, 'price'), 'op8-fact-contrib') +
           opFact('二销单量', nf(p.resell.units), '') +
           opFact('二销率', opP(p.resell.rate), 'good') +
           opFact('二销客单', opY(p.resell.ticket, 0), '') +
@@ -3945,8 +3982,8 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       : finTrendChart([{ vals: bd.trendItems.map(function (x) { return x.cur / 10000; }), color: p.accent, dotR: 2.2 }, { vals: bd.trendItems.map(function (x) { return x.prev / 10000; }), color: 'rgba(125,170,206,.55)', dotR: 1.8, dots: false }], { w: 560, h: 225, left: 44, right: 16, top: 22, bottom: 34, months: bd.trendItems.map(function (x) { return x.n; }), fmtY: function (v) { return nf(v, 0); }, aria: '分时段日期趋势图' });
     var attrStrip = '<div class="op8-attr-strip"><span class="op8-attr-lbl">关键归因</span>' +
       ['节假日错位与季节因素', '价格敏感', '收入预期偏弱', '非刚需消费收缩'].map(function (t) { return '<span class="op8-attr-tag"><i></i>' + t + '</span>'; }).join('') +
-      '<span class="op8-attr-tag">客流贡献 <b>' + contribVolLabel + opSgn(contribVol, 1).replace('%', 'pp') + '</b></span>' +
-      '<span class="op8-attr-tag">客单贡献 <b>' + contribPriceLabel + opSgn(contribPrice, 1).replace('%', 'pp') + '</b></span>' +
+      '<span class="op8-attr-tag">客流贡献 <b>' + contribVolLabel + opSgn(contribVol, 1) + '</b></span>' +
+      '<span class="op8-attr-tag">客单贡献 <b>' + contribPriceLabel + opSgn(contribPrice, 1) + '</b></span>' +
     '</div>';
     body += '<div class="op8-ov-extra">' +
       '<div class="op8-ov-extra-blk">' +
