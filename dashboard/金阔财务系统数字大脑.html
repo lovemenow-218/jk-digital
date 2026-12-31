@@ -1388,11 +1388,6 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .op8-ov-label .op8-tag { height:20px; color:#d9f3ff; border-color:rgba(var(--ac-rgb),.28); background:rgba(var(--ac-rgb),.08); }
 .op8-ov-big { color:var(--ac); font-size:clamp(23px,1.95vw,33px); line-height:1.14; font-weight:800; letter-spacing:.2px; white-space:nowrap; font-variant-numeric:tabular-nums; text-shadow:0 0 20px rgba(var(--ac-rgb),.16); display:flex; align-items:baseline; gap:8px; }
 .op8-ov-big .op8-delta { margin-left:auto; flex:none; }
-.op8-ov-badges { display:flex; flex-wrap:wrap; gap:6px; }
-.op8-ov-badge { display:inline-flex; align-items:center; min-height:20px; padding:0 7px; border-radius:4px; font-size:10px; white-space:nowrap; }
-.op8-ov-badge.up { color:#7dffef; border:1px solid rgba(125,255,239,.25); background:rgba(125,255,239,.07); }
-.op8-ov-badge.down { color:#ff9aa6; border:1px solid rgba(255,154,166,.25); background:rgba(255,154,166,.07); }
-.op8-ov-badge.neutral { color:#9fc6df; border:1px solid rgba(var(--ac-rgb),.2); background:rgba(var(--ac-rgb),.045); max-width:100%; overflow:hidden; text-overflow:ellipsis; }
 .op8-goal-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:auto 0; padding-top:2px; }
 .op8-goal-card { min-width:0; padding:8px 10px; border:1px solid rgba(var(--ac-rgb),.14); border-radius:6px; background:rgba(var(--ac-rgb),.05); }
 .op8-goal-card span { display:block; color:var(--op8-c-aux); font-size:var(--op8-f-aux); line-height:1.4; }
@@ -3935,7 +3930,6 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '<div class="op8-ov-main">' +
         '<div class="op8-ov-label"><span>营业收入</span><button type="button" class="op8-decomp-btn op8-detail-ico" data-open-drawer="rev" aria-label="查看明细" title="查看明细">' + OP8_DETAIL_ICON + '</button></div>' +
         '<div class="op8-ov-big">' + opY(rev, 2) + '<span class="op8-delta ' + (revRate >= 0 ? 'up' : 'down') + '" data-cmp-toggle data-cmp-local="rev" title="点击切换本卡环比与同比">' + esc(revLabel) + opSgn(revRate) + '</span></div>' +
-        '<div class="op8-ov-badges"><span class="op8-ov-badge neutral">' + c.scopeDesc + '</span></div>' +
         '<div class="op8-goal-cards">' +
           '<div class="op8-goal-card">' +
             '<span>日目标达成</span>' +
