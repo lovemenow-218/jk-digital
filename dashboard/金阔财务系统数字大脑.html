@@ -659,8 +659,7 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-fact { min-width:0; padding:7px 9px; border:1px solid rgba(var(--ac-rgb),.1); border-radius:6px; background:rgba(var(--ac-rgb),.045); }
 .np-fact .np-fx { display:inline-flex; align-items:center; justify-content:center; width:12px; height:12px; margin-left:5px; border:1px solid #3f6a94; border-radius:3px; color:#7ea7c5; font-size:9px; font-style:normal; line-height:1; cursor:help; position:relative; vertical-align:1px; }
 .np-fact .np-fx:hover { color:#dff4ff; border-color:#7ea7c5; }
-.np-fact .np-fx::after { content:attr(data-tip); position:absolute; left:50%; transform:translateX(-50%); bottom:20px; background:#08141f; border:1px solid #2a4a6e; color:#cfe6f7; padding:5px 9px; border-radius:4px; font-size:10.5px; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .12s; z-index:99; box-shadow:0 4px 14px rgba(0,0,0,.5); }
-.np-fact .np-fx:hover::after { opacity:1; }
+#finFxTip { position:fixed; z-index:9999; background:#08141f; border:1px solid #2a4a6e; color:#cfe6f7; padding:5px 9px; border-radius:4px; font-size:10.5px; white-space:nowrap; pointer-events:none; box-shadow:0 4px 14px rgba(0,0,0,.5); display:none; }
 .np-fact span { display:block; color:#7ea7c5; font-size:9.8px; line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .np-fact b { display:block; margin-top:3px; color:#e6f7ff; font-size:14px; line-height:1.35; font-weight:650; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .np-fact small { display:block; margin-top:1px; color:#6f99b7; font-size:9px; }
@@ -7293,6 +7292,38 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     tip.style.top = y + 'px';
     tip.classList.add('show');
   });
+})();
+</script>
+<script>
+(function () {
+  var tip = document.createElement('div');
+  tip.id = 'finFxTip';
+  document.body.appendChild(tip);
+  var cur = null;
+  function hide() { cur = null; tip.style.display = 'none'; }
+  document.addEventListener('mouseover', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('.np-fx') : null;
+    if (t === cur) return;
+    cur = t;
+    if (!t) { tip.style.display = 'none'; return; }
+    tip.textContent = t.getAttribute('data-tip') || '';
+    if (!tip.textContent) { tip.style.display = 'none'; return; }
+    tip.style.display = 'block';
+    tip.style.left = '-9999px'; tip.style.top = '0px';
+    var r = t.getBoundingClientRect();
+    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    var x = Math.min(Math.max(8, r.left + r.width / 2 - tw / 2), window.innerWidth - tw - 8);
+    var y = r.top - th - 6;
+    if (y < 8) y = r.bottom + 6;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  });
+  document.addEventListener('mouseout', function (e) {
+    if (cur && e.relatedTarget && cur.contains(e.relatedTarget)) return;
+    var t = e.target && e.target.closest ? e.target.closest('.np-fx') : null;
+    if (t || cur) hide();
+  });
+  window.addEventListener('scroll', hide, true);
+  window.addEventListener('resize', hide);
 })();
 </script>
 </body>
