@@ -929,9 +929,6 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .fin-budget-track .fill { display:block; height:100%; border-radius:5px; background:linear-gradient(90deg,#c38a39,#ffd88a); }
 .fin-budget-track em { position:absolute; left:90.9%; top:-3px; bottom:-3px; width:1px; background:#7dffef; box-shadow:0 0 6px rgba(125,255,239,.55); }
 .fin-budget-meter-scale { display:flex; justify-content:space-between; margin-top:4px; color:#6e98b5; font-size:9px; }
-.fin-product-scope { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 9px; margin:0 0 9px; padding:7px 10px; border:1px solid rgba(var(--ac-rgb),.15); border-radius:6px; background:rgba(var(--ac-rgb),.035); color:#8eb4ce; font-size:10.3px; line-height:1.55; }
-.fin-product-scope b { color:#e1f4ff; font-weight:600; }
-.fin-product-scope span { min-width:0; }
 .fin-product-tools { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:0 0 9px; }
 .fin-search-wrap, .fin-sort-wrap { position:relative; display:inline-flex; align-items:center; gap:5px; color:#7da6c3; font-size:10px; font-weight:600; white-space:nowrap; }
 .fin-product-search { width:188px; height:28px; padding:0 9px; border:1px solid rgba(var(--ac-rgb),.24); border-radius:5px; background:rgba(4,18,42,.75); color:#d7effc; font-family:inherit; font-size:10.5px; outline:none; }
@@ -5273,15 +5270,8 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var productMargin = productSales ? productProfit / productSales * 100 : 0;
     var productRowsHTML = productList.length ? productList.map(function (g, i) {
       var cls = g.margin < 25 ? 'bad' : (g.margin < 40 ? 'warn' : 'good');
-      return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(g.name) + '</b><small>' + esc(g.spec) + '</small></td><td>' + esc(g.biz) + '</td><td>' + esc(g.cat) + '</td><td class="n">' + esc(g.qty) + '</td><td class="n">¥' + nf(g.sales, 2) + '万</td><td class="n">¥' + nf(g.cost, 2) + '万</td><td class="n">¥' + nf(g.profit, 2) + '万</td><td class="n ' + cls + '">' + g.margin.toFixed(1) + '%</td></tr>';
-    }).join('') : '<tr><td colspan="9" style="text-align:center;color:#7ea7c5">' + (!baseProductList.length ? (productScopeStore ? '该门店暂无商品数据' : '该业务类型暂无商品数据') : '当前搜索或品类筛选无匹配商品') + '</td></tr>';
-    var productScopeParts = [finProductBiz === 'all' ? '全部业务' : finProductBiz, productScopeStore ? productScopeStore.name : '全部门店'];
-    if (finProductCat !== 'all') productScopeParts.push('品类：' + finProductCat);
-    if (finProductSearch.trim()) productScopeParts.push('搜索：' + finProductSearch.trim());
-    var productScopeLabel = productScopeParts.join(' / ');
-    var productSourceNote = productScopeStore
-      ? '<div class="fin-product-scope" role="status">当前范围：<b>' + esc(productScopeLabel) + '</b></div>'
-      : '<div class="fin-product-scope" role="status">当前范围：<b>' + esc(productScopeLabel) + '</b></div>';
+      return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(g.name) + '</b></td><td>' + esc(g.spec) + '</td><td>' + esc(g.biz) + '</td><td>' + esc(g.cat) + '</td><td class="n">' + esc(g.qty) + '</td><td class="n">¥' + nf(g.sales, 2) + '万</td><td class="n">¥' + nf(g.cost, 2) + '万</td><td class="n">¥' + nf(g.profit, 2) + '万</td><td class="n ' + cls + '">' + g.margin.toFixed(1) + '%</td></tr>';
+    }).join('') : '<tr><td colspan="10" style="text-align:center;color:#7ea7c5">' + (!baseProductList.length ? (productScopeStore ? '该门店暂无商品数据' : '该业务类型暂无商品数据') : '当前搜索或品类筛选无匹配商品') + '</td></tr>';
     var productCategoriesHTML = '<button type="button" class="fin-cat-btn' + (finProductCat === 'all' ? ' on' : '') + '" data-fin-prod-cat="all" aria-pressed="' + (finProductCat === 'all' ? 'true' : 'false') + '">全部品类</button>' + productCategories.map(function (cat) {
       var on = finProductCat === cat;
       return '<button type="button" class="fin-cat-btn' + (on ? ' on' : '') + '" data-fin-prod-cat="' + esc(cat) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(cat) + '</button>';
@@ -5737,7 +5727,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       card('s7', '成本异常预警', '', '', '<div class="np-table-scroll"><table><thead><tr><th>对象</th><th>异常项</th><th class="n">当前值</th><th class="n">基准 / 预算</th><th class="n">偏差</th><th>等级</th></tr></thead><tbody>' + anomalyHTML + '</tbody></table></div>') +
       card('s5', '降本机会清单', '', '', '<div class="fin-saving-list">' + savingsHTML + '</div><div class="fin-saving-total"><span>月度可挖潜合计</span><b>¥' + nf(savingsTotal, 2) + '万/月</b></div>') +
       '</div><div class="np-layout">' +
-      card('s12', '商品分析', '', productFiltersHTML, productSourceNote + productToolsHTML + '<div class="np-table-scroll np-product-scroll" tabindex="0" aria-label="商品成本与毛利明细"><table><thead><tr><th>排名</th><th>商品</th><th>业务</th><th>品类</th><th class="n">销量</th><th class="n">销售额</th><th class="n">成本</th><th class="n">毛利</th><th class="n">毛利率</th></tr></thead><tbody>' + productRowsHTML +
+      card('s12', '商品分析', '', productFiltersHTML, productToolsHTML + '<div class="np-table-scroll np-product-scroll" tabindex="0" aria-label="商品成本与毛利明细"><table><thead><tr><th>排名</th><th>商品</th><th>规格</th><th>业务</th><th>品类</th><th class="n">销量</th><th class="n">销售额</th><th class="n">成本</th><th class="n">毛利</th><th class="n">毛利率</th></tr></thead><tbody>' + productRowsHTML +
         '<tr class="np-total-row"><td colspan="4"><b>合计（' + productList.length + ' 个商品）</b></td><td class="n"><b>—</b></td><td class="n"><b>¥' + nf(productSales, 2) + '万</b></td><td class="n"><b>¥' + nf(productCost, 2) + '万</b></td><td class="n"><b>¥' + nf(productProfit, 2) + '万</b></td><td class="n"><b>' + productMargin.toFixed(1) + '%</b></td></tr>' +
         '</tbody></table></div>') +
       '</div></div>' +
