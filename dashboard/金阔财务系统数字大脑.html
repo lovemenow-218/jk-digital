@@ -3745,13 +3745,18 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
   function op8Kpis(ctx, fin) {
     var c = ctx, p = c.cfg, rev = c.rev;
 
-    var revSub = c.scopeDesc;
+    var revSub = '占集团 ' + opP(c.groupShare);
+    var storeVal, storeSub;
+    if (c.pd.level === 'store') { storeVal = '1 家门店'; storeSub = c.pd.brand.name + ' / ' + c.pd.store.name; }
+    else if (c.pd.level === 'brand') { storeVal = c.pd.brand.stores + ' 家门店'; storeSub = c.pd.brand.name; }
+    else { storeVal = c.region.storeCount + ' 家门店'; storeSub = c.region.brandCount + ' 个品牌'; }
     var arr = [
       ['期间营业额', opY(rev, 2), revSub, 'acc'],
       ['客均消费', opY(p.ticket, 0), p.tableLabel + ' ' + opY(p.tableTicket, 0), ''],
       ['经营利润', opY(rev * p.netMargin, 2), '净利率 ' + opP(p.netMargin), 'good'],
       ['会员复购', opP(p.member.repeat), '会员客单 ' + opY(p.member.memberTicket, 0) + ' / 非会员 ' + opY(p.member.nonTicket, 0), ''],
-      ['保本营收', opW(fin.breakeven, 1), '高出保本 ' + opW(rev - fin.breakeven, 1), '']
+      ['保本营收', opW(fin.breakeven, 1), '高出保本 ' + opW(rev - fin.breakeven, 1), ''],
+      ['门店规模', storeVal, storeSub, '']
     ];
     return '<div class="np-kpis">' + arr.map(function (k) {
       return '<div class="np-kpi"><span>' + k[0] + '</span><b class="' + (k[3] || '') + '">' + k[1] + '</b><small>' + k[2] + '</small></div>';
