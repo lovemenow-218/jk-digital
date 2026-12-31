@@ -657,6 +657,10 @@ header { flex:0 0 clamp(54px,6.8vh,72px); min-height:54px; }
 .np-facts.two { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .np-facts.four { grid-template-columns:repeat(4,minmax(0,1fr)); }
 .np-fact { min-width:0; padding:7px 9px; border:1px solid rgba(var(--ac-rgb),.1); border-radius:6px; background:rgba(var(--ac-rgb),.045); }
+.np-fact .np-fx { display:inline-flex; align-items:center; justify-content:center; width:12px; height:12px; margin-left:5px; border:1px solid #3f6a94; border-radius:3px; color:#7ea7c5; font-size:9px; font-style:normal; line-height:1; cursor:help; position:relative; vertical-align:1px; }
+.np-fact .np-fx:hover { color:#dff4ff; border-color:#7ea7c5; }
+.np-fact .np-fx::after { content:attr(data-tip); position:absolute; left:50%; transform:translateX(-50%); bottom:20px; background:#08141f; border:1px solid #2a4a6e; color:#cfe6f7; padding:5px 9px; border-radius:4px; font-size:10.5px; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .12s; z-index:99; box-shadow:0 4px 14px rgba(0,0,0,.5); }
+.np-fact .np-fx:hover::after { opacity:1; }
 .np-fact span { display:block; color:#7ea7c5; font-size:9.8px; line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .np-fact b { display:block; margin-top:3px; color:#e6f7ff; font-size:14px; line-height:1.35; font-weight:650; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .np-fact small { display:block; margin-top:1px; color:#6f99b7; font-size:9px; }
@@ -5272,12 +5276,6 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       var cls = g.margin < 25 ? 'bad' : (g.margin < 40 ? 'warn' : 'good');
       return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(g.name) + '</b><small>' + esc(g.spec) + '</small></td><td>' + esc(g.biz) + '</td><td>' + esc(g.cat) + '</td><td class="n">' + esc(g.qty) + '</td><td class="n">¥' + nf(g.sales, 2) + '万</td><td class="n">¥' + nf(g.cost, 2) + '万</td><td class="n">¥' + nf(g.profit, 2) + '万</td><td class="n ' + cls + '">' + g.margin.toFixed(1) + '%</td></tr>';
     }).join('') : '<tr><td colspan="9" style="text-align:center;color:#7ea7c5">' + (!baseProductList.length ? (productScopeStore ? '该门店暂无商品数据' : '该业务类型暂无商品数据') : '当前搜索或品类筛选无匹配商品') + '</td></tr>';
-    var lowMarginRows = productList.filter(function (g) { return g.margin < 40; }).sort(function (a, b) { return a.margin - b.margin; });
-    var productCallout = !productList.length
-      ? '<div class="np-callout">当前筛选条件无匹配商品，请调整搜索词或品类筛选。</div>'
-      : (lowMarginRows.length
-        ? '<div class="np-callout warn">当前筛选范围毛利率低于 40.0% 的商品共 ' + lowMarginRows.length + ' 个，最低为 ' + esc(lowMarginRows[0].name) + '（' + lowMarginRows[0].margin.toFixed(1) + '%）。</div>'
-        : '<div class="np-callout">当前筛选范围商品毛利率均不低于 40.0%。</div>');
     var productScopeParts = [finProductBiz === 'all' ? '全部业务' : finProductBiz, productScopeStore ? productScopeStore.name : '全部门店'];
     if (finProductCat !== 'all') productScopeParts.push('品类：' + finProductCat);
     if (finProductSearch.trim()) productScopeParts.push('搜索：' + finProductSearch.trim());
@@ -5331,10 +5329,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var profitMixParts = profitMix.map(function (m) { var share = finRevWan ? m.amt / finRevWan * 100 : 0; return { name: m.name, color: m.color, share: share }; });
     var profitMixBarHTML = '<div class="np-mix-bar" role="img" aria-label="每 100 元营业收入构成：' + profitMixParts.map(function (m) { return m.name + ' ¥' + m.share.toFixed(2); }).join('、') + '">' + profitMixParts.map(function (m) { return '<i style="width:' + Math.max(0, m.share).toFixed(2) + '%;background:' + m.color + '"></i>'; }).join('') + '</div>';
     var profitMixLegendHTML = profitMixParts.map(function (m) { return '<div class="np-mix-item"><i style="background:' + m.color + '"></i><span>' + m.name + '</span><b>¥' + m.share.toFixed(2) + '</b></div>'; }).join('');
-    var profitMixTop2Amt = finDirectCost + 569.30;
-    var profitMixTop2Share = finRevWan ? profitMixTop2Amt / finRevWan * 100 : 0;
-    var profitMixHTML = profitMixBarHTML + '<div class="np-mix-legend">' + profitMixLegendHTML + '</div>' +
-      '<div class="np-callout">每 100 元营业收入中，直接成本与人工费用合计 ¥' + profitMixTop2Share.toFixed(2) + '，占营业收入 ' + profitMixTop2Share.toFixed(1) + '%，是最大的两项扣减；扣除全部成本费用后，每 100 元营业收入留下经营利润 ¥' + (finRevWan ? finProfit / finRevWan * 100 : 0).toFixed(2) + '。</div>';
+    var profitMixHTML = profitMixBarHTML + '<div class="np-mix-legend">' + profitMixLegendHTML + '</div>'
     var profitGapSmall = finTargetGap > 0 ? (finGapRev > 0 ? '按边际贡献率需增营业收入 ¥' + nf(finGapRev, 2) + '万' : '') : '已完成月度利润目标';
     var profitGapLabel = finTargetGap > 0 ? '目标缺口' : '目标超额';
     var profitOverviewHTML = '<div class="np-facts">' +
@@ -5365,13 +5360,12 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       return '<div class="np-loss-row"><span>' + p.label + '</span><span class="np-track"><i class="np-fill ' + cls + '" style="width:' + w.toFixed(1) + '%"></i></span><b>¥' + nf(p.profit, 2) + '万 ' + (p.delta >= 0 ? '+' : '−') + Math.abs(p.pct).toFixed(1) + '%</b></div>';
     }).join('');
     var profitSensHTML = '<div class="np-facts two">' +
-      '<div class="np-fact"><span>保本营收</span><b>¥' + nf(finBreakeven, 2) + '万</b><small>经营费用 ÷ 边际贡献率</small></div>' +
-      '<div class="np-fact"><span>安全边际额</span><b>¥' + nf(finSafetyMargin, 2) + '万</b><small>营业收入 − 保本营收</small></div>' +
+      '<div class="np-fact"><span>保本营收<i class="np-fx" data-tip="经营费用 ÷ 边际贡献率">!</i></span><b>¥' + nf(finBreakeven, 2) + '万</b></div>' +
+      '<div class="np-fact"><span>安全边际额<i class="np-fx" data-tip="营业收入 − 保本营收">!</i></span><b>¥' + nf(finSafetyMargin, 2) + '万</b></div>' +
       '<div class="np-fact good"><span>安全边际率</span><b>' + finSafetyMarginRate.toFixed(1) + '%</b><small>营业收入最大可降幅</small></div>' +
-      '<div class="np-fact"><span>经营杠杆系数</span><b>' + finLeverage.toFixed(2) + ' 倍</b><small>边际贡献 ÷ 经营利润</small></div>' +
-      '</div><div class="np-kicker np-mt12">单因素情景（经营利润，万元）</div>' + profitScenarioHTML +
+      '<div class="np-fact"><span>经营杠杆系数<i class="np-fx" data-tip="边际贡献 ÷ 经营利润">!</i></span><b>' + finLeverage.toFixed(2) + ' 倍</b></div>' +
+      '</div>' + profitScenarioHTML +
       '';
-    var wfCallout = '经营利润率 ' + finProfitRate.toFixed(1) + '%。直接成本 ' + (finDirectCost / finRevWan * 100).toFixed(1) + '%、人工 ' + (569.30 / finRevWan * 100).toFixed(1) + '%、租金 ' + (281.40 / finRevWan * 100).toFixed(1) + '%、其他费用 ' + (393.90 / finRevWan * 100).toFixed(1) + '%，四项成本费用合计占收入 ' + finCostRate.toFixed(1) + '%。';
     var wfAria = '营业收入' + nf(finRevWan, 2) + '万元，扣减直接成本' + nf(finDirectCost, 2) + '万元、人工费用569.30万元、租金场地281.40万元、其他费用393.90万元后，经营利润' + nf(finProfit, 2) + '万元；除营业收入外均为管理口径测算';
     var profitChainHTML = '<div class="np-chain">' +
       '<div class="np-chain-item"><span>营业收入</span><b>¥' + nf(finRevWan, 2) + '万</b><small>100.0%</small></div><div class="np-chain-op">−</div>' +
@@ -5517,10 +5511,10 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '</div><div class="np-kicker np-mt12">其他费用拆分（合计 ¥' + nf(finOtherCost, 2) + '万）</div>' + finOtherSplitHTML +
       '';
     var expLaborHTML = '<div class="np-facts two">' +
-      '<div class="np-fact"><span>人工成本率</span><b>' + finLaborRate.toFixed(1) + '%</b><small>人工费用 ÷ 营业收入</small></div>' +
-      '<div class="np-fact ' + (finLaborProductivity >= 1 ? 'good' : 'bad') + '"><span>人工投产比</span><b>' + finLaborProductivity.toFixed(2) + '</b><small>经营利润 ÷ 人工费用</small></div>' +
+      '<div class="np-fact"><span>人工成本率<i class="np-fx" data-tip="人工费用 ÷ 营业收入">!</i></span><b>' + finLaborRate.toFixed(1) + '%</b></div>' +
+      '<div class="np-fact ' + (finLaborProductivity >= 1 ? 'good' : 'bad') + '"><span>人工投产比<i class="np-fx" data-tip="经营利润 ÷ 人工费用">!</i></span><b>' + finLaborProductivity.toFixed(2) + '</b></div>' +
       '<div class="np-fact warn"><span>凌晨时段人工占比</span><b>22.4%</b></div>' +
-      '<div class="np-fact"><span>租金占收入</span><b>' + finRentRate.toFixed(1) + '%</b><small>租金场地 ÷ 营业收入</small></div>' +
+      '<div class="np-fact"><span>租金占收入<i class="np-fx" data-tip="租金场地 ÷ 营业收入">!</i></span><b>' + finRentRate.toFixed(1) + '%</b></div>' +
       '</div>';
     var expBudgetHTML = '<div class="np-facts two">' +
       '<div class="np-fact"><span>月度预算</span><b>¥' + nf(FIN_OPEX_BUDGET.total, 2) + '万</b></div>' +
@@ -5607,7 +5601,6 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var finCashCoverage = FIN_SHORT_DEBT ? FIN_CASH / FIN_SHORT_DEBT : 0;
     var finCashMin = Math.min.apply(null, FIN_CASH_FORECAST);
     var finCashMinWeek = FIN_CASH_FORECAST.indexOf(finCashMin) + 1;
-    var finCashShortfall = round2(Math.max(0, FIN_MIN_CASH - finCashMin));
     var finCashChartHTML = finTrendChart([{ vals: FIN_CASH_FORECAST, color: '#ffd88a', width: 2.5, dots: true, dotR: 2.4 }], {
       h: 192, minY: 450, maxY: 900, ticks: [450, 550, 650, 750, 850], safe: FIN_MIN_CASH, safeLabel: '最低安全余额 ¥' + nf(FIN_MIN_CASH, 0) + '万',
       xLabels: [[0, '第1周'], [6, '第7周'], [12, '第13周', 'end']], minPoint: { idx: 12, text: '最低 ¥' + nf(finCashMin, 0) + '万，第' + finCashMinWeek + '周' },
@@ -5622,18 +5615,13 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
     var finCashQualityRatio = finProfit ? finOpCF / finProfit * 100 : 0;
     var finCashQualityGap = round2(finOpCF - finProfit);
     var finCapexRemain = FIN_OPENING_BUDGET - FIN_SPENT_BUDGET;
-    var finCashForecastBad = finCashMin < FIN_MIN_CASH;
-    var finCashWarnText = finCashForecastBad
-      ? '第 ' + finCashMinWeek + ' 周可用资金降至 ¥' + nf(finCashMin, 0) + '万，低于最低安全余额 ¥' + nf(FIN_MIN_CASH, 0) + '万，缺口 ¥' + nf(finCashShortfall, 0) + '万；需提前安排回款或使用可用授信 ¥620万。'
-      : '未来 13 周最低可用资金 ¥' + nf(finCashMin, 0) + '万，高于最低安全余额 ¥' + nf(FIN_MIN_CASH, 0) + '万。';
     var cashCard1HTML = '<div class="np-facts four">' +
       '<div class="np-fact acc"><span>可用资金</span><b>¥' + nf(FIN_CASH, 0) + '万</b><small>今日实际</small></div>' +
       '<div class="np-fact"><span>最低安全余额</span><b>¥' + nf(FIN_MIN_CASH, 0) + '万</b><small>警戒线</small></div>' +
-      '<div class="np-fact"><span>现金安全月数</span><b>3.6 个月</b><small>可用资金 ÷ 月均净流出 ¥' + nf(FIN_CASH_BURN, 0) + '万</small></div>' +
-      '<div class="np-fact bad"><span>现金短债覆盖</span><b>' + finCashCoverage.toFixed(2) + ' 倍</b><small>可用资金 ¥864万 ÷ 短期有息债务 ¥1,053万</small></div>' +
+      '<div class="np-fact"><span>现金安全月数<i class="np-fx" data-tip="可用资金 ÷ 月均净流出 ¥' + nf(FIN_CASH_BURN, 0) + '万">!</i></span><b>3.6 个月</b></div>' +
+      '<div class="np-fact bad"><span>现金短债覆盖<i class="np-fx" data-tip="可用资金 ¥864万 ÷ 短期有息债务 ¥1,053万">!</i></span><b>' + finCashCoverage.toFixed(2) + ' 倍</b></div>' +
       '</div><div class="np-trend-box np-mt10"><h4>滚动 13 周可用资金余额（万元）</h4>' + finCashChartHTML +
       '<div class="fin-sub-note"><span>起点 第1周 ¥' + nf(FIN_CASH_FORECAST[0], 0) + '万 → 第' + finCashMinWeek + '周最低 ¥' + nf(finCashMin, 0) + '万</span><b>最低安全余额线 ¥' + nf(FIN_MIN_CASH, 0) + '万</b></div></div>' +
-      '<div class="np-callout bad">' + finCashWarnText + '</div>' +
       '';
     var cashCard2HTML = '<div class="np-facts two">' +
       '<div class="np-fact"><span>应付账款</span><b>¥2,180万</b><small>账面余额</small></div>' +
@@ -5644,31 +5632,27 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '<div class="np-kicker np-mt12">未来 90 天到期金额 <small>合计 ¥' + nf(finMaturitySum, 0) + '万</small></div>' +
       '<div class="np-loss-row np-mt6"><span>7 天内</span><span class="np-track"><i class="np-fill bad" style="width:' + (FIN_MATURITY_WALL[0] / 762 * 100).toFixed(1) + '%"></i></span><b>¥' + FIN_MATURITY_WALL[0] + '万</b></div>' +
       '<div class="np-loss-row"><span>8-30 天</span><span class="np-track"><i class="np-fill warn" style="width:' + (FIN_MATURITY_WALL[1] / 762 * 100).toFixed(1) + '%"></i></span><b>¥' + FIN_MATURITY_WALL[1] + '万</b></div>' +
-      '<div class="np-loss-row"><span>31-90 天</span><span class="np-track"><i class="np-fill" style="width:100%"></i></span><b>¥' + FIN_MATURITY_WALL[2] + '万</b></div>' +
-      '<div class="np-callout bad">未来 90 天到期合计 ¥' + nf(finMaturitySum, 0) + '万 = 短期有息债务 ¥' + nf(FIN_SHORT_DEBT, 0) + '万 + 经营及其他到期 ¥' + nf(finMaturityOperating, 0) + '万。现金短债覆盖 = 可用资金 ¥' + nf(FIN_CASH, 0) + '万 ÷ 短期有息债务 ¥' + nf(FIN_SHORT_DEBT, 0) + '万 = ' + finCashCoverage.toFixed(2) + ' 倍，低于 1.00 倍安全线（仅覆盖短期有息债务，不等同于覆盖全部 90 天到期）。</div>';
+      '<div class="np-loss-row"><span>31-90 天</span><span class="np-track"><i class="np-fill" style="width:100%"></i></span><b>¥' + FIN_MATURITY_WALL[2] + '万</b></div>'
     var cashCard3HTML = '<div class="np-facts">' +
       '<div class="np-fact"><span>应收账款</span><b>¥1,264万</b><small>其中逾期（31天以上）¥' + nf(finAROverdue, 2) + '万，' + finAROverdueShare.toFixed(1) + '%</small></div>' +
       '<div class="np-fact warn"><span>平台票款未结</span><b>¥428.6万</b><small>其中 ¥18万已超约定账期 3 天</small></div>' +
       '<div class="np-fact"><span>存货余额</span><b>¥684万</b><small>账面余额</small></div>' +
-      '</div><div class="np-kicker np-mt12">应收账款账龄</div><div class="fin-aging-grid">' + finCashAgingHTML + '</div>' +
-      '<div class="np-callout">平台票款未结 ¥428.6万中 ¥18万已超约定账期 3 天，需跟进回款；应收账款逾期（31 天以上）¥' + nf(finAROverdue, 2) + '万，占 ' + finAROverdueShare.toFixed(1) + '%。</div>';
+      '</div><div class="np-kicker np-mt12">应收账款账龄</div><div class="fin-aging-grid">' + finCashAgingHTML + '</div>'
     var cashCard4HTML = '<div class="np-facts four">' +
       '<div class="np-fact"><span>经营利润</span><b>¥' + nf(finProfit, 2) + '万</b></div>' +
       '<div class="np-fact acc"><span>经营活动现金流净额</span><b>¥' + nf(finOpCF, 2) + '万</b></div>' +
-      '<div class="np-fact ' + (finCashQualityRatio >= 100 ? 'good' : 'warn') + '"><span>利润现金含量</span><b>' + finCashQualityRatio.toFixed(1) + '%</b><small>经营现金流净额 ÷ 经营利润</small></div>' +
-      '<div class="np-fact bad"><span>现金转换差</span><b>−¥' + nf(Math.abs(finCashQualityGap), 2) + '万</b><small>经营现金流净额 − 经营利润</small></div>' +
+      '<div class="np-fact ' + (finCashQualityRatio >= 100 ? 'good' : 'warn') + '"><span>利润现金含量<i class="np-fx" data-tip="经营现金流净额 ÷ 经营利润">!</i></span><b>' + finCashQualityRatio.toFixed(1) + '%</b></div>' +
+      '<div class="np-fact bad"><span>现金转换差<i class="np-fx" data-tip="经营现金流净额 − 经营利润">!</i></span><b>−¥' + nf(Math.abs(finCashQualityGap), 2) + '万</b></div>' +
       '</div><div class="fin-bridge np-mt8">' +
       '<div class="fin-bridge-row"><span>经营利润</span><b>¥' + nf(finProfit, 2) + '万</b></div>' +
       '<div class="fin-bridge-row"><span>减：应收及合同资产增加</span><b>−¥228.40万</b></div>' +
       '<div class="fin-bridge-row"><span>加：折旧摊销等非付现成本</span><b>+¥86.10万</b></div>' +
-      '<div class="fin-bridge-row total"><span>经营活动现金流净额</span><b>¥' + nf(finOpCF, 2) + '万</b></div></div>' +
-      '<div class="np-callout">利润不等于现金：当前经营利润 ¥' + nf(finProfit, 2) + '万，但应收及合同资产占用增加¥228.40万，扣除折旧摊销等非付现成本¥86.10万后，经营活动现金流净额约 ¥' + nf(finOpCF, 2) + '万，利润现金含量 ' + finCashQualityRatio.toFixed(1) + '%。</div>';
+      '<div class="fin-bridge-row total"><span>经营活动现金流净额</span><b>¥' + nf(finOpCF, 2) + '万</b></div></div>'
     var cashCard5HTML = '<div class="np-facts four">' +
       '<div class="np-fact"><span>未来 30 天预计回款</span><b>¥420万</b></div>' +
       '<div class="np-fact warn"><span>应收账款逾期</span><b>¥' + nf(finAROverdue, 2) + '万</b><small>31 天以上，占应收账款 ' + finAROverdueShare.toFixed(1) + '%</small></div>' +
       '<div class="np-fact"><span>筹建预算剩余</span><b>¥' + nf(finCapexRemain, 0) + '万</b><small>预算 ¥2,800万 − 已用 ¥1,926万，含不可预见费 ¥168万</small></div>' +
-      '<div class="np-fact"><span>未来 90 天到期合计</span><b>¥' + nf(finMaturitySum, 0) + '万</b><small>其中 7 天内 ¥186万，需优先安排</small></div>' +
-      '</div><div class="np-callout warn">未来 90 天到期 ¥' + nf(finMaturitySum, 0) + '万中，7 天内 ¥186万、8-30 天 ¥524万需优先安排；筹建预算剩余 ¥' + nf(finCapexRemain, 0) + '万（含不可预见费 ¥168万）后续按项目排期支付。可动用流动性缓冲为可用授信 ¥620万（未使用额度）。</div>';
+      '<div class="np-fact"><span>未来 90 天到期合计</span><b>¥' + nf(finMaturitySum, 0) + '万</b><small>其中 7 天内 ¥186万，需优先安排</small></div>'
 
     var body = hero('集团入口 02 / 财务分析与管理驾驶舱', '财务中心', '营业收入、成本费用、经营费用、经营利润、现金流与经营目标分模块查看。') +
       tabsHTML +
@@ -5681,13 +5665,13 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         '<div class="np-fact"><span>日均营业收入</span><b>¥' + nf(finDailyAvg, 1) + '万</b><small>本月累计 ÷ 已过 ' + finElapsedDays.toFixed(1) + ' 天</small></div>' +
         '<div class="np-fact ' + goalForecastCls + '"><span>月末预测营收</span><b>¥' + nf(finMonthForecast, 0) + '万</b><small>预测达成 ' + finForecastAch.toFixed(1) + '%</small></div>' +
         '<div class="np-fact"><span>单店 / 品牌均值</span><b>¥' + nf(avgStoreRev / 10000, 1) + '万 / ¥' + nf(avgBrandRev / 10000, 1) + '万</b><small>' + allStores.length + ' 家门店，' + allBrands.length + ' 个品牌</small></div>' +
-        '</div><div class="np-kicker np-mt12">业务收入构成</div><div class="np-progress-list np-mt6">' + bizRevHTML + '</div>') +
-      card('s5', '收入集中度', '', '', '<div class="np-kicker">门店收入集中度</div><div class="np-facts two np-mt6">' +
+        '</div><div class="np-progress-list np-mt6">' + bizRevHTML + '</div>') +
+      card('s5', '收入集中度', '', '', '<div class="np-facts two np-mt6">' +
         '<div class="np-fact"><span>TOP5 门店收入占比</span><b>' + revPct(top5Rev) + '</b></div>' +
         '<div class="np-fact"><span>TOP10 门店收入占比</span><b>' + revPct(top10Rev) + '</b></div>' +
         '<div class="np-fact"><span>收入最高门店</span><b>' + esc(topStore.name) + '</b><small>¥' + nf(topStore.rev / 10000, 2) + '万，' + revPct(topStore.rev) + '</small></div>' +
         '<div class="np-fact"><span>收入最低门店</span><b>' + esc(bottomStore.name) + '</b><small>¥' + nf(bottomStore.rev / 10000, 2) + '万，' + revPct(bottomStore.rev) + '</small></div>' +
-        '</div><div class="np-kicker np-mt12">品牌收入集中度</div><div class="np-facts two np-mt6">' +
+        '</div><div class="np-facts two np-mt6">' +
         '<div class="np-fact"><span>TOP5 品牌收入占比</span><b>' + revPct(top5BrandRev) + '</b></div>' +
         '<div class="np-fact"><span>TOP10 品牌收入占比</span><b>' + revPct(top10BrandRev) + '</b></div>' +
         '<div class="np-fact"><span>收入最高品牌</span><b>' + esc(topBrand.name) + '</b><small>¥' + nf(topBrand.rev / 10000, 2) + '万，' + revPct(topBrand.rev) + '</small></div>' +
@@ -5733,7 +5717,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
         '') +
       card('s5', '固定成本与变动成本', '', '', '<div class="np-facts two"><div class="np-fact"><span>变动成本</span><b>¥' + nf(variableCost, 2) + '万</b><small>占成本费用 ' + variableShare.toFixed(1) + '%，直接成本，随收入同比例变动</small></div><div class="np-fact"><span>固定成本</span><b>¥' + nf(fixedCost, 2) + '万</b><small>占成本费用 ' + fixedShare.toFixed(1) + '%，经营费用，按当前模型保持不变</small></div></div>' +
         '<div class="fin-split-bar" role="img" aria-label="变动成本占' + variableShare.toFixed(1) + '%，固定成本占' + fixedShare.toFixed(1) + '%"><i class="variable" style="width:' + variableShare.toFixed(1) + '%"></i><i class="fixed" style="width:' + fixedShare.toFixed(1) + '%"></i></div>' +
-        '<div class="np-facts four"><div class="np-fact"><span>经营杠杆系数</span><b>' + finDOL.toFixed(2) + '×</b><small>边际贡献 ÷ 经营利润</small></div><div class="np-fact good"><span>安全边际率</span><b>' + finSafety.toFixed(1) + '%</b><small>（营业收入 − 保本营收）÷ 营业收入</small></div><div class="np-fact"><span>变动成本率</span><b>' + variableRate.toFixed(1) + '%</b><small>变动成本 ÷ 营业收入</small></div><div class="np-fact"><span>固定成本率</span><b>' + fixedRate.toFixed(1) + '%</b><small>固定成本 ÷ 营业收入</small></div></div>') +
+        '<div class="np-facts four"><div class="np-fact"><span>经营杠杆系数<i class="np-fx" data-tip="边际贡献 ÷ 经营利润">!</i></span><b>' + finDOL.toFixed(2) + '×</b></div><div class="np-fact good"><span>安全边际率<i class="np-fx" data-tip="（营业收入 − 保本营收）÷ 营业收入">!</i></span><b>' + finSafety.toFixed(1) + '%</b></div><div class="np-fact"><span>变动成本率<i class="np-fx" data-tip="变动成本 ÷ 营业收入">!</i></span><b>' + variableRate.toFixed(1) + '%</b></div><div class="np-fact"><span>固定成本率<i class="np-fx" data-tip="固定成本 ÷ 营业收入">!</i></span><b>' + fixedRate.toFixed(1) + '%</b></div></div>') +
       '</div><div class="np-layout">' +
       card('s7', '月度成本费用与预算', '', '', '<div class="fin-line-legend"><span><i class="actual"></i>实际成本费用</span><span><i class="budget"></i>月度预算</span><small>单位：万元</small></div>' + finBudgetChartHTML) +
       card('s5', '预算执行与同比环比', '', '', '<div class="np-facts">' +
@@ -5757,12 +5741,12 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       '</div><div class="np-layout">' +
       card('s12', '商品分析', '', productFiltersHTML, productSourceNote + productToolsHTML + '<div class="np-table-scroll np-product-scroll" tabindex="0" aria-label="商品成本与毛利明细"><table><thead><tr><th>排名</th><th>商品</th><th>业务</th><th>品类</th><th class="n">销量</th><th class="n">销售额</th><th class="n">成本</th><th class="n">毛利</th><th class="n">毛利率</th></tr></thead><tbody>' + productRowsHTML +
         '<tr class="np-total-row"><td colspan="4"><b>合计（' + productList.length + ' 个商品）</b></td><td class="n"><b>—</b></td><td class="n"><b>¥' + nf(productSales, 2) + '万</b></td><td class="n"><b>¥' + nf(productCost, 2) + '万</b></td><td class="n"><b>¥' + nf(productProfit, 2) + '万</b></td><td class="n"><b>' + productMargin.toFixed(1) + '%</b></td></tr>' +
-        '</tbody></table></div>' + productCallout) +
+        '</tbody></table></div>') +
       '</div></div>' +
       '<div class="np-fin-sec" data-finsec="exp">' +
       '<div class="np-layout">' +
-      card('s7', '经营费用构成', '', '金额单位：万元', expCompositionHTML) +
-      card('s5', '人工费用监控', '', '按月 ' + pill('凌晨时段', 'warn'), expLaborHTML) +
+      card('s7', '经营费用构成', '', '单位：万元', expCompositionHTML) +
+      card('s5', '人工费用监控', '', '按月', expLaborHTML) +
       '</div>' +
       '<div class="np-layout">' +
       card('s5', '费用预算执行', '', '', expBudgetHTML) +
@@ -5781,10 +5765,10 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
             '<div class="np-fin-sec" data-finsec="profit">' +
       '<div class="np-layout">' +
       card('s7', '经营利润总览', '', '', profitOverviewHTML) +
-      card('s5', '每 100 元营业收入去哪了', '', '单位：元 ' + pill('实时重算', 'ok'), profitMixHTML) +
+      card('s5', '每 100 元营业收入去哪了', '', '单位：元', profitMixHTML) +
       '</div>' +
       '<div class="np-layout">' +
-      card('s7', '从收入到利润', '', '金额单位：万元', '<div class="np-waterfall" role="img" aria-label="' + wfAria + '">' + wfHTML + '</div>' + profitChainHTML + '<div class="np-callout">' + wfCallout + '</div>') +
+      card('s7', '从收入到利润', '', '单位：万元', '<div class="np-waterfall" role="img" aria-label="' + wfAria + '">' + wfHTML + '</div>' + profitChainHTML) +
       card('s5', '保本与利润敏感性', '', '', profitSensHTML) +
       '</div>' +
       '<div class="np-layout">' +
@@ -6372,8 +6356,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       detail.innerHTML = '<div class="np-alert-detail-top"><div class="np-tags"><span class="np-lvl ' + a.level + '">' + names[a.level] + '预警</span></div></div><h3 class="np-alert-title">' + esc(a.title) + '</h3><div class="np-alert-sub">' + esc(a.entity) + ' / ' + esc(a.biz) + ' / ' + esc(a.time) + '</div>' +
         '<div class="np-evidence"><div><span>当前值</span><b>' + esc(a.value) + '</b></div><div><span>预设阈值</span><b>' + esc(a.threshold) + '</b></div><div><span>偏差</span><b>' + esc(a.dev) + '</b></div></div>' +
         '<div class="np-trend-box"><h4>近 6 期趋势</h4>' + spark(a.trend, color, { h: 64, label: a.title + '近6期趋势' }) + '</div>' +
-        '<div class="np-detail-fields"><div class="np-df"><span>触发时间</span><b>' + esc(a.time) + '</b></div><div class="np-df"><span>业务 / 对象</span><b>' + esc(a.biz) + ' / ' + esc(a.entity) + '</b></div><div class="np-df"><span>数据快照</span><b>推演口径</b></div></div>' +
-        '<div class="np-callout">规则：' + esc(a.rule) + '。证据：' + esc(a.evidence) + '</div>';
+        '<div class="np-detail-fields"><div class="np-df"><span>触发时间</span><b>' + esc(a.time) + '</b></div><div class="np-df"><span>业务 / 对象</span><b>' + esc(a.biz) + ' / ' + esc(a.entity) + '</b></div><div class="np-df"><span>数据快照</span><b>推演口径</b></div></div>'
     }
     root.querySelectorAll('.lvl-filter').forEach(function (b) { b.addEventListener('click', function () { state.level = b.getAttribute('data-level'); root.querySelectorAll('.lvl-filter').forEach(function (x) { x.classList.toggle('active', x === b); }); drawList(); }); });
     var search = root.querySelector('#alertSearch');
@@ -6673,7 +6656,7 @@ var CHINA_MAP = {"provinces":[{"name":"北京市","short":"北京","polys":[[[11
       secHTML('本期与对比期', secSum) +
       secHTML('差额桥', secBridge) +
       secHTML('差异定位' + tabs, secLocate) +
-      (secDetail ? secHTML('底层明细', secDetail) : '');
+      (secDetail ? secHTML('明细', secDetail) : '');
   }
   function openPage(key, keepScroll) {
     if (!renderers[key]) return;
