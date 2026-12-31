@@ -246,20 +246,27 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     .ai-prov-name { white-space:normal; }
     .ai-model-edit-row { grid-template-columns:1fr; }
   }
+  .table-wrap { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .wrapcell { white-space:normal !important; min-width:220px; max-width:480px; line-height:1.7; }
+  .btn[disabled], .btn.ghost[disabled] { opacity:.55; cursor:not-allowed; background:#f7f8fa; color:#8f959e; border-color:#d0d3d9; }
+  .btn[disabled]:hover, .btn.ghost[disabled]:hover { background:#f7f8fa; color:#8f959e; border-color:#d0d3d9; }
+  .topbar { flex-wrap:wrap; row-gap:6px; }
+  .grid2 > * { min-width:0; }
 </style>
 </head>
 <body>
 <aside>
   <div class="logo"><b>金阔数字大屏</b></div>
   <nav id="navTree"></nav>
-  <div class="side-foot"><div class="sf-row"><span>下发版本</span><b id="pubVer">v1.5</b></div><div class="sf-row"><span>最近下发</span><b id="pubTime">2026-12-24 15:40</b></div></div>
+  <div class="side-foot"><div class="sf-row"><span>数据下发版本</span><b id="pubVer">v1.5</b></div><div class="sf-row"><span>最近数据下发</span><b id="pubTime">2026-12-24 15:40</b></div><div class="sf-row"><span>原型演示</span><span>刷新后重置</span></div></div>
 </aside>
 <main>
   <div class="topbar">
-    <span class="crumb" id="pgCrumb">工作台 / 工作台总览</span><h1 id="pgTitle">金阔数字大屏管理后台</h1>
+    <span class="crumb" id="pgCrumb">工作台 / 工作台总览</span><h1 id="pgTitle">工作台总览</h1>
     <span class="sep"></span>
     <span class="mini" id="tbUpd">数据更新 12-24 09:00</span>
-    <select class="tb-select" id="tbScope"><option>集团</option><option>品牌：群众青年</option><option>门店：群众青年（泉州店）</option></select>
+    <span class="mini" id="tbUser">当前账号：集团管理员</span>
+    <select class="tb-select" id="tbScope" disabled title="原型演示：组织范围过滤未接入"><option>集团（演示）</option></select>
     <button class="tb-btn" id="tbNotice">通知<b class="tb-badge" id="tbBadge">3</b></button>
     <button class="tb-btn" id="tbHelp">帮助</button>
     <a class="tb-btn" href="金阔财务系统数字大脑.html">打开大屏</a>
@@ -326,7 +333,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     <div class="panel"><h3>角色版式模板配置<span class="act"><span class="pill draft-badge" id="tplDraft">草稿未发布</span><select id="tplTarget" style="border:1px solid #d0d3d9;border-radius:6px;color:#1f2329;background:#fff;padding:4px 8px;font-size:11.5px"><option>老板（默认模板）</option></select><button class="btn ghost" id="tplReset" style="padding:4px 12px;font-size:11px">恢复默认</button><button class="btn" id="tplSave" style="padding:4px 12px;font-size:11px">保存草稿</button><button class="btn" id="tplPublish" style="padding:4px 12px;font-size:11px">发布</button></span></h3>
       <div class="tpl-wrap">
         <div class="tpl-tree" id="tplTree"></div>
-        <div class="tpl-preview"><div class="pv-head"><b id="pvTitle">老板（默认模板）预览</b><span class="mini">卡片为固定规格档位，显隐变化不改变卡片尺寸</span></div><div class="pv-grid" id="pvGrid"></div></div>
+        <div class="tpl-preview"><div class="pv-head"><b id="pvTitle">老板（默认模板）预览</b><span class="mini">卡片为固定规格档位，显隐变化不改变卡片尺寸</span><span class="mini" id="tplVerInfo"></span></div><div class="pv-grid" id="pvGrid"></div></div>
       </div>
     </div>
   </section>
@@ -340,7 +347,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
       <div class="kpi-c"><span>橙色触发</span><b id="rlOrange" class="o"></b></div>
       <div class="kpi-c"><span>黄色触发</span><b id="rlYellow" class="y"></b></div>
     </div>
-    <div class="panel"><h3>规则库<span class="act"><span class="mini">当前下发 <b id="rlPub" style="color:#3370ff"></b> / 保存后自动重新下发</span></span></h3>
+    <div class="panel"><h3>规则库</h3>
       <table><thead><tr><th>编号</th><th>规则名称</th><th>监测对象</th><th>比较方式</th><th>时间窗口</th><th class="n">阈值（黄 / 橙 / 红）</th><th class="n">当前值</th><th>级别</th><th>绑定</th><th>责任岗</th><th>响应时限</th><th>版本</th><th class="n">近30天触发</th><th>状态</th><th>操作</th></tr></thead><tbody id="rlBody"></tbody></table></div>
     <div class="panel"><h3>大屏展示粒度控制<span class="act"><span class="mini">按页面控制页面徽标、卡片徽标与字段高亮</span></span></h3>
       <table><thead><tr><th>页面</th><th>页面徽标</th><th>卡片徽标</th><th>字段高亮</th></tr></thead><tbody id="granBody"></tbody></table></div>
@@ -547,7 +554,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     { name: '超市库存周转天数', page: '超市', val: '64 天', raw: '61 天', src: '本地校正', st: 'sync', period: '2026-12-20 起', derived: false },
     { name: '餐酒损耗率', page: '餐酒', val: '3.6%', raw: '3.1%', src: '本地校正', st: 'sync', period: '2026-12-18 起', derived: false },
     { name: '财务预算落后点数', page: '财务中心', val: '6.3 点', raw: '6.3 点', src: '原表口径', st: 'sync', period: '2026-12 月', derived: false },
-    { name: '品牌平均营业额（元）', page: '首页', val: '603,545.00', raw: '—', src: '派生指标', st: 'sync', period: '随基础数据重算', derived: true },
+    { name: '品牌平均营业额（元）', page: '首页', val: '598,285.96', raw: '—', src: '派生指标', st: 'sync', period: '随基础数据重算', derived: true },
     { name: '营业额环比', page: '首页', val: '+2.4%', raw: '—', src: '派生指标', st: 'sync', period: '随基础数据重算', derived: true },
     { name: '经营利润率', page: '财务中心', val: '19.0%', raw: '—', src: '派生指标', st: 'sync', period: '随基础数据重算', derived: true }
   ];
@@ -574,7 +581,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     { name: '店长（邻里优选泉州鲤城店）', role: '门店', scope: '本门店 + 公用数据' }
   ];
   var GRANTS = [
-    { acct: '店长（群众青年泉州店）', item: '本品牌其他门店营业额（只读）', until: '2026-12-31', by: '集团管理员' }
+    { acct: '店长（群众青年泉州店）', item: '本品牌其他门店营业额（只读）', until: '2026-12-31', by: CURRENT_USER }
   ];
   var GRAN = PAGES.map(function (p) { return { page: p, pageBadge: true, cardBadge: true, fieldHi: true }; });
   var DUTY = [
@@ -596,19 +603,19 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     { t: '12-22 14:05', acct: '财务分析', obj: 'R01 酒吧毛利率', act: '阈值修订', detail: '黄 55 / 橙 52 / 红 50，版本 v1.4' }
   ];
   var AI_SC = [
-    { id: 'S001', emp: 'A00', label: '生成经营日报', at: '报告', prompt: '生成昨日经营日报：营业额、客流、客单价与同比环比。', sort: 1, on: true, ver: 'v1.0', by: '集团管理员', t: '12-28 10:00' },
-    { id: 'S002', emp: 'A00', label: '生成财务月报', at: '报告', prompt: '生成当月财务月报：收入、成本、费用与利润完成情况。', sort: 2, on: true, ver: 'v1.0', by: '集团管理员', t: '12-28 10:00' },
-    { id: 'S003', emp: 'A00', label: '核对门店流水', at: '核对', prompt: '核对各门店流水与实收金额的差异，列出异常明细。', sort: 3, on: true, ver: 'v1.0', by: '集团管理员', t: '12-28 10:00' },
-    { id: 'S004', emp: 'A01', label: '核对门店流水', at: '核对', prompt: '核对各门店流水与实收金额的差异，列出异常明细。', sort: 1, on: true, ver: 'v1.0', by: '集团管理员', t: '12-28 10:00' },
-    { id: 'S005', emp: 'A01', label: '生成财务月报', at: '报告', prompt: '生成当月财务月报：收入、成本、费用与利润完成情况。', sort: 2, on: true, ver: 'v1.0', by: '集团管理员', t: '12-28 10:00' },
-    { id: 'S006', emp: 'A01', label: '检查收入与退款差异', at: '核对', prompt: '核对收入与退款记录的差异，列出待处理单据。', sort: 3, on: true, ver: 'v1.0', by: '集团管理员', t: '12-28 10:00' },
-    { id: 'S007', emp: 'A02', label: '核对门店流水', at: '核对', prompt: '核对各门店流水与实收金额的差异，列出异常明细。', sort: 1, on: true, ver: 'v1.0', by: '集团管理员', t: '12-28 10:00' },
-    { id: 'S008', emp: 'A02', label: '核对银行流水', at: '核对', prompt: '核对银行流水与资金日记账的差异，标记未达账项。', sort: 2, on: true, ver: 'v1.0', by: '集团管理员', t: '12-28 10:00' },
-    { id: 'S009', emp: 'A02', label: '汇总资金日报', at: '报告', prompt: '汇总昨日资金收支与账户余额，生成资金日报。', sort: 3, on: true, ver: 'v1.0', by: '集团管理员', t: '12-28 10:00' }
+    { id: 'S001', emp: 'A00', label: '生成经营日报', at: '报告', prompt: '生成昨日经营日报：营业额、客流、客单价与同比环比。', sort: 1, on: true, ver: 'v1.0', by: CURRENT_USER, t: '12-28 10:00' },
+    { id: 'S002', emp: 'A00', label: '生成财务月报', at: '报告', prompt: '生成当月财务月报：收入、成本、费用与利润完成情况。', sort: 2, on: true, ver: 'v1.0', by: CURRENT_USER, t: '12-28 10:00' },
+    { id: 'S003', emp: 'A00', label: '核对门店流水', at: '核对', prompt: '核对各门店流水与实收金额的差异，列出异常明细。', sort: 3, on: true, ver: 'v1.0', by: CURRENT_USER, t: '12-28 10:00' },
+    { id: 'S004', emp: 'A01', label: '核对门店流水', at: '核对', prompt: '核对各门店流水与实收金额的差异，列出异常明细。', sort: 1, on: true, ver: 'v1.0', by: CURRENT_USER, t: '12-28 10:00' },
+    { id: 'S005', emp: 'A01', label: '生成财务月报', at: '报告', prompt: '生成当月财务月报：收入、成本、费用与利润完成情况。', sort: 2, on: true, ver: 'v1.0', by: CURRENT_USER, t: '12-28 10:00' },
+    { id: 'S006', emp: 'A01', label: '检查收入与退款差异', at: '核对', prompt: '核对收入与退款记录的差异，列出待处理单据。', sort: 3, on: true, ver: 'v1.0', by: CURRENT_USER, t: '12-28 10:00' },
+    { id: 'S007', emp: 'A02', label: '核对门店流水', at: '核对', prompt: '核对各门店流水与实收金额的差异，列出异常明细。', sort: 1, on: true, ver: 'v1.0', by: CURRENT_USER, t: '12-28 10:00' },
+    { id: 'S008', emp: 'A02', label: '核对银行流水', at: '核对', prompt: '核对银行流水与资金日记账的差异，标记未达账项。', sort: 2, on: true, ver: 'v1.0', by: CURRENT_USER, t: '12-28 10:00' },
+    { id: 'S009', emp: 'A02', label: '汇总资金日报', at: '报告', prompt: '汇总昨日资金收支与账户余额，生成资金日报。', sort: 3, on: true, ver: 'v1.0', by: CURRENT_USER, t: '12-28 10:00' }
   ];
   function scFor(emp) { return AI_SC.filter(function (s) { return s.emp === emp; }).sort(function (a, b) { return a.sort - b.sort; }); }
   function scBump(ver) { var m = /v(\d+)\.(\d+)/.exec(ver || 'v1.0'); return m ? 'v' + m[1] + '.' + (+m[2] + 1) : 'v1.1'; }
-  function scAudit(empName, act, detail) { AUDIT.unshift({ t: nowT(), acct: '集团管理员', obj: '金阔助手 / ' + empName + ' 快捷指令', act: act, detail: detail }); }
+  function scAudit(empName, act, detail) { AUDIT.unshift({ t: nowT(), acct: CURRENT_USER, obj: '金阔助手 / ' + empName + ' 快捷指令', act: act, detail: detail }); }
   function scPanelHtml(emp) {
     var list = scFor(emp);
     var h = '<div class="gd-sec">快捷指令配置</div><div class="mini" style="margin:0 0 8px;">本页维护员工级快捷指令（名称、提示词、动作类型、排序与启停），下发后大屏金阔助手按岗位展示。</div>';
@@ -684,7 +691,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
             toast('指令 ' + lb + ' 已保存，版本 ' + nv);
           } else {
             var nmax = AI_SC.reduce(function (m, x) { return Math.max(m, +('' + x.id).replace('S', '') || 0); }, 0);
-            AI_SC.push({ id: 'S' + (nmax + 1 < 10 ? '0' + (nmax + 1) : nmax + 1), emp: emp2, label: lb, at: at, prompt: pm, sort: so, on: on, ver: 'v1.0', by: '集团管理员', t: nowT() });
+            AI_SC.push({ id: 'S' + (nmax + 1 < 10 ? '0' + (nmax + 1) : nmax + 1), emp: emp2, label: lb, at: at, prompt: pm, sort: so, on: on, ver: 'v1.0', by: CURRENT_USER, t: nowT() });
             scAudit(empName2, '新增', lb + '（' + at + '），版本 v1.0');
             toast('指令 ' + lb + ' 已新增，版本 v1.0');
           }
@@ -711,8 +718,8 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
           body.innerHTML = body._scBase + scPanelHtml(emp2);
         } else if (act === 'pub') {
           var n = AI_SC.filter(function (x) { return x.on && x.emp === emp2; }).length;
-          scAudit(empName2, '下发', '岗位快捷指令 ' + n + ' 条下发，大屏金阔助手按岗位展示');
-          toast('已下发，' + empName2 + ' 启用指令 ' + n + ' 条，大屏金阔助手生效');
+          scAudit(empName2, '下发', '岗位快捷指令 ' + n + ' 条已记录下发（演示·本次会话）');
+          toast('已记录下发（演示·本次会话），' + empName2 + ' 启用指令 ' + n + ' 条；大屏读取未接入');
         }
       });
     }
@@ -812,12 +819,45 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
       { name: '响应闭环', spec: '', fields: ['闭环率'] }
     ] }
   ];
-  var TPL = { draft: false }; var TPL0 = {}; var TPL_STORE = {};
+  var TPL0 = {}; var TPL_STORE = {}; var TPL_DRAFT = {}; var TPL_SNAP = {}; var TPL_VERS = []; var TPL_VER = 'v1.0';
   TREE.forEach(function (p) { p.cards.forEach(function (c) { TPL0[p.page + '|' + c.name] = true; c.fields.forEach(function (f) { TPL0[p.page + '|' + c.name + '|' + f] = true; }); }); });
   function tplOn() { var t = (document.getElementById('tplTarget') || { value: '老板版' }).value || '老板版'; if (!TPL_STORE[t]) TPL_STORE[t] = JSON.parse(JSON.stringify(TPL0)); return TPL_STORE[t]; }
   var pubVer = 'v1.5';
   var pubTime = '2026-12-24 15:40';
   var editRuleId = null, editItemIdx = -1, trialRuleId = null, editCfgIdx = -1;
+  var CURRENT_USER = '集团管理员';
+  function nextVer(v) { var m = /^v(\d+)\.(\d+)$/.exec(v || ''); return m ? 'v' + m[1] + '.' + (+m[2] + 1) : 'v1.1'; }
+  function nextTplVer() { var m = /^v(\d+)\.(\d+)$/.exec(TPL_VER); TPL_VER = m ? 'v' + m[1] + '.' + (+m[2] + 1) : 'v1.1'; return TPL_VER; }
+  function moneyNum(s) { return Number(String(s == null ? '' : s).replace(/[^0-9.\-]/g, '')) || 0; }
+  function fmtMoney(n) { return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function recalcDerived() {
+    var rev = null, stores = null, avg = null;
+    ITEMS.forEach(function (i) { if (i.name === '集团总营业额（元）') rev = i; else if (i.name === '集团门店数') stores = i; else if (i.name === '品牌平均营业额（元）') avg = i; });
+    if (rev && stores && avg) { var n = moneyNum(stores.val); if (n > 0) avg.val = fmtMoney(moneyNum(rev.val) / n); }
+  }
+  recalcDerived();
+  function normalizeCorrection(input, curVal) {
+    var s = String(input == null ? '' : input).trim();
+    if (!s) return null;
+    var cur = String(curVal == null ? '' : curVal);
+    var unit = '';
+    if (/%\s*$/.test(cur)) unit = '%';
+    else if (/天\s*$/.test(cur)) unit = ' 天';
+    else if (/点\s*$/.test(cur)) unit = ' 点';
+    if (unit === '%') s = s.replace(/[%％]/g, '');
+    else if (unit === ' 天') s = s.replace(/天/g, '');
+    else if (unit === ' 点') s = s.replace(/点/g, '');
+    s = s.replace(/,/g, '').trim();
+    if (!/^\d+(\.\d+)?$/.test(s)) return null;
+    var n = Number(s);
+    if (!isFinite(n) || n > 1e12) return null;
+    if (unit === '%') return String(Math.round(n * 100) / 100) + '%';
+    if (unit === ' 天') return String(Math.round(n * 100) / 100) + ' 天';
+    if (unit === ' 点') return String(Math.round(n * 100) / 100) + ' 点';
+    var isCount = /^\d+$/.test(cur.trim()) && cur.indexOf(',') < 0;
+    if (isCount) { if (Math.floor(n) !== n) return null; return String(n); }
+    return fmtMoney(n);
+  }
 
   function lvlOf(rule) {
     if (!rule.on) return 'off';
@@ -860,15 +900,15 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     document.getElementById('dsPend').textContent = ITEMS.filter(function (i) { return i.st === 'pend'; }).length;
     document.getElementById('dsConflict').textContent = DLOG.filter(function (d) { return d.conflict && d.st !== '已确认'; }).length;
     document.getElementById('dsBody').innerHTML = ITEMS.map(function (i, idx) {
-      var stHtml = i.st === 'pend' ? '<span class="pill warn">待下发</span>' : '<span class="pill">已同步</span>';
+      var stHtml = i.st === 'pend' ? '<span class="pill warn">待下发' + (i.pendVal !== undefined ? ' → ' + escH(i.pendVal) : '') + '</span>' : '<span class="pill">已同步</span>';
       var typeHtml = i.derived ? '<span class="pill">派生</span>' : '<span class="lvl blue">基础</span>';
       var op = i.derived ? '<span class="mini">只读</span>' : '<span class="row-act" data-edit-item="' + idx + '">编辑</span>';
-      return '<tr><td>' + i.name + '</td><td>' + i.page + '</td><td>' + typeHtml + '</td><td class="n">' + i.raw + '</td><td class="n"><b>' + i.val + '</b></td><td>' + i.src + '</td><td class="mini">' + i.period + '</td><td>' + stHtml + '</td><td>' + op + '</td></tr>';
+      return '<tr><td>' + escH(i.name) + '</td><td>' + escH(i.page) + '</td><td>' + typeHtml + '</td><td class="n">' + escH(i.raw) + '</td><td class="n"><b>' + escH(i.val) + '</b></td><td>' + escH(i.src) + '</td><td class="mini">' + escH(i.period) + '</td><td>' + stHtml + '</td><td>' + op + '</td></tr>';
     }).join('');
     document.getElementById('dsLogBody').innerHTML = DLOG.map(function (r, ri) {
-      var stHtml = r.st === '冲突待确认' ? '<span class="pill warn">冲突待确认</span>' : '<span class="pill">生效</span>';
+      var stHtml = r.st === '冲突待确认' ? '<span class="pill warn">冲突待确认</span>' : (r.st === '待下发' ? '<span class="pill warn">待下发</span>' : (r.st === '已覆盖' ? '<span class="pill">已覆盖</span>' : '<span class="pill">生效</span>'));
       var op = r.conflict && r.st === '冲突待确认' ? '<span class="row-act" data-resolve="' + ri + '">确认</span>' : '—';
-      return '<tr><td>' + r.t + '</td><td>' + r.item + '</td><td class="n">' + r.from + '</td><td class="n">' + r.to + '</td><td class="mini">' + r.why + '</td><td>' + r.who + '</td><td>' + r.ver + '</td><td>' + stHtml + '</td><td>' + op + '</td></tr>';
+      return '<tr><td>' + escH(r.t) + '</td><td>' + escH(r.item) + '</td><td class="n">' + escH(r.from) + '</td><td class="n">' + escH(r.to) + '</td><td class="mini">' + escH(r.why) + '</td><td>' + escH(r.who) + '</td><td>' + escH(r.ver) + '</td><td>' + stHtml + '</td><td>' + op + '</td></tr>';
     }).join('');
   }
   function renderPerm() {
@@ -876,7 +916,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
       return '<tr><td>' + p.dom + '</td><td>' + p.boss + '</td><td>' + p.brand + '</td><td>' + p.store + '</td></tr>';
     }).join('');
     document.getElementById('acctBody').innerHTML = ACCTS.map(function (a) {
-      return '<tr><td>' + a.name + '</td><td><span class="lvl blue">' + a.role + '</span></td><td>' + a.scope + '</td><td><span class="row-act" data-acct="' + esc(a.name) + '">调整</span></td></tr>';
+      return '<tr><td>' + a.name + '</td><td><span class="lvl blue">' + a.role + '</span></td><td>' + a.scope + '</td><td><span class="mini" title="原型未接入">调整待接入</span></td></tr>';
     }).join('');
     document.getElementById('grantBody').innerHTML = GRANTS.map(function (g) {
       return '<tr><td>' + g.acct + '</td><td>' + g.item + '</td><td>' + g.until + '</td><td>' + g.by + '</td></tr>';
@@ -885,7 +925,11 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
   function renderTpl() {
     var target = document.getElementById('tplTarget').value;
     document.getElementById('pvTitle').textContent = target + ' 预览';
-    document.getElementById('tplDraft').classList.toggle('on', TPL.draft);
+    document.getElementById('tplDraft').classList.toggle('on', !!TPL_DRAFT[target]);
+    var lastTpl = null;
+    TPL_VERS.forEach(function (v) { if (!lastTpl && v.target === target) lastTpl = v; });
+    var verInfo = document.getElementById('tplVerInfo');
+    if (verInfo) verInfo.textContent = lastTpl ? ('已发布 ' + lastTpl.v + ' · ' + lastTpl.time) : '尚未发布';
     var treeHtml = '';
     TREE.forEach(function (p, pi) {
       treeHtml += '<div class="tpl-page"><label class="switch"><input type="checkbox" data-tpl="page" data-i="' + pi + '"' + (tplOn()[p.page + '|' + p.cards[0].name] ? ' checked' : '') + '><i></i></label><b>' + p.page + '</b></div>';
@@ -924,7 +968,6 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     document.getElementById('rlRed').textContent = red;
     document.getElementById('rlOrange').textContent = orange;
     document.getElementById('rlYellow').textContent = yellow;
-    document.getElementById('rlPub').textContent = pubVer;
     document.getElementById('rlFireBody').innerHTML = FIRES.map(function (f) {
       return '<tr><td>' + f.t + '</td><td>' + f.rule + '</td><td>' + f.obj + '</td><td class="n">' + f.val + '</td><td><span class="lvl ' + f.lv + '">' + LBL[f.lv] + '</span></td><td>' + f.st + '</td><td>' + f.who + '</td></tr>';
     }).join('');
@@ -1301,17 +1344,24 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     if (!np) { toast('统计周期不能为空'); return; }
     var nw = document.getElementById('setWeek').value.trim();
     var nu = document.getElementById('setUnit').value.trim();
-    var nt = document.getElementById('setTz').value.trim();
+    var nt = document.getElementById('setTz').value.trim().toUpperCase();
     if (!nw || !nu || !nt) { toast('基础参数各项不能为空'); return; }
+    if (!/^UTC([+-](1[0-4]|[0-9]))?$/.test(nt)) { toast('时区格式应为 UTC+8、UTC-5 等（UTC-12 至 UTC+14）'); return; }
+    var pv = document.getElementById('setPwd').value.trim();
+    if (!/^\d+$/.test(pv) || +pv < 4 || +pv > 32) { toast('密码最短位数需为 4–32 的整数'); return; }
+    var iv = document.getElementById('setIdle').value.trim();
+    var im = /^(\d+)\s*分钟?$/.exec(iv);
+    if (!im || +im[1] < 5 || +im[1] > 720) { toast('会话空闲超时需为 5–720 分钟'); return; }
+    var lv = document.getElementById('setLock').value.trim();
+    var lm = /^(\d+)\s*次?$/.exec(lv);
+    if (!lm || +lm[1] < 1 || +lm[1] > 10) { toast('登录失败锁定需为 1–10 次'); return; }
     SET.period = np; SET.week = nw; SET.unit = nu; SET.tz = nt;
-    SET.pwd = document.getElementById('setPwd').value.trim();
-    SET.idle = document.getElementById('setIdle').value.trim();
-    SET.lock = document.getElementById('setLock').value.trim();
+    SET.pwd = String(+pv); SET.idle = im[1] + ' 分钟'; SET.lock = lm[1] + ' 次';
     SET.dual = document.getElementById('setDual').checked;
     SET.geo = document.getElementById('setGeo').checked;
-    AUDIT.unshift({ t: stamp(), acct: '集团管理员', obj: '系统设置', act: '保存', detail: '基础参数与安全配置更新并生效' });
-    renderVerAudit();
-    toast('系统设置已保存并生效');
+    AUDIT.unshift({ t: stamp(), acct: CURRENT_USER, obj: '系统设置', act: '保存', detail: '基础参数与安全配置更新（演示·本次会话）' });
+    renderSettings(); renderVerAudit();
+    toast('系统设置已保存（演示版，刷新后重置）');
   });
 
   function openModal(title, fieldsHtml, hideSave) {
@@ -1328,32 +1378,47 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     var r = RULES.filter(function (x) { return x.id === id; })[0];
     if (!r) return;
     editRuleId = id;
-    function opts(list, cur) { return '<select id="__">' + list.map(function (x) { return '<option' + (x === cur ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select>'; }
+    function opts(list, cur) {
+      var all = list.slice();
+      if (cur !== undefined && cur !== null && cur !== '' && all.indexOf(cur) < 0) all.push(cur);
+      return '<select id="__">' + all.map(function (x) { return '<option' + (x === cur ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select>';
+    }
+    var targetList = ['集团', '业务线（酒吧）', '业务线（live house）', '业务线（民谣）', '业务线（餐酒）', '业务线（超市）', '品牌', '门店（场次）', '门店（餐酒）'];
+    var cmpList = CMP.slice();
+    var winList = WINS.slice();
+    var bindList = ['通用模板', '页面覆盖（酒吧）', '页面覆盖（live house）', '页面覆盖（超市）'];
+    var slaList = [];
+    RULES.forEach(function (x) {
+      if (targetList.indexOf(x.target) < 0) targetList.push(x.target);
+      if (cmpList.indexOf(x.cmp) < 0) cmpList.push(x.cmp);
+      if (winList.indexOf(x.win) < 0) winList.push(x.win);
+      if (bindList.indexOf(x.bind) < 0) bindList.push(x.bind);
+      if (slaList.indexOf(x.sla) < 0) slaList.push(x.sla);
+    });
+    if (slaList.indexOf(r.sla) < 0) slaList.push(r.sla);
     openModal('预警规则编辑 ' + r.id,
       frow('规则名称', fin('fName', r.name), true) +
       frow('适用范围', fin('fScope', r.scope)) +
-      frow('监测对象', opts(['集团', '业务线（酒吧）', '业务线（live house）', '业务线（民谣）', '业务线（餐酒）', '业务线（超市）', '品牌', '门店（场次）', '门店（餐酒）'], r.target).replace('id="__"', 'id="fTarget"')) +
-      frow('比较方式', opts(CMP, r.cmp).replace('id="__"', 'id="fCmp"')) +
-      frow('时间窗口', opts(WINS, r.win).replace('id="__"', 'id="fWin"')) +
-      frow('绑定与覆盖', opts(['通用模板', '页面覆盖（酒吧）', '页面覆盖（live house）', '页面覆盖（超市）'], r.bind).replace('id="__"', 'id="fBind"')) +
+      frow('监测对象', opts(targetList, r.target).replace('id="__"', 'id="fTarget"')) +
+      frow('比较方式', opts(cmpList, r.cmp).replace('id="__"', 'id="fCmp"')) +
+      frow('异常方向', '<select id="fDir"><option value="high"' + (r.dir === 'high' ? ' selected' : '') + '>数值越高越异常</option><option value="low"' + (r.dir === 'low' ? ' selected' : '') + '>数值越低越异常</option></select>') +
+      frow('时间窗口', opts(winList, r.win).replace('id="__"', 'id="fWin"')) +
+      frow('绑定与覆盖', opts(bindList, r.bind).replace('id="__"', 'id="fBind"')) +
       frow('当前值', fin('fNow', r.now + r.unit, true)) +
       frow('黄线（进黄）', fin('fY', r.y)) +
       frow('橙线（进橙）', fin('fO', r.o)) +
       frow('红线（进红）', fin('fR', r.r)) +
       frow('责任岗', fin('fOwner', r.owner)) +
-      frow('响应时限', '<select id="fSla"><option' + (r.sla === '2 小时' ? ' selected' : '') + '>2 小时</option><option' + (r.sla === '当日处置' ? ' selected' : '') + '>当日处置</option><option' + (r.sla === '周会跟进' ? ' selected' : '') + '>周会跟进</option></select>'));
+      frow('响应时限', opts(slaList, r.sla).replace('id="__"', 'id="fSla"')));
   }
   function openTrial(id) {
     var r = RULES.filter(function (x) { return x.id === id; })[0];
     if (!r) return;
     trialRuleId = id;
-    var redN = Math.ceil(r.hits * 0.2), orangeN = Math.ceil(r.hits * 0.3), yellowN = Math.max(r.hits - redN - orangeN, 0);
     openModal('历史试算 ' + r.id,
-      frow('试算区间', fin('tWin', '近 30 天（滚动）', true)) +
-      frow('预计触发合计', fin('tAll', r.hits + ' 条', true)) +
-      frow('其中红色', fin('tRed', redN + ' 条', true)) +
-      frow('其中橙色', fin('tOrange', orangeN + ' 条', true)) +
-      frow('其中黄色', fin('tYellow', yellowN + ' 条', true)) +
+      frow('试算区间', fin('tWin', '近 30 天（滚动，演示）', true)) +
+      frow('近 30 天触发记录', fin('tAll', r.hits + ' 条（样例）', true)) +
+      frow('红 / 橙 / 黄分布', fin('tSplit', '未接入（缺少历史明细）', true)) +
       frow('影响页面', fin('tPage', r.scope.split(' / ')[0], true)) +
       frow('影响卡片', fin('tCard', r.scope.split(' / ')[1] || '全卡片', true)) +
       frow('涉及责任岗', fin('tWho', r.owner, true)), true);
@@ -1365,59 +1430,112 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     openModal('大屏数据人工校正 ' + i.name,
       frow('原始同步值', fin('fOld', i.raw, true)) +
       frow('当前大屏值', fin('fCur', i.val, true)) +
-      frow('校正后数值', '<input id="fNew" placeholder="输入生效数值">') +
-      frow('生效期间', '<input id="fPeriod" placeholder="如 2026-12-01 起" value="' + esc(i.period) + '">') +
+      (i.pendVal !== undefined ? frow('待下发值', fin('fCur2', i.pendVal, true)) : '') +
+      frow('校正后数值', '<input id="fNew" placeholder="输入数值，支持原单位后缀">') +
+      frow('生效期间', '<input id="fPeriod" placeholder="如 2026-12-01 起" value="' + esc(i.pendPeriod || i.period) + '">') +
       frow('校正原因', '<input id="fWhy" placeholder="填写校正原因，计入校正记录">') +
-      frow('操作人', fin('fWho', '集团管理员'), true));
+      frow('操作人', fin('fWho', CURRENT_USER, true), true));
   }
 
   function saveRule() {
     var r = RULES.filter(function (x) { return x.id === editRuleId; })[0];
     if (!r) return;
-    function num(id, old) { var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? old : v; }
-    var y = num('fY', r.y), o = num('fO', r.o), rr = num('fR', r.r);
-    if (!((y > o && o > rr) || (y < o && o < rr))) { toast('三条阈值需按同一方向排列，黄线、橙线、红线不得交叉'); return; }
-    r.name = document.getElementById('fName').value.trim() || r.name;
-    r.scope = document.getElementById('fScope').value.trim() || r.scope;
-    r.target = document.getElementById('fTarget').value;
-    r.cmp = document.getElementById('fCmp').value;
-    r.dir = (r.cmp === '低于阈值' || r.cmp === '环比下降超过' || r.cmp === '同比下降超过' || r.cmp === '连续下降超过') ? 'low' : 'high';
-    r.win = document.getElementById('fWin').value;
-    r.bind = document.getElementById('fBind').value;
-    r.y = y; r.o = o; r.r = rr;
-    r.owner = document.getElementById('fOwner').value.trim() || r.owner;
-    r.sla = document.getElementById('fSla').value;
+    function readNum(id, label) {
+      var raw = String(document.getElementById(id).value || '').trim().replace(/,/g, '');
+      if (raw === '' || !/^-?\d+(\.\d+)?$/.test(raw)) { toast(label + '必须为数字'); return null; }
+      return Number(raw);
+    }
+    var y = readNum('fY', '黄线'); if (y === null) return;
+    var o = readNum('fO', '橙线'); if (o === null) return;
+    var rr = readNum('fR', '红线'); if (rr === null) return;
+    var dir = document.getElementById('fDir').value === 'low' ? 'low' : 'high';
+    if (dir === 'low') {
+      if (!(y > o && o > rr)) { toast('数值越低越异常时，阈值需满足：黄线 > 橙线 > 红线'); return; }
+    } else {
+      if (!(y < o && o < rr)) { toast('数值越高越异常时，阈值需满足：黄线 < 橙线 < 红线'); return; }
+    }
+    var next = {
+      name: document.getElementById('fName').value.trim() || r.name,
+      scope: document.getElementById('fScope').value.trim() || r.scope,
+      target: document.getElementById('fTarget').value,
+      cmp: document.getElementById('fCmp').value,
+      dir: dir,
+      win: document.getElementById('fWin').value,
+      bind: document.getElementById('fBind').value,
+      y: y, o: o, r: rr,
+      owner: document.getElementById('fOwner').value.trim() || r.owner,
+      sla: document.getElementById('fSla').value
+    };
+    var changed = false;
+    Object.keys(next).forEach(function (k) { if (String(r[k]) !== String(next[k])) changed = true; });
+    if (!changed) { closeModal(); renderAll(); toast(r.id + ' 未做修改，未生成新版本'); return; }
+    Object.keys(next).forEach(function (k) { r[k] = next[k]; });
     var seg = r.ver.slice(1).split('.');
     seg[1] = +seg[1] + 1;
     r.ver = 'v' + seg.join('.');
     var lv = LBL[lvlOf(r)];
-    AUDIT.unshift({ t: stamp(), acct: '集团管理员', obj: r.id + ' ' + r.name, act: '规则修订', detail: r.cmp + ' / ' + r.win + '，黄 ' + r.y + ' / 橙 ' + r.o + ' / 红 ' + r.r + '，版本 ' + r.ver });
-    VERS.unshift({ v: r.ver, d: stamp(), txt: r.id + ' ' + r.name + ' 规则修订：' + r.cmp + '，黄 ' + r.y + '、橙 ' + r.o + '、红 ' + r.r, who: '集团管理员' });
+    AUDIT.unshift({ t: stamp(), acct: CURRENT_USER, obj: r.id + ' ' + r.name, act: '规则修订', detail: r.cmp + ' / ' + r.win + '，黄 ' + r.y + ' / 橙 ' + r.o + ' / 红 ' + r.r + '，版本 ' + r.ver + '（演示·本次会话）' });
+    VERS.unshift({ v: r.ver, d: stamp(), txt: r.id + ' ' + r.name + ' 规则修订：' + r.cmp + '，黄 ' + r.y + '、橙 ' + r.o + '、红 ' + r.r, who: CURRENT_USER });
     closeModal(); renderAll();
-    toast(r.id + ' 已保存并记录版本 ' + r.ver + (lv === '停用' ? '，规则停用中不参与实时评估' : '，当前级别：' + lv));
+    toast(r.id + ' 已保存并记录版本 ' + r.ver + '（演示·本次会话）' + (lv === '停用' ? '，规则停用中不参与实时评估' : '，当前级别：' + lv));
   }
   function saveItem() {
     var i = ITEMS[editItemIdx];
     if (!i) return;
-    var nv = document.getElementById('fNew').value.trim();
-    if (!nv) { toast('校正后数值不能为空'); return; }
+    var rawNew = document.getElementById('fNew').value.trim();
+    if (!rawNew) { toast('校正后数值不能为空'); return; }
+    var nv = normalizeCorrection(rawNew, i.val);
+    if (nv === null) { toast('校正后数值格式不正确：请输入非负数字' + (/%\s*$/.test(i.val) ? '（如 46.2 或 46.2%）' : '')); return; }
     var why = document.getElementById('fWhy').value.trim();
     if (!why) { toast('校正原因不能为空'); return; }
-    var who = document.getElementById('fWho').value.trim() || '集团管理员';
+    var who = CURRENT_USER;
     var period = document.getElementById('fPeriod').value.trim() || i.period;
-    DLOG.unshift({ t: stamp(), item: i.name, from: i.raw, to: nv, why: why, who: who, ver: pubVer, st: '生效' });
-    i.raw = i.raw === '—' ? i.val : i.raw;
-    i.val = nv; i.src = '本地校正'; i.st = 'pend'; i.period = period;
-    AUDIT.unshift({ t: stamp(), acct: who, obj: i.name, act: '人工校正', detail: '原值 ' + i.raw + '，校正为 ' + nv + '，原因：' + why });
+    var prev = i.val;
+    if (i.st === 'pend') DLOG.forEach(function (d) { if (d.item === i.name && d.st === '待下发') d.st = '已覆盖'; });
+    DLOG.unshift({ t: stamp(), item: i.name, from: prev, to: nv, why: why, who: who, ver: pubVer, st: '待下发' });
+    i.pendVal = nv; i.pendPeriod = period; i.st = 'pend';
+    AUDIT.unshift({ t: stamp(), acct: who, obj: i.name, act: '人工校正', detail: '原值 ' + prev + '，校正为 ' + nv + '（待下发），原因：' + why });
     closeModal(); renderAll();
-    toast(i.name + ' 校正已记录，下发后大屏统一重算');
+    toast(i.name + ' 校正已保存为待下发（演示·本次会话），下发后才更新大屏值');
   }
-  function publish(v) {
-    pubVer = v;
-    pubTime = stamp();
+  function publishData() {
+    var pendItems = ITEMS.filter(function (i) { return i.st === 'pend'; });
+    if (!pendItems.length) return null;
+    var nv = nextVer(pubVer);
+    pubVer = nv; pubTime = stamp();
+    pendItems.forEach(function (i) {
+      if (i.pendVal !== undefined) i.val = i.pendVal;
+      delete i.pendVal;
+      if (i.pendPeriod) { i.period = i.pendPeriod; delete i.pendPeriod; }
+      i.src = '本地校正'; i.st = 'sync';
+    });
+    DLOG.forEach(function (d) { if (d.st === '待下发') d.st = '生效'; });
+    recalcDerived();
+    AUDIT.unshift({ t: stamp(), acct: CURRENT_USER, obj: '大屏数据台账', act: '下发', detail: '下发版本 ' + nv + '，' + pendItems.length + ' 条人工校正生效，派生指标已重算（演示·本次会话）' });
     renderFoot();
-    ITEMS.forEach(function (i) { if (i.st === 'pend') i.st = 'sync'; });
-    AUDIT.unshift({ t: stamp(), acct: '集团管理员', obj: '预警规则库', act: '下发', detail: '下发版本 ' + v + '，大屏只读消费' });
+    return { nv: nv, count: pendItems.length };
+  }
+  function tplSnapshotSummary(snap) {
+    var cards = 0, fields = 0;
+    Object.keys(snap).forEach(function (k) {
+      if (!snap[k]) return;
+      var parts = k.split('|');
+      if (parts.length === 2) cards++;
+      else if (parts.length === 3) fields++;
+    });
+    return '显示卡片 ' + cards + ' 张、字段 ' + fields + ' 项';
+  }
+  function publishTemplate() {
+    var target = document.getElementById('tplTarget').value;
+    if (!TPL_DRAFT[target]) { toast('当前目标没有待发布的模板改动'); return null; }
+    if (!window.confirm('发布「' + target + '」的展示模板？发布后作为新版本记录（演示·本次会话）。')) return null;
+    var snap = JSON.parse(JSON.stringify(tplOn()));
+    var nv = nextTplVer();
+    TPL_VERS.unshift({ v: nv, target: target, time: stamp(), by: CURRENT_USER, summary: tplSnapshotSummary(snap), snapshot: snap });
+    AUDIT.unshift({ t: stamp(), acct: CURRENT_USER, obj: '角色展示模板 / ' + target, act: '发布', detail: '模板版本 ' + nv + '，' + tplSnapshotSummary(snap) + '（演示·本次会话）' });
+    TPL_DRAFT[target] = false;
+    delete TPL_SNAP[target];
+    return { target: target, v: nv };
   }
 
   document.addEventListener('click', function (e) {
@@ -1469,17 +1587,21 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     var tg = t.closest ? t.closest('[data-toggle]') : null;
     if (tg) {
       var r = RULES.filter(function (x) { return x.id === tg.getAttribute('data-toggle'); })[0];
-      r.on = tg.checked;
-      AUDIT.unshift({ t: stamp(), acct: '集团管理员', obj: r.id + ' ' + r.name, act: r.on ? '启用' : '停用', detail: '规则状态变更' });
+      var nextOn = tg.checked;
+      if (r.on && !nextOn && !window.confirm('停用规则 ' + r.id + '「' + r.name + '」？停用后该规则不参与实时评估（演示·本次会话）。')) { renderAll(); return; }
+      r.on = nextOn;
+      AUDIT.unshift({ t: stamp(), acct: CURRENT_USER, obj: r.id + ' ' + r.name, act: r.on ? '启用' : '停用', detail: '规则状态变更（演示·本次会话）' });
       renderAll();
-      toast(r.id + (r.on ? ' 已启用并下发' : ' 已停用并下发'));
+      toast(r.id + (r.on ? ' 已启用' : ' 已停用') + '（演示·本次会话）');
       return;
     }
     var gr = t.closest ? t.closest('[data-gran]') : null;
     if (gr) {
       var g = GRAN[+gr.getAttribute('data-gran')];
       g[gr.getAttribute('data-key')] = gr.checked;
-      toast(g.page + ' 展示粒度已更新，下次下发生效');
+      AUDIT.unshift({ t: stamp(), acct: CURRENT_USER, obj: g.page, act: '展示粒度变更', detail: '展示粒度开关更新（演示·本次会话）' });
+      renderVerAudit();
+      toast(g.page + ' 展示粒度已更新（演示·本次会话；大屏下发未接入）');
       return;
     }
     var tp = t.closest ? t.closest('[data-tpl]') : null;
@@ -1498,7 +1620,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
       } else {
         tplOn()[page.page + '|' + page.cards[ci].name + '|' + page.cards[ci].fields[fi]] = tp.checked;
       }
-      TPL.draft = true;
+      TPL_DRAFT[document.getElementById('tplTarget').value] = true;
       renderTpl();
       toast(page.page + ' 模板预览已更新，保存草稿后发布生效');
       return;
@@ -1521,7 +1643,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
       return;
     }
     var rv = t.closest ? t.closest('[data-rptview]') : null;
-    if (rv) { toast(rv.getAttribute('data-rptview') + ' 将在新窗口打开报告全文'); return; }
+    if (rv) { toast(rv.getAttribute('data-rptview') + '：报告正文未接入（原型）'); return; }
     if (t.closest && t.closest('[data-close]')) { closeModal(); return; }
   });
   document.addEventListener('change', function (e) {
@@ -1537,7 +1659,6 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
   });
   document.getElementById('tbNotice').addEventListener('click', function () { document.getElementById('tbBadge').style.display = 'none'; toast('未读通知 3 条：待处理预警 2、同步失败 1，可到对应模块处理'); });
   document.getElementById('tbHelp').addEventListener('click', function () { toast('帮助中心待接入。'); });
-  document.getElementById('tbScope').addEventListener('change', function () { toast('组织范围已切换到 ' + this.value + '，卡片与数据按该范围过滤展示'); });
   document.getElementById('mSave').addEventListener('click', function () {
     if (editRuleId) { saveRule(); return; }
     if (editItemIdx >= 0) { saveItem(); return; }
@@ -1559,39 +1680,43 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
   document.getElementById('mask').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
   document.getElementById('dsPublish').addEventListener('click', function () {
     var pend = ITEMS.filter(function (i) { return i.st === 'pend'; }).length;
-    publish(pubVer);
+    if (!pend) { toast('当前无待下发修正，无需下发'); return; }
+    if (!window.confirm('下发 ' + pend + ' 条人工校正并重算派生指标？下发后当前大屏值才会更新（演示·本次会话）。')) return;
+    var res = publishData();
+    if (!res) return;
     renderAll();
-    toast(pend ? '已下发 ' + pend + ' 条校正，大屏统一重算完成' : '当前无待下发修正，版本 ' + pubVer + ' 已重发');
+    toast('已下发 ' + res.count + ' 条校正，版本 ' + res.nv + '（演示·本次会话）');
   });
   document.getElementById('tplSave').addEventListener('click', function () {
-    TPL.draft = true;
+    var target = document.getElementById('tplTarget').value;
+    TPL_DRAFT[target] = true;
+    TPL_SNAP[target] = JSON.parse(JSON.stringify(tplOn()));
     renderTpl();
-    AUDIT.unshift({ t: stamp(), acct: '集团管理员', obj: document.getElementById('tplTarget').value, act: '保存模板草稿', detail: '显隐调整已存草稿，未发布' });
+    AUDIT.unshift({ t: stamp(), acct: CURRENT_USER, obj: '角色展示模板 / ' + target, act: '保存模板草稿', detail: '显隐调整已存草稿，未发布（演示·本次会话）' });
     renderVerAudit();
-    toast('模板草稿已保存，发布后更新大屏');
+    toast('模板草稿已保存（' + target + '，演示·本次会话），发布后生效');
   });
   document.getElementById('tplPublish').addEventListener('click', function () {
-    var seg = pubVer.slice(1).split('.');
-    seg[1] = +seg[1] + 1;
-    var nv = 'v' + seg.join('.');
-    publish(nv);
-    TPL.draft = false;
+    var res = publishTemplate();
+    if (!res) return;
     renderTpl(); renderVerAudit();
-    toast('角色模板已发布，下发版本 ' + nv);
+    toast('角色模板「' + res.target + '」已发布，模板版本 ' + res.v + '（演示·本次会话）');
   });
   document.getElementById('tplReset').addEventListener('click', function () {
+    var target = document.getElementById('tplTarget').value;
+    if (!window.confirm('将「' + target + '」的全部卡片和字段恢复为默认显示？该操作会覆盖当前草稿（演示·本次会话）。')) return;
     TREE.forEach(function (p) { p.cards.forEach(function (c) { tplOn()[p.page + '|' + c.name] = true; c.fields.forEach(function (f) { tplOn()[p.page + '|' + c.name + '|' + f] = true; }); }); });
-    TPL.draft = true;
+    TPL_DRAFT[target] = true;
     renderTpl();
-    toast('已恢复默认模板，发布后生效');
+    toast('已恢复默认模板（' + target + '），发布后生效');
   });
   document.getElementById('tplTarget').addEventListener('change', renderTpl);
   document.getElementById('rptGen').addEventListener('click', function () {
     var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
     RPT_LOG.unshift({ d: p(d.getMonth() + 1) + '-' + p(d.getDate()), type: '日报', title: p(d.getMonth() + 1) + ' 月 ' + p(d.getDate()) + ' 日经营日报', st: '已生成' });
-    AUDIT.unshift({ t: stamp(), acct: '集团管理员', obj: '经营日报', act: '手动生成', detail: '按日报模板生成并推送接收对象' });
+    AUDIT.unshift({ t: stamp(), acct: CURRENT_USER, obj: '经营日报', act: '手动生成', detail: '按日报模板生成记录（演示·本次会话，未实际推送）' });
     renderAll();
-    toast('日报已生成并推送');
+    toast('日报记录已生成（演示·本次会话；未实际推送）');
   });
 
   var PG2MOD = {"p1_1":"m1","p2_1":"m2","p4_5":"m3","p7_6":"m4","p6_2":"m5","p10_1":"m6","p7_8":"m7","p5_3":"m8","p8_1":"m9","p9_2":"m10","p11_9":"m11"};
@@ -1629,7 +1754,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
   function rptLogRows() { return RPT_LOG.map(function (r) { return [r.d, r.type, r.title, r.st, '下载']; }); }
   function aiCfgRows() { return AI_CFG.map(function (a) { return [a.item, a.val, '内部路由', '已生效']; }); }
   function aiScopeRows() { return AI_SCOPE.map(function (a) { return [a.page, a.qa ? '开放' : '关闭', a.daily ? '开放' : '关闭', a.perm]; }); }
-  function todoRows() { return TODO.map(function (t, i) { return [t.txt, t.mod, t.st, i === 0 ? '高' : '中', '集团管理员']; }); }
+  function todoRows() { return TODO.map(function (t, i) { return [t.txt, t.mod, t.st, i === 0 ? '高' : '中', t.owner || CURRENT_USER]; }); }
   function dlogRows() { return DLOG.map(function (d) { return [d.t, d.item, d.from, d.to, d.why, d.who, d.st]; }); }
   function treeRows() { return TREE.map(function (p) { return [p.page, p.cards.length + ' 个卡片', '固定规格', '已发布', '版本 ' + pubVer]; }); }
   function rot(rows, pg) { var h = 0, i; for (i = 0; i < pg.length; i++) h = (h * 31 + pg.charCodeAt(i)) >>> 0; var n = h % Math.max(rows.length, 1); return rows.slice(n).concat(rows.slice(0, n)); }
@@ -1648,7 +1773,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     11: { kpi: [['账号', String(ACCTS.length)], ['角色', '3 类'], ['授权中', String(GRANTS.length)], ['今日登录', String(LOGINS.length)]], cols: ['名称', '类型', '范围', '状态', '备注'], rows: function () { return rot(acctRows(), CURPG); }, tools: ['新增用户'] }
   };
   var GOVR = {
-    p1_2: { kpi: [['我的待办', String(TODO.length)], ['全部待办', String(TODO.length + FIRES.length)], ['今日新增', '2'], ['已逾期', '0']], cols: ['任务', '来源模块', '状态', '优先级', '负责人'], rows: function () { return todoRows().concat(fireRows().map(function (f) { return [f[1] + ' 触发于 ' + f[2], '预警处置', f[5], f[4] === '红色' ? '高' : '中', f[6]]; })); }, tools: ['分派', '导出'] },
+    p1_2: { kpi: [['我的待办', String(TODO.filter(function (t) { return (t.owner || CURRENT_USER) === CURRENT_USER; }).length)], ['全部待办', String(TODO.length + FIRES.length)], ['今日新增', '2'], ['已逾期', '0']], cols: ['任务', '来源模块', '状态', '优先级', '负责人'], rows: function () { return todoRows().concat(fireRows().map(function (f) { return [f[1] + ' 触发于 ' + f[2], '预警处置', f[5], f[4] === '红色' ? '高' : '中', f[6]]; })); }, tools: ['分派', '导出'] },
     p1_3: { kpi: [['数据源正常', String(SRC.filter(function (s) { return s.st === 'ok'; }).length) + ' / ' + SRC.length], ['失败任务', String(FAIL.length), 'o'], ['最近同步', '12-24 09:00'], ['对账差异', '0']], cols: ['任务', '方式', '最近执行', '说明', '状态'], rows: function () { return syncRows().map(function (r) { return r.slice(0, 5); }).concat(failRows().map(function (f) { return [f[1], '重试', f[0], f[3], '失败']; })); }, tools: ['刷新'] },
     p2_2: { kpi: [['业务类型', '5 个'], ['统一模块', '8 个'], ['品牌', '15 个'], ['门店', '57 家']], cols: ['业务类型', '品牌数', '门店数', '状态', '经营模型'], rows: function () { return bizRows(); }, tools: ['编辑说明'] },
     p2_3: { kpi: [['品牌', '15 个'], ['待匹配映射', '1', 'y'], ['停用', '0'], ['编码版本', pubVer]], cols: ['品牌', '所属业务', '门店数', '状态', '备注'], rows: function () { return brandRows(); }, tools: ['新增品牌', '导出'] },
@@ -1680,7 +1805,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     p8_7: { kpi: [['今日调用', '3 次'], ['拒绝', '1 次', 'o'], ['留存', '90 天'], ['成本统计', '待接入', 'y']], cols: ['时间', '账号', '页面', '类型', '状态'], rows: function () { return [['12-24 09:10', '集团管理员', '工作台', '日报生成', '成功'], ['12-24 08:45', '财务分析', '财务中心', '经营分析', '成功'], ['12-23 21:02', '库存主管', '预警中心', '预警解释', '成功'], ['12-23 18:50', '店长（群众青年泉州店）', '本店', '问答', '拒绝（超出授权范围）'], ['Token 用量', '—', '—', '统计', '待接入']]; }, tools: ['导出'] },
     p9_4: { kpi: [['本月生成', String(RPT_LOG.length)], ['定时', String(RPT_TPL.length) + ' 模板'], ['手动', '1'], ['失败', '0']], cols: ['日期', '类型', '报告', '状态'], rows: function () { return rptLogRows().map(function (r) { return r.slice(0, 4); }); }, tools: ['立即生成'] },
     p11_13: { kpi: [['导航挂载项', String(NAV.reduce(function (n, g) { return n + g.items.length; }, 0))], ['一级目录', String(NAV.length)], ['唯一页面组件', String(Object.keys(DOC).length)], ['页内标签', String(NAV.reduce(function (n, g) { return n + g.items.reduce(function (m, it) { return m + Math.max(0, (it.tabs || []).length - 1); }, 0); }, 0))]], cols: ['菜单 ID', '菜单名称', '类型', '上级', '排序', '路由', '显示', '状态', '版本'], rows: function () { return menuResRows(); }, tools: ['新增', '编辑', '启停', '发布留痕'], stIdx: 7 },
-    p11_5: { kpi: [['密码长度', SET.pwd + ' 位'], ['空闲超时', SET.idle], ['失败锁定', SET.lock + ' 次'], ['双人复核', '开启']], cols: ['安全项', '当前配置', '说明', '状态'], rows: function () { return [['密码最小长度', SET.pwd + ' 位', '登录口令强度', '已生效'], ['会话空闲超时', SET.idle, '超时自动退出', '已生效'], ['登录失败锁定', SET.lock + ' 次', '连续失败锁定账号', '已生效'], ['敏感操作双人复核', SET.dual ? '开启' : '关闭', '规则下发、权限开通需第二账号确认', '已生效'], ['会话并发', '单账号单会话', '后端强制校验', '已生效']]; }, tools: ['保存'] },
+    p11_5: { kpi: function () { return [['密码长度', SET.pwd + ' 位'], ['空闲超时', SET.idle], ['失败锁定', SET.lock], ['双人复核', SET.dual ? '开启' : '关闭']]; }, cols: ['安全项', '当前配置', '说明', '状态'], rows: function () { return [['密码最小长度', SET.pwd + ' 位', '登录口令强度', '已生效'], ['会话空闲超时', SET.idle, '超时自动退出', '已生效'], ['登录失败锁定', SET.lock, '连续失败锁定账号', '已生效'], ['敏感操作双人复核', SET.dual ? '开启' : '关闭', '规则下发、权限开通需第二账号确认', '已生效'], ['会话并发', '单账号单会话', '后端强制校验', '已生效']]; }, tools: ['编辑安全配置'] },
     p11_6: { kpi: [['今日登录', String(LOGINS.length)], ['失败', String(LOGINS.filter(function (l) { return !l.ok; }).length), 'r'], ['新设备', '1', 'y'], ['留存', '90 天']], cols: ['时间', '账号', '终端', '结果', '说明'], rows: function () { return loginRows(); }, tools: ['导出'] },
     p11_7: { kpi: [['今日操作', String(AUDIT.length)], ['高风险动作', '2'], ['留存', '90 天'], ['审计导出', '需权限']], cols: ['时间', '操作人', '对象', '动作', '说明'], rows: function () { return auditRows(); }, tools: ['导出'] },
     p11_8: { kpi: [['当前版本', pubVer], ['版本记录', String(VERS.length)], ['可回滚', '是'], ['回滚审计', '留痕']], cols: ['版本', '时间', '内容', '操作人'], rows: function () { return versRows(); }, tools: ['回滚'] },
@@ -1701,23 +1826,64 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     p12_8: { kpi: [['利润口径', '财务中心'], ['人工成本', '待接入'], ['场地能耗', '待接入'], ['经营利润', '待确认', 'y']], cols: ['利润项目', '指标字段', '口径归属', '适用范围', '状态'], rows: function () { return [['商品毛利', '收入、成本、毛利、毛利率', '财务中心指标版本', '业务 / 商品', '待确认'], ['人工成本', '工资、社保、工时、人效', '财务中心 / 人力数据', '品牌 / 门店', '待接入'], ['场地与能耗', '房租、物业、水电燃气', '费用科目映射', '门店 / 期间', '待接入'], ['经营利润', '边际贡献、经营利润、保本营收', '财务中心统一计算', '集团 / 品牌 / 门店', '待确认']]; }, tools: ['查看利润口径', '查看成本映射'], stIdx: 4 }
   };
 
+  function wrapTables() {
+    document.querySelectorAll('main table').forEach(function (t) {
+      if (t.closest('.table-wrap')) return;
+      var w = document.createElement('div');
+      w.className = 'table-wrap';
+      t.parentNode.insertBefore(w, t);
+      w.appendChild(t);
+    });
+  }
+  function csvCell(v) { v = String(v == null ? '' : v); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  function downloadCsv(name, cols, rows) {
+    var lines = [cols.map(csvCell).join(',')];
+    rows.forEach(function (r) { lines.push(r.map(csvCell).join(',')); });
+    var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 80);
+  }
+  function navItemFor(pg, biz) {
+    var els = document.querySelectorAll('.nav-item[data-pg]');
+    for (var i = 0; i < els.length; i++) {
+      var it = els[i];
+      var b = it.getAttribute('data-business') || '';
+      if (biz && b !== biz) continue;
+      if (it.getAttribute('data-pg') === pg) return it;
+      for (var g = 0; g < DOCNAV.length; g++) {
+        for (var j = 0; j < DOCNAV[g].items.length; j++) {
+          var o = DOCNAV[g].items[j];
+          if (o.pg === it.getAttribute('data-pg') && (o.tabs || []).indexOf(pg) >= 0) return it;
+        }
+      }
+    }
+    return null;
+  }
   function buildGen(pg) {
     var d = DOC[pg];
     if (!d) return;
     var sp = GOVR[pg] || GDEF[d.gn] || { cols: ['名称', '类型', '状态'], rows: function () { return []; }, tools: [] };
     var rows = sp.rows() || [];
-    var stOpts = [];
-    if (sp.stIdx !== null && sp.stIdx !== undefined && sp.stIdx >= 0) {
-      rows.forEach(function (r) { var s = r[sp.stIdx]; if (s && stOpts.indexOf(s) < 0) stOpts.push(s); });
-    }
-    if (!stOpts.length) {
-      var si = -1;
-      sp.cols.forEach(function (c, i) { if (si < 0 && /状态|级别|结果|风险|健康/.test(c)) si = i; });
-      if (si >= 0) {
-        var seen = [];
-        rows.forEach(function (r) { var s = r[si]; if (s && String(s).length <= 6 && seen.indexOf(s) < 0 && seen.length < 5) seen.push(s); });
-        if (seen.length >= 1 && seen.length <= 4) stOpts = seen;
+    var statusIdx = (sp.stIdx !== undefined && sp.stIdx !== null && sp.stIdx >= 0) ? sp.stIdx : -1;
+    if (statusIdx < 0) {
+      var scan = ['状态', '级别', '结果', '风险', '健康'];
+      for (var si = 0; si < scan.length && statusIdx < 0; si++) {
+        for (var ci = 0; ci < sp.cols.length; ci++) {
+          if (sp.cols[ci] && sp.cols[ci].indexOf(scan[si]) >= 0) { statusIdx = ci; break; }
+        }
       }
+    }
+    var stOpts = [];
+    if (statusIdx >= 0) {
+      rows.forEach(function (r) {
+        var raw = r[statusIdx];
+        var sv = (raw === null || raw === undefined) ? '' : String(raw).trim();
+        if (!sv || sv === '—' || sv === '无') return;
+        if (stOpts.indexOf(sv) < 0) stOpts.push(sv);
+      });
     }
     var html = '<div class="mod-head"><h2>' + escH(d.t) + '</h2>' + (d.intro ? '<span class="sub">' + escH(d.intro) + '</span>' : '') + '</div>';
     var innerTabs = [];
@@ -1727,16 +1893,24 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     if (innerTabs.length) html += '<div class="sub-tabs" aria-label="页面功能标签">' + innerTabs.map(function (id) { return '<button class="sub-tab' + (id === pg ? ' active' : '') + '" data-inner-pg="' + id + '">' + escH(DOC[id].t) + '</button>'; }).join('') + '</div>';
     if (/^p12_/.test(pg)) html += '<div class="panel"><h3>当前业务范围</h3><div class="db-block"><b>业务类型</b><span>' + escH(CURBUSINESS || '未选择') + '</span><span>四类业态共用八大经营模块</span><span>组件与指标口径统一</span></div></div>';
     if (sp.kpi) {
-      html += '<div class="g-kpis">' + sp.kpi.map(function (k) { return '<div class="kpi-c"><span>' + escH(k[0]) + '</span><b' + (k[2] ? ' class="' + k[2] + '"' : '') + '>' + escH(k[1]) + '</b></div>'; }).join('') + '</div>';
+      var kpiArr = (typeof sp.kpi === 'function') ? sp.kpi() : sp.kpi;
+      html += '<div class="g-kpis">' + kpiArr.map(function (k) { return '<div class="kpi-c"><span>' + escH(k[0]) + '</span><b' + (k[2] ? ' class="' + k[2] + '"' : '') + '>' + escH(k[1]) + '</b></div>'; }).join('') + '</div>';
     }
     var tools = sp.tools || [];
-    html += '<div class="panel"><h3>内容清单<span class="act">' + tools.map(function (a) { return '<button class="btn" data-gtool="' + escH(a) + '">' + escH(a) + '</button>'; }).join('') + '<span class="mini" id="gCount"></span></span></h3>';
-    html += '<div class="g-filter"><input type="text" class="g-q" placeholder="搜索关键词"><select class="g-st"><option value="">全部状态</option>' + stOpts.map(function (s) { return '<option>' + escH(s) + '</option>'; }).join('') + '</select><button class="btn" data-gclear>清空筛选</button></div>';
-    html += '<table><thead><tr>' + sp.cols.map(function (c) { return '<th>' + escH(c) + '</th>'; }).join('') + '<th>操作</th></tr></thead><tbody>';
+    var toolsHtml = tools.map(function (a) {
+      if (a === '导出') return '<button class="btn" data-gexport="1">导出</button>';
+      if (a === '刷新') return '<button class="btn ghost" data-grefresh="1">刷新</button>';
+      if (a === '进入规则库') return '<button class="btn" data-gopen="p6_2">进入规则库</button>';
+      if (a === '编辑安全配置') return '<button class="btn" data-gopen="p11_9">编辑安全配置</button>';
+      return '<button class="btn ghost" disabled title="原型未接入，暂不可用">' + escH(a) + '</button>';
+    }).join('');
+    html += '<div class="panel"><h3>内容清单<span class="act">' + toolsHtml + '<span class="mini" id="gCount"></span></span></h3>';
+    html += '<div class="g-filter"><input type="text" class="g-q" placeholder="搜索关键词">' + (stOpts.length >= 2 ? '<select class="g-st"><option value="">全部状态</option>' + stOpts.map(function (s) { return '<option>' + escH(s) + '</option>'; }).join('') + '</select>' : '') + '<button class="btn" data-gclear>清空筛选</button></div>';
+    html += '<div class="table-wrap"><table><thead><tr>' + sp.cols.map(function (c) { return '<th>' + escH(c) + '</th>'; }).join('') + '<th>操作</th></tr></thead><tbody>';
     rows.forEach(function (r, i) {
-      html += '<tr data-gi="' + i + '">' + r.map(function (c) { return '<td>' + escH(c) + '</td>'; }).join('') + '<td><button class="btn" data-gview="' + i + '">查看</button></td></tr>';
+      html += '<tr data-gi="' + i + '">' + r.map(function (c) { return '<td' + (String(c).length > 28 ? ' class="wrapcell"' : '') + '>' + escH(c) + '</td>'; }).join('') + '<td><button class="btn" data-gview="' + i + '">查看</button></td></tr>';
     });
-    html += '</tbody></table>';
+    html += '</tbody></table></div>';
     html += '<div class="g-empty">当前筛选条件下暂无内容，可清空筛选或调整关键词</div>';
     html += '<div class="g-drawer" id="gDrawer"><div class="gd-head"><b id="gdTitle">详情</b><button class="btn" data-gdclose>关闭</button></div><div id="gdBody"></div></div>';
     var gm = document.getElementById('genPage');
@@ -1751,6 +1925,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
         buildGen(nextPg);
         document.getElementById('pgTitle').textContent = DOC[nextPg].t;
         document.getElementById('pgCrumb').textContent = CURGROUP + (CURBUSINESS ? ' / ' + CURBUSINESS : '') + ' / ' + DOC[nextPg].t;
+        syncHash();
         window.scrollTo(0, 0);
       });
     });
@@ -1760,8 +1935,12 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
       var n = 0;
       gm.querySelectorAll('tbody tr').forEach(function (tr) {
         var i = +tr.getAttribute('data-gi');
-        var stv = sp.stIdx !== undefined && sp.stIdx !== null ? rows[i][sp.stIdx] : '';
-        var hit = (!kw || tr.textContent.toLowerCase().indexOf(kw) >= 0) && (!sv || stv === sv);
+        var stv = statusIdx >= 0 ? rows[i][statusIdx] : '';
+        var hay = '';
+        var cells = tr.children;
+        for (var k = 0; k < cells.length - 1; k++) hay += cells[k].textContent + ' ';
+        hay = hay.toLowerCase();
+        var hit = (!kw || hay.indexOf(kw) >= 0) && (!sv || String(stv).trim() === sv);
         tr.style.display = hit ? '' : 'none';
         if (hit) n++;
       });
@@ -1783,31 +1962,50 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
         document.getElementById('gdTitle').textContent = d.t + ' 详情';
         var body = '<div class="gd-sec">基本信息</div>';
         body += r.map(function (c, j) { return '<div class="gd-row"><span>' + escH(sp.cols[j] || '字段 ' + (j + 1)) + '</span><b>' + escH(c) + '</b></div>'; }).join('');
-        var acts = sp.dacts || ['编辑', '停用'];
-        body += '<div class="gd-sec">操作</div><div class="gd-acts">' + acts.map(function (a) { return '<button class="btn" data-gact="' + escH(a) + '">' + escH(a) + '</button>'; }).join('') + '</div>';
+        var acts = sp.dacts || [];
+        if (acts.length) body += '<div class="gd-sec">操作</div><div class="gd-acts">' + acts.map(function (a) { return '<button class="btn ghost" disabled title="原型未接入，暂不可用">' + escH(a) + '</button>'; }).join('') + '</div>';
         var links = sp.dlinks || [];
         if (links.length) body += '<div class="gd-sec">关联页面</div><div class="gd-acts">' + links.map(function (l) { return '<button class="btn" data-gjump="' + l[0] + '">' + escH(l[1]) + '</button>'; }).join('') + '</div>';
         document.getElementById('gdBody').innerHTML = body;
         document.getElementById('gDrawer').classList.add('on');
-        document.querySelectorAll('#gdBody [data-gact]').forEach(function (b) { b.addEventListener('click', function () { toast(d.t + '：' + b.getAttribute('data-gact') + ' 已执行，留痕以操作审计为准'); }); });
         document.querySelectorAll('#gdBody [data-gjump]').forEach(function (b) { b.addEventListener('click', function () { document.getElementById('gDrawer').classList.remove('on'); showPage(b.getAttribute('data-gjump')); }); });
       });
     });
     var db = gm.querySelector('[data-gdclose]');
     if (db) db.addEventListener('click', function () { document.getElementById('gDrawer').classList.remove('on'); });
-    gm.querySelectorAll('[data-gtool]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        toast(d.t + '：' + btn.getAttribute('data-gtool') + ' 已执行，动作留痕以操作审计为准');
-      });
+    var exp = gm.querySelector('[data-gexport]');
+    if (exp) exp.addEventListener('click', function () {
+      var vis = [];
+      gm.querySelectorAll('tbody tr').forEach(function (tr) { if (tr.style.display !== 'none') { var i = +tr.getAttribute('data-gi'); if (rows[i]) vis.push(rows[i]); } });
+      downloadCsv(d.t.replace(/[\\/:*?"<>|]/g, '_') + '.csv', sp.cols, vis);
+      toast('已导出 ' + vis.length + ' 条（演示文件）');
     });
+    var ref = gm.querySelector('[data-grefresh]');
+    if (ref) ref.addEventListener('click', function () { buildGen(pg); toast('已刷新当前列表'); });
+    gm.querySelectorAll('[data-gopen]').forEach(function (btn) { btn.addEventListener('click', function () { showPage(btn.getAttribute('data-gopen')); }); });
     apply();
   }
 
-  function showPage(pg, el) {
+  function syncHash() {
+    var h = '#' + CURPG + (CURBUSINESS ? '?biz=' + encodeURIComponent(CURBUSINESS) : '');
+    try { history.replaceState(null, '', h); } catch (e) { /* ignore */ }
+  }
+  function parseHash() {
+    var h = (location.hash || '').replace(/^#/, '');
+    if (!h) return null;
+    var parts = h.split('?');
+    var pg = '';
+    try { pg = decodeURIComponent(parts[0]); } catch (e) { pg = parts[0]; }
+    if (!DOC[pg]) return null;
+    var biz = '';
+    if (parts[1]) { var m = /(?:^|&)biz=([^&]*)/.exec(parts[1]); if (m) { try { biz = decodeURIComponent(m[1]); } catch (e2) { biz = m[1]; } } }
+    return { pg: pg, biz: biz };
+  }
+  function showPage(pg, el, biz) {
     if (!pg || !DOC[pg]) return;
     CURPG = pg;
     document.querySelectorAll('.nav-item').forEach(function (x) { x.classList.remove('active'); });
-    if (!el) el = document.querySelector('.nav-item[data-pg="' + pg + '"]');
+    if (!el) el = navItemFor(pg, biz);
     if (el) {
       el.classList.add('active');
       var grp = el.closest('.nav-group');
@@ -1825,10 +2023,19 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     var bt = document.getElementById('pgTitle'), bc = document.getElementById('pgCrumb');
     if (bt) bt.textContent = d.t;
     if (bc) bc.textContent = CURGROUP + (CURBUSINESS ? ' / ' + CURBUSINESS : '') + ' / ' + d.t;
+    syncHash();
     window.scrollTo(0, 0);
   }
-
+  window.addEventListener('hashchange', function () {
+    var r = parseHash();
+    if (r) showPage(r.pg, null, r.biz);
+  });
+  var u = document.getElementById('tbUser'); if (u) u.textContent = '当前账号：' + CURRENT_USER;
   renderAll();
+  wrapTables();
+  var initRoute = parseHash();
+  if (initRoute) showPage(initRoute.pg, null, initRoute.biz);
+  else showPage('p1_1');
 })();
 </script>
 </body>
