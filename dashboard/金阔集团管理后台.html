@@ -2041,6 +2041,8 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
   var X = { auto: {}, modalCb: null };
   var oldBuildGen = buildGen;
   buildGen = function (pg) { if (XD[pg]) { buildX(pg); } else { oldBuildGen(pg); wrapTables(); } };
+  GRANTS.forEach(function (g) { if (!g.by) g.by = CURRENT_USER; });
+  AI_SC.forEach(function (s) { if (!s.by) s.by = CURRENT_USER; });
   function padN(n, w) { var s = String(n); while (s.length < w) s = '0' + s; return s; }
   function xEsc(v) { return escH(v == null ? '' : String(v)); }
   function xAudit(obj, act, detail) {
@@ -2101,6 +2103,8 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
   document.addEventListener('click', function (e) {
     if (!e.target.closest) return;
     if (e.target.closest('[data-close]')) { X.modalCb = null; return; }
+    var gdc = e.target.closest('[data-gdclose]');
+    if (gdc) { var gdr = gdc.closest('.g-drawer'); if (gdr) gdr.classList.remove('on'); return; }
     var tab = e.target.closest('[data-inner-pg]');
     if (tab) {
       var np = tab.getAttribute('data-inner-pg');
@@ -2112,7 +2116,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     var act = el.getAttribute('data-xact'), pg = el.getAttribute('data-xpg') || CURPG, d = XD[pg] || XD[CURPG];
     var ri = el.getAttribute('data-xrow'); ri = (ri === null || ri === undefined || ri === '') ? -1 : +ri;
     if (!d || !d.act || typeof d.act[act] !== 'function') { toast('该动作在当前页面不可用'); return; }
-    try { d.act[act](ri, el); xRefresh(); } catch (err) { if (window.console) console.error(err); toast('操作未完成：' + (err && err.message ? err.message : err)); }
+    try { var retAct = d.act[act](ri, el); if (retAct !== false) xRefresh(); } catch (err) { if (window.console) console.error(err); toast('操作未完成：' + (err && err.message ? err.message : err)); }
   });
 
   function xInnerTabs(pg) {
@@ -2652,7 +2656,8 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     { id: 'B04', item: '毛利率', org: '酒吧', period: '2026-12', target: '50', unit: '%', dir: 'atleast', actualKey: '酒吧毛利率', note: '酒水结构与毛利目标' },
     { id: 'B05', item: '预算落后点数', org: '集团', period: '2026-12', target: '5', unit: '点', dir: 'atmost', actualFixed: '6.3', note: '低于预算的时间进度偏差' }
   ];
-  function xBudWork() { if (!X.budgetDraftRows) X.budgetDraftRows = JSON.parse(JSON.stringify(X.budgets)); return X.budgetDraftRows; }
+  function xBudWork() { return X.budgetDraftRows || X.budgets; }
+  function xBudEdit() { if (!X.budgetDraftRows) X.budgetDraftRows = JSON.parse(JSON.stringify(X.budgets)); return X.budgetDraftRows; }
   function xBudPublished() { return X.budgets; }
   function xBudTxt(b, v) { var n = String(v).trim(); if (n === '') return '待录入'; if (b.unit === '元') return xFmt(xNum(n)); if (b.unit === '%') return xNum(n).toFixed(1) + '%'; return xNum(n).toFixed(1) + (b.unit === ' 天' || b.unit === '天' ? ' 天' : ' ' + b.unit); }
   function xBudActual(b) {
@@ -2680,9 +2685,9 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     cols: ['预算项', '组织', '期间', '目标值', '当前实际', '状态'], rows: function () { var w = xBudWork(); return w.map(function (b) { var e = xBudEval(b); return [b.item, b.org, b.period, e.target, e.actual, b.target === '' ? '待录入' : '已录入']; }); }, stIdx: 5,
     tools: [['新增预算项', 'add'], ['分解到业务', 'decompose'], ['发布预算版本', 'publish'], ['放弃草稿', 'discard']],
     act: {
-      add: function () { xOpen('新增预算项（草稿）', [{ key: 'item', label: '预算项', type: 'select', options: ['营业额', '毛利率', '库存周转天数', '经营利润率', '预算落后点数', '费用率'] }, { key: 'org', label: '组织范围', type: 'select', options: ['集团'].concat(ORG.map(function (o) { return o.name; })) }, { key: 'period', label: '期间', value: '2026-12' }, { key: 'target', label: '目标值（按单位输入数字）', req: true }, { key: 'unit', label: '单位', type: 'select', options: ['元', '%', '天', '点'] }, { key: 'dir', label: '达成方向', type: 'select', options: [['atleast', '不低于目标'], ['atmost', '不高于目标']] }, { key: 'note', label: '说明', full: true }], function (v) { if (v.target === '' || !isFinite(Number(v.target)) || Number(v.target) < 0) return '目标值必须为非负数字'; var w = xBudWork(); w.push({ id: xBudNextId(), item: v.item, org: v.org, period: v.period || '2026-12', target: String(Number(v.target)), unit: v.unit, dir: v.dir, actualKey: '', note: v.note || '' }); xAudit('预算目标 / ' + v.item + ' · ' + v.org, '录入目标', '目标 ' + v.target + ' ' + v.unit + '（草稿）'); toast('目标已录入草稿，发布后参与执行分析'); return true; }); },
-      edit: function (i) { var w = xBudWork(), b = w[i]; if (!b) return; xOpen('编辑预算目标 · ' + b.item + ' · ' + b.org, [{ key: 'target', label: '目标值（' + b.unit + '）', value: b.target, ph: '留空表示待录入' }, { key: 'period', label: '期间', value: b.period }, { key: 'note', label: '说明', value: b.note || '', full: true }], function (v) { if (v.target !== '' && (!isFinite(Number(v.target)) || Number(v.target) < 0)) return '目标值必须为非负数字或留空'; var old = xBudTxt(b, b.target); b.target = v.target === '' ? '' : String(Number(v.target)); b.period = v.period || b.period; b.note = v.note; xAudit('预算目标 / ' + b.item + ' · ' + b.org, '编辑目标', old + ' → ' + (b.target === '' ? '待录入' : b.target + ' ' + b.unit) + '（草稿）'); toast('预算草稿已保存，发布后生效'); return true; }); },
-      decompose: function () { var w = xBudWork(); var g = w.filter(function (b) { return b.org === '集团' && b.item === '营业额'; })[0]; if (!g || g.target === '') { toast('请先录入集团营业额目标，再按业务占比分解'); return; } if (!window.confirm('按各业务当前营业额占比，将集团营业额目标 ' + xBudTxt(g, g.target) + ' 分解到 5 个业务板块（草稿）？')) return; var total = ORG.reduce(function (n, o) { return n + xNum(o.rev); }, 0) || 1; var n = 0; ORG.forEach(function (o) { var amt = Math.round(xNum(g.target) * xNum(o.rev) / total * 100) / 100; var ex = w.filter(function (b) { return b.org === o.name && b.item === '营业额'; })[0]; if (ex) { ex.target = String(amt); ex.period = g.period; } else { w.push({ id: xBudNextId(), item: '营业额', org: o.name, period: g.period, target: String(amt), unit: '元', dir: 'atleast', note: '由集团目标按 ' + ((xNum(o.rev) / total * 100).toFixed(1)) + '% 占比分解' }); } n++; }); xAudit('预算目标', '分解到业务', '集团营业额目标按实际营收占比分解至 ' + n + ' 个业务板块（草稿）'); toast('已分解到 ' + n + ' 个业务（草稿），请发布预算版本'); },
+      add: function () { xOpen('新增预算项（草稿）', [{ key: 'item', label: '预算项', type: 'select', options: ['营业额', '毛利率', '库存周转天数', '经营利润率', '预算落后点数', '费用率'] }, { key: 'org', label: '组织范围', type: 'select', options: ['集团'].concat(ORG.map(function (o) { return o.name; })) }, { key: 'period', label: '期间', value: '2026-12' }, { key: 'target', label: '目标值（按单位输入数字）', req: true }, { key: 'unit', label: '单位', type: 'select', options: ['元', '%', '天', '点'] }, { key: 'dir', label: '达成方向', type: 'select', options: [['atleast', '不低于目标'], ['atmost', '不高于目标']] }, { key: 'note', label: '说明', full: true }], function (v) { if (v.target === '' || !isFinite(Number(v.target)) || Number(v.target) < 0) return '目标值必须为非负数字'; var w = xBudEdit(); var nid = xBudNextId(); w.push({ id: nid, item: v.item, org: v.org, period: v.period || '2026-12', target: String(Number(v.target)), unit: v.unit, dir: v.dir, actualKey: '', note: v.note || '' }); xAudit('预算目标 / ' + v.item + ' · ' + v.org, '录入目标', '目标 ' + v.target + ' ' + v.unit + '（草稿）'); toast('目标已录入草稿，发布后参与执行分析'); return true; }); },
+      edit: function (i) { var base = xBudWork()[i]; if (!base) return; var bid = base.id; xOpen('编辑预算目标 · ' + base.item + ' · ' + base.org, [{ key: 'target', label: '目标值（' + base.unit + '）', value: base.target, ph: '留空表示待录入' }, { key: 'period', label: '期间', value: base.period }, { key: 'note', label: '说明', value: base.note || '', full: true }], function (v) { if (v.target !== '' && (!isFinite(Number(v.target)) || Number(v.target) < 0)) return '目标值必须为非负数字或留空'; var w = xBudEdit(), b = w.filter(function (x) { return x.id === bid; })[0]; if (!b) return '预算项不存在'; var old = xBudTxt(b, b.target); b.target = v.target === '' ? '' : String(Number(v.target)); b.period = v.period || b.period; b.note = v.note; xAudit('预算目标 / ' + b.item + ' · ' + b.org, '编辑目标', old + ' → ' + (b.target === '' ? '待录入' : b.target + ' ' + b.unit) + '（草稿）'); toast('预算草稿已保存，发布后生效'); return true; }); },
+      decompose: function () { var ro = xBudWork(); var g0 = ro.filter(function (b) { return b.org === '集团' && b.item === '营业额'; })[0]; if (!g0 || g0.target === '') { toast('请先录入集团营业额目标，再按业务占比分解'); return; } if (!window.confirm('按各业务当前营业额占比，将集团营业额目标 ' + xBudTxt(g0, g0.target) + ' 分解到 5 个业务板块（草稿）？')) return; var w = xBudEdit(); var g = w.filter(function (b) { return b.org === '集团' && b.item === '营业额'; })[0]; var total = ORG.reduce(function (n, o) { return n + xNum(o.rev); }, 0) || 1; var n = 0; ORG.forEach(function (o) { var amt = Math.round(xNum(g.target) * xNum(o.rev) / total * 100) / 100; var ex = w.filter(function (b) { return b.org === o.name && b.item === '营业额'; })[0]; if (ex) { ex.target = String(amt); ex.period = g.period; } else { w.push({ id: xBudNextId(), item: '营业额', org: o.name, period: g.period, target: String(amt), unit: '元', dir: 'atleast', note: '由集团目标按 ' + ((xNum(o.rev) / total * 100).toFixed(1)) + '% 占比分解' }); } n++; }); xAudit('预算目标', '分解到业务', '集团营业额目标按实际营收占比分解至 ' + n + ' 个业务板块（草稿）'); toast('已分解到 ' + n + ' 个业务（草稿），请发布预算版本'); },
       publish: function () { if (!X.budgetDraftRows) { toast('没有待发布的预算草稿'); return; } var w = X.budgetDraftRows; var filled = w.filter(function (b) { return b.target !== ''; }).length; if (!filled) { toast('至少需要录入 1 项目标后才能发布'); return; } if (!window.confirm('发布预算目标版本 ' + nextVer(X.budgetVer) + '？\n发布后预算执行分析立即按新目标重算，草稿冻结为快照。')) return; X.budgetVer = nextVer(X.budgetVer); X.budgets = JSON.parse(JSON.stringify(w)); X.budgetDraftRows = null; X.budgetSnaps.unshift({ v: X.budgetVer, time: stamp(), rows: JSON.parse(JSON.stringify(X.budgets)) }); VERS.unshift({ v: X.budgetVer, d: stamp(), txt: '预算目标版本 ' + X.budgetVer + ' 发布，共 ' + filled + ' 条已录入目标', who: CURRENT_USER }); xAudit('预算目标', '发布预算版本', X.budgetVer + '，' + filled + ' 条目标生效'); toast('预算版本 ' + X.budgetVer + ' 已发布，预算执行分析已同步'); },
       discard: function () { if (!X.budgetDraftRows) { toast('当前没有未发布的预算草稿'); return; } if (!window.confirm('放弃预算草稿？工作区将恢复为已发布版本 ' + X.budgetVer + ' 的目标。')) return; X.budgetDraftRows = null; xAudit('预算目标', '放弃草稿', '恢复至已发布版本 ' + X.budgetVer); toast('草稿已放弃'); }
     },
@@ -3490,6 +3495,47 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     title: 'AI 调用日志与成本', kpi: function () { var a = X.aiCalls; var pt = a.reduce(function (n, c) { return n + c.promptTok + c.completionTok; }, 0); var cost = a.reduce(function (n, c) { return n + xNum(c.cost); }, 0); return [['调用总数', a.length + ' 次'], ['成功', a.filter(function (c) { return c.status === '成功'; }).length + ' 次'], ['总 Token', pt.toLocaleString('en-US')], ['估算成本', '¥' + cost.toFixed(3)]]; },
     cols: ['时间', '账号', '来源页面', '场景', '模型', '提示 Token', '补全 Token', '成本（元）', '耗时（ms）', '状态', '错误'], rows: function () { return X.aiCalls.map(function (c) { return [c.t, c.acct, c.page, c.scene, c.model, String(c.promptTok), String(c.completionTok), c.cost, String(c.ms), c.status, c.error || '—']; }); }, stIdx: 9, tools: [['导出', '导出']]
   });
+  /* ---------- AI 岗位员工 / 岗位流程（保留快捷指令抽屉并补齐岗位维护） ---------- */
+  X.aiStaff = [
+    { id: 'A00', job: '调度总管', status: '在岗', flow: '接话与派活', report: '集团管理层', shift: '全天', prompt: '经营日报生成提示词', scope: '全部已授权范围' },
+    { id: 'A01', job: '会计', status: '在岗', flow: 'P02 记账与核对', report: 'A00 调度总管', shift: '工作日 09:00 至 18:00', prompt: '数据核对提示词', scope: '财务中心已授权口径' },
+    { id: 'A02', job: '出纳', status: '在岗', flow: 'P03 资金核对', report: 'A00 调度总管', shift: '工作日 09:00 至 18:00', prompt: '资金核对提示词', scope: '资金与流水数据范围' }
+  ];
+  function xNextStaffId() { var m = 0; X.aiStaff.forEach(function (s) { var mm = /^A(\d+)$/.exec(String(s.id)); if (mm && +mm[1] > m) m = +mm[1]; }); return 'A' + padN(m + 1, 2); }
+  xDef('p8_8', {
+    title: 'AI 岗位员工',
+    kpi: function () { return [['岗位员工', X.aiStaff.length + ' 个'], ['在岗', X.aiStaff.filter(function (s) { return s.status === '在岗'; }).length + ' 个'], ['已配置提示词', X.aiStaff.filter(function (s) { return s.prompt && s.prompt !== '待接入'; }).length + ' 个'], ['覆盖流程', String(X.aiStaff.filter(function (s) { return s.flow; }).length) + ' 条']]; },
+    cols: ['工号', '岗位', '状态', '负责流程', '汇报对象', '值班时间', '提示词模板', '数据范围', '快捷指令数'],
+    rows: function () { return X.aiStaff.map(function (s) { return [s.id, s.job, s.status, s.flow, s.report, s.shift, s.prompt || '待接入', s.scope, String(AI_SC.filter(function (c) { return c.emp === s.id; }).length) + ' 条']; }); }, stIdx: 2,
+    tools: [['新增岗位', 'add']],
+    before: function () { return '<div class="panel"><div class="mini">点击行内「详情 / 快捷指令」可维护该岗位员工的快捷指令（新增、编辑、启停、上移下移、下发记录），与旧版功能一致；岗位档案本身可新增/编辑/停用。</div></div>'; },
+    after: function () { return '<div class="g-drawer" id="gDrawer"><div class="gd-head"><b id="gdTitle">详情</b><button class="btn" data-gdclose>关闭</button></div><div id="gdBody"></div></div>'; },
+    act: {
+      view: function (i) { var s = X.aiStaff[i]; if (!s) return false; var cols = ['工号', '岗位', '状态', '负责流程', '汇报对象', '值班时间', '提示词模板', '数据范围']; var vals = [s.id, s.job, s.status, s.flow, s.report, s.shift, s.prompt || '待接入', s.scope]; var basic = '<div class="gd-sec">基本信息</div>' + cols.map(function (c, j) { return '<div class="gd-row"><span>' + xEsc(c) + '</span><b>' + xEsc(vals[j]) + '</b></div>'; }).join(''); showEmpSc(basic, s.id, s.job); return false; },
+      add: function () { xOpen('新增 AI 岗位', [{ key: 'job', label: '岗位名称', req: true }, { key: 'status', label: '状态', type: 'select', options: ['在岗', '停用'] }, { key: 'flow', label: '负责流程', value: '' }, { key: 'report', label: '汇报对象', value: 'A00 调度总管' }, { key: 'shift', label: '值班时间', value: '工作日 09:00 至 18:00' }, { key: 'prompt', label: '提示词模板', type: 'select', options: ['待接入'].concat(X.prompts ? X.prompts.map(function (p) { return p.name; }) : []), value: '待接入' }, { key: 'scope', label: '数据范围', value: '按账号授权范围' }], function (v) { if (!v.job) return '岗位名称不能为空'; var id = xNextStaffId(); X.aiStaff.push({ id: id, job: v.job, status: v.status, flow: v.flow || '待分配', report: v.report || 'A00 调度总管', shift: v.shift || '—', prompt: v.prompt, scope: v.scope || '按账号授权范围' }); xAudit('AI 岗位 / ' + id + ' ' + v.job, '新增岗位', v.status + ' / ' + (v.flow || '待分配')); toast('AI 岗位 ' + id + ' 已新增'); return true; }); },
+      edit: function (i) { var s = X.aiStaff[i]; if (!s) return; xOpen('编辑 AI 岗位 · ' + s.id + ' ' + s.job, [{ key: 'job', label: '岗位名称', value: s.job }, { key: 'status', label: '状态', type: 'select', options: ['在岗', '停用'], value: s.status }, { key: 'flow', label: '负责流程', value: s.flow }, { key: 'report', label: '汇报对象', value: s.report }, { key: 'shift', label: '值班时间', value: s.shift }, { key: 'prompt', label: '提示词模板', type: 'select', options: xRuleOpts(['待接入'].concat(X.prompts ? X.prompts.map(function (p) { return p.name; }) : []), s.prompt || '待接入'), value: s.prompt || '待接入' }, { key: 'scope', label: '数据范围', value: s.scope }], function (v) { if (!v.job) return '岗位名称不能为空'; s.job = v.job; s.status = v.status; s.flow = v.flow || '待分配'; s.report = v.report; s.shift = v.shift; s.prompt = v.prompt; s.scope = v.scope; xAudit('AI 岗位 / ' + s.id + ' ' + s.job, '编辑', s.status + ' / ' + s.prompt); toast('岗位档案已保存'); return true; }); }
+    },
+    acts: function (r, i) { return [['详情 / 快捷指令', 'view'], ['编辑', 'edit']]; }
+  });
+  X.flows = [
+    { id: 'P01', job: '调度总管', name: '接话与派活', trigger: '用户在金阔助手对话发起请求', steps: '识别任务类型与岗位 → 派给对应 AI 员工 → 汇总结果回复', esc: '超出岗位范围转人工或升级集团管理层', status: '已定义' },
+    { id: 'P02', job: '会计', name: '记账与核对', trigger: '财务数据同步或人工提交凭证', steps: '按科目规则记账 → 与源系统核对差异 → 差异进入冲突处理', esc: '差异超阈值上报调度总管', status: '已定义' },
+    { id: 'P03', job: '出纳', name: '资金核对', trigger: '银行流水与支付渠道数据同步', steps: '与日记账核对 → 标记未达账 → 生成核对结果', esc: '差异需人工复核后关闭', status: '已定义' }
+  ];
+  function xNextFlowId() { var m = 0; X.flows.forEach(function (f) { var mm = /^P(\d+)$/.exec(String(f.id)); if (mm && +mm[1] > m) m = +mm[1]; }); return 'P' + padN(m + 1, 2); }
+  xDef('p8_9', {
+    title: '岗位流程',
+    kpi: function () { return [['岗位流程', X.flows.length + ' 条'], ['已定义', X.flows.filter(function (f) { return f.status === '已定义'; }).length + ' 条'], ['草稿/停用', X.flows.filter(function (f) { return f.status !== '已定义'; }).length + ' 条', 'y'], ['配置来源', '本页真实维护']]; },
+    cols: ['流程编号', '岗位', '流程名称', '触发场景', '流程步骤', '交接与升级', '状态'], rows: function () { return X.flows.map(function (f) { return [f.id, f.job, f.name, f.trigger, f.steps, f.esc, f.status]; }); }, stIdx: 6,
+    tools: [['新增流程', 'add']],
+    act: {
+      add: function () { xOpen('新增岗位流程', [{ key: 'job', label: '岗位', type: 'select', options: X.aiStaff.map(function (s) { return s.job; }) }, { key: 'name', label: '流程名称', req: true }, { key: 'trigger', label: '触发场景', type: 'textarea', full: true, req: true }, { key: 'steps', label: '流程步骤', type: 'textarea', full: true, req: true }, { key: 'esc', label: '交接与升级', type: 'textarea', full: true, value: '超出岗位范围转人工或升级集团管理层' }], function (v) { if (!v.name || !v.trigger || !v.steps) return '流程名称、触发场景、流程步骤不能为空'; var id = xNextFlowId(); X.flows.push({ id: id, job: v.job, name: v.name, trigger: v.trigger, steps: v.steps, esc: v.esc, status: '已定义' }); xAudit('岗位流程 / ' + id + ' ' + v.name, '新增', v.job + ' / ' + v.trigger); toast('岗位流程 ' + id + ' 已新增'); return true; }); },
+      edit: function (i) { var f = X.flows[i]; if (!f) return; xOpen('编辑岗位流程 · ' + f.id, [{ key: 'job', label: '岗位', type: 'select', options: xRuleOpts(X.aiStaff.map(function (s) { return s.job; }), f.job), value: f.job }, { key: 'name', label: '流程名称', value: f.name }, { key: 'trigger', label: '触发场景', type: 'textarea', full: true, value: f.trigger }, { key: 'steps', label: '流程步骤', type: 'textarea', full: true, value: f.steps }, { key: 'esc', label: '交接与升级', type: 'textarea', full: true, value: f.esc }, { key: 'status', label: '状态', type: 'select', options: ['已定义', '草稿', '停用'], value: f.status }], function (v) { if (!v.name || !v.trigger || !v.steps) return '流程名称、触发场景、流程步骤不能为空'; f.job = v.job; f.name = v.name; f.trigger = v.trigger; f.steps = v.steps; f.esc = v.esc; f.status = v.status; xAudit('岗位流程 / ' + f.id + ' ' + f.name, '编辑', f.job + ' / ' + f.status); toast('岗位流程已保存'); return true; }); },
+      toggle: function (i) { var f = X.flows[i]; if (!f) return; var off = f.status === '已定义'; f.status = off ? '停用' : '已定义'; xAudit('岗位流程 / ' + f.id + ' ' + f.name, off ? '停用' : '启用', f.status); toast('流程已' + (off ? '停用' : '启用')); },
+      del: function (i) { var f = X.flows[i]; if (!f) return; if (X.aiStaff.some(function (s) { return (s.flow || '').indexOf(f.id) >= 0; })) { toast('该流程仍被岗位员工引用，请先调整岗位负责流程'); return; } if (!window.confirm('删除岗位流程「' + f.id + ' ' + f.name + '」？')) return; X.flows.splice(i, 1); xAudit('岗位流程 / ' + f.id + ' ' + f.name, '删除', f.job); toast('岗位流程已删除'); }
+    },
+    acts: function (r, i) { return [['编辑', 'edit'], [r[6] === '已定义' ? '停用' : '启用', 'toggle'], ['删除', 'del']]; }
+  });
   /* ---------- 报告中心（p9_1–p9_6） ---------- */
   RPT_TPL.forEach(function (r, i) { r.id = r.id || 'RT' + padN(i + 1, 2); r.status = r.status || '启用'; r.owner = r.owner || '集团管理员'; });
   RPT_LOG.forEach(function (r, i) { r.id = r.id || 'RL' + padN(i + 1, 3); r.by = r.by || '系统'; r.time = r.time || r.d; r.st = r.st === '已生成' ? '已生成' : '已生成'; });
@@ -3693,7 +3739,7 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     { id: 'BK002', time: '12-23 02:00', type: '全量备份', size: '126 MB', status: '成功', note: '数据 + 配置' }
   ];
   function xBackupSnap() {
-    return JSON.stringify({ btree: BTREE, regions: X.regions, meta: X.storeMeta, orgSeq: X.orgSeq, orgChanges: X.orgChanges, bizDesc: X.bizDesc, org: ORG, items: ITEMS, dlog: DLOG, src: SRC, fail: FAIL, sync: SYNC, maps: MAPS, metrics: METRICS, rules: RULES, fires: FIRES, accts: ACCTS, grants: GRANTS, audit: AUDIT, vers: VERS, logins: LOGINS, rptTpl: RPT_TPL, rptLog: RPT_LOG, budget: X.budgets, budgetDraft: X.budgetDraftRows, budgetVer: X.budgetVer, budgetSnaps: X.budgetSnaps, tpl0: TPL0, tplStore: TPL_STORE, tplDraft: TPL_DRAFT, tplSnap: TPL_SNAP, tplVers: TPL_VERS, tplVer: TPL_VER, aiProv: AIPROV, aiRouting: X.aiRouting, aiScope: AI_SCOPE, guides: X.guides, knowledge: X.knowledge, prompts: X.prompts, aiTasks: X.aiTasks, aiCalls: X.aiCalls, channels: X.channels, recipients: X.recipients, routes: X.routes, escalations: X.escalations, duty: DUTY, notifyLogs: X.notifyLogs, subs: X.subs, jobs: X.jobs, dicts: X.dicts, roles: X.roles, perm: PERM, set: SET, apis: X.apis, fields: X.fields, plans: X.plans, io: X.io, cash: X.cash, debts: X.debts, bank: X.bank, hr: X.hr, closeTasks: X.closeTasks, projects: X.projects, finCosts: X.finCosts });
+    return JSON.stringify({ btree: BTREE, regions: X.regions, meta: X.storeMeta, orgSeq: X.orgSeq, orgChanges: X.orgChanges, bizDesc: X.bizDesc, org: ORG, items: ITEMS, dlog: DLOG, src: SRC, fail: FAIL, sync: SYNC, maps: MAPS, metrics: METRICS, rules: RULES, fires: FIRES, accts: ACCTS, grants: GRANTS, audit: AUDIT, vers: VERS, logins: LOGINS, rptTpl: RPT_TPL, rptLog: RPT_LOG, budget: X.budgets, budgetDraft: X.budgetDraftRows, budgetVer: X.budgetVer, budgetSnaps: X.budgetSnaps, tpl0: TPL0, tplStore: TPL_STORE, tplDraft: TPL_DRAFT, tplSnap: TPL_SNAP, tplVers: TPL_VERS, tplVer: TPL_VER, aiProv: AIPROV, aiRouting: X.aiRouting, aiScope: AI_SCOPE, guides: X.guides, knowledge: X.knowledge, prompts: X.prompts, aiTasks: X.aiTasks, aiCalls: X.aiCalls, aiStaff: X.aiStaff, flows: X.flows, channels: X.channels, recipients: X.recipients, routes: X.routes, escalations: X.escalations, duty: DUTY, notifyLogs: X.notifyLogs, subs: X.subs, jobs: X.jobs, dicts: X.dicts, roles: X.roles, perm: PERM, set: SET, apis: X.apis, fields: X.fields, plans: X.plans, io: X.io, cash: X.cash, cashForecast: X.cashForecast, debts: X.debts, bank: X.bank, hr: X.hr, closeTasks: X.closeTasks, projects: X.projects, finCosts: X.finCosts });
   }
   function xBackupRestore(snap) {
     var s = JSON.parse(snap);
@@ -3701,10 +3747,10 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     ITEMS = s.items; DLOG = s.dlog; SRC = s.src; FAIL = s.fail; SYNC = s.sync; MAPS = s.maps; METRICS = s.metrics; RULES = s.rules; FIRES = s.fires; ACCTS = s.accts; GRANTS = s.grants; AUDIT = s.audit; VERS = s.vers; LOGINS = s.logins; RPT_TPL = s.rptTpl; RPT_LOG = s.rptLog;
     X.budgets = s.budget; X.budgetDraftRows = s.budgetDraft; X.budgetVer = s.budgetVer; X.budgetSnaps = s.budgetSnaps || [];
     TPL0 = s.tpl0; TPL_STORE = s.tplStore; TPL_DRAFT = s.tplDraft; TPL_SNAP = s.tplSnap; TPL_VERS = s.tplVers; TPL_VER = s.tplVer;
-    AIPROV = s.aiProv; X.aiRouting = s.aiRouting; AI_SCOPE = s.aiScope; X.guides = s.guides; X.knowledge = s.knowledge; X.prompts = s.prompts; X.aiTasks = s.aiTasks; X.aiCalls = s.aiCalls;
+    AIPROV = s.aiProv; X.aiRouting = s.aiRouting; AI_SCOPE = s.aiScope; X.guides = s.guides; X.knowledge = s.knowledge; X.prompts = s.prompts; X.aiTasks = s.aiTasks; X.aiCalls = s.aiCalls; X.aiStaff = s.aiStaff; X.flows = s.flows;
     X.channels = s.channels; X.recipients = s.recipients; X.routes = s.routes; X.escalations = s.escalations; DUTY = s.duty; X.notifyLogs = s.notifyLogs; X.subs = s.subs; X.jobs = s.jobs; X.dicts = s.dicts; X.roles = s.roles; PERM = s.perm;
     Object.keys(SET).forEach(function (k) { delete SET[k]; }); Object.keys(s.set).forEach(function (k) { SET[k] = s.set[k]; });
-    X.apis = s.apis; X.fields = s.fields; X.plans = s.plans; X.io = s.io; X.cash = s.cash; X.debts = s.debts; X.bank = s.bank; X.hr = s.hr; X.closeTasks = s.closeTasks; X.projects = s.projects; X.finCosts = s.finCosts;
+    X.apis = s.apis; X.fields = s.fields; X.plans = s.plans; X.io = s.io; X.cash = s.cash; X.cashForecast = s.cashForecast || X.cashForecast; X.debts = s.debts; X.bank = s.bank; X.hr = s.hr; X.closeTasks = s.closeTasks; X.projects = s.projects; X.finCosts = s.finCosts;
     xSyncOrgAgg(); recalcDerived(); renderAll(); renderNav();
   }
   xDef('p11_12', {
@@ -3780,6 +3826,303 @@ input.inp { border:1px solid #d0d3d9; border-radius:4px; padding:4px 8px; font-s
     },
     acts: function (r, i) { var a = [['编辑词条', 'edit']]; if (r[5] !== '已生效') a.unshift(['确认生效', 'confirm']); return a; }
   });
+
+  /* ---------- 财务系统引用数据与字段对齐（2027-01-01 复核） ---------- */
+  var XFIN_REF_DATA = {"meta":{"totalRevenue":"34,102,300.00","totalStores":57,"totalBrands":15,"avgRule":"平均营业额 = 总营业额 ÷ 门店数，保留两位小数","currency":"元","storeRevenueRule":"门店营业额为品牌营业额的拆分，旗下门店营业额之和等于品牌营业额；品牌平均营业额 = 品牌营业额 ÷ 门店数，保留两位小数"},"regions":[{"name":"酒吧","brands":[{"name":"癸卯兔","fake":false,"revenue":"8,642,300.00","avg":"617,307.14","storeCount":14,"stores":[{"name":"群众青年（泉州店）","city":"泉州","lng":118.68,"lat":24.87,"revenue":"850,171.75"},{"name":"群众青年（福州店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"831,355.21"},{"name":"群众青年（宁波店）","city":"宁波","lng":121.55,"lat":29.87,"revenue":"796,477.24"},{"name":"群众青年（郑州店）","city":"郑州","lng":113.63,"lat":34.75,"revenue":"793,063.93"},{"name":"三横一竖（福州店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"771,620.67"},{"name":"群众青年（南京店）","city":"南京","lng":118.8,"lat":32.06,"revenue":"767,639.91"},{"name":"福州第谷","city":"福州","lng":119.3,"lat":26.07,"revenue":"635,697.32"},{"name":"赤红（福州店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"600,041.72"},{"name":"群众青年（南昌店）","city":"南昌","lng":115.86,"lat":28.68,"revenue":"530,227.30"},{"name":"群众青年（海口店）","city":"海口","lng":110.32,"lat":20.04,"revenue":"463,477.51"},{"name":"第三极（福州店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"438,335.63"},{"name":"群众青年（太原店）","city":"太原","lng":112.55,"lat":37.87,"revenue":"398,271.01"},{"name":"群众青年（济南店）","city":"济南","lng":117.12,"lat":36.65,"revenue":"383,160.46"},{"name":"第三极（龙山店）","city":"龙山","lng":109.43,"lat":29.44,"revenue":"382,760.34"}],"rank":1},{"name":"uday","fake":false,"revenue":"5,120,000.00","avg":"640,000.00","storeCount":8,"stores":[{"name":"UDCD2（成都）","city":"成都","lng":104.07,"lat":30.57,"revenue":"842,655.54"},{"name":"UDNJ（南京）","city":"南京","lng":118.8,"lat":32.06,"revenue":"752,895.99"},{"name":"UDCQ（重庆）","city":"重庆","lng":106.55,"lat":29.56,"revenue":"705,884.15"},{"name":"UDWH（武汉）","city":"武汉","lng":114.31,"lat":30.6,"revenue":"695,344.01"},{"name":"UDTJ（天津）","city":"天津","lng":117.2,"lat":39.08,"revenue":"642,430.59"},{"name":"UDHF（合肥）","city":"合肥","lng":117.23,"lat":31.86,"revenue":"584,062.91"},{"name":"UDCS（长沙）","city":"长沙","lng":112.94,"lat":28.23,"revenue":"468,941.84"},{"name":"UDGWD（西安）","city":"西安","lng":108.94,"lat":34.34,"revenue":"427,784.97"}],"rank":2},{"name":"辰色","fake":false,"revenue":"2,860,000.00","avg":"572,000.00","storeCount":5,"stores":[{"name":"青春九厂（合肥店）","city":"合肥","lng":117.23,"lat":31.86,"revenue":"764,918.86"},{"name":"青春九厂（泉州店）","city":"泉州","lng":118.68,"lat":24.87,"revenue":"760,813.01"},{"name":"辰色酒馆（西安钟楼店）","city":"西安","lng":108.94,"lat":34.34,"revenue":"487,998.00"},{"name":"辰色酒馆（成都339店）","city":"成都","lng":104.07,"lat":30.57,"revenue":"478,179.52"},{"name":"青春九厂（厦门店）","city":"厦门","lng":118.09,"lat":24.48,"revenue":"368,090.61"}],"rank":3},{"name":"其他","fake":false,"revenue":"1,480,000.00","avg":"370,000.00","storeCount":4,"stores":[{"name":"彼岸码头","city":"福州","lng":119.3,"lat":26.07,"revenue":"501,460.93"},{"name":"南京乔威尔","city":"南京","lng":118.8,"lat":32.06,"revenue":"423,115.37"},{"name":"啦蹦（建瓯店）","city":"建瓯","lng":118.36,"lat":27.05,"revenue":"314,263.82"},{"name":"G（福州店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"241,159.88"}],"rank":4},{"name":"梦星南","fake":false,"revenue":"780,000.00","avg":"780,000.00","storeCount":1,"stores":[{"name":"洲（贵阳二店）","city":"贵阳","lng":106.63,"lat":26.65,"revenue":"780,000.00"}],"rank":5},{"name":"佩齐","fake":false,"revenue":"520,000.00","avg":"520,000.00","storeCount":1,"stores":[{"name":"佩齐（贵阳店）","city":"贵阳","lng":106.63,"lat":26.65,"revenue":"520,000.00"}],"rank":6}],"revenue":"19,402,300.00","avg":"587,948.48","brandCount":6,"storeCount":33,"rank":1},{"name":"live house","brands":[{"name":"梦田","fake":false,"revenue":"3,680,000.00","avg":"920,000.00","storeCount":4,"stores":[{"name":"梦田（成都店）","city":"成都","lng":104.07,"lat":30.57,"revenue":"1,154,495.30"},{"name":"梦田（贵阳二店）","city":"贵阳","lng":106.63,"lat":26.65,"revenue":"1,014,921.51"},{"name":"梦田（成都二店）","city":"成都","lng":104.07,"lat":30.57,"revenue":"960,225.89"},{"name":"梦田（佛山店）","city":"佛山","lng":113.12,"lat":23.02,"revenue":"550,357.30"}],"rank":1},{"name":"叁两声","fake":false,"revenue":"760,000.00","avg":"760,000.00","storeCount":1,"stores":[{"name":"叁两声（厦门店）","city":"厦门","lng":118.09,"lat":24.48,"revenue":"760,000.00"}],"rank":2}],"revenue":"4,440,000.00","avg":"888,000.00","brandCount":2,"storeCount":5,"rank":2},{"name":"民谣","brands":[{"name":"民谣","fake":false,"revenue":"4,280,000.00","avg":"713,333.33","storeCount":6,"stores":[{"name":"拾叁唐 liveshow（太古仓店）","city":"广州","lng":113.32,"lat":23.13,"revenue":"947,399.97"},{"name":"民谣流域（珠海店）","city":"珠海","lng":113.58,"lat":22.27,"revenue":"895,689.61"},{"name":"拾叁唐 Livehouse（深圳南山店）","city":"深圳","lng":114.06,"lat":22.54,"revenue":"833,891.94"},{"name":"民谣流域城烧烤酒店（长安店）","city":"西安","lng":108.94,"lat":34.34,"revenue":"712,145.15"},{"name":"拾叁唐 Livehouse（深圳南山店）美食","city":"深圳","lng":114.06,"lat":22.54,"revenue":"451,568.41"},{"name":"拾叁唐 Live Show（花城汇店）","city":"广州","lng":113.32,"lat":23.13,"revenue":"439,304.92"}],"rank":1}],"revenue":"4,280,000.00","avg":"713,333.33","brandCount":1,"storeCount":6,"rank":3},{"name":"餐酒","brands":[{"name":"民谣集","fake":false,"revenue":"1,920,000.00","avg":"960,000.00","storeCount":2,"stores":[{"name":"民谣集（佛山店）","city":"佛山","lng":113.12,"lat":23.02,"revenue":"1,291,157.90"},{"name":"民谣集（江苏盐城店）","city":"盐城","lng":120.16,"lat":33.35,"revenue":"628,842.10"}],"rank":1},{"name":"破歌","fake":false,"revenue":"680,000.00","avg":"680,000.00","storeCount":1,"stores":[{"name":"破歌餐饮","city":"福州","lng":119.3,"lat":26.07,"revenue":"680,000.00"}],"rank":2},{"name":"崔小六","fake":false,"revenue":"450,000.00","avg":"450,000.00","storeCount":1,"stores":[{"name":"幺哥泸州菜","city":"泸州","lng":105.44,"lat":28.87,"revenue":"450,000.00"}],"rank":3}],"revenue":"3,050,000.00","avg":"762,500.00","brandCount":3,"storeCount":4,"rank":4},{"name":"超市","brands":[{"name":"邻里优选","fake":true,"revenue":"1,460,000.00","avg":"365,000.00","storeCount":4,"stores":[{"name":"邻里优选（泉州鲤城店）","city":"泉州","lng":118.68,"lat":24.87,"revenue":"451,401.25"},{"name":"邻里优选（福州鼓楼店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"430,127.45"},{"name":"邻里优选（福州仓山店）","city":"福州","lng":119.3,"lat":26.07,"revenue":"362,039.11"},{"name":"邻里优选（厦门思明店）","city":"厦门","lng":118.09,"lat":24.48,"revenue":"216,432.19"}],"rank":1},{"name":"鲜选便利","fake":true,"revenue":"880,000.00","avg":"293,333.33","storeCount":3,"stores":[{"name":"鲜选便利（佛山禅城店）","city":"佛山","lng":113.12,"lat":23.02,"revenue":"355,944.63"},{"name":"鲜选便利（成都武侯店）","city":"成都","lng":104.07,"lat":30.57,"revenue":"351,281.49"},{"name":"鲜选便利（成都高新店）","city":"成都","lng":104.07,"lat":30.57,"revenue":"172,773.88"}],"rank":2},{"name":"优品集市","fake":true,"revenue":"590,000.00","avg":"295,000.00","storeCount":2,"stores":[{"name":"优品集市（广州天河店）","city":"广州","lng":113.32,"lat":23.13,"revenue":"399,714.68"},{"name":"优品集市（深圳南山店）","city":"深圳","lng":114.06,"lat":22.54,"revenue":"190,285.32"}],"rank":3}],"revenue":"2,930,000.00","avg":"325,555.56","brandCount":3,"storeCount":9,"rank":5}]};
+  X.finRef = {
+    data: XFIN_REF_DATA,
+    source: '金阔财务系统数字大脑.html · DATA 原表 + 财务中心常量',
+    directCost: 15176300, opEx: 12446000, labor: 5693000, rent: 2814000, other: 3939000,
+    cash: 8640000, minCash: 5000000, shortDebt: 10530000, burn: 2400000,
+    forecast: [864, 842, 820, 797, 773, 747, 718, 688, 656, 621, 584, 542, 486],
+    openingBudget: 28000000, spentBudget: 19260000, contingency: 1680000,
+    revenueTarget: 43390000, profitTarget: 8200000,
+    opCF: 5057000, cashQuality: 78.05, cashGap: -1423000,
+    arBuckets: [['未到期', 706.4, '正常'], ['1-30天', 312.8, '正常'], ['31-60天', 158.2, '关注'], ['60天以上', 86.6, '超期']],
+    arTotal: 1264, arOverdue: 244.8, arOverdueRate: 19.37,
+    maturity: [['7 天内', 186], ['8-30 天', 524], ['31-90 天', 762]], maturityTotal: 1472
+  };
+  function xFinRefBizRevenues() {
+    return X.finRef.data.regions.map(function (r) {
+      var rev = r.brands.reduce(function (a, b) { return a + xNum(b.revenue); }, 0);
+      return { biz: r.name, revenue: rev, brands: r.brands.length, stores: r.brands.reduce(function (a, b) { return a + (b.stores || []).length; }, 0) };
+    });
+  }
+  function xFinBrandRef(name) {
+    var found = null;
+    X.finRef.data.regions.forEach(function (r) { r.brands.forEach(function (b) { if (b.name === name) found = { biz: r.name, brand: b }; }); });
+    return found;
+  }
+  function xFinStoreRef(name) {
+    var found = null;
+    X.finRef.data.regions.forEach(function (r) { r.brands.forEach(function (b) { (b.stores || []).forEach(function (s) { if (s.name === name) found = { biz: r.name, brand: b.name, store: s }; }); }); });
+    return found;
+  }
+  function xFinRefRows() {
+    var out = [];
+    X.finRef.data.regions.forEach(function (r) {
+      var rev = r.brands.reduce(function (a, b) { return a + xNum(b.revenue); }, 0);
+      out.push(['业务板块', r.name, '—', '—', '—', xFmt(rev), 'DATA.regions[].brands[].revenue 汇总']);
+      r.brands.forEach(function (b) {
+        out.push(['品牌', r.name, b.name, '—', '—', b.revenue, 'DATA.regions[].brands[].revenue']);
+        (b.stores || []).forEach(function (st) {
+          out.push(['门店', r.name, b.name, st.name, st.city || '—', st.revenue, 'DATA.regions[].brands[].stores[].revenue']);
+        });
+      });
+    });
+    return out;
+  }
+  // 数据中心 → 财务系统原表数据（新增真实只读引用页）
+  DOC.p4_12 = { g: '数据中心', gn: 4, t: '财务系统原表数据', intro: '', blocks: [] };
+  (function () {
+    var g = NAV.filter(function (x) { return x.g === '数据中心'; })[0];
+    if (g && !g.items.some(function (it) { return it.pg === 'p4_12'; })) {
+      var at = g.items.map(function (it) { return it.pg; }).indexOf('p4_6');
+      g.items.splice(at >= 0 ? at + 1 : g.items.length, 0, { t: '财务系统原表数据', pg: 'p4_12' });
+    }
+  })();
+  xDef('p4_12', {
+    title: '财务系统原表数据',
+    sub: '只读引用 · 来源：' + X.finRef.source,
+    kpi: function () { return [['业务板块', X.finRef.data.regions.length + ' 个'], ['品牌', String(X.finRef.data.regions.reduce(function (n, r) { return n + r.brands.length; }, 0)) + ' 个'], ['门店', String(xFinRefRows().filter(function (r) { return r[0] === '门店'; }).length) + ' 家'], ['集团营业额', xFmt(xNum(X.finRef.data.meta.totalRevenue)) + ' 元']]; },
+    intro: '本页直接引用财务系统原表 DATA：5 个业务板块、15 个品牌、57 家门店；金额字段与财务系统完全一致，只读不可人工改动。字段：业务板块/品牌/门店/城市/营业额（元）。',
+    cols: ['数据层级', '业务板块', '品牌', '门店', '城市', '营业额（元）', '来源字段'],
+    rows: function () { return xFinRefRows(); },
+    tools: [['导出', '导出']]
+  });
+  // 数据中心台账入口 + 数据源/字段映射名称对齐
+  XD.p4_6.before = function () { return '<div class="panel"><div class="mini">大屏指标台账仅汇总关键口径；如需查看财务系统引用的全部业务/品牌/门店原始营业额字段，请进入 <button class="btn" data-xact="goRaw" data-xpg="p4_6">财务系统原表数据（5 业务 / 15 品牌 / 57 门店）</button></div></div>'; };
+  XD.p4_6.act = XD.p4_6.act || {};
+  XD.p4_6.act.goRaw = function () { showPage('p4_12'); };
+  SRC[0].name = '金阔财务系统（营业原表）'; SRC[0].type = 'DATA 原表'; SRC[0].way = '内嵌只读引用'; SRC[0].scope = '5 业务 / 15 品牌 / 57 门店营收主数据'; SRC[0].freq = '页面加载快照';
+  if (X.apis && X.apis[0]) { X.apis[0].name = '财务系统-营业原表 DATA'; X.apis[0].freq = '页面加载快照'; X.apis[0].auth = '内嵌只读'; X.apis[0].calls = '77 条'; }
+  if (X.plans && X.plans[0]) { X.plans[0].ds = '财务系统-营业原表 DATA'; X.plans[0].freq = '页面加载快照'; }
+  XD.p4_1.sub = '首个数据源为财务系统营业原表 DATA（真实只读引用）；会员储值、票务平台当前为原型登记项，未接入实际接口。';
+  // 组织主数据页面补上财务系统原表字段（城市、营业额），并明确哪些不是财务系统字段
+  XD.p2_3.cols = ['品牌', '所属业务', '门店数', '营业额（元）', '状态', '备注'];
+  XD.p2_3.rows = function () { var a = []; BTREE.forEach(function (b) { b.brands.forEach(function (br) { var ref = xFinBrandRef(br.name); a.push([br.name, b.biz, br.stores.length + ' 家门店', ref ? ref.brand.revenue : '—', br.status, br.status === '停用' ? '已停用（可启用）' : '编码映射：' + br.mapStatus]); }); }); return a; };
+  XD.p2_5.cols = ['门店', '业务类型', '品牌', '城市', '营业额（元）', '营业状态', '同步状态'];
+  XD.p2_5.rows = function () { return xAllStores().map(function (s) { var ref = xFinStoreRef(s.name); return [s.name, s.biz, s.brand, ref ? (ref.store.city || '—') : '—', ref ? ref.store.revenue : '—', s.meta ? s.meta.status : '营业中', s.meta ? (s.meta.status === '停用' ? '停止同步' : '已同步') : '已同步']; }); };
+  XD.p2_4.sub = '后台管理分区（人为定义）：财务系统原表只提供城市字段，不提供大区归属；覆盖门店数量为原型配置，不应当作财务系统原表字段。';
+  XD.p2_6.intro = '说明：财务系统原表 DATA 未提供组织编码，仅提供业务/品牌/门店名称与城市；本页内部编码与 FS-* 源编码为原型映射维护字段，按名称建立待校验映射后需人工确认。';
+  X.fields = [
+    { ds: '财务系统原表', src: 'meta.totalRevenue', type: '金额', target: '指标.集团总营业额（元）', status: '已映射' },
+    { ds: '财务系统原表', src: 'meta.totalStores', type: '整数', target: '指标.集团门店数', status: '已映射' },
+    { ds: '财务系统原表', src: 'meta.totalBrands', type: '整数', target: '指标.集团品牌数', status: '已映射' },
+    { ds: '财务系统原表', src: 'regions[].name', type: '枚举', target: '组织.业务板块', status: '已映射' },
+    { ds: '财务系统原表', src: 'regions[].brands[].name', type: '文本', target: '组织.品牌', status: '已映射' },
+    { ds: '财务系统原表', src: 'regions[].brands[].revenue', type: '金额', target: '指标.品牌营业额（元）', status: '已映射' },
+    { ds: '财务系统原表', src: 'regions[].brands[].storeCount', type: '整数', target: '组织.品牌门店数', status: '已映射' },
+    { ds: '财务系统原表', src: 'regions[].brands[].stores[].name', type: '文本', target: '组织.门店', status: '已映射' },
+    { ds: '财务系统原表', src: 'regions[].brands[].stores[].city', type: '文本', target: '组织.城市', status: '已映射' },
+    { ds: '财务系统原表', src: 'regions[].brands[].stores[].revenue', type: '金额', target: '指标.门店营业额（元）', status: '已映射' },
+    { ds: '财务系统原表', src: 'regions[].brands[].stores[].lng', type: '数值', target: '地图.经度', status: '已映射' },
+    { ds: '财务系统原表', src: 'regions[].brands[].stores[].lat', type: '数值', target: '地图.纬度', status: '已映射' },
+    { ds: '财务中心常量', src: 'FIN_DIRECT_COST', type: '金额（万元）', target: '成本费用.直接成本', status: '已映射' },
+    { ds: '财务中心常量', src: 'FIN_OP_EXPENSE', type: '金额（万元）', target: '成本费用.经营费用', status: '已映射' },
+    { ds: '财务中心常量', src: 'FIN_OPEX_BUDGET 分项（人工/租金/其他）', type: '金额（万元）', target: '成本费用.人工费用 / 租金场地 / 其他费用', status: '已映射' },
+    { ds: '财务中心常量', src: 'FIN_GOAL_TOTAL_UNITS / FIN_GOAL_PROFIT_WAN / FIN_GOAL_BIZ_RATE', type: '金额/比率', target: '预算目标（收入 4339 万 / 利润 820 万 / 业务收入目标）', status: '已映射' },
+    { ds: '财务中心常量', src: 'FIN_CASH / FIN_MIN_CASH / FIN_SHORT_DEBT / FIN_CASH_BURN', type: '金额（万元）', target: '现金流与债务（可用资金 / 安全余额 / 短期有息债务 / 月均净流出）', status: '已映射' },
+    { ds: '财务中心常量', src: 'FIN_OPENING_BUDGET / FIN_SPENT_BUDGET / FIN_CONTINGENCY', type: '金额（万元）', target: '筹建预算（总投 / 已用 / 不可预见费）', status: '已映射' }
+  ];
+  // 会计科目映射对齐到财务中心实际口径
+  METRICS.length = 0;
+  [
+    ['营业收入', '门店日常营业流水汇总，财务系统原表口径，单位元', 'SUM(DATA.regions[].brands[].stores[].revenue)', '财务系统原表直取'],
+    ['直接成本', '与营业收入直接对应的商品/原料成本，财务系统 FIN_DIRECT_COST', '财务系统财务驾驶舱直接成本口径', '财务中心常量'],
+    ['人工费用', '经营费用中的人工成本分项', '财务系统经营费用明细-人工费用', '财务中心常量'],
+    ['租金场地', '经营费用中的租金场地分项', '财务系统经营费用明细-租金场地', '财务中心常量'],
+    ['其他费用', '经营费用中除人工、租金外的其他费用（营销投放/佣金/能耗/办公差旅等）', '财务系统经营费用明细-其他费用', '财务中心常量'],
+    ['经营费用', '人工费用 + 租金场地 + 其他费用', 'FIN_OP_EXPENSE', '财务中心常量'],
+    ['成本费用', '直接成本 + 经营费用', 'FIN_DIRECT_COST + FIN_OP_EXPENSE', '财务中心常量'],
+    ['经营利润', '营业收入 - 成本费用', '营业收入 - 成本费用', '本地加工'],
+    ['经营利润率', '经营利润 / 营业收入', '经营利润 ÷ 营业收入', '本地加工'],
+    ['边际贡献', '营业收入 - 直接成本', '营业收入 - 直接成本', '本地加工'],
+    ['贡献毛利率', '边际贡献 / 营业收入', '边际贡献 ÷ 营业收入', '本地加工'],
+    ['保本营收', '经营利润为 0 时的营业收入', '经营费用 ÷ 贡献毛利率', '本地加工'],
+    ['储值待履约', '会员储值待履约余额，按合同负债列示，不计入当期收入', '财务系统储值待履约余额（万元）', '财务系统原表口径'],
+    ['资金成本', '财务费用口径，辅助管理指标（不在财务驾驶舱主口径单列）', 'SUM(财务费用)', '本地加工'],
+    ['预算达成率', '实际营业收入 / 已发布收入目标', '实际值 ÷ 目标值', '本地加工'],
+    ['可用资金', '财务系统现金流口径今日实际可用资金', 'FIN_CASH', '财务中心常量'],
+    ['最低安全余额', '可用资金的警戒线', 'FIN_MIN_CASH', '财务中心常量'],
+    ['现金安全月数', '可用资金 / 月均净流出', '可用资金 ÷ 月均净流出', '财务中心常量'],
+    ['现金短债覆盖', '可用资金 / 短期有息债务', '可用资金 ÷ 短期有息债务', '财务中心常量'],
+    ['经营活动现金流净额', '经营利润减应收增加加非付现成本', '经营利润 - 应收及合同资产增加 + 折旧摊销等非付现成本', '本地加工'],
+    ['利润现金含量', '经营活动现金流净额 / 经营利润', '经营现金流净额 ÷ 经营利润', '本地加工'],
+    ['应付账款', '财务系统现金流页应付账款账面余额', '财务系统应付账款余额', '财务中心常量'],
+    ['有息借款', '财务系统融资性负债余额', '财务系统有息借款余额', '财务中心常量'],
+    ['应收账款', '财务系统应收账款账面余额', '财务系统应收账款余额', '财务中心常量'],
+    ['存货余额', '财务系统存货账面余额', '财务系统存货余额', '财务中心常量'],
+    ['筹建总投资预算', '财务系统筹建与投入进度总投资预算', 'FIN_OPENING_BUDGET', '财务中心常量'],
+    ['筹建累计已用', '财务系统筹建累计已用金额', 'FIN_SPENT_BUDGET', '财务中心常量'],
+    ['库存周转天数', '期末库存金额除以日均营业成本（业务指标，用于预警）', '期末库存 ÷ 日均成本', '业务口径']
+  ].forEach(function (m) { METRICS.push({ name: m[0], def: m[1], calc: m[2], src: m[3], st: '启用' }); });
+  MAPS.length = 0;
+  [
+    { code: '6001', name: '主营业务收入', metric: '营业收入', dir: '贷', st: '已映射' },
+    { code: '6401', name: '主营业务成本', metric: '直接成本', dir: '借', st: '已映射' },
+    { code: '6602', name: '销售费用', metric: '其他费用', dir: '借', st: '已映射' },
+    { code: '6603', name: '管理费用', metric: '其他费用', dir: '借', st: '待确认' },
+    { code: '2211', name: '应付职工薪酬', metric: '人工费用', dir: '贷', st: '已映射' },
+    { code: '6606', name: '财务费用', metric: '资金成本', dir: '借', st: '已映射' },
+    { code: '2241', name: '合同负债（会员储值）', metric: '储值待履约', dir: '贷', st: '待确认' }
+  ].forEach(function (m) { MAPS.push(m); });
+  // 成本费用：财务系统实际四项
+  X.finCosts = [
+    { item: '直接成本', amount: 15176300, note: '财务系统 FIN_DIRECT_COST｜1,517.63 万元' },
+    { item: '人工费用', amount: 5693000, note: '财务系统经营费用明细｜569.30 万元' },
+    { item: '租金场地', amount: 2814000, note: '财务系统经营费用明细｜281.40 万元' },
+    { item: '其他费用', amount: 3939000, note: '财务系统经营费用明细｜393.90 万元（营销投放 177.30 / 平台佣金 105.70 / 能耗 61.40 / 办公差旅 49.50）' }
+  ];
+  function xFinDirect() { var c = xFind(X.finCosts, 'item', '直接成本'); return c ? xNum(c.amount) : X.finRef.directCost; }
+  function xFinOpEx() { return xFinCostSum() - xFinDirect(); }
+  xFinBreakEven = function () { var rev = xFinRev(), direct = xFinDirect(), contrib = rev - direct, rate = rev ? contrib / rev : 0; if (rate <= 0) return 0; return xFinOpEx() / rate; };
+  xDef('p5_1', {
+    title: '财务总览',
+    sub: '数据来源：财务系统营业收入原表 + 财务中心常量（与财务系统驾驶舱同口径）',
+    kpi: function () { return [['本月营业收入', xFmt(xFinRev())], ['成本费用', xFmt(xFinCostSum())], ['经营利润', xFmt(xFinProfit())], ['经营利润率', xPct(xFinMargin())]]; },
+    cols: ['汇总项', '金额（元） / 比率', '口径来源'],
+    rows: function () {
+      var rev = xFinRev(), direct = xFinDirect(), opex = xFinOpEx(), cost = xFinCostSum(), profit = xFinProfit();
+      var biz = xFinRefBizRevenues();
+      var a = [
+        ['营业收入', xFmt(rev), '财务系统原表 DATA.meta.totalRevenue'],
+        ['直接成本', xFmt(direct), '财务系统 FIN_DIRECT_COST（1,517.63 万元）'],
+        ['经营费用', xFmt(opex), '财务系统经营费用明细：人工 569.30 + 租金 281.40 + 其他 393.90 万元'],
+        ['成本费用合计', xFmt(cost), '直接成本 + 经营费用（2,762.23 万元）'],
+        ['边际贡献', xFmt(rev - direct), '营业收入 - 直接成本'],
+        ['经营利润', xFmt(profit), '营业收入 - 成本费用'],
+        ['经营利润率', xPct(xFinMargin()), '经营利润 ÷ 营业收入'],
+        ['保本营收', xFmt(xFinBreakEven()), '经营费用 ÷ 贡献毛利率'],
+        ['可用资金', xFmt(X.finRef.cash), '财务系统 FIN_CASH（864 万元）'],
+        ['已发布预算目标', X.budgets.filter(function (b) { return b.target !== ''; }).length + ' 项', '预算目标管理 v' + X.budgetVer + '（财务系统目标版本）']
+      ];
+      biz.forEach(function (b) { a.push(['业务收入 · ' + b.biz, xFmt(b.revenue), '财务系统原表 DATA 汇总']); });
+      return a;
+    },
+    tools: [['查看成本费用', 'goCost'], ['查看预算执行', 'goBud'], ['查看资金现金流', 'goCash'], ['查看原表数据', 'goRaw']],
+    act: { goCost: function () { showPage('p5_5'); }, goBud: function () { showPage('p5_8'); }, goCash: function () { showPage('p5_10'); }, goRaw: function () { showPage('p4_12'); } }
+  });
+  xDef('p5_4', {
+    title: '收入管理',
+    sub: '财务系统原表 DATA 引用：业务 / 品牌 / 门店三级营业额',
+    kpi: function () { var d = X.finRef.data; return [['集团营业收入', xFmt(xNum(d.meta.totalRevenue)) + ' 元'], ['业务板块', d.regions.length + ' 个'], ['品牌', d.meta.totalBrands + ' 个'], ['门店', d.meta.totalStores + ' 家']]; },
+    intro: '本页 5 个业务、15 个品牌、57 家门店的营业额逐级直接引用财务系统原表 DATA；品牌营业额 = 旗下门店营业额之和，集团营业额 = 各业务营业额之和。只读，校正请到「本地人工校正」。',
+    cols: ['数据层级', '业务板块', '品牌', '门店', '城市', '营业额（元）', '来源字段'],
+    rows: function () { return xFinRefRows(); },
+    tools: [['查看数据中心原表', 'goRaw']],
+    act: { goRaw: function () { showPage('p4_12'); } }
+  });
+  XD.p5_5.sub = '成本费用四项与财务系统财务驾驶舱一致：直接成本 1,517.63 万 + 人工 569.30 万 + 租金 281.40 万 + 其他 393.90 万 = 2,762.23 万元';
+  XD.p5_5.cols = ['成本费用项', '本期金额（元）', '占营业收入比', '财务系统口径'];
+  XD.p5_5.rows = function () { var r = xFinRev(); return X.finCosts.map(function (c) { return [c.item, xFmt(c.amount), xPct(r ? c.amount / r * 100 : 0), c.note]; }); };
+  XD.p5_5.kpi = function () { return [['成本费用项', X.finCosts.length + ' 项'], ['成本费用合计', xFmt(xFinCostSum())], ['占营业收入比', xPct(xFinRev() ? xFinCostSum() / xFinRev() * 100 : 0)], ['经营利润', xFmt(xFinProfit())]]; };
+  xDef('p5_6', {
+    title: '利润与保本分析',
+    sub: '口径与财务系统一致：保本营收 = 经营费用 ÷ 贡献毛利率',
+    kpi: function () { return [['营业收入', xFmt(xFinRev())], ['边际贡献', xFmt(xFinRev() - xFinDirect())], ['贡献毛利率', xPct(xFinRev() ? (xFinRev() - xFinDirect()) / xFinRev() * 100 : 0)], ['保本营收', xFmt(xFinBreakEven())]]; },
+    cols: ['分析项', '计算口径', '数值'],
+    rows: function () {
+      var rev = xFinRev(), direct = xFinDirect(), opex = xFinOpEx(), cost = xFinCostSum(), contrib = rev - direct, cr = rev ? contrib / rev * 100 : 0, profit = xFinProfit(), be = xFinBreakEven();
+      return [
+        ['营业收入', '财务系统原表 DATA.meta.totalRevenue', xFmt(rev)],
+        ['直接成本', '财务系统 FIN_DIRECT_COST', xFmt(direct)],
+        ['经营费用', '人工费用 + 租金场地 + 其他费用', xFmt(opex)],
+        ['成本费用合计', '直接成本 + 经营费用', xFmt(cost)],
+        ['边际贡献', '营业收入 - 直接成本', xFmt(contrib)],
+        ['贡献毛利率', '边际贡献 ÷ 营业收入', xPct(cr)],
+        ['经营利润', '营业收入 - 成本费用', xFmt(profit)],
+        ['经营利润率', '经营利润 ÷ 营业收入', xPct(xFinMargin())],
+        ['保本营收', '经营费用 ÷ 贡献毛利率', xFmt(be)],
+        ['安全边际', '营业收入 - 保本营收', xFmt(rev - be)]
+      ];
+    }
+  });
+  // 预算目标：直接引用财务系统目标版本
+  X.budgets = [
+    { id: 'B01', item: '营业额', org: '集团', period: '2026-12', target: '43390000', unit: '元', dir: 'atleast', actualKey: '集团总营业额（元）', note: '财务系统月度收入目标 4,339.00 万元' },
+    { id: 'B02', item: '经营利润', org: '集团', period: '2026-12', target: '8200000', unit: '元', dir: 'atleast', actualKey: '', note: '财务系统月度利润目标 820.00 万元' },
+    { id: 'B03', item: '营业额', org: '酒吧', period: '2026-12', target: '23664700', unit: '元', dir: 'atleast', actualKey: '', note: '财务系统目标分解：酒吧收入目标 2,366.47 万元' },
+    { id: 'B04', item: '营业额', org: 'live house', period: '2026-12', target: '5981700', unit: '元', dir: 'atleast', actualKey: '', note: '财务系统目标分解：live house 收入目标 598.17 万元' },
+    { id: 'B05', item: '营业额', org: '民谣', period: '2026-12', target: '5652400', unit: '元', dir: 'atleast', actualKey: '', note: '财务系统目标分解：民谣收入目标 565.24 万元' },
+    { id: 'B06', item: '营业额', org: '餐酒', period: '2026-12', target: '3817300', unit: '元', dir: 'atleast', actualKey: '', note: '财务系统目标分解：餐酒收入目标 381.73 万元' },
+    { id: 'B07', item: '营业额', org: '超市', period: '2026-12', target: '4273900', unit: '元', dir: 'atleast', actualKey: '', note: '财务系统目标分解：超市收入目标 427.39 万元' }
+  ];
+  X.budgetDraftRows = null; X.budgetSnaps = []; X.budgetVer = 'v1.0';
+  var __xBudActualBase = xBudActual;
+  xBudActual = function (b) { if (b.item === '经营利润') return xFmt(xFinProfit()); return __xBudActualBase(b); };
+  XD.p5_7.intro = '目标值引用财务系统经营目标版本：月度收入目标 4,339.00 万元、利润目标 820.00 万元，业务收入目标按财务系统公式分解（收入 ÷ 业务目标达成率权重）。编辑先保存草稿，发布后 p5_8 才更新。';
+  // 筹建项目：财务系统汇总
+  X.projects = [{ name: '集团筹建总投资（财务系统口径）', total: 28000000, spent: 19260000, note: '财务系统引用：总投资预算 2,800 万，累计已用 1,926 万（占 68.8%），含不可预见费 168 万，剩余 874 万', owner: '集团' }];
+  XD.p5_9.sub = '来源：财务系统筹建与投入进度（FIN_OPENING_BUDGET / FIN_SPENT_BUDGET / FIN_CONTINGENCY）';
+  XD.p5_9.kpi = function () { var t = X.projects.reduce(function (n, p) { return n + xNum(p.total); }, 0), s = X.projects.reduce(function (n, p) { return n + xNum(p.spent); }, 0); return [['筹建项目', X.projects.length + ' 个'], ['总投资预算', xFmt(t)], ['累计已用', xFmt(s)], ['剩余 / 不可预见费', xFmt(Math.max(0, t - s)) + ' / 含不可预见费 1,680,000.00']]; };
+  // 现金流：财务系统实际常量 + 13 周预测
+  X.cashForecast = X.finRef.forecast.slice();
+  function xCashMin() { return Math.min.apply(null, X.cashForecast); }
+  xDef('p5_10', {
+    title: '资金计划与现金流',
+    sub: '来源：财务系统现金流页（可用资金 / 安全余额 / 短债 / 月均净流出 / 13 周预测）',
+    kpi: function () { var min = xCashMin(); var minWeek = X.cashForecast.indexOf(min) + 1; var cov = X.finRef.shortDebt ? X.finRef.cash / X.finRef.shortDebt : 0; return [['可用资金', (X.finRef.cash / 10000).toFixed(0) + ' 万元'], ['最低安全余额', (X.finRef.minCash / 10000).toFixed(0) + ' 万元'], ['预测最低（第 ' + minWeek + ' 周）', min.toFixed(0) + ' 万元', min < X.finRef.minCash / 10000 ? 'r' : ''], ['现金短债覆盖', cov.toFixed(2) + ' 倍', cov < 1 ? 'r' : '']]; },
+    intro: '可用资金 864 万元；月均净流出 240 万元；现金安全月数 3.6 个月；短期有息债务 1,053 万元；现金短债覆盖 0.82 倍。滚动 13 周预测：第 1 周 864 万 → 第 13 周最低 486 万（低于安全余额 500 万）。',
+    cols: ['周次', '预测可用资金（万元）', '最低安全余额（万元）', '状态', '数据来源'], rows: function () { return X.cashForecast.map(function (v, i) { return ['第 ' + (i + 1) + ' 周', xFmt(v, 1), '500.0', v < 500 ? '低于安全线' : (v === 500 ? '持平' : '安全'), '财务系统 FIN_CASH_FORECAST']; }); },
+    before: function () {
+      var h = '<div class="panel"><h3>现金流质量与到期结构（财务系统引用）</h3>' + xTable(['指标', '金额（元）', '口径'], [['经营利润', xFmt(xFinProfit()), '财务系统口径'], ['经营活动现金流净额', xFmt(X.finRef.opCF), '经营利润 - 应收及合同资产增加 2,284,000 + 折旧摊销等非付现成本 861,000'], ['利润现金含量', X.finRef.cashQuality.toFixed(1) + '%', '经营现金流净额 ÷ 经营利润'], ['现金转换差', xFmt(X.finRef.cashGap), '经营现金流净额 - 经营利润'], ['筹建预算剩余', xFmt(X.finRef.openingBudget - X.finRef.spentBudget), '总投资预算 28,000,000 - 累计已用 19,260,000']]) + '</div>';
+      h += '<div class="panel"><h3>未来 90 天到期金额</h3>' + xTable(['到期区间', '金额（万元）'], X.finRef.maturity.map(function (m) { return [m[0], xFmt(m[1], 1)]; })) + '<div class="mini">合计 1,472 万元；其中短期有息债务 1,053 万元、经营性到期 419 万元。</div></div>';
+      return h;
+    },
+    tools: [['重置为财务系统预测', 'reset']],
+    act: {
+      edit: function (i) { xOpen('编辑每周现金流预测 · 第 ' + (i + 1) + ' 周', [{ key: 'amount', label: '预测可用资金（万元）', value: X.cashForecast[i] }], function (v) { var n = Number(v.amount); if (v.amount === '' || !isFinite(n) || n < 0) return '预测金额需为非负数字（万元）'; var old = X.cashForecast[i]; X.cashForecast[i] = n; xAudit('现金流预测 / 第 ' + (i + 1) + ' 周', '编辑', old + ' 万元 → ' + n + ' 万元'); toast('预测已保存；可用资金与安全线常量仍按财务系统口径'); return true; }); },
+      reset: function () { if (!window.confirm('将 13 周预测恢复为财务系统引用值？')) return; X.cashForecast = X.finRef.forecast.slice(); xAudit('现金流预测', '重置', '恢复财务系统 13 周预测值'); toast('已恢复财务系统预测值'); }
+    },
+    acts: function (r, i) { return [['编辑预测', 'edit']]; }
+  });
+  // 债务、应收应付：财务系统现金流页实际项目（金额单位：万元）
+  X.debts = [
+    { name: '应付账款', type: '应付', party: '供应商', amount: 2180, due: '账面余额', status: '未结清', note: '账面余额，周期内滚动结算' },
+    { name: '有息借款', type: '债务', party: '金融机构', amount: 1500, due: '90 天内到期 1,053 万元', status: '未结清', note: '融资性负债；其中 90 天内到期 1,053 万元' },
+    { name: '应付租金押金', type: '应付', party: '出租方', amount: 360, due: '账面余额', status: '未结清', note: '账面余额' },
+    { name: '储值待履约', type: '合同负债', party: '会员客户', amount: 286.4, due: '待履约', status: '未结清', note: '合同负债，待履约义务，不计入资产' },
+    { name: '应收账款', type: '应收', party: '客户/渠道', amount: 1264, due: '逾期 244.8 万元', status: '未结清', note: '31 天以上逾期 244.8 万元，占 19.4%' },
+    { name: '平台票款未结', type: '应收', party: '票务/团购平台', amount: 428.6, due: '其中 18 万超账期 3 天', status: '未结清', note: '平台票款未结，其中 18 万元已超约定账期 3 天' },
+    { name: '存货余额', type: '资产', party: '库存', amount: 684, due: '账面余额', status: '未结清', note: '财务系统存货账面余额' },
+    { name: '可用授信', type: '授信', party: '合作银行', amount: 620, due: '未使用额度', status: '可用', note: '未使用额度，非负债，可作流动性缓冲' }
+  ];
+  function xDebtSum(types) { return X.debts.filter(function (d) { return types.indexOf(d.type) >= 0 && d.status !== '已结清'; }).reduce(function (n, d) { return n + xNum(d.amount); }, 0); }
+  xDef('p5_11', {
+    title: '债务、应收应付',
+    sub: '来源：财务系统现金流页（金额单位：万元；不包含损益表项目）',
+    kpi: function () { function byName(n) { var d = xFind(X.debts, 'name', n); return d ? xFmt(xNum(d.amount), 1) + ' 万元' : '—'; } return [['应付账款', byName('应付账款')], ['有息借款', byName('有息借款')], ['应收账款', byName('应收账款')], ['储值待履约（合同负债）', byName('储值待履约')]]; },
+    before: function () {
+      var h = '<div class="panel"><h3>应收账款账龄（财务系统引用）</h3>' + xTable(['账龄', '金额（万元）', '占比', '状态'], X.finRef.arBuckets.map(function (a) { return [a[0], xFmt(a[1], 1), xPct(a[1] / X.finRef.arTotal * 100), a[2]]; })) + '<div class="mini">应收账款合计 1,264 万元，其中逾期（31 天以上）244.8 万元，占 19.4%。</div></div>';
+      return h;
+    },
+    cols: ['项目', '类别', '往来方', '金额（万元）', '到期/状态说明', '状态', '备注'],
+    rows: function () { return X.debts.map(function (d) { return [d.name, d.type, d.party, xFmt(d.amount, 1), d.due, d.status, d.note]; }); }, stIdx: 5,
+    tools: [['新增往来', 'add']],
+    act: {
+      add: function () { xOpen('新增债务/应收应付', [{ key: 'name', label: '项目名称', req: true }, { key: 'type', label: '类别', type: 'select', options: ['应付', '应收', '债务', '合同负债', '资产', '授信'] }, { key: 'party', label: '往来方', req: true }, { key: 'amount', label: '金额（万元）', req: true }, { key: 'due', label: '到期/状态说明', value: '未到期' }, { key: 'note', label: '备注', full: true }], function (v) { if (!v.name || !v.party) return '项目名称与往来方不能为空'; var n = Number(v.amount); if (!isFinite(n) || n <= 0) return '金额必须为正数（万元）'; X.debts.push({ name: v.name, type: v.type, party: v.party, amount: n, due: v.due || '未到期', status: '未结清', note: v.note || '' }); xAudit('债务往来 / ' + v.name, '新增', v.type + ' ' + xFmt(n, 1) + ' 万元'); toast('往来记录已新增'); return true; }); },
+      edit: function (i) { var d = X.debts[i]; if (!d) return; xOpen('编辑往来 · ' + d.name, [{ key: 'name', label: '项目名称', value: d.name }, { key: 'party', label: '往来方', value: d.party }, { key: 'amount', label: '金额（万元）', value: d.amount }, { key: 'due', label: '到期/状态说明', value: d.due }, { key: 'note', label: '备注', value: d.note, full: true }], function (v) { if (!v.name || !v.party) return '项目名称与往来方不能为空'; var n = Number(v.amount); if (!isFinite(n) || n <= 0) return '金额必须为正数（万元）'; d.name = v.name; d.party = v.party; d.amount = n; d.due = v.due; d.note = v.note; xAudit('债务往来 / ' + d.name, '编辑', xFmt(n, 1) + ' 万元，' + v.due); toast('往来记录已保存'); return true; }); },
+      settle: function (i) { var d = X.debts[i]; if (!d || d.status === '已结清' || d.status === '可用') return; if (!window.confirm('确认结清「' + d.name + '」？金额 ' + xFmt(d.amount, 1) + ' 万元。')) return; d.status = '已结清'; d.note = (d.note || '') + '；已结清'; xAudit('债务往来 / ' + d.name, '结清', xFmt(d.amount, 1) + ' 万元'); toast('已标记结清'); }
+    },
+    acts: function (r, i) { var d = X.debts[i]; return d && d.status !== '已结清' && d.status !== '可用' ? [['编辑', 'edit'], ['结清', 'settle']] : [['编辑', 'edit']]; }
+  });
+  XD.p5_12.sub = '原型演示台账：财务系统当前仅提供资金汇总与对账流程，不提供逐笔银行流水明细；本页金额为演示样例，不作为财务系统引用数据。';
+  X.hr = [
+    { biz: '酒吧', staff: '420', payroll: '' },
+    { biz: 'live house', staff: '112', payroll: '' },
+    { biz: '民谣', staff: '140', payroll: '' },
+    { biz: '餐酒', staff: '168', payroll: '' },
+    { biz: '超市', staff: '', payroll: '' }
+  ];
+  XD.p5_13.sub = '人数引用大屏经营模型配置：酒吧 420、live house 112、民谣 140、餐酒 168（合计 840 人）；人力费用合计 569.30 万元来自财务系统，按业务拆分待接入；超市不适用四业态人效口径。';
+  XD.p5_13.kpi = function () {
+    var four = X.hr.filter(function (h) { return h.biz !== '超市'; });
+    var staffSum = four.reduce(function (n, h) { return n + xNum(h.staff); }, 0);
+    var revSum = four.reduce(function (n, h) { var o = xFind(ORG, 'name', h.biz); return n + xNum(o ? o.rev : 0); }, 0);
+    return [['四业态在岗人数', staffSum + ' 人'], ['已录入人数', four.filter(function (h) { return h.staff !== ''; }).length + ' / 4 业态'], ['四业态人均营收', staffSum ? xFmt(revSum / staffSum) + ' 元' : '待录入'], ['财务系统人力费用', xFmt(5693000) + ' 元']];
+  };
+  XD.p5_14.sub = '管理流程核对清单：财务系统当前未提供月结状态字段，本页为管理动作记录，不宣称为财务系统引用数据。';
 
   /* ==== XEND ==== */
   var u = document.getElementById('tbUser'); if (u) u.textContent = '当前账号：' + CURRENT_USER;
